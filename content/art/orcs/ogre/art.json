@@ -508,6 +508,118 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T15:17:04.488Z",
+          "author": "claude",
+          "note": "The same Tripo run, mended again in Blender: creases and folds of the hide after the views, in colour and relief; the inside of every shoulder flap is dark blue cloth; the false wound and chips on the belly are gone; marks under the arms gone; amber eyes",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4999640,
+              "sha256": "b03105668da21a20f5c0c518d9bbfb791a4ea0c24e2dedc2e118d7ceec8b73bb"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7363423,
+              "sha256": "748cd9d5660f81a22106c87a6505005ae8bfe7b26a4b0e6d0b06f39533838791"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8073707,
+              "sha256": "93942cf266a1f8f92d1255601abe7a4883e5d4e0b4698e993b88d2d46affaf5f"
+            },
+            {
+              "name": "flaps-and-sides.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9520042,
+              "sha256": "ebae9478f32f897a0105e007f1fa06253ee8a3abc0fcdf373b74aa86a4a4f108"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20929568,
+              "sha256": "02818298d6dc2a62a32f7363257468cd2f2c15a4df0f00fa744462c06bc161f0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "looked at from every side"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T16:31:22.309Z",
+          "author": "claude",
+          "note": "The same Tripo run: the forehead is clean again, the outer face of the front flaps is the same worn blue down to the tips and dark only inside, the smear on the chest and the blur on the rump are gone, irises between orange and amber",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4998323,
+              "sha256": "684cef726001d7541938b0a161d6c35f46937af3795599d4bc8bdb225c198685"
+            },
+            {
+              "name": "closeups-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 7360308,
+              "sha256": "8cae0820f1fb59ba3cbe57974db0076f7587f42e80f7173427e26a3058d9b715"
+            },
+            {
+              "name": "closeups-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8070982,
+              "sha256": "627fe73d3688f54356b9f7e55c79f4501a6f350337fc16e0f5ab9e8f0df7c553"
+            },
+            {
+              "name": "face-chest-rump-flaps.png",
+              "kind": "image",
+              "store": "content",
+              "size": 12486965,
+              "sha256": "9ddd252c39a473a768f05924488f977e229b7d6c3ab08cf69bea1735f3915176"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20929152,
+              "sha256": "2ccd6611c8dc4e1a41d73f4202943066610b4ac9f95165f9055f4a1b45da345e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "looked at from every side, forehead from three angles"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },

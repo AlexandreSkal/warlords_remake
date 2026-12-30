@@ -10,7 +10,8 @@ repaired by hand: a cut left hand, thumbs that could give extra fingers): `~/Pro
 
 ```
 npx @gltf-transform/cli copy raw/raw.glb raw/dec.glb
-blender -b --factory-startup --python-exit-code 1 -P light/mend_body.py -- raw/dec.glb mended.glb <views>
+blender -b --factory-startup --python-exit-code 1 -P light/mend_body.py -- raw/dec.glb first.glb <views>
+blender -b --factory-startup --python-exit-code 1 -P light/mend_body.py -- first.glb mended.glb ends=raw/dec.glb
 python3 -I ../../barbarians/units/tune.py mended.glb body-high.glb skin=165 metal=120
 blender -b --factory-startup --python-exit-code 1 -P ../../dwarves/hero-bodies/make_light.py -- body-high.glb <out> body 5350 .69 \
   from=.79 blue=keep near=.0 unwrap=45 hands=1.35 more=0,.33,.05,1.7

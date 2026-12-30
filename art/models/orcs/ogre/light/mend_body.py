@@ -1,16 +1,17 @@
 """Mend the high detail body of the Ogre that Tripo made (T678): eyes, a crack and false wounds in the tunic, the blue of the cloth,
 the lining of the shoulder flaps, and the hide of his skin, which Tripo left smooth: creases of the approved views and rings round the joints.
 
-    blender -b --factory-startup --python-exit-code 1 -P mend_body.py -- <in.glb> <out.glb> [<views/body dir>|eyes]
+    blender -b --factory-startup --python-exit-code 1 -P mend_body.py -- <in.glb> <out.glb> [<views/body dir>|eyes|ends=<raw.glb>]
 
-`eyes`: only the eyes, for the light model, whose bake softens them. Front +X, up +Z, y to his left, 1 wide.
+`eyes`: only the eyes, for the light model, whose bake softens them. `ends`: a second, quick pass over the first: the hanging ends of the flaps are
+cloth, the torn marks under his arms, a smear on the chest and the blur on the rump go, and the forehead is again that of the raw model (the views do not lie on it). Front +X, up +Z, y to his left, 1 wide.
 Eyes after the approved concept (`concept/character` character-front.png): amber iris, black pupil, dark lids.
 """
 import sys
 import bpy
 import numpy as np
 
-src, dst, *more = sys.argv[sys.argv.index('--') + 1:]; ONLY = 'eyes' in more
+src, dst, *more = sys.argv[sys.argv.index('--') + 1:]; ONLY, ENDS = 'eyes' in more, any(m.startswith('ends=') for m in more)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src)
 o = next(x for x in bpy.data.objects if x.type == 'MESH'); m = o.matrix_world.copy(); o.parent = None; o.data.transform(m); o.matrix_world.identity(); me = o.data
 for x in list(bpy.data.objects):
@@ -47,7 +48,7 @@ def texels(keep):
 STEP = .06 / 1800
 LIDS = {1: dict(x=(1235, 1330, 1430, 1520, 1612), top=(436, 398, 352, 316, 298), low=(442, 494, 508, 478, 352), iris=(1432, 424)),
         -1: dict(x=(208, 300, 400, 500, 612), top=(300, 316, 356, 398, 434), low=(352, 470, 506, 500, 444), iris=(404, 428))}
-for side, e in LIDS.items():
+for side, e in ({} if ENDS else LIDS).items():
     r, c, p = texels((abs(mid[:, 1] - side * .0165) < .017) & (abs(mid[:, 2] - .341) < .010) & (mid[:, 0] > .03) & (face[:, 0] > .1) & (face[:, 2] > -.55))
     x, y = 900 + p[:, 1] / STEP, 450 - (p[:, 2] - .34) / STEP; top, low = np.interp(x, e['x'], e['top']), np.interp(x, e['x'], e['low']); span = soft(x, e['x'][0] - 5, e['x'][0] + 25) * soft(-x, -e['x'][-1] - 5, -e['x'][-1] + 25)
     inside = span * soft(-y, -low - 9, -low + 7) * soft(y, top - 30, top - 14); around = soft(-np.hypot((x - np.mean(e['x'])) / 270, (y - 410) / 150), -1.1, -.75); d = np.hypot(x - e['iris'][0], y - e['iris'][1])
@@ -61,7 +62,45 @@ for side, e in LIDS.items():
     line = span * .75 * soft(-abs(y - low), -17, -5); a = a * (1 - inside[:, None]) + col * inside[:, None]; a = a * (1 - line[:, None]) + np.array([.07, .06, .08]) * line[:, None]
     px['color'][r, c, :3] = a; w = np.maximum(inside, .0)[:, None]; px['orm'][r, c, 1:3] = px['orm'][r, c, 1:3] * (1 - w) + np.array([.42, 0]) * w; px['normal'][r, c, :3] = px['normal'][r, c, :3] * (1 - w) + np.array([.5, .5, 1]) * w; print('eye', side, int((inside > .5).sum()), 'texels')
 
-if not ONLY:
+if ENDS:
+    import bmesh
+    from mathutils.kdtree import KDTree
+    # the ends of the flaps, by place: the left one before him lies on the tunic; of those behind only the tips are not blue
+    x, y, z = mid.T; side = abs(y); line = .132 + (.045 - x) * .55 + .008 * soft(-z, -.130, -.106)
+    front = (z > .0975) & (z < .160) & (x > .022) & (x < .060) & (side > line) & (side < .20); back = (z > .120) & (z < .146) & (x < -.0965) & (side > .128) & (side < .20)
+    r, c, p = texels(front | back); n = face[texels.of]; a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02); inner = soft(-(n * p * (1, 1, 0)).sum(1) / np.hypot(p[:, 0], p[:, 1]), -.1, .1)
+    dark = np.array([.112, .182, .290]); k = np.maximum(inner, soft(-ratio, -1.75, -1.55))[:, None]; px['color'][r, c, :3] = a * (1 - k) + dark * (1 + .25 * np.clip(a.mean(1, keepdims=True) / .30 - 1, -.5, .5)) * k; print('flap ends', int((k > .5).sum()), 'texels')
+    # before him: worn blue outside down to the edge, dark inside
+    r, c, p = texels((abs(mid[:, 1]) > .112) & (abs(mid[:, 1]) < .22) & (z > .0975) & (z < .235) & (x > .010)); n = face[texels.of]; a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02); lum = a.mean(1)
+    out = soft(n[:, 0] * .77 + n[:, 1] * np.sign(p[:, 1]) * .64, .0, .25); blue = soft(ratio, 1.38, 1.50); good = (out > .9) & (blue > .9); cloth = np.median(a[good & (lum > np.quantile(lum[good], .4))], 0); print('cloth outside', cloth.round(3))
+    k = (out * blue * soft(-lum, -cloth.mean() * .93, -cloth.mean() * .80))[:, None]; wear = 1 + .015 * np.sin(p[:, 2:] * 900 + 2 * np.sin(p[:, :1] * 500)) * np.sin(p[:, 1:2] * 700); px['color'][r, c, :3] = a * (1 - k) + cloth * wear * k
+
+    def clone(near, share, shift, name):
+        """The hide `shift` away goes over the place, colour and relief."""
+        r, c, p = texels(near); w = share(p); a, b = px['color'][r, c, :3].copy(), px['normal'][r, c, :3].copy(); tree = KDTree(len(p)); [tree.insert(q, i) for i, q in enumerate(p)]; tree.balance(); do = np.flatnonzero(w > .02)
+        q = np.array([tree.find(p[i] + shift)[1] for i in do]); k = w[do, None]; px['color'][r[do], c[do], :3] = a[do] * (1 - k) + a[q] * k; px['normal'][r[do], c[do], :3] = b[do] * (1 - k) + b[q] * k; print(name, len(do), 'texels')
+    clone((x > .04) & (y > .06) & (y < .142) & (z > .07) & (z < .185) & (face[:, 0] > .1), lambda p: soft(-np.hypot(p[:, 1] - .114, p[:, 2] - .155), -.017, -.009), np.array([0, -.010, -.050]), 'chest')
+    clone((x < -.04) & (y > -.115) & (y < .05) & (z > -.17) & (z < .018), lambda p: soft(-abs(p[:, 1] - .003), -.040, -.022) * soft(-p[:, 2], -.012, .0) * soft(p[:, 2], -.066, -.046), np.array([0, -.062, 0]), 'rump')
+    # the forehead of the raw model, and irises between its orange and amber
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=next(m[5:] for m in more if m.startswith('ends='))); new = [i for i in bpy.data.objects if i not in old]; bs2 = next(i for i in next(i for i in new if i.type == 'MESH').data.materials[0].node_tree.nodes if i.type == 'BSDF_PRINCIPLED'); raw = {}
+    for q, name in (('color', 'Base Color'), ('normal', 'Normal')): im = behind(bs2.inputs[name]); v = np.empty(N * N * 4, np.float32); im.pixels.foreach_get(v); raw[q] = v.reshape(N, N, 4)
+    for i in new: bpy.data.objects.remove(i)
+    r, c, p = texels((x > .02) & (side < .06) & (z > .345) & (z < .400)); k = (soft(-abs(p[:, 1]), -.050, -.036) * soft(p[:, 2], .3485, .3545))[:, None]
+    for q in raw: px[q][r, c, :3] = px[q][r, c, :3] * (1 - k) + raw[q][r, c, :3] * k
+    r, c, p = texels((x > .03) & (side < .035) & (z > .330) & (z < .352)); a = px['color'][r, c, :3]; k = (soft(a[:, 0] / np.maximum(a[:, 2], .02), 1.6, 2.4) * soft(a[:, 0], .30, .45))[:, None]; px['color'][r, c, :3] = a * (1 - k) + a * (1, .90, .90) * k; print('forehead and irises', int((k > .5).sum()), 'texels')
+    # his side under the arm, laid flat
+    pit = lambda p: soft(p[:, 0], -.080, -.066) * soft(-p[:, 0], -.040, -.030) * soft(p[:, 2], .108, .118) * soft(-p[:, 2], -.205, -.185) * (abs(p[:, 1]) > .10) * soft(-abs(p[:, 1]), -.185, -.170)
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bm.verts.ensure_lookup_table(); was = np.array([v.co for v in bm.verts]); own = np.flatnonzero((pit(was) > .5) & (was[:, 2] > .135)); vs = [bm.verts[i] for i in own]
+    for _ in range(80): bmesh.ops.smooth_vert(bm, verts=vs, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    tree = KDTree(len(own)); [tree.insert(was[i], k) for k, i in enumerate(own)]; tree.balance(); now = np.array([v.co for v in me.vertices])
+    for i in np.flatnonzero((pit(now) > .45) & (now[:, 2] > .134)):
+        _, k, d = tree.find(now[i])
+        if d < 1e-5: me.vertices[i].co = vs[k].co
+    bm.free(); r, c, p = texels(pit(mid) > .01); a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02)
+    w = pit(p) * soft(ratio, 1.10, 1.17) * soft(-ratio, -1.62, -1.50); wide = np.median(a[w > .8], 0); k = w[:, None]; grain = 1 + .05 * np.sin(p[:, :1] * 400 + 3 * np.sin(p[:, 2:] * 170)) * np.sin(p[:, 2:] * 330)
+    px['color'][r, c, :3] = a * (1 - k) + wide * grain * k; px['normal'][r, c, :3] = px['normal'][r, c, :3] * (1 - k) + np.array([.5, .5, 1]) * k; print('side under the arms', len(vs), 'points', int((w > .5).sum()), 'texels', wide.round(3))
+
+if not ONLY and not ENDS:
     # the cloth only: skin in the shadow of the tunic is as blue
     where = np.zeros((N, N), bool); r, c, _ = texels((abs(mid[:, 1]) > .115) & (abs(mid[:, 1]) < .27) & (mid[:, 2] > 0) | (mid[:, 2] < -.03) & (mid[:, 2] > -.24)); where[r, c] = True
     a = px['color'][..., :3]; ratio = a[..., 2] / np.maximum(a[..., 0], .02); lum = a @ np.array([.3, .59, .11], np.float32)
@@ -96,27 +135,6 @@ if not ONLY:
     # the lining of the front flaps under his arms: dark cloth, not skin
     r, c, p = texels((abs(mid[:, 1]) > .115) & (abs(mid[:, 1]) < .215) & (mid[:, 0] > .012) & (mid[:, 2] > .085) & (mid[:, 2] < .225)); a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02)
     k = (soft(p[:, 0], .017, .023) * soft(ratio, 1.02, 1.12) * soft(-ratio, -1.62, -1.45))[:, None]; g = np.clip(a.mean(1, keepdims=True) / .31, .6, 1.2); px['color'][r, c, :3] = a * (1 - k) + np.array([.130, .205, .315]) * g * k; print('lining', int((k > .5).sum()), 'texels')
-    # the ends of the flaps hang free below his armpits: every one of them is cloth, dark on the side that looks at him
-    low = np.flatnonzero((mid[:, 2] < .160) & (mid[:, 2] > .07) & (abs(mid[:, 1]) > .10) & (abs(mid[:, 1]) < .24) & (abs(mid[:, 0]) < .13)); key = np.unique(co.round(5), axis=0, return_inverse=True)[1].ravel(); up = {}
-
-    def root(i):
-        while up.setdefault(i, i) != i: up[i] = up[up[i]]; i = up[i]
-        return i
-    for a_, b_, c_ in key[tri[low]]: up[root(b_)] = root(a_); up[root(c_)] = root(a_)
-    of = np.array([root(k_) for k_ in key[tri[low, 0]]]); free = np.zeros(len(tri), bool)
-    for k_ in np.unique(of):
-        t = low[of == k_]; wide = np.ptp(mid[t, 0])
-        if len(t) > 30 and wide < .07 and np.median(mid[t, 2]) > .09: free[t] = True; print('flap', len(t), mid[t].mean(0).round(3))
-    r, c, p = texels(free); n = face[texels.of]; a = px['color'][r, c, :3]; ratio = a[:, 2] / np.maximum(a[:, 0], .02); inner = soft(-(n * p * (1, 1, 0)).sum(1) / np.hypot(p[:, 0], p[:, 1]), -.1, .1)
-    k = np.maximum(inner, soft(-ratio, -1.75, -1.55))[:, None]; px['color'][r, c, :3] = a * (1 - k) + np.array([.112, .182, .290]) * (1 + .25 * np.clip(a.mean(1, keepdims=True) / .30 - 1, -.5, .5)) * k
-    # his side under the arm: Tripo left torn marks there, laid flat
-    import bmesh
-    pit = lambda p: soft(p[:, 0], -.058, -.044) * soft(-p[:, 0], -.036, -.020) * soft(p[:, 2], .122, .134) * soft(-p[:, 2], -.190, -.176) * (abs(p[:, 1]) > .10) * (abs(p[:, 1]) < .20)
-    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); was = np.array([v.co for v in bm.verts]); bm.verts.ensure_lookup_table(); vs = [bm.verts[i] for i in np.flatnonzero(pit(was) > .3)]
-    for _ in range(40): bmesh.ops.smooth_vert(bm, verts=vs, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    tree = tree_of(was); now = np.array([v.co for v in me.vertices]); done = np.array([v.co for v in bm.verts])
-    for i in np.flatnonzero(pit(now) > .2): me.vertices[i].co = done[tree.find(now[i])[1]]
-    bm.free(); co = np.array([v.co for v in me.vertices]); mid = co[tri].mean(1); print('side under the arms', len(vs), 'points')
 
     # --- hide ---------------------------------------------------------------------------------------------------------------
     def blur(a, s):
@@ -136,7 +154,6 @@ if not ONLY:
     M_ = np.zeros((N, N)); M_[r, c] = skin; even = np.zeros((N, N, 3)); full = blur(M_, 9) + 1e-6
     for q in range(3): even[..., q] = blur(px['color'][..., q] * M_, 9) / full
     k = (skin * soft(y, .17, .19) * soft(-y, -.375, -.36))[:, None]; a = a * (1 - k) + even[r, c] * k                       # scratches on the arms go
-    w = pit(p) * (skin > .3); near = np.flatnonzero(w > .01); wide = np.median(a[near], 0); k = w[:, None]; a = a * (1 - k) + wide * k; px['normal'][r, c, :3] = px['normal'][r, c, :3] * (1 - k) + np.array([.5, .5, 1]) * k
     # what the views draw: their light and dark finer than 12 pixels, where they and the model both have skin
     drawn, weight = np.zeros(len(r)), np.zeros(len(r))
     for name, way, side in (('front', (1, 0, 0), 1), ('back', (-1, 0, 0), -1), ('left', (0, 1, 0), 0), ('right', (0, -1, 0), 0)):

@@ -49,13 +49,13 @@ def hair(x, y, z, rgb):
     return (z > 1.34) & (abs(x) < .27) & (rgb.max(1) < .27) & ~blue(rgb, 1.3)
 
 
-HAND = dict(wrist=.880, knuckle=.962, mid=.085, r=.0355, slant=8, most=205, thumb=(0, 0), thumb_root=(.905, -.005), cuts=(.006, .048, .088), start=(.890, .920))
+HAND = dict(wrist=.880, knuckle=.928, mid=.085, r=.0335, slant=8, most=205, thumb=(0, 0), thumb_root=(.905, -.005), cuts=(.006, .055, .105), start=(.890, .920))
 U = dict(
     wbc2='AOJX', stands=2, size=1.45, ball=.13, flat=.76, neck=.40, sheets={'w': 24, 'f': 16, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
     name='Ogre', slug='ogre', height=1.80, piece='club', hand='l',
     fit={'club': (.92, (0, 0, -.5))}, hold=.155, tall=.92,                                # the club comes 1 long, its knob at the foot
     thumb=lambda c: c.y < .012 and c.x < 1.0,
-    hands=dict(l=HAND, r={**HAND, 'r': .042, 'most': 130, 'thumb': (14, -10)}),           # the right one is empty, a loose fist
+    hands=dict(l=dict(HAND, finger=(1.357, .019)), r={**HAND, 'knuckle': .962, 'cuts': (.006, .048, .088), 'r': .042, 'most': 130, 'thumb': (14, -10)}),           # the right one is empty, a loose fist
     over=dict(l=1.30), hollow=(.50, .80), fold=(.40, .022), face=(1.44, .13),
     joints=dict(knee=.470, ankle=.13, elbow=.600, wrist=.860, el=.600, wr=.880), leg_x=(.08, .45), slice=.045, broad=1.55, arm_top=1.60,
     trunk={'pelvis': (0, .030, .800), 'spine_01': (0, .040, .900), 'spine_02': (0, .050, 1.030), 'spine_03': (0, .070, 1.180), 'neck_01': (0, .070, 1.390), 'head': (0, .030, 1.480), 'clavicle_l': (.060, .080, 1.370), 'upperarm_l': (.320, .095, 1.385), 'thigh_l': (.190, .040, .750)},
