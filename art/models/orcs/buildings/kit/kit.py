@@ -31,7 +31,7 @@ class Face(base.Face):
         value = np.asarray(value, float)
         f = _cut(self, np.where(np.abs(value) < 1e-6, 0, value))    # a corner a hair off the line was lost, and its triangle with it
         if f is not None and f is not self:
-            f.mat, f.tint = self.mat, self.tint
+            f.mat, f.tint, f.stay = self.mat, self.tint, self.stay
         return f
 
 
@@ -166,19 +166,19 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False, blunt=0.0):
-        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick;
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False, blunt=0.0, close=1.0):
+        """A curved horn from its root a to its tip b; close: above 1 its rings stand closer towards the tip; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick;
         root: closed at its thick end, for one that lies about; blunt: a worn round tip, this part of its root.
         n even: its picture is mirrored half way round, on an edge."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
-        t = np.linspace(0, 1, k + 1)
+        t = 1 - (1 - np.linspace(0, 1, k + 1)) ** close
         if blunt:
             t = np.concatenate([np.linspace(0, .92, k - 2), (.96, .987, 1)])
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
         rad = r * (1 - t) ** full * (1 + .06 * np.cos(t * 9))
         if blunt:
             rad = r * (1 - (1 - blunt) * t) * np.sqrt(np.maximum(1e-4, 1 - np.maximum(0, (t - .95) / .05) ** 2))
-        rad[-1] = .01
+        rad[-1] = 0                      # closed: a ring left a dark dot when seen from its end
         faces = tube(path, rad, n, "horn")
         long = sum(np.linalg.norm(np.diff(path, axis=0), axis=1))
         for f in faces:
@@ -428,10 +428,10 @@ class Building(base.Building):
         faces.append(Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "darklog"))
         return self.put("shield", faces, phase, at)
 
-    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False, ox=False, ogre=False):
+    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False, ox=False, ogre=False, lit=True):
         """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark.
         ox: the longer head with a broad brow and no horns, 1.44 of size high (T686).
-        ogre: a humanlike skull with a pointed chin and embers in its eyes, size: its whole height, c: the middle of its crown at the height of the chin (T691)."""
+        ogre: a humanlike skull with a pointed chin and embers in its eyes, size: its whole height, c: the middle of its crown at the height of the chin; lit: with the embers (T691)."""
         file = HERE / ("ogre_skull.npz" if ogre else "ox_skull.npz" if ox else "skull.npz")
         f = np.load(file) if file.exists() else None
         o = unit(out)
@@ -444,6 +444,8 @@ class Building(base.Building):
             return q
         skin = "ogreskull" if ogre else "oxskull" if ox else "burntskull" if soot else "skull"
         faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, skin) for t in f["t"].astype(float)]
+        if ogre and not lit:             # the embers have the top of the picture
+            faces = [f for f in faces if f.uv[:, 1].min() < .935]
         return self.put("skull", faces, phase, at)
 
     def rail(self, pts, z, high=1.7, step=2.6, r=.24, phase="ware", at=None, ends=(True, True)):

@@ -118,7 +118,7 @@ def band(b):
         r = thick(5.8) + .035
         co = [p * r + UP * lo[i], q * r + UP * lo[i + 1], q * r + UP * hi[i + 1], p * r + UP * hi[i]]
         u0, u1 = a[i] * .84 * .96, a[i + 1] * .84 * .96
-        faces += halves(Face(co, [(u0, co[0][2]), (u1, co[1][2]), (u1, co[2][2]), (u0, co[3][2])], [p, q, q, p], "blue", .86))
+        faces += halves(Face(co, [(u0, co[0][2]), (u1, co[1][2]), (u1, co[2][2]), (u0, co[3][2])], [p, q, q, p], "blue", .74))
         s = .80
         faces.append(Face([co[3], co[2], q * s * .9 + UP * hi[i + 1], p * s * .9 + UP * hi[i]], [(u0, 0), (u1, 0), (u1, .1), (u0, .1)], None, "blue", .7))
         faces.append(Face([p * s * .9 + UP * lo[i], q * s * .9 + UP * lo[i + 1], co[1], co[0]], [(u0, 0), (u1, 0), (u1, .1), (u0, .1)], None, "blue", .5))
@@ -128,12 +128,12 @@ def band(b):
 def horns(b, at=.775):
     for i, (deg, near, far, high, r, turn) in enumerate(HORNS):
         root, tip = way(deg) * near - UP * .15, way(deg + turn) * far + UP * high
-        b.horn(root, tip, r, -way(deg) * .44 + UP * .20, 12, 10, "top", at + .022 * i, .04, .58)
+        b.horn(root, tip, r, -way(deg) * .44 + UP * .20, 12, 13, "top", at + .022 * i, .04, .58, close=1.7)
 
 
-def head(b, at, foot=None):
+def head(b, at, foot=None, lit=True):
     foot = vec(0, SKULL_Y, CHIN) if foot is None else foot
-    return b.skull(foot, (0, -1, 0), SKULL, "ware", at, ogre=True)
+    return b.skull(foot, (0, -1, 0), SKULL, "ware", at, ogre=True, lit=lit)
 
 
 # ---------------------------------------------------------------- the work
@@ -143,13 +143,13 @@ gone_at = lambda k: FIRST + CYCLE * (k + 1)  # noqa: E731
 HOOK_AT = 4.6                        # the hook over the foot of a load
 
 
-def sling(b, foot, hook, high, r):
-    """Four ropes from the hook down to the load, and the turns round it."""
+def sling(b, foot, hook, high, wide):
+    """Four ropes from the hook down to the load, and the turns round it; wide: half of the load at a height over its foot."""
     for i in range(4):
         d = way(45 + 90 * i)
-        b.beam("hay", foot + d * r + UP * high, foot + UP * hook, .06)
-        b.beam("hay", foot + d * r + UP * high, foot + d * r + UP * high * .25, .06)
-    b.put("rope", b.rope(foot + UP * high * .30, UP, r, 2, .12, 8))
+        b.beam("hay", foot + d * wide(high) + UP * high, foot + UP * hook, .06)
+        b.beam("hay", foot + d * wide(high) + UP * high, foot + d * wide(high * .25) + UP * high * .25, .06)
+    b.put("rope", b.rope(foot + UP * high * .30, UP, wide(high * .30) + .01, 2, .12, 12))
 
 
 def load_of(k):
@@ -158,10 +158,10 @@ def load_of(k):
         p = b.put("log", trunk(z0, z1), None)
         for f in p.faces:
             f.co = f.co + foot - UP * z0
-        sling(b, foot, hook, z1 - z0, .92)
+        sling(b, foot, hook, z1 - z0, lambda h: thick(z0 + h) + .035)
 
     def skull_part(b, foot, hook):
-        head(b, None, foot + vec(0, SKULL_Y, 0))
+        head(b, None, foot + vec(0, SKULL_Y, 0), False)
         for i in range(4):               # under the cheeks and round the brain case
             d = way(45 + 90 * i) * (1.18, 1.25, 0)
             b.beam("hay", foot + d + vec(0, .0, 2.2), foot + UP * hook, .06)
@@ -186,7 +186,7 @@ def stock(at, wall=None):
         q.log((x, y - long / 2, .86), (x, y + long / 2, .86), .84, 0, ((long * .25, 2), (long * .75, 2)), n=12, thin=.98, wobble=.02)
         out += [(p, .025 + .004 * k, FIRST + CYCLE * k + .004) for p in q.pieces]
         q.pieces.clear()
-    p = head(q, None, vec(0, 0, 0))      # the skull lies on the back of its head and looks at the sky
+    p = head(q, None, vec(0, 0, 0), False)      # the skull lies on the back of its head and looks at the sky
     for f in p.faces:
         f.co = np.stack([f.co[:, 0], f.co[:, 2] - .55 * SKULL, -f.co[:, 1]], 1)
         f.no = np.stack([f.no[:, 0], f.no[:, 2], -f.no[:, 1]], 1)
@@ -237,6 +237,12 @@ def make(level):
     for p in b.pieces:                   # nothing hangs under the ground
         if p.low() < 0:
             p.faces = [g for g in (f.cut(f.co[:, 2] + .01) for f in p.faces) if g is not None]
+    for p in b.pieces:                   # the tips of the horns and the eye holes: no ray finds their thin faces, and a gap shows
+        for f in p.faces:
+            if p.mat == "horn":
+                f.stay = f.uv[:, 1].max() > .6
+            elif p.mat == "skull":
+                f.stay = f.co[:, 1].mean() < SKULL_Y - .2 and abs(f.co[:, 2].mean() - CHIN - .612 * SKULL) < .42
     S = 2.85
     b.scaffolds = [(S, -.6, S, S, 0, (2.7, 5.2, 7.0), False), (S, S, -S, S, 0, (2.7, 5.2, 7.0), False), (-S, S, -S, -.6, 0, (2.7, 5.2, 7.0), True)]
     b.decks, b.leave = (.115, .235, .33), (.690, .755)

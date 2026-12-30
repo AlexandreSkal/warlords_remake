@@ -82,15 +82,22 @@ bpy.ops.object.modifier_apply(modifier="d")
 m = light.modifiers.new("t", "TRIANGULATE")
 bpy.ops.object.modifier_apply(modifier="t")
 # what no eye outside can see gets no room on the picture; nor does what the embers cover
-EMBERS, WIDE = [Vector((e * .115, -.196, .612)) for e in (-1, 1)], .036
+EMBERS, WIDE = [Vector((e * .115, -.182, .612)) for e in (-1, 1)], .034
 bm = bmesh.new()
 bm.from_mesh(light.data)
+for v in bm.verts:                       # Tripo made a lump of ember in each eye: back behind ours
+    for e in EMBERS:
+        if math.hypot(v.co.x - e.x, v.co.z - e.z) < WIDE * 1.5 and v.co.y < e.y + WIDE * .8 and v.co.y > e.y - .06:
+            v.co.y = e.y + WIDE * .8
+bm.normal_update()
 tree = BVHTree.FromBMesh(bm)
-k = np.arange(90) + .5
-rays = [Vector((math.sin(math.acos(1 - 2 * i / 90)) * math.cos(i * 2.39996), math.sin(math.acos(1 - 2 * i / 90)) * math.sin(i * 2.39996), 1 - 2 * i / 90)) for i in k]
+k = np.arange(400) + .5
+rays = [Vector((math.sin(math.acos(1 - 2 * i / 400)) * math.cos(i * 2.39996), math.sin(math.acos(1 - 2 * i / 400)) * math.sin(i * 2.39996), 1 - 2 * i / 400)) for i in k]
 gone = []
 for f in bm.faces:
     c, n = f.calc_center_median(), f.normal
+    if min((c - e).length for e in EMBERS) < .115:
+        continue                     # an eye hole stays whole: a gap there shows pale bone behind it
     spots = [c + n * 2e-4] + [c * .15 + v.co * .85 + n * 2e-4 for v in f.verts]
     if not any(r.dot(n) > .02 and tree.ray_cast(p, r)[0] is None for p in spots for r in rays):
         gone.append(f)
@@ -143,11 +150,14 @@ p = np.empty(2048 * 2048 * 4, np.float32)
 img.pixels.foreach_get(p)
 p = p.reshape(2048, 2048, 4)
 p[..., :3] = np.clip(p[..., :3] * (1.13, 1.15, 1.14), 0, 1)     # as pale as the horns beside it
+red = np.clip((p[..., 0] - 1.7 * p[..., 1] - .02) * 12, 0, 1)[..., None]     # Tripo painted embers on the bone: only dark hollows stay
+p[..., :3] = p[..., :3] * (1 - red) + np.array((.085, .040, .030)) * (.75 + .5 * p[..., 1:2]) * red
 q = round(2048 * STRIP)
 y, x = np.mgrid[:q, :q]
 r = np.clip(np.hypot(x - q / 2, y - q / 2) / (q / 2), 0, 1)[..., None]
 p[-q:] = (.45, .02, .01, 1)
-p[-q:, :q, :3] = np.array((1, .13, .03)) * (1 - r) + np.array((.55, .012, .006)) * r
+r = np.clip(r * 1.12 - .12, 0, 1) ** .62   # a small bright heart, dark at the edge
+p[-q:, :q, :3] = np.array((1, .30, .07)) * (1 - r) + np.array((.30, .008, .004)) * r
 img.pixels.foreach_set(p.ravel())
 img.filepath_raw, img.file_format = str(OUT / "ogreskull.png"), "PNG"
 img.save()
@@ -157,10 +167,10 @@ nor = d.corner_normals
 tri = np.array([[(*d.vertices[d.loops[i].vertex_index].co, *nor[i].vector, *uv[i].uv) for i in p.loop_indices] for p in d.polygons], np.float32)
 ball = []                            # a small round ember deep in each eye hole
 for c in EMBERS:
-    ring = lambda i, j: Vector((math.sin(i * math.pi / 5) * math.cos(j * math.pi / 4), -math.cos(i * math.pi / 5), math.sin(i * math.pi / 5) * math.sin(j * math.pi / 4)))  # noqa: E731
+    ring = lambda i, j: Vector((math.sin(i * math.pi / 8) * math.cos(j * math.pi / 7), -math.cos(i * math.pi / 8), math.sin(i * math.pi / 8) * math.sin(j * math.pi / 7)))  # noqa: E731
     on = lambda v: (*(c + v * WIDE), *v, STRIP * (.5 + v.x * .42), 1 - STRIP * (.5 + v.z * .42))  # noqa: E731
-    for i in range(3):
-        for j in range(8):
+    for i in range(4):
+        for j in range(14):
             a_, b_, c_, d_ = ring(i, j), ring(i, j + 1), ring(i + 1, j + 1), ring(i + 1, j)
             for t in ((a_, c_, d_), (a_, b_, c_)):
                 if (t[1] - t[0]).cross(t[2] - t[0]).length > 1e-6:
