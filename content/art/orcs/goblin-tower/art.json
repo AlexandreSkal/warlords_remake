@@ -8,8 +8,8 @@
   "unitId": "bagt",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -48,8 +48,8 @@
       "title": "Fiel: Andaime de Escudos"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -90,8 +90,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -144,6 +144,23 @@
           "code": "VA01"
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:43.282Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:43.400Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:43.518Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
