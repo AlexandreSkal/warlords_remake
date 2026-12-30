@@ -1,7 +1,7 @@
 ---
 id: T694
 title: High Elves, Wisps without metal, high detail and light models of the units
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T694-high-elf-units-3d
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: "Approve the two redrawn Wisps and the models (model/* v001) at /production/art?race=high-elves"
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -47,3 +47,5 @@ deixe so com o cristal sobre a cabeca msm pois pode tirar a identidade deles."
 - Checks: every high and light model looked at side by side; `verify.py` passes for 11 units; the Wisps fail it only for their two
   materials and no relief picture, on purpose (glass). No independent reviewer. Nothing rigged or in the game yet.
 - Not in this task: rig, animation, Unreal, buildings and walls.
+
+The owner approved everything, the two redrawn Wisps too, in chat on 2026-12-30: "ta otimo pode seguir".

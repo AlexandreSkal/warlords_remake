@@ -7,8 +7,8 @@
   "unitId": "wisp",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -79,8 +79,8 @@
       "title": "Fiel: Esfera de Vidro e Núcleo de Ouro"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [
         {
           "id": "r001",
@@ -212,8 +212,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -271,8 +271,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -375,8 +375,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -417,8 +417,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -457,6 +457,38 @@
           "code": "VA01"
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T22:04:13.171Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "concept": {
+      "done": "2026-12-30T22:04:13.382Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "gear": {
+      "done": "2026-12-30T22:04:13.617Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "views": {
+      "done": "2026-12-30T22:04:13.806Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:04:14.006Z",
+      "by": "agent",
+      "concept": "v003"
+    },
+    "light": {
+      "done": "2026-12-30T22:04:14.197Z",
+      "by": "agent",
+      "concept": "v003"
     }
   }
 }
