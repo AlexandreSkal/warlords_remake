@@ -346,6 +346,10 @@
       "art": "orcs/orc",
       "painted": true
     },
+    "gobshooter": {
+      "art": "orcs/gobshooter",
+      "painted": true
+    },
     "ogre": {
       "art": "orcs/ogre",
       "painted": true
@@ -372,6 +376,14 @@
     },
     "beast-pit": {
       "art": "orcs/beast-pit",
+      "painted": true
+    },
+    "goblin-shaman": {
+      "art": "orcs/goblin-shaman",
+      "painted": true
+    },
+    "battleyard": {
+      "art": "orcs/battleyard",
       "painted": true
     },
     "shamans-hut": {

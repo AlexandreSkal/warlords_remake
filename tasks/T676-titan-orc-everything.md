@@ -66,6 +66,10 @@ import, `vfx/attack` and the pictures in a match all stand on them and are not r
 light 5705 triangles, 34 bones, six clips. The last checks still failed: `raise` 15.0 cm, Attack 14.4 cm and Death 10.5 cm of stretch where the
 right forearm touches the belly (limit 10 cm). The spreading of weights in `rig/titan.py` is meant to cure it and has not been run.
 
+The gaze itself is in Unreal and tested; its film in `/game/effects` shows it on plain shapes. With the real model, set size, eye distance
+and the point it leaves from (`gaze` in `content/effects/settings.json`, `missile-flight.json`, `attack-rate.json`) to the eyes in the clip, and make
+the flares smaller if they cover the eyes.
+
 To go on: mend the findings above (no Tripo run needed for the holes, the crack and the grip; the thumbs can be rebuilt in Blender), then
 `light/`, `rig/`, `animation/` in the order of `art/models/orcs/titan-orc/README.md`, then import, and put
 `"/Game/Warlords/TitanOrc/BP_TitanOrcUnit": "orcs/titan-orc"` in `art` of `content/art/unit-standard.json`.

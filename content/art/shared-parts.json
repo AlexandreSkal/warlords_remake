@@ -436,7 +436,7 @@
         {
           "unit": "goblin-shaman",
           "how": "base",
-          "own": "crown of feathers, apron of bones from the belt, staff"
+          "own": "crown of feathers with a skull, grey hair, crystal, apron of bones from the belt, staff"
         },
         {
           "unit": "gobshooter",
@@ -934,7 +934,7 @@
         {
           "unit": "gobshooter",
           "how": "motion",
-          "own": "a great crossbow; the shot of the Ballista"
+          "own": "in the game; a great crossbow of horn, a seat, a winch of two gear wheels with a drum of rope (its model/winch), good for any machine that is wound"
         },
         {
           "unit": "flame-cannon",
