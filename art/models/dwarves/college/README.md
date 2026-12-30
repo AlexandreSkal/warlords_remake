@@ -74,5 +74,5 @@ JOBS=4 ./run_going_up.sh film <work> <light> <ground> <smith clips>     and `bac
 
 In Unreal since T503: `site_move.py` is the movement as shader code, `python3 verify_site_move.py <work>/college-going-up.npz`
 checks it, `unreal/scripts/blender/export_college.py` writes the files. See `unreal/NOTES.md`. The `.npz` is that of T498
-(`~/.cache/warlords-T498/`). Keep it: a new `places` run on 2026-12-27 gave a pickle that `mesh` cannot read (the top of the
+(`~/Projects/warlords-media/rescued-2026-12-30/warlords-T498/`). Keep it: a new `places` run on 2026-12-27 gave a pickle that `mesh` cannot read (the top of the
 wall of stage 1 had no `spot`); the cause was not looked for.

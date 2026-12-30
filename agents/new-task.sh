@@ -50,7 +50,7 @@ if [[ $only_number ]]; then echo "$number"; exit; fi
 
 [[ ! -e $folder ]] || die "$folder exists already"
 g branch --no-track "$branch" main >&2 || die "cannot create the branch $branch"
-if ! g worktree add "$folder" "$branch" >&2; then
+if ! "$(dirname "${BASH_SOURCE[0]}")/add-worktree.sh" "$folder" "$branch" >&2 9>&-; then
   # Take away only what this run made: a folder on another branch belongs to someone else.
   if [[ $(git -C "$folder" branch --show-current 2>/dev/null) == "$branch" ]]; then g worktree remove --force "$folder" >&2 || true; fi
   g branch -D "$branch" >&2 || true

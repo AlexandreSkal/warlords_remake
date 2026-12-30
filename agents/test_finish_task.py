@@ -143,6 +143,22 @@ class FinishTask(unittest.TestCase):
         self.assertFalse(self.tree.exists())
         self.assertTrue(other.is_dir())
 
+    def test_review_goes_only_when_asked_and_keeps_the_branch(self):
+        self.set_status('T008', 'review')
+        self.put(self.cache / 'bake.png')
+        done = self.run_it('T008', '--review')
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertFalse(self.tree.exists() or self.cache.exists())
+        self.assertIn('claude/T008-job', self.git('branch', '--format=%(refname:short)'))
+
+    def test_review_still_refuses_open_work(self):
+        self.set_status('T008', 'review')
+        self.put(self.tree / 'new.txt')
+        self.refused('not committed', 'T008', '--review')
+        self.git('clean', '-fdq', at=self.tree)
+        self.set_status('T008', 'in-progress')
+        self.refused('in-progress', 'T008', '--review')
+
     def test_bad_number(self):
         self.assertEqual(self.run_it('../x').returncode, 2)
 

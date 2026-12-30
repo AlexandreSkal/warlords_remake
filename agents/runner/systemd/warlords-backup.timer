@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily copy of warlords-media to the second disk
+
+[Timer]
+OnCalendar=*-*-* 13:00:00
+# The PC was off at that time: run when it is on again.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

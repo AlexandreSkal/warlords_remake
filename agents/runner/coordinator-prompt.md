@@ -14,8 +14,8 @@ Portuguese in your final message; files and commits are in English.
    that are not waiting on the owner. Skip `blocked`, `done`,
    `needs_owner_approval` tasks that are already in `review` with a green
    review, and tasks whose implementer is not codex. One task at a time.
-2. Worktree: `../warlords-<id>` on the task's `branch`. Create it from
-   the branch, or from `origin/main` if that is missing too (`npm ci` in `hub/`
+2. Worktree: `../warlords-<id>` on the task's `branch`, made with
+   `agents/add-worktree.sh`; a missing branch starts at `origin/<branch>`, or at `origin/main` (`npm ci` in `hub/`
    for Hub tasks). If it exists and is on the task's branch, commit any
    leftover changes as `WIP <id>` first; on any other branch it belongs to
    another session: do not touch it, set the task `blocked` and move on.
@@ -33,7 +33,7 @@ Portuguese in your final message; files and commits are in English.
    review while `git status` says "rebase in progress", and never leave
    conflict markers (`git grep -nE '^(<<<<<<<|>>>>>>>) '`).
 5. Push the branch to `origin`. Then `git fetch -q`,
-   `git worktree add --detach /tmp/wl-<id> origin/<branch>`, link
+   `agents/add-worktree.sh ../wl-<id> origin/<branch>`, link
    `hub/node_modules` from the main checkout, and run the gates of step 3 there,
    twice for e2e. Encoding gate: with `LC_ALL=C.UTF-8`,
    `git diff main...HEAD -- . ':!tasks' | grep -P '^-(?!--).*[^\x00-\x7F]'`
@@ -48,7 +48,7 @@ Portuguese in your final message; files and commits are in English.
 7. Approve and gates green: in the main checkout,
    `git merge --no-ff origin/<branch>` with the Codex trailer, set the task
    `status: done`, update `PROGRESS.md` in the same commit, push `main`,
-   `systemctl --user restart warlords-hub`, remove `/tmp/wl-<id>`,
+   `systemctl --user restart warlords-hub`, `git worktree remove --force ../wl-<id>`,
    then `agents/finish-task.py <id>` there; if it keeps something, write why in the task file. Non-blocking notes go into an existing
    follow-up task or a new `todo` task, with the number of
    `agents/new-task.sh codex <slug> --no-worktree`.
