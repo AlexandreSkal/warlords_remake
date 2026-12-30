@@ -84,7 +84,7 @@
       "title": "Guerreira do Machado"
     },
     "concept/body": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -137,6 +137,123 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:54:08.189Z",
+          "author": "claude",
+          "note": "Face 1, about 35, green eyes, calm. Body of the Dwarf Hero in the game, from the approved concept (T700).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1554276,
+              "sha256": "1524761698589e3cf6936c9a44117b95cef7c775629ee8b8220004f4ca38a32c"
+            },
+            {
+              "name": "beside-dwarf-hero.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446967,
+              "sha256": "0aeb32edc512d779265f64b7d7cd74c07c3413ae4e1bbefb94bfe367ff7f93af"
+            },
+            {
+              "name": "faces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3114599,
+              "sha256": "eb6e4b967128cedc4f62ef3272e151d131a4f57b2ebef696e6e176852f97267d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_hero.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T21:54:08.497Z",
+          "author": "claude",
+          "note": "Face 2, about 40, seasoned commander. Body of the Dwarf Hero in the game, from the approved concept (T700).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1594852,
+              "sha256": "a85fc92ed73786f20685664033af847f3c8c3122775abbafa7c6760efef573d1"
+            },
+            {
+              "name": "beside-dwarf-hero.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446967,
+              "sha256": "0aeb32edc512d779265f64b7d7cd74c07c3413ae4e1bbefb94bfe367ff7f93af"
+            },
+            {
+              "name": "faces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3114599,
+              "sha256": "eb6e4b967128cedc4f62ef3272e151d131a4f57b2ebef696e6e176852f97267d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_hero.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T21:54:08.790Z",
+          "author": "claude",
+          "note": "Face 3, about 28, hint of a smile. Body of the Dwarf Hero in the game, from the approved concept (T700).",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1548149,
+              "sha256": "196c7e8940ea369d2070ba0a0d5d12b43dfae66b8ef0aa02eda210dd0a70836c"
+            },
+            {
+              "name": "beside-dwarf-hero.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3446967,
+              "sha256": "0aeb32edc512d779265f64b7d7cd74c07c3413ae4e1bbefb94bfe367ff7f93af"
+            },
+            {
+              "name": "faces.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3114599,
+              "sha256": "eb6e4b967128cedc4f62ef3272e151d131a4f57b2ebef696e6e176852f97267d"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw_hero.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA05"
         }
       ],
       "title": "Corpo em T-pose"
@@ -176,7 +293,7 @@
     },
     "views/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -270,13 +387,59 @@
             "concept/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:01:08.636Z",
+          "author": "claude",
+          "note": "Proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1721816,
+              "sha256": "ead7d3fab13eb1f3dd09b2282802f6751e9b31aea79384ca9a96bbe06b5f73cd"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1557838,
+              "sha256": "a5e4b1e6487d54b3b2dcf53e284e3020e206f8acccbdd55364330c5374cb5506"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 923794,
+              "sha256": "eba5a6bf7c5a8017ef223edd461c179246dc3fe6f6428180da4c835114d5e016"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 943046,
+              "sha256": "1c865cf0bbb016f813d31af583d7c2770e0ca5a887ae42f2e3ff1531d703af73"
+            }
+          ],
+          "tool": {
+            "provider": "OpenAI ImageGen (Codex)",
+            "prompt": "art/concepts/dwarves/hero-looks/views/draw.sh"
+          },
+          "verdict": null,
+          "sources": [
+            "concept/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em T-pose"
     },
     "model/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -358,6 +521,53 @@
             "views/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:13:13.067Z",
+          "author": "claude",
+          "note": "New model on the proportions of the Dwarf Hero (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 20817652,
+              "sha256": "e410dfb051a3fe9964c22c2b6f0c4291ef9d0028acb57c16bf3d3ff7c1d08350"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4085616,
+              "sha256": "d97b5df4fe0eadac2e15af43da60b8698f220b8ae28a1b271c760f440fce71fa"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1321026,
+              "sha256": "9608e909cb68f55fa37129a0cd49f6b44f02d5dd3b79360c2d44c944f9cd2e8d"
+            }
+          ],
+          "tool": {
+            "provider": "Tripo",
+            "model": "HD v3.5",
+            "task": "01a2c8f7-c643-7abb-92aa-60788fb59205"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v003"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Corpo em alta definição"
@@ -405,7 +615,7 @@
     },
     "model/light": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -501,6 +711,57 @@
             "model/weapon@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:13:13.424Z",
+          "author": "claude",
+          "note": "Light model of the new body (T700)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18343956,
+              "sha256": "5491b24e0bff9de3ef9e26ca6937e22fb2faedbd0af68539f77a6a9a63043e55"
+            },
+            {
+              "name": "weapon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3703452,
+              "sha256": "c9de294c3f2f38a9ceaa18c275f7af53accc984e64bc04a99fb3bedffb34a482"
+            },
+            {
+              "name": "compare-hero-before-now.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2561225,
+              "sha256": "20a2d453a22d75096b60229e6d5e0c035c4f23b6b5587a4939d3234f3a14c9a6"
+            },
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4077801,
+              "sha256": "f6cfbf76b1c208a69c43ba99dc74997523850305c9e6c90221b0f9036f0f63a6"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1258646,
+              "sha256": "b9994409f60523a102b0e10575fc6edb4d2585e05542103984740806135f0d69"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "sources": [
+            "model/body@v003",
+            "model/weapon@v001"
+          ],
+          "code": "VA03"
         }
       ],
       "title": "Modelo leve"

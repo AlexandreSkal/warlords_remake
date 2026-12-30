@@ -963,7 +963,8 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	Shot.To = Mine.StruckAt;
 	if (const FVector2f& Leaves = Shot.By.Arms->Leaves; !Leaves.IsZero())
 	{
-		Shot.From += (Shot.To - Shot.From).GetSafeNormal2D() * FMath::Min(Leaves.X, 0.8f * float(FVector::Dist2D(Shot.From, Shot.To))); // not past somebody who stands at his knees
+		const FVector Front = bUnit ? (Shot.To - Shot.From).GetSafeNormal2D() : Body.Facing().Vector(); // a building does not turn to whom it strikes (T691)
+		Shot.From += Front * FMath::Min(Leaves.X, 0.8f * float(FVector::Dist2D(Shot.From, Shot.To))); // not past somebody who stands at his knees
 		Shot.From.Z = GroundOf(Body) + Leaves.Y;
 	}
 	if (Mine.MissedBy > 0)

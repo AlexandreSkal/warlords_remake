@@ -1,15 +1,16 @@
 """Sword, shield and standard of the Humans as solids traced from their drawings (T607).
 
-blender -b --factory-startup --python-exit-code 1 -P make_gear.py -- <sword|shield|standard> <length in m> <out dir> <front.png> [back.png]
+blender -b --factory-startup --python-exit-code 1 -P make_gear.py -- <sword|shield|standard> <length in m> <out dir> <front.png> [back.png] [hem=.08]
 The outline of the drawing gives the shape, the drawing itself the colour. Axes as kit/join.py wants a piece: +Z to its head,
-+X out of its flat side (the face of a shield, the lion of a standard), the lower end at z = 0. Writes <kind>-high.glb,
++X out of its flat side (the face of a shield, the lion of a standard), the lower end at z = 0. `hem` is how far the lower
+edge of a banner may rise at its corners, as a share of the length: more for a round one (High Elves, T694). Writes <kind>-high.glb,
 <kind>-light.glb (same shape, fewer edges) and the views front, left, back and right.png.
 """
 import math, os, sys
 import bpy, bmesh
 import numpy as np
 
-kind, L, out, *files = sys.argv[sys.argv.index('--') + 1:]; L = float(L); os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
+kind, L, out, *files = sys.argv[sys.argv.index('--') + 1:]; HEM = float(next((f[4:] for f in files if f.startswith('hem=')), .08)); files = [f for f in files if not f.startswith('hem=')]; L = float(L); os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
 S = 1024
 
 
@@ -98,7 +99,7 @@ def shape(fine):
             at = len(V)
             for i in range(rows + 1):
                 for j in range(cols + 1):
-                    k = -1 + 2 * j / cols; z = bar + (min(max(hem[j], a - .02), a + .08) - bar) * i / rows; V.append((pole * 1.15 + .004 * math.sin(k * 5) * i / rows + side * .0012, k * body, z))
+                    k = -1 + 2 * j / cols; z = bar + (min(max(hem[j], a - .02), a + HEM) - bar) * i / rows; V.append((pole * 1.15 + .004 * math.sin(k * 5) * i / rows + side * .0012, k * body, z))
             for i in range(rows):
                 for j in range(cols): p = at + i * (cols + 1) + j; q = [p, p + cols + 1, p + cols + 2, p + 1]; FACES.append(q if side > 0 else q[::-1])
 

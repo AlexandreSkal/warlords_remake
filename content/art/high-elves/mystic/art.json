@@ -367,6 +367,189 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:37.739Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 219354,
+              "sha256": "51d9fcc3991b871c0edfcf34086a5411584b7334b93d5f6e67362747ac5c77f6"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10587016,
+              "sha256": "89fefdba1c401fc32c71900595d1b0048f0aad8286caca8fdfa978dacb61ade5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "6c071984-3706-439d-8a64-093e5ca3d35f"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/satchel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:38.474Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "satchel-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 177494,
+              "sha256": "1bd75dae8a865cabb62eb7da038aa818ba4c737510521c050d95ee432fc88e57"
+            },
+            {
+              "name": "satchel-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7674024,
+              "sha256": "9b2c06683b1628fa20e7694ef3c151568d709691741e50eb51eac74b0d8b7f70"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "33e916c1-3e8b-4001-96eb-135d82187d1a"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/satchel@v001"
+          ]
+        }
+      ]
+    },
+    "model/bag": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:39.266Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bag-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 318050,
+              "sha256": "5fab0b3a3549f303452d69a0a0f06cb17860153ea745f04aa7fa1e3a6ace0442"
+            },
+            {
+              "name": "bag-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9061460,
+              "sha256": "2c979cfce4d9cbd47c9b9924a63c97050fc70a52b52f0b0018f4fcd2d30e6e38"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "ad8135af-458f-4104-ab8b-ffdf8b816b24"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/bag@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:39.661Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 228640,
+              "sha256": "8fbdcc9ee9c2d826648b2776d7df240219aab0fc15178a2e0f90e6f6f410c0a7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15638696,
+              "sha256": "3803e3b3ae6bd37e302735c73159f03b6a5aded7e8015e7109fab3526cc54604"
+            },
+            {
+              "name": "satchel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4529188,
+              "sha256": "14c2b9fe92d2ace80b9d7c019af3170abbe9d30af2fc00e1919f9e02686dd87a"
+            },
+            {
+              "name": "bag-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3536700,
+              "sha256": "a57e9b8727eaa0d5e2a1fff2a942e2376a6e5668c37d28ba7c9c049e94f7fd69"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,700 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/satchel@v001",
+            "model/bag@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -388,6 +571,16 @@
     "views": {
       "done": "2026-12-30T19:27:16.103Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:51.330Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:51.585Z",
+      "by": "agent",
       "concept": "v002"
     }
   }

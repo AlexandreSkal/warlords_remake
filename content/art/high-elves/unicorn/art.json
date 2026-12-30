@@ -421,6 +421,242 @@
           ]
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:53:47.899Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 202423,
+              "sha256": "4f86d293a7324f43ee2c4acb3542c54b9daf956ecb4e891f4f5b0de35dc18e90"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 33502500,
+              "sha256": "e7194078645c19d5fc43a623bba79263218f416fd172b6a5ab107f22a6a86810"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "horse_coat.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The bare horse of all civilizations, white with a golden mane and hooves"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/horn": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:53:48.314Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horn-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 97887,
+              "sha256": "21f607dd82f6711eb89a9b8ff50f9ca9ab0da408fb5edcca969b767a3e9579dc"
+            },
+            {
+              "name": "horn-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2730020,
+              "sha256": "57de0ee83f52deb33c9552315f7b88d44b66e45a4310007bb4773d26e1fe9041"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_unicorn_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/horn@v001"
+          ]
+        }
+      ]
+    },
+    "model/beard": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:53:48.697Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "beard-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 161088,
+              "sha256": "86f8501d9d656d5e604e811803875e864848b5607654a950a4c1f63d497da9db"
+            },
+            {
+              "name": "beard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1363744,
+              "sha256": "5da68a12b4a10266267f696f5c0808473d7786e9bc871aa36540275b48f93647"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_unicorn_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/beard@v001"
+          ]
+        }
+      ]
+    },
+    "model/collar": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:53:49.156Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "collar-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 275131,
+              "sha256": "7cc7e18783da2e16dc86119b250a8bf9bcee713678421f84be5bdbfb061dc632"
+            },
+            {
+              "name": "collar-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4659520,
+              "sha256": "8b73c38ec7734cc9031ac6e3b111d72ea86b98dc346222608f045a6df8289070"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_unicorn_gear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the neck of the horse; cloth and bell painted from the approved view"
+          },
+          "sources": [
+            "views/collar@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:53:49.449Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 225287,
+              "sha256": "8509a9c5b43ea5b8f65d4b4124b4a89929c41c3d55484d1a1b71a89d37251323"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12411344,
+              "sha256": "54fa935402450fbc1899363971341a8fd3037da3a78d4e192af5b048381ef90a"
+            },
+            {
+              "name": "horn-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2356240,
+              "sha256": "4ff10a19a9940af38c72c96935d595ef3be97d390f2fdbe0a5cdce8b06f4d86f"
+            },
+            {
+              "name": "beard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1322624,
+              "sha256": "3bbad9f8af83cf70f62c308a7ee57efcc9930400690133cb286d1335d2482072"
+            },
+            {
+              "name": "collar-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4575684,
+              "sha256": "eae42f6fdd6219ba056ac9ccd89bed25fff143cc45b88be67a24cece9b2551cc"
+            },
+            {
+              "name": "together.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 251235,
+              "sha256": "c634051cdfea87273a69a7ca452cb67ed0b657c1c9f0096d3844a734218cec40"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "2,723 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/horn@v001",
+            "model/beard@v001",
+            "model/collar@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -442,6 +678,16 @@
     "views": {
       "done": "2026-12-30T19:27:19.387Z",
       "by": "owner",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:53.289Z",
+      "by": "agent",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:53.489Z",
+      "by": "agent",
       "concept": "v002"
     }
   }

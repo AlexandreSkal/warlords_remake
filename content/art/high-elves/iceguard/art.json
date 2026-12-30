@@ -311,6 +311,138 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:35.878Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 216064,
+              "sha256": "533546cff178f99a74912eb9abbef4be3444dee9e9b5e7c53f1422a8483f0686"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10994808,
+              "sha256": "a18b6d155ccb8e26f9d30d0ce13d172d4521128c24258e40990f3ad495e3eef7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "a95ffbb3-0580-451d-a6c3-4c6e0bd825e5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/body@v001"
+          ]
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:36.473Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 82704,
+              "sha256": "a9a946ba72cde2469dea072dd4358d8d3730343f51848853cd4282f4102604b1"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1464544,
+              "sha256": "9b5cbfda458d2d5a7e158534090317e6bd9234ebddafb57194760674e19c1857"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, parts and colours of the approved views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ]
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:36.934Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 101929,
+              "sha256": "6dbf04e9146e629f744ff37e5c9768d93ca80733a65a2156343001ee366f61eb"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15357632,
+              "sha256": "efa1ef78e7e7dc2babb95cf97bb41cf815cdfa397682a0b41cd1bfbf2fcf4501"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 818904,
+              "sha256": "c54473f98dd79ffeab200e4c0908b17660cf894ce88f122a0d97c660adfe20a1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,840 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/spear@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
@@ -332,6 +464,16 @@
     "views": {
       "done": "2026-12-30T01:44:13.270Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T22:03:50.504Z",
+      "by": "agent",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T22:03:50.755Z",
+      "by": "agent",
       "concept": "v001"
     }
   }
