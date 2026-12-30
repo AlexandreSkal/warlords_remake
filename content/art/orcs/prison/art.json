@@ -41,10 +41,12 @@
       "done": "2026-12-30T17:12:28.967Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-30T19:31:59.275Z",
+      "by": "agent",
+      "concept": "v001"
     }
-  },
-  "auto": {
-    "started": "2026-12-30T15:26:41.843Z"
   },
   "slots": {
     "concept/option-a": {

@@ -8,5 +8,225 @@
   "auto": {
     "started": "2026-12-30T19:16:10.791Z"
   },
-  "slots": {}
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:29:10.154Z",
+          "author": "claude",
+          "note": "Hides laced to raw poles with the black sun of the horde painted on them by hand, ox skulls and torn hides at the sides of the hero",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 470328,
+              "sha256": "7ee25488aa2cf138d7cecaf8785202a3852e3a72706d062f0b4a67e8b71d4e60"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 467169,
+              "sha256": "00db83b3f2c987ea0e6d851ff610db3fadbc0eaf5cca49e57098e5790b08b79a"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471445,
+              "sha256": "14f7468c800138a3e76fa2b643c227522cbb420eefe863b2f92f7cb43dcae0fe"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 477899,
+              "sha256": "a709e6d3ac4f0274ba9e585d06be77d39cf20ba59edad464507aef29edb50f9d"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 480839,
+              "sha256": "fb4ab03fdb0e68f5a806c08c43848811f85c04cfd03b8061e183d54e6937d23a"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 465046,
+              "sha256": "505e752f480a1f134064eec648db67c47c967bcb011496811deb3f0265efe4f0"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 454949,
+              "sha256": "92073798b339192b44ef57fea0f2b108591dd1a1265a4890622514b13862de59"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The black sun with white rays is the sign of the Orc Hero's banner in WBC2 and of the shields of the Orchold, no other race has it; hide, poles and rope are its materials; the quietest of the three behind the words, no blue",
+            "date": "2026-12-30T19:31:40.190Z"
+          }
+        }
+      ],
+      "title": "Sol Negro no couro"
+    },
+    "concept/option-b": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:29:11.263Z",
+          "author": "claude",
+          "note": "The bulging red mud brick of their houses, a round doorway with tusks all round and the skull of the Totem in it; rim of robbed iron with tusks",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 473741,
+              "sha256": "a11174796a4f83361a71c1519b67e11bb16e03f79fe34ab7e3982ec7c685d24a"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471563,
+              "sha256": "befe7560c41af4e2baab4aed3833bdde6dc987f799842a6f5fd8d463137b5a39"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 480512,
+              "sha256": "4ed49fc5c818e3d17eda7efd0b716774c69d40d1375baa1d4b14a1094ab20d98"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 485696,
+              "sha256": "7a02291b5209c29f3094fe6bd707e3c898cb7f263c0b83d62e0c8160f6ab6385"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 488855,
+              "sha256": "28ffe4429731320c76c5947a41f230e2fcebd78e0771e66bb31f00b9f737feb0"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471785,
+              "sha256": "fb6f55eaf0fd1f244e0e7272f8e685229acfe02d73727d95814388feaabfb054"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471926,
+              "sha256": "ea50abf9cae8dbf992ba17a2abb7fec14c89faea2ebca40fa292b979d0b00d2b"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VB01"
+        }
+      ],
+      "title": "Caveira na parede vermelha"
+    },
+    "concept/option-c": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:29:12.333Z",
+          "author": "claude",
+          "note": "Sharpened raw logs side by side, a beam tied with rope and an ox skull with great horns on it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "hero.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 471424,
+              "sha256": "9de9ebf96523655e7f3df2e3c3174006b28137655ecd40754f75e0ccff9be7a6"
+            },
+            {
+              "name": "army.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 468755,
+              "sha256": "2abbb17df65bf9d29c7842df10437eeb0434e3e157d34d2f393202ec716f4746"
+            },
+            {
+              "name": "citadel.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 475801,
+              "sha256": "1493b2d88520652e2b76702abae12facd937143c15092f5836cf0bd020309c29"
+            },
+            {
+              "name": "armory.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 482368,
+              "sha256": "22912d9c108f07063f41b8436de01e59535bd13bd14b559567d5299d6f7eb934"
+            },
+            {
+              "name": "build.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 485034,
+              "sha256": "e5f548ce9bfa76fe2061f5451a92f3e0b6fdf345d26b17e9e3ccc7aaa2efdefd"
+            },
+            {
+              "name": "spells.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 468717,
+              "sha256": "7380aa611faa0394b9522d827b65db8b23bfa9bee3491a9caf75ec8e5a9d31fe"
+            },
+            {
+              "name": "hero-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 459271,
+              "sha256": "1c3dbe66b6e7b68aedf813032bafbaaecce17587ac54bf83f2e48e6f46bcdc06"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "code": "VC01"
+        }
+      ],
+      "title": "Paliçada e crânio de boi"
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:31:40.287Z",
+      "by": "reviewer",
+      "concept": null
+    }
+  }
 }

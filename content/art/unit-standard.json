@@ -73,7 +73,9 @@
     "/Game/Warlords/Goblin/BP_GoblinUnit": "orcs/goblin",
     "/Game/Warlords/Ogre/BP_OgreUnit": "orcs/ogre",
     "/Game/Warlords/Giant/BP_GiantUnit": "orcs/giant",
+    "/Game/Warlords/Orc/BP_OrcUnit": "orcs/orc",
     "/Game/Warlords/Kobold/BP_KoboldUnit": "orcs/kobold",
+    "/Game/Warlords/Troll/BP_TrollUnit": "orcs/troll",
     "/Game/Warlords/Wolfrider/BP_WolfriderUnit": "orcs/wolfrider"
   }
 }

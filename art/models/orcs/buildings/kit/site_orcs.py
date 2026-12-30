@@ -195,7 +195,7 @@ def crane_pieces(C, up=.045, down=.845):
             pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)
         for i in range(5 if cargo == "bricks" else 0):     # (T687)
             x, z = (-.44 if i % 2 else .44) if i < 4 else .05, .16 + .34 * (i // 2)
-            b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .32), solid=False)
+            b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .345), solid=False)
         for x, y, s in () if cargo == "bricks" else ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
             if GOODS == "horns" and s < .31:
                 b.horn(h + vec(-.75, .1, L + .62), h + vec(1.0, -.15, L + .78), .24, (0, 0, -.12), 7, 4, full=.6, root=True)

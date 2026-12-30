@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Effects/WarBoulders.h"
 #include "Game/Effects/WarShafts.h"
 #include "Game/Effects/WarStones.h"
 #include "Game/Effects/WarThrown.h"
@@ -260,6 +261,7 @@ void UWarMissiles::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	// The rules jump from step to step; between two of them it is drawn on its way.
 	TMap<FName, TArray<FTransform>> Places;
+	const UWarBoulders* Boulders = GetWorld()->GetSubsystem<UWarBoulders>();
 	const UWarThrown* Thrown = GetWorld()->GetSubsystem<UWarThrown>();
 	for (FWarShot& Shot : Shots)
 	{
@@ -269,9 +271,9 @@ void UWarMissiles::Tick(float DeltaTime)
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
 		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball"), TEXT("ice")};
-		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id) || (Thrown && Thrown->IsThrown(Shot.Kind->Id)))
+		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id) || (Boulders && Boulders->Draws(Shot)) || (Thrown && Thrown->IsThrown(Shot.Kind->Id)))
 		{
-			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts, UWarStones, UWarThrown and UWarSpells
+			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts, UWarStones, UWarBoulders, UWarThrown and UWarSpells
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

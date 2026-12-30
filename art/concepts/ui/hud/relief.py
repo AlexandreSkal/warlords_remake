@@ -1,7 +1,8 @@
 """Carved stone behind the panels (T548): our own dwarves as worn reliefs in a gothic wall.
 
 blender -b -P relief.py -- <scene> <out.png> <folder with the Poly Haven textures> [scale] [samples]
-A scene of another civilization has its look in front: humans-lion/sheet, humans-rose/sheet, humans-cloth/sheet (T607).
+A scene of another civilization has its look in front: humans-lion/sheet, humans-rose/sheet, humans-cloth/sheet (T607);
+orcs-sun/sheet, orcs-skull/sheet, orcs-palisade/sheet (T693), which are in relief_orcs.py and need no folder of textures: give -.
 Scenes: sheet, game-sheet (as wide as in the match, without the bag; T554), frieze, well, hero, army, slab, frame, plaque. One unit is 100 px of the 1920x1080 mock-up; y goes down as on screen.
 """
 import bmesh, bpy, math, os, sys
@@ -281,7 +282,11 @@ def light(kind, energy, rotation, colour, angle=.2):
     o = bpy.data.objects.new(kind, d); o.rotation_euler = rotation; put(o)
 
 
-if HUMANS and SCENE in ('sheet', 'game-sheet'):
+if RACE == 'orcs':
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import relief_orcs
+    relief_orcs.draw(MOTIF, SCENE, w, h)
+elif HUMANS and SCENE in ('sheet', 'game-sheet'):
     stone, gold = CARVED(), GOLD()
     middle, guards = (577, ((157, False), (1022, True))) if SCENE == 'sheet' else (587, ((163, False),))
     holes = [round_arch(middle, 22, 800, 330), *(round_arch(x, 90, 748, 224) for x, _ in guards)]

@@ -7,8 +7,8 @@
   "unitId": "scorpion",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Vinte e Quatro Virotes"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -130,8 +130,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -185,8 +185,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -283,6 +283,28 @@
           }
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:26:25.683Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "concept": {
+      "done": "2026-12-30T19:26:26.046Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-30T19:26:26.369Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T19:26:26.772Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }
