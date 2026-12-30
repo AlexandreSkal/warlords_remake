@@ -33,5 +33,14 @@
     "crystal": 200,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "spellcaster",
+      "params": {
+        "spells": "lightning, berserker, light-darkness"
+      },
+      "note": "Manual: Casts Lightning, Berserker, and Light/Darkness spells."
+    }
+  ],
   "notes": "WBC2 baseline from AONX (game record; manual for view, build time and army points). Manual: Casts Lightning, Berserker, and Light/Darkness spells."
 }

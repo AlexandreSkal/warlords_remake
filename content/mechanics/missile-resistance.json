@@ -14,5 +14,5 @@
       "description": "Part of the damage that gets through, at least 1."
     }
   ],
-  "notes": "WBC2 program (0x51d8a0): Dwarf Lord, Dwarf Runner, Skeleton, Skeleton Cavalry and Dragonlich. Orcs with No Pain and the Hunting research are not built."
+  "notes": "WBC2 program (0x51d8a0): Dwarf Lord, Dwarf Runner, Skeleton, Skeleton Cavalry and Dragonlich. Orcs get it with No Pain! (mechanics/research, T666); the Hunting research is not built."
 }

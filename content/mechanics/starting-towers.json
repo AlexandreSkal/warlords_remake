@@ -15,13 +15,13 @@
       "id": "tower-of-race",
       "name": "The tower of each race",
       "columns": ["Race", "Building"],
-      "rows": [["dwarves", "tower"], ["humans", "human-tower"]]
+      "rows": [["dwarves", "tower"], ["humans", "human-tower"], ["orcs", "orc-tower"]]
     },
     {
       "id": "first-units",
       "name": "The hero and the builder each race begins with",
       "columns": ["Race", "Hero", "Builder"],
-      "rows": [["dwarves", "dwarf-hero", "dwarven-smith"], ["humans", "human-hero", "peasant"]]
+      "rows": [["dwarves", "dwarf-hero", "dwarven-smith"], ["humans", "human-hero", "peasant"], ["orcs", "orc-hero", "kobold"]]
     }
   ],
   "notes": "Source: mechanics-map match/starting-towers (WBC2, about 7 to 14 cells; owner, T248, 28). In Unreal the start on the map has the switch: AWarStart, Towers. The first units of a race are here because they stand beside the towers (T607); a race without a row cannot be played."

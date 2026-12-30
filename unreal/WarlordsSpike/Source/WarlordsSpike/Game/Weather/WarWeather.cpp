@@ -237,7 +237,19 @@ bool UWarWeather::IsNight() const
 		return Chosen == EWarTime::Night;
 	}
 	const double Whole = DaySeconds + NightSeconds;
-	return Match && NightSeconds > 0.f && FMath::Fmod(Match->Seconds() + 0.001, Whole) >= DaySeconds;
+	return Match && NightSeconds > 0.f && FMath::Fmod(Match->Seconds() + Shift + 0.001, Whole) >= DaySeconds;
+}
+
+bool UWarWeather::Turn()
+{
+	const double Whole = DaySeconds + NightSeconds;
+	if (!Match || Chosen != EWarTime::Cycle || NightSeconds <= 0.f || DaySeconds <= 0.f)
+	{
+		return false;
+	}
+	const double Goal = IsNight() ? Whole : DaySeconds;
+	Shift = FMath::Fmod(Shift + Goal - FMath::Fmod(Match->Seconds() + Shift, Whole) + Whole, Whole);
+	return true;
 }
 
 int32 UWarWeather::CombatOf(FName Race) const

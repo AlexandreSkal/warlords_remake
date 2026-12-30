@@ -51,7 +51,10 @@
     },
     {
       "mechanic": "poison",
-      "note": "Manual: Causes Poison."
+      "note": "Manual: Causes Poison.",
+      "params": {
+        "power": 5
+      }
     },
     {
       "mechanic": "spellcaster",

@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "disease",
+  "name": "Disease",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "A blow of a carrier may infect the unit it hurts. It recovers no hits, loses Combat and Speed point by point, and passes the disease on with its own blows.",
+  "parameters": [
+    {"id": "power", "type": "number", "default": 5, "description": "Strength of the carrier against Resistance."},
+    {"id": "passed-on", "type": "number", "default": 5, "description": "The same for a unit that caught it."},
+    {"id": "duration", "type": "number", "default": 600, "description": "Seconds it lasts."},
+    {"id": "seconds", "type": "number", "default": 5, "description": "Seconds until it takes the next point, at Resistance 0."},
+    {"id": "seconds-per-resistance", "type": "number", "default": 2, "description": "Seconds more for each point of Resistance."},
+    {"id": "most", "type": "number", "default": 10, "description": "Points of Combat and of Speed it takes at most; both stay at 1."}
+  ],
+  "notes": "WBC2 program: 0x511a70, 0x512ff0, 0x527d60. Chance and races as in mechanics/poison."
+}

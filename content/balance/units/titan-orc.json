@@ -33,5 +33,28 @@
     "crystal": 1200,
     "stone": 1200
   },
+  "rules": [
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "terror",
+        "power": 10,
+        "radius": 5
+      },
+      "note": "Manual: Causes Terror. Power and radius: game record."
+    },
+    {
+      "mechanic": "petrify",
+      "note": "Manual: Turn enemies into 100 Stone."
+    },
+    {
+      "mechanic": "ignore-armor",
+      "note": "Manual: Ignores enemy armor."
+    },
+    {
+      "mechanic": "death-explosion",
+      "note": "Manual: Explodes on death."
+    }
+  ],
   "notes": "WBC2 baseline from ATOX (game record; manual for view, build time and army points). Manual: Causes Terror. Turn enemies into 100 Stone. Ignores enemy armor. Explodes on death."
 }

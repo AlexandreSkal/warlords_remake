@@ -74,6 +74,10 @@ The rules of a match. The server decides; clients see what is replicated.
 - Races (T607): the player's comes from `?Race=humans` or `race` of a layout in `content/test-layouts.json`; without it, Dwarves. A race can be
   played when `content/balance/buildings/<race>.json` exists: its Keep, builder, tower, researches and trade come from there and from
   `content/mechanics/`. A building or unit without a model is a plain figure. The computer plays only Dwarves. Tests: `Tests/WarHumansTest.cpp`.
+- The Orcs (T666) are the third race, by the same files; "Play the Orcs" in the start menu. Their rules are for any race that has them on a sheet
+  or in a table: poison, disease, fear by power and radius, stone for a kill, a missile that lives (`UWarCombat::Follow`, `Suffer`), many units
+  at once (command `power`, `mechanics/instant-summons.json`), reward for razing, races that never repair, researches for sight, experience and
+  missiles. Tests: `Tests/WarOrcsTest.cpp`.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of

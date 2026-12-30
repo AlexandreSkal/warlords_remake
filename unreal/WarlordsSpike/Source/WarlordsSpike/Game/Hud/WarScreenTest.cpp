@@ -817,7 +817,7 @@ bool FWarScreenMagesTest::RunTest(const FString&)
 			const FString Name = Spell.ToString() + (bKeys ? TEXT(" by key") : TEXT(" by click"));
 			bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Press(TEXT("spells"));
 			const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; });
-			if (!TestTrue(Name + TEXT(": S opens his two"), Screen.Dialog() == EWarDialog::Spells && Screen.Cards().Num() == 2 && Card))
+			if (!TestTrue(Name + TEXT(": S opens all of his"), Screen.Dialog() == EWarDialog::Spells && Screen.Cards().Num() == (Type == TEXT("goblin-shaman") ? 3 : Type == TEXT("harpy") ? 1 : 2) && Card))
 			{
 				return;
 			}
@@ -845,6 +845,10 @@ bool FWarScreenMagesTest::RunTest(const FString&)
 		Casts(TEXT("red-mage"), TEXT("resist-fire"), Somebody(TEXT("pikeman"), 1), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Fireproof(*Other); });
 		Casts(TEXT("black-mage"), TEXT("hand-of-ice"), Somebody(TEXT("pikeman"), 2), [&](FScreenWorld&, UWarCombat&) { return Other->Hits < 1000.f; });
 		Casts(TEXT("black-mage"), TEXT("drain-mana"), Somebody(TEXT("runelord"), 2), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Mana(*Other) < 15.f; });
+		Casts(TEXT("goblin-shaman"), TEXT("lightning"), Somebody(TEXT("pikeman"), 2), [&](FScreenWorld&, UWarCombat&) { return Other->Hits < 1000.f; });
+		Casts(TEXT("goblin-shaman"), TEXT("berserker"), Somebody(TEXT("orc"), 1), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Berserk(*Other); });
+		Casts(TEXT("goblin-shaman"), TEXT("light-darkness"), Somebody(TEXT("orc"), 1), [&](FScreenWorld& Test, UWarCombat&) { return Test.World->GetSubsystem<UWarWeather>()->IsNight(); });
+		Casts(TEXT("harpy"), TEXT("drain-mana"), Somebody(TEXT("runelord"), 2), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Mana(*Other) < 15.f; });
 		Casts(TEXT("white-mage"), TEXT("cure"), [&](FScreenWorld& Test, UWarCombat& Combat)
 		{
 			Other = Test.Unit(TEXT("dwarf-infantry"), 1, -900.f, 0.f);
