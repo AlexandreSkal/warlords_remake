@@ -18,6 +18,8 @@ That is the only way Claude works on Warlords.
   the Hub and commits.
   When Codex is at its image limit, `agy` does the same (owner, 2026-12-24):
   "Images with Antigravity" in `art/pipeline/README.md`.
+- Waiting for memory is not scheduling: `agents/with-ram.py` may wait in the background and be started again after a 75, inside
+  the session the owner opened (owner, 2026-12-29; "Memory of the PC" in `agents/README.md`).
 - The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.
@@ -57,6 +59,7 @@ chat, with voice, picture, upgrades and effects. In that run, and only for that 
   for the owner, whose word is the last one.
 - The press gives the permission (`auto` in `art.json`), and `art-cli.js auto <race> <unit> end` takes it away at the end. The
   command refuses the reviewer without it. Never write `auto` by hand.
+- Before the pieces are drawn and before Tripo, the reviewer checks what exists already and can be reused or adapted (T653).
 - Two failed new versions of the same thing: stop trying it and leave it for the owner.
 - It approves nothing of the whole race (base prompt, style), no limit and no other unit.
 

@@ -17,7 +17,7 @@ def swing(x, y, z):
 
 
 U = dict(
-    wbc2='ABBX', stands=2, sheets={},
+    wbc2='ABBX', stands=2, sheets={'w': 20, 'f': 21, 'a': 16, 'd': 16},          # frames of each WBC2 sheet
     name='Thrall', slug='thrall', height=1.85,                                   # no piece: his fists are closed loosely, as in the concept
     thumb=lambda c: c.y < -.074 and c.x < .750,
     hands=dict(r=dict(wrist=.690, knuckle=.768, mid=-.018, r=.0200, slant=6, most=190, thumb=(0, 0), thumb_root=(.685, -.066), cuts=(.006, .040, .074), start=(.680, .715)),
@@ -27,5 +27,6 @@ U = dict(
     trunk={'pelvis': (0, .010, 1.000), 'spine_01': (0, .005, 1.095), 'spine_02': (0, .005, 1.205), 'spine_03': (0, .020, 1.330), 'neck_01': (0, .040, 1.505), 'head': (0, .030, 1.595), 'clavicle_l': (.035, .025, 1.455), 'upperarm_l': (.225, .060, 1.430), 'thigh_l': (.130, .015, .960)},
     hem=.80, waist=1.08, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33, tint=True,
     legs=lambda x, y, z, rgb: (z < .44) | ((z < 1.02) & bare(rgb)),
+    stretch=.28,                                                                # the cloth between his thighs in the lunge of the blow
     rigid=[(lambda x, y, z, rgb: (z > .44) & (z < 1.06) & ~bare(rgb), swing)],
 )
