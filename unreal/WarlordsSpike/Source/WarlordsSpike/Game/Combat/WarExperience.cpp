@@ -1,5 +1,6 @@
 #include "Game/Combat/WarExperience.h"
 
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarUnit.h"
@@ -98,5 +99,6 @@ int32 UWarExperience::Start(int32 Side) const
 {
 	const UWarUnit* Hero = Match->Hero(Side);
 	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("training"), TEXT("training"));
-	return Hero && Table ? Table->At(double(Hero->UnitType().Skill(EWarSkill::Training)), 3) : 0.0;
+	const int32 Learned = GetWorld()->GetSubsystem<UWarBuildings>()->Learned(Side, TEXT("experience"), nullptr, TEXT("all"));
+	return Learned + (Hero && Table ? int32(Table->At(double(Hero->UnitType().Skill(EWarSkill::Training)), 3)) : 0);
 }

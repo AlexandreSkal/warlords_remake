@@ -29,9 +29,17 @@
         ["cathedral", "humans"],
         ["library", "humans"],
         ["human-eyrie", "humans"],
-        ["human-tower", "humans"]
+        ["human-tower", "humans"],
+        ["orchold", "orcs"],
+        ["battleyard", "orcs"],
+        ["goblin-tower", "orcs"],
+        ["beast-pit", "orcs"],
+        ["prison", "orcs"],
+        ["shamans-hut", "orcs"],
+        ["orc-eyrie", "orcs"],
+        ["orc-tower", "orcs"]
       ]
     }
   ],
-  "notes": "Source: mechanics-map match/standard-victory (WBC2 also counts temples, which we do not have yet). Brewery, Trading Post, Workshop, mines and walls do not count. Our guesses: a site that is not finished does not count, because nobody may be left to finish it, and a builder working inside a site does count."
+  "notes": "Source: mechanics-map match/standard-victory (WBC2 also counts temples, which we do not have yet). Brewery, Trading Post, Workshop, Hovel, Totem, mines and walls do not count. Our guesses: a site that is not finished does not count, because nobody may be left to finish it, and a builder working inside a site does count."
 }

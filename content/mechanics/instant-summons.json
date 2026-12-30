@@ -1,0 +1,21 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "instant-summons",
+  "name": "Units at once",
+  "status": "implemented",
+  "category": "buildings",
+  "summary": "A research lets a building call many units at once, all or none, as many as the army has room for.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "calls",
+      "name": "Calls",
+      "columns": ["Research", "Building", "Unit", "Most at once", "Gold for each", "Seconds until the next"],
+      "rows": [
+        ["slavehorde", "prison", "thrall", 10, 25, 3]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: 0x4c9d30; Help.cfg. It fails when the gold is not enough for all it would bring, or without room in the army. The wait is of the side, not of the building. With us the Merchant skill of the hero lowers the price, as every other one; WBC2 always takes all of it."
+}

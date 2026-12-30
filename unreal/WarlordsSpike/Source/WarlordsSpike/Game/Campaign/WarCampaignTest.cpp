@@ -139,7 +139,7 @@ bool FWarCampaignBattleTest::RunTest(const FString&)
 			FCampaignWorld Test(bWins);
 			UWarCampaign& Now = Test.Campaign;
 			TestTrue(TEXT("it opens"), Test.Open() && Now.IsOpen());
-			TestTrue(TEXT("the Dwarves and the Humans can be played"), Now.Playable().Num() == 2 && Now.Race() == TEXT("Dwarves"));
+			TestTrue(TEXT("the Dwarves, the Humans and the Orcs can be played"), Now.Playable().Num() == 3 && Now.Race() == TEXT("Dwarves"));
 			TestFalse(TEXT("nothing to attack before one is chosen"), Now.WhyNot().IsEmpty());
 			Now.Attack();
 			TestTrue(TEXT("so nothing begins"), Now.IsOpen() && Test.Options.IsEmpty());

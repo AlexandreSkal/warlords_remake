@@ -782,7 +782,7 @@ bool FWarLookTest::RunTest(const FString&)
 		Building->Show();
 		FBox Half(ForceInit);
 		Plain->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Part) { Half += Part->Bounds.GetBox(); });
-		TestTrue(Each.Key.ToString() + TEXT(" stands half as high at half"), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
+		TestTrue(FString::Printf(TEXT("%s stands half as high at half: %.0f of %.0f"), *Each.Key.ToString(), Half.Max.Z, Shown.Max.Z), FMath::IsNearlyEqual(Half.Max.Z, Shown.Max.Z * 0.5, 5.0));
 	}
 	TestEqual(TEXT("no two look the same"), Outlines.Num(), Plains);
 

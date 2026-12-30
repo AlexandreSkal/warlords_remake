@@ -15,6 +15,7 @@
     {"name": "Normal rules, nobody attacks", "text": "Prices and times as in a match, against a side that does nothing.", "opponent": "none"},
     {"name": "500 against 500", "text": "Two armies meet on open ground. No bases.", "map": "L_Field", "battle": 500, "armies": 2},
     {"name": "Eight armies of 200", "text": "Eight sides at once, 1,600 units. Heavy for the computer.", "map": "L_Field", "battle": 200, "armies": 8},
-    {"name": "Play the Humans", "text": "The Humans against a side that does nothing, by the normal rules. Riders, Titan and Hero are plain figures until they have models.", "opponent": "none", "race": "humans"}
+    {"name": "Play the Humans", "text": "The Humans against a side that does nothing, by the normal rules. Riders, Titan and Hero are plain figures until they have models.", "opponent": "none", "race": "humans"},
+    {"name": "Play the Orcs", "text": "The Orcs against a side that does nothing, by the normal rules. Units and buildings are plain figures until they have models.", "opponent": "none", "race": "orcs"}
   ]
 }

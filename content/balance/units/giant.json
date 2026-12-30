@@ -37,6 +37,19 @@
     {
       "mechanic": "conversion",
       "note": "Manual: Converts buildings."
+    },
+    {
+      "mechanic": "fear-effect",
+      "params": {
+        "effect": "fear",
+        "power": 9,
+        "radius": 8
+      },
+      "note": "Manual: Causes Fear. Power and radius: game record."
+    },
+    {
+      "mechanic": "splash-damage",
+      "note": "Manual: Does splash damage. Fliers too (program 0x519b50)."
     }
   ],
   "notes": "WBC2 baseline from AOGX (game record; manual for view, build time and army points). Manual: Converts buildings. Causes Fear. Does splash damage."

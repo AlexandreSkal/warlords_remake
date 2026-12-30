@@ -40,7 +40,10 @@
     },
     {
       "mechanic": "poison",
-      "note": "Manual: Poisons."
+      "note": "Manual: Poisons.",
+      "params": {
+        "power": 7
+      }
     }
   ],
   "notes": "WBC2 baseline from AVBX (game record; manual for view, build time and army points). Manual: Can be put into mines. Poisons."
