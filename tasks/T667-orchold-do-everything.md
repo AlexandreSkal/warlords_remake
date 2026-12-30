@@ -1,7 +1,7 @@
 ---
 id: T667
 title: Orchold of the Orcs, from the four sides to the Unreal game, five levels
-status: in-progress
+status: blocked
 implementer: claude
 reviewer: owner
 branch: claude/T667-orchold-do-everything
@@ -51,6 +51,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orchold with its five levels, all 
 | Foundation (`concept/stage-1`, `views/stage-1` v003), sides of half built (`views/stage-2` v003) | refused a third time, **stopped**: a wedge missing in the mound, uneven top, treadwheel cut by the edge of the picture. All mended in the code since, not published |
 | Sides of levels 2 and 3 (`views/level-2`, `views/level-3` v004) | refused a third time, **stopped**, see "For the owner". Slits in the terrace, holes under the ridge and a floating brick corner are mended in the code, not published |
 | Model of level 1 | `body`, `light`, `stage-2` v003 approved by the reviewer; `stage-1` waits for its drawing |
+| Films and Unreal | not begun: the building comes into the game with the work that raises it, and that shows the refused foundation; levels 2 to 5 wait for the door |
 | Effects | none needed: no attack, no spells, its hearth is burnt out. `vfx/attack` stays empty |
 
 The code builds all five levels, their works and light models already (9,749 to 11,952 triangles, limit 15,000).
@@ -63,10 +64,16 @@ The code builds all five levels, their works and light models already (9,749 to 
 3. Is level 1, 16 to 18 m wide, large enough beside the others?
 4. The skull is that of the Minotaur's staff made over: narrower than in the sheet.
 
+## Remarks of the reviewer on the models (none blocks)
+
+Frayed strands cross the rope of the eave posts; the burnt logs read as a black star, brown ash would help; the skulls lack the dark cracks; a thin
+gap between hide and first rafter from the ground; colour is 2048 px but normal and ORM are 4096; one triangle without area in stage 2.
+
 ## Checks
 
 - `verify_move.py` on all five: worst 0.11 mm. `check_scaffold.py` levels 1 to 4: nothing touches; on level 5 only feet on the hides. `check_backs.py`
   level 1: 67 of 194,059 rays, below the limit of 0.05 %.
+  Levels 2 to 5 have 0.05, 0.08, 0.13 and 0.08 %, mostly undersides at the edges of the hides: over the limit, look at them before those models go to review.
 - The scripts of the Humans are shared and were changed: their Stables come out the same (points to 1e-14, pictures to 4e-5).
 - `npm test` in `hub/`: 414 pass.
 
