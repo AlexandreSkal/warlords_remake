@@ -42,7 +42,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Shaman's Hut, all that is left: vi
 | Beam ends, legs of the kettle, rope at the joints | reuse | `kit.log`, `kit.rope` |
 | Iron band, bowl, blue rim, neck, rivets, bubbles | reuse | `turned` with profiles of their own |
 | Scaffold, crane, stock, hours, export, film | reuse | `kit/site_orcs.py` (now also bricks in the stock), `art/models/humans/buildings/` |
-| What a destroyed hut leaves | reuse | `unreal/scripts/blender/make_rubble.py` |
+| What a destroyed hut leaves | new by script | `make_rubble.py` gave only loose shards, as with the other Orc buildings; `ruin()` in `shamans_hut.py` with `kit/ruin.py`, 4,925 triangles |
 | Wall of hut and vat | new by script, `kit/shaped.py` | `round.round_wall` of the Battleyard is only circular and has one gap that starts at the ground; this wall is nearly square at the foot and round above, and has a door, two windows and two fire holes above the ground |
 | Pipe, crank, tusks on the band | new by script | a few tubes. The crank of the Gobshooter is a winch inside a machine, none stands free |
 | Brew with green foam, cloth, chipped paint | new materials by script | nothing like them on the sheet |
@@ -80,5 +80,10 @@ Three reuse checks were refused. The marks were right in the third; it refused t
 - VFX: nothing to make; the hut does not attack and casts nothing. The green steam belongs to the building.
 - Tripo: no credit spent.
 - Checked in the primary checkout after the merge: `Warlords.Game.Buildings` and `Warlords.Game.Orcs` (20 tests) pass, Hub 414 of 414.
-
-
+- **`views/body` v005 approved by the owner in the chat (2026-12-30: "aprovado, pode seguir com o 3D até o jogo").** Made after it, none of it read by a reviewer:
+  - `model/body`, `model/light` (11,438 triangles, limit 15,000), `model/stage-1`, `model/stage-2`, `animation/construction`, all v001. `verify_move.py`: worst 0.02 mm.
+  - Unreal: `/Game/Warlords/ShamansHut/BP_ShamansHut`, 11,438 / 5,719 / 2,059 triangles by distance, work by `Progress`, green steam, colour of the side, its own ruin.
+  - `model/assembled` v001: match, stages, ruin, red side and film. Tests `Warlords.Game.Buildings` 42 and `Warlords.Game.Orcs` 20 pass with the model in place.
+  - The other Orc buildings in the game show the places of the present sheet (UVs of their FBX looked up), so none had to be exported again.
+- When filming a match, keep clear of `WarPlainBuilding`: the grey boxes that stand for buildings without art, put near the start at another place in each match.
+- Left: the owner looks at `model/assembled` and marks the step `game`.

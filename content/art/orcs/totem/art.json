@@ -21,6 +21,26 @@
       "done": "2026-12-30T11:49:50.735Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:48:09.436Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T21:25:53.276Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T21:25:53.547Z",
+      "by": "reviewer",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T21:25:53.801Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -110,7 +130,7 @@
       ]
     },
     "views/body": {
-      "approved": "v001",
+      "approved": "v005",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -162,8 +182,1258 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:11:38.942Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3840424,
+              "sha256": "d132bff19ead3cf1a278b756d45a8dd5d3d4aceefd0030f0ca65943d1baac292"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3658813,
+              "sha256": "af85b24304fcbb5422763e0ebb0a968b42d8f3860e7fd0d1611837f3f51c8f0e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3725201,
+              "sha256": "ffc3267c67670bd54928361c501dad7ada52ad84f7cfc114cd65d7fbe7696afc"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3701409,
+              "sha256": "1eedd522c0a6acb077fe49e264b6410f0094339941a284afe29e4f9e65b3c8dc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:24:53.661Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3839689,
+              "sha256": "71705f03918c849c7666a38a18226f2c274fbe82d9cf57d8980dba21597fdd66"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3652531,
+              "sha256": "0e603c3db9146bd822f5e1da12910d26310eeac68680a4e4cb8a0e3bd6ab150e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3726948,
+              "sha256": "ed71210af932ffff0276c22e3259b786de7c093ea7718045437f275bee8af9fb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3699627,
+              "sha256": "6c889884777ba794e5895874411b56bf01946f373e17c25f151fa925779d237a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:32:46.928Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3839418,
+              "sha256": "0070f2e7f456f67c0466ea8ae54da2f6f57cef2a4090b33a450d0972a9904f4c"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3650771,
+              "sha256": "4cc75ef7b82265e807ef79998d47f6d59f561bd5118e65a881bb73617a988272"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3728415,
+              "sha256": "111bf13ec611d89dbdaa39835b40ac401787938b23fd0d3404dc187c7846357f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3687527,
+              "sha256": "d0f414cbbfa9bca7d8e201f4db9568a313647d35d4afafb02af2d5267112b228"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Skull whole and closed from all sides, six horns, two rings of spikes, band and stones as in the approved sheet; the four sides agree in scale and ground line",
+            "date": "2026-12-30T19:37:57.420Z"
+          }
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T19:42:24.920Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3840704,
+              "sha256": "afe1dc716d5054322ac0af30e874f1e7aea503ac7343f7a2431ec61be184ada7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3655862,
+              "sha256": "117160e228944c9043ab0add38031b1efdfa1193d0cb320b0f798b6651f1ae49"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3724090,
+              "sha256": "30a3a84245651157395d007d2b65b2ee5e927f8b96ab1db4a077b20823edbe03"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3689563,
+              "sha256": "b342d250b9ebeabfea0132e5975bfd503db37ba92326030ca5b40a2e45415e10"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same solid as v004, stronger red eyes as in WBC2; four sides agree, six horns, two rings of spikes, blue band and stones all there",
+            "date": "2026-12-30T19:46:52.921Z"
+          }
         }
-      ]
+      ],
+      "title": "Totem: quatro lados"
+    },
+    "concept/stage-1": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:40.742Z",
+          "author": "claude",
+          "note": "The work at 0.205 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1406131,
+              "sha256": "740e6478d936662133680270da851b49368fa4042fe615b1b3609e8e79cec414"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 581903,
+              "sha256": "b83f5f231b55b23c304056be8c22122a7139c3f789cf915b7be6e9ddfafc5cdc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:24:55.119Z",
+          "author": "claude",
+          "note": "The work at 0.205 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1402697,
+              "sha256": "663c042730af3a66c96f5227580e25987eeb87211ddf1788cef4411eae154f9e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 581546,
+              "sha256": "677d9292fa7aefbc7614b9cc7e52aed82fd552fee697c85579cf99d0b2509324"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:48.477Z",
+          "author": "claude",
+          "note": "The work at 0.205 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1409537,
+              "sha256": "53ff6533fbdc3b7d0c492f49c565815933a696a86ed4b4b12a800731021c070a"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 582317,
+              "sha256": "1adc940df2cda1dee63ed8fa2e65c45a5b56a7e09258194d2bf8dd91a932f121"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Footprint, earth and stones are those of the finished building; the four lengths of the trunk add up and the sling is whole",
+            "date": "2026-12-30T19:37:57.497Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "views/stage-1": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:40.916Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3212692,
+              "sha256": "1d7012d0ffb07a5f2e9e6b1963d6826283097fb5ee09e4cf02773e72797137f3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3060700,
+              "sha256": "b6f25ed0b1e16de9ff187671b097b48140f2a7fc6b466423374411fd63511e91"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3159191,
+              "sha256": "b2825a6bc1fdfdee08e393e09f4cd6fa6f085b91ac514dc1a1e44d8f2c1764ed"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3102530,
+              "sha256": "5dfb9a7fa055a7ca2f4646f4a8b0ad5786f580fc9cabc86ed2bc7d7da11a880f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:24:55.271Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3204855,
+              "sha256": "dc2a4c4e7669b808db87ca18793a02ca69bf2f448f380824c02ba696d2be4f3f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3050525,
+              "sha256": "298b18e4bc8635142bb5e8c625dcf1940f01cfd001494c93c920d0d706491092"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3151369,
+              "sha256": "fa47fce59a345852eea75b4e117cf782fd6aa8838bf3d03629aae7e551646310"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3092750,
+              "sha256": "4b5e3782f002f4b5bf5f4facace0cd2e2aa708547f6301a28c383cc55029245d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:48.663Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3204760,
+              "sha256": "f6b418ad456fcd65f0fc3320cb893a4fc420190618526f35408399acb5877296"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3051000,
+              "sha256": "15e975814291f445a68eadf9d209445b817ef3bc00cc5f6da105b0223a8aa928"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3151147,
+              "sha256": "ce2044d90626ba3c9573f6eae32b001ed496b480682ecaadc84ab7262dc30712"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3093361,
+              "sha256": "c9e76289a903d0ed1c5f2e4bc5e78e5e29031a0cb0ce2ea77eb37d94c8580dfa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four sides show the same moment and agree with the concept",
+            "date": "2026-12-30T19:37:57.568Z"
+          }
+        }
+      ],
+      "title": "Fundação: quatro lados"
+    },
+    "concept/stage-2": {
+      "approved": "v004",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:42.144Z",
+          "author": "claude",
+          "note": "The work at 0.415 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1689120,
+              "sha256": "01905d2fae1190849751bfec4bbda20e28ffc3b11bddd4e0f14d13ed89e69bb4"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 601058,
+              "sha256": "206665d16266b0d4be5a48b7eb1003b5b9511110c99eea662d136c3e3d106f6e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:24:56.607Z",
+          "author": "claude",
+          "note": "The work at 0.415 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1683414,
+              "sha256": "1b74ba0d468c0bdaacdcf75b6454682de80dda4c85906793c544a4a46fb8f2e3"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600128,
+              "sha256": "be93b87375b00bd25821580ac2a6d13515362df790657fb631e45b8b0d2d5e18"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:50.405Z",
+          "author": "claude",
+          "note": "The work at 0.415 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1673708,
+              "sha256": "9b6cb73b3f04eced0d745f14b0b9c1d0d732d14f9da0677b2e3ee000fe9f840e"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 598838,
+              "sha256": "3a67342271cf3d8815c890740274164d719e3b7f37f8403f2df2b62277ce0624"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:42:26.256Z",
+          "author": "claude",
+          "note": "The work at 0.415 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1683030,
+              "sha256": "4e53b390e9e60ab8ebc1a965073ef6909b4e81d76da644f5b0635859508815c0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 600113,
+              "sha256": "c757798556804d410069aa6011fc44a1e309db1cd8e6743aa862ca9e46a8e6a1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four ropes of the sling run free from the turns under the shoulder to the hook; same foot as stage 1, orderly site, load over the axis",
+            "date": "2026-12-30T19:46:52.980Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "views/stage-2": {
+      "approved": "v004",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:11:42.314Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3682067,
+              "sha256": "33160da8bdf697db0782481a3deff5516b632b8eda1948059acda2cd3b40c5de"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3156505,
+              "sha256": "47ea5ae47edd358d3f0ec918e68b0c3566d06c06dcf2b936c708fb8b832dc168"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3614718,
+              "sha256": "f53912ffc19794aa9c85f5fbf08c5d9b9110b825f006575f2238f80fae1c714c"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3215478,
+              "sha256": "24f76c888de257760f44b1e24939496be5f94930a3e5b008dc2dd5780e1ea02d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:24:56.776Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3675008,
+              "sha256": "4fe3238b6d77385e788815f2873324443d5d69e66fe033b3ac112a4b28e1759f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3152332,
+              "sha256": "215d5b1432cbf489e432989ac27eb2e7f971a483dd01b009453b9743f94b5134"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3607519,
+              "sha256": "48c5267360f2954e1eaf8435296958599a1a2413ef1d6f8d496fd8a3a9980a7d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3207251,
+              "sha256": "d61e34c7dddca299af311d802a289bb47cb21d8bd0f9b6426ad7880893747fbb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:32:50.616Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3663136,
+              "sha256": "814aa4710507896c21e5d51dcb9c6dc275e75c9de2c6b9c1652d4ca3869b6445"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3144270,
+              "sha256": "6c8caa8bf5ed8658d10e530d9d12a53352d4ecff609346adff1830e9f154caa2"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3597307,
+              "sha256": "fb8e6404dccbe778d72b4ed04af09c90c8dff443399ac50c6fb6cff84d76efc4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3200593,
+              "sha256": "9230d6a8d6c2d08178524721f145d27e8e77b69228659099b2982cd665d8db2e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:42:26.418Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3669206,
+              "sha256": "ee48466347fbcc57d64ea66dcd47a862c85c0bb9ed63a8018d412b3cf618064d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3147984,
+              "sha256": "28d994419444a0565406af5080db314f676ef917a6ebccec4e869c73974b5121"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3603222,
+              "sha256": "dd84ff885bea0c4473ffe6f0462643bbbd2a78c008eea997c91c494c6f03d55f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3205516,
+              "sha256": "aff7c73178447de6f19e517c55098972cb6f3e46881698c481bdae91a3e38c06"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four sides show the same moment as the concept at one scale; the sling is clear of the wood in all four",
+            "date": "2026-12-30T19:46:53.045Z"
+          }
+        }
+      ],
+      "title": "Meia obra: quatro lados"
+    },
+    "model/body": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:57.119Z",
+          "author": "claude",
+          "note": "The solid with all its detail, by script; only the ogre skull comes from Tripo (one run, hd v3.5, task 01a2c852-2483-7854-99f8-2c751cb6d848), our embers in it. Trunk, horns, rope, stones, scaffold and crane reuse the Orc kit",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1712118,
+              "sha256": "d465af89e53b3cbdf39676c316bf820abc1e712439f532d93e535e223e454c2e"
+            },
+            {
+              "name": "totem-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10783068,
+              "sha256": "c5a34a90fa3789c4c023eabdc317115b8b572a4a3677a212dcfff3d1e39e8bf6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:42:26.798Z",
+          "author": "claude",
+          "note": "The solid with all its detail, by script; only the ogre skull comes from Tripo (one run, hd v3.5, task 01a2c852-2483-7854-99f8-2c751cb6d848), our embers in it. Trunk, horns, rope, stones, scaffold and crane reuse the Orc kit",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1711839,
+              "sha256": "0b926e53b9ba6bcb09a4e375075858431c5bc715885447d104bf6b143fd84df5"
+            },
+            {
+              "name": "totem-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10738364,
+              "sha256": "7a4e33753c0d312a2e5a1045e446a8073b50a69ecdc740fc12330e78d2a42347"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:53.719Z",
+          "author": "claude",
+          "note": "The solid with all its detail, by script; only the ogre skull comes from Tripo (one run, hd v3.5, task 01a2c852-2483-7854-99f8-2c751cb6d848), our embers in it. Trunk, horns, rope, stones, scaffold and crane reuse the Orc kit",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1712506,
+              "sha256": "f7839b35ffb377c8422b33098dabaf375b853dd291dc9aa960080670e7c5e953"
+            },
+            {
+              "name": "totem-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10713524,
+              "sha256": "4458d55050e7908311fa3f3dc8e62d5f69cc6b1c9edb426d81f32684498af341"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Every part of the list is there, no holes or melted parts, and the shape agrees with the approved sheet",
+            "date": "2026-12-30T21:25:52.598Z"
+          }
+        }
+      ],
+      "title": "Totem: sólido"
+    },
+    "model/light": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:57.467Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2411921,
+              "sha256": "6ad66f189b6574443560131c307c00f8f34914aa3d5a1d2412def136d0432e5b"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722786,
+              "sha256": "e0db6061895f0bbc173a6f905daa292aa132bb51a4d98c487f9cecbb5bcefeb8"
+            },
+            {
+              "name": "totem-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7811772,
+              "sha256": "2f90fde337e5e76984575ec65b43b38fadc0f35ebdfb763d4456d728fadbeedb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:42:26.995Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2413636,
+              "sha256": "0d955713bf512a5150830e87db1b17243335086748356ecf1953db08908689f6"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722597,
+              "sha256": "016e629e4a57a5726109743fee29bd820695112a3822396e5e84143499907bba"
+            },
+            {
+              "name": "totem-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7798624,
+              "sha256": "e9c0d1810dd8979c0a374b241213956073a978edb6811cd8aeaa29e4252ac211"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:53.884Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2414674,
+              "sha256": "98e98e606ff1fd7639ac73da1b9679ef06c637bef9fa32c26400a4b9b3a9334d"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722598,
+              "sha256": "2493ad5f287a7919a5f69e4be8a9e2a890b057c24f61d79c3daab8ce5e159b17"
+            },
+            {
+              "name": "totem-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7791588,
+              "sha256": "fb051123c3aa766588efc087d10e1e78c13e275a561c5dbf6a8ffdf20af0a4d0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same outline as the high detail model, 10,381 triangles and one material, skull closed at the back and underneath",
+            "date": "2026-12-30T21:25:52.738Z"
+          }
+        }
+      ],
+      "title": "Totem pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:57.920Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.205, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2325480,
+              "sha256": "e1ac6d6759445cc74e1b493303e72b7b546d6151fe8c3fd719e00b04c33c85ae"
+            },
+            {
+              "name": "totem-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7754908,
+              "sha256": "3ec85fb389177fb07eb6b98e699d240b28836940a160938f6845932e5ecc2d51"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:42:27.290Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.205, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2325087,
+              "sha256": "70887119a7d467b32bc5953edf643c6d16b2c8e2ef8539fe38248bb3b3089491"
+            },
+            {
+              "name": "totem-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7741760,
+              "sha256": "c36ede8e77f2137d57e217542dbd6c7d4fd2b3cb974c19ce17c68fc89a0edb60"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.141Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.205, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2325087,
+              "sha256": "c76ef88f3c8c8ab8e72653150bc73ac79406e094a05afb00ad030ab198950df3"
+            },
+            {
+              "name": "totem-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7741760,
+              "sha256": "c36ede8e77f2137d57e217542dbd6c7d4fd2b3cb974c19ce17c68fc89a0edb60"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved concept, on the same foot as the finished building; the trunk lengths add up",
+            "date": "2026-12-30T21:25:52.865Z"
+          }
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:58.186Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.415, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2350150,
+              "sha256": "4277c33bcf894c97f1e8a888a3551502dcbdd609a389a241bc9a1a55f339dfcb"
+            },
+            {
+              "name": "totem-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8006620,
+              "sha256": "05af2c6b10e19b31cf04cfe39fefd9694123a090e043470f64d94f21b777a753"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:42:27.516Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.415, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2352173,
+              "sha256": "ff1991966b53a8c0ed132eb82e2969c2203e817d01a849cb69d05cbc214c4e06"
+            },
+            {
+              "name": "totem-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7986848,
+              "sha256": "e792d38c0569a5c21f3a82e058846e8e54383efbc12e356df2550b6eeceedcf0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.320Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.415, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2352058,
+              "sha256": "92749a81bc57cea6d3f43a888b8482f40cbad01245182f627e016048e6d98702"
+            },
+            {
+              "name": "totem-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7986848,
+              "sha256": "10df951f9333208a4b984a61809b0342884b4ad9b8ce133a8960e3cebe1cf6be"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Agrees with the approved concept; the fourth length hangs in a whole sling and the scaffold is clear of the trunk",
+            "date": "2026-12-30T21:25:52.974Z"
+          }
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": "v003",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:33:58.407Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 328091,
+              "sha256": "cc8be1b9e60444783addcdd94a9fd698a080c692f10b47387725e08b32ee35b7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:42:27.941Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 330650,
+              "sha256": "4ef0fb9644be0a96b0d77df3bb70de91359312ef28981005aab99ce38326c696"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T19:55:54.587Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 329546,
+              "sha256": "c641dcbc6f619fa30bdd5c8fe744ee37f738c9b91af2099a3cd75c5a5a886078"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The sling follows the skull, the lengths of trunk add up in every frame, empty ground to finished building",
+            "date": "2026-12-30T21:25:53.073Z"
+          }
+        }
+      ],
+      "title": "Construção"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T19:54:21.606Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 117460,
+              "sha256": "99ab559024f565c8a5943345557e2dba43add647ec9df8a26ec1ba4ca1e80bd9"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 152994,
+              "sha256": "0c50c3062b783efa15a424bf315c2fc3f396b817d12e7719802f33c424cd47e1"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "totem",
+              "art": "orcs/totem",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "All WBC2 parts there, agrees with views/body v005, no ears, skull, red eyes, spikes, band and horns readable at 60 pixels; the night of the building class",
+            "date": "2026-12-30T19:54:21.696Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
