@@ -18,7 +18,7 @@ test('from the page of a race: start all of it, follow it and stop it (T654)', a
   expect(await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).toContain('After the Greek myth');
   await page.reload();
   await expect(race.getByRole('list', { name: 'Working' })).toContainText('Base of the race');
-  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+  if (process.env.SHOT_RACE) await page.screenshot({ path: process.env.SHOT_RACE, fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.goto('/production/flow');
   await page.getByRole('link', { name: 'Whole race: minotaurs' }).tap();
