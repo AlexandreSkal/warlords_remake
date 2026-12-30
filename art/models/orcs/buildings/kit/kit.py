@@ -361,7 +361,7 @@ class Building(base.Building):
     def shield(self, c, out, r=.95, phase="ware", at=None, n=12):
         """The round shield with the sign of the horde."""
         o, c = unit(out), np.asarray(c, float)
-        s = np.cross(UP, o) if abs(o[2]) < .9 else vec(1, 0, 0)
+        s = unit(np.cross(UP, o)) if abs(o[2]) < .9 else vec(1, 0, 0)
         u = np.cross(o, s)
         a = np.arange(n) * math.tau / n
         ring = c + np.cos(a)[:, None] * s * r + np.sin(a)[:, None] * u * r

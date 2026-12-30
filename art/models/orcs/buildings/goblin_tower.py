@@ -178,7 +178,7 @@ def horde_shield(b, c, out, r, at):
     """The shield with the sign of the kit, behind the rim and the broad iron boss of the sheet."""
     p = b.shield(c, out, r * .97, at=at, n=16)
     c, o, s, u = disc(c, out)
-    p.faces = [f for f in p.faces if f.mat != "wornlog"] + iron_work(c, o, s, u, r, r * .36, 16)[0] + [boards_behind(c, o, s, u, r, 16)]
+    p.faces = [f for f in p.faces if f.mat != "darklog"] + iron_work(c, o, s, u, r, r * .36, 16)[0] + [boards_behind(c, o, s, u, r, 16)]
     return p
 
 
@@ -204,6 +204,47 @@ def skull(b, c, size, at):
         b.pieces.remove(h)
         p.faces = p.faces + h.faces
     return p
+
+
+def ruin():
+    """What is left of a destroyed tower (kit/rubble.py): four broken feet in their rope, the posts and boards across each other, shields and the skull."""
+    b = Building("GoblinTower")
+    for i, ((sx, sy), high) in enumerate(zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), (2.5, 1.5, 3.3, 2.0))):
+        g = rnd(sx, sy, 3)
+        p = lambda z: vec(sx * lean(z), sy * lean(z), z)  # noqa: E731
+        b.log(p(-.25), p(high), .43, .22, (), "wall", "wornlog", n=9, wobble=.04)
+        for ax, ay in ((1, 0), (0, 1)):
+            foot, h = vec(sx * (FOOT + .04), sy * (FOOT + .04), -.2), g.uniform(1.5, 2.9)
+            b.log(foot, foot + vec(-sx * .32 * h * ax, -sy * .32 * h * ay, h), .27, .12, (), "wall", "wornlog", n=7, thin=.9)
+        for k in range(5):
+            a = math.atan2(sy, sx) + (k - 2) * .62
+            q = vec(sx * (FOOT - .12) + math.cos(a) * .50, sy * (FOOT - .12) + math.sin(a) * .50, -.15)
+            b.log(q, q + vec(-math.cos(a) * .10, -math.sin(a) * .10, g.uniform(.95, 1.6)), g.uniform(.17, .24), 0, (), "wall", "log" if k % 2 else "wornlog", n=6)
+        b.rope(p(.85) - vec(sx * .20, sy * .20, 0), UP, .64, 4, .17, 10)
+
+    def lying(x, y, z, turn, up, long, r, mat="wornlog", tip=0.0, ropes=(), pale=False):
+        t, u = math.radians(turn), math.radians(up)
+        d = vec(math.cos(t) * math.cos(u), math.sin(t) * math.cos(u), math.sin(u))
+        q = b.log(vec(x, y, z) - d * long / 2, vec(x, y, z) + d * long / 2, r, tip, ropes, "wall", mat, n=8 if r > .3 else 6, cap="b" if pale else "ab")
+        if pale:
+            pale_tip(q)
+
+    for x, y, z, turn, up, long, r, pale in ((-.4, .3, .55, 24, 3, 6.4, .41, True), (.9, -.9, 1.05, 128, 8, 6.0, .41, True), (.2, 1.5, 1.45, -38, 10, 5.6, .41, True),
+                                             (-1.5, -1.2, .80, 78, 6, 5.0, .31, True), (1.9, .9, .60, 100, 4, 4.8, .31, True), (-.2, -.2, 1.90, 170, 9, 5.2, .31, True),
+                                             (0, -3.1, .30, 4, 1, 5.0, .27, False), (-3.0, .4, .32, 95, 2, 4.4, .27, False), (1.4, 2.7, .75, 12, 8, 4.6, .22, False), (-.9, 2.1, 1.0, 62, 12, 4.2, .22, False)):
+        lying(x, y, z, turn, up, long, r, "wornlog", 1.5 if pale else 0, ((long * .62, 3),) if pale and r > .4 else (), pale)
+    for i in range(22):                                            # boards of the platforms, one over the other
+        g = rnd(i, 91)
+        a, q = g.uniform(0, math.tau), 3.1 * math.sqrt(g.uniform(.02, 1))
+        c, t, u = vec(math.cos(a) * q, math.sin(a) * q, .16 + .95 * (1 - q / 3.3) + .035 * i), g.uniform(0, math.pi), g.uniform(-.20, .20)
+        d = vec(math.cos(t) * math.cos(u), math.sin(t) * math.cos(u), math.sin(u)) * g.uniform(.8, 1.7)
+        b.beam("plank", c - d, c + d, g.uniform(.44, .60), .12, None, "wall")
+    for i, (x, y, z, ox, oy, oz) in enumerate(((-2.0, -2.6, .75, -.25, -.55, .8), (2.6, -.6, .95, .5, -.2, .85), (-2.6, 1.7, .85, -.5, .3, .8), (.8, 2.9, .95, .1, .5, .85), (3.0, 2.0, .62, .4, .2, .9), (-3.9, -.9, .12, -.05, -.03, 1))):
+        old_shield(b, (x, y, z), (ox, oy, oz), .98, None)
+    horde_shield(b, (.4, -2.9, .95), (.05, -.62, .78), 1.10, None)
+    horde_shield(b, (2.3, -3.6, .16), (.04, -.06, 1), 1.10, None)
+    skull(b, (-.75, -1.75, 2.35), 1.7, 0)
+    return b
 
 
 def earth(b):
