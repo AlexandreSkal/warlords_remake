@@ -574,6 +574,111 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:07:33.902Z",
+          "author": "claude",
+          "note": "Man, heavy horse and spear in one mesh and one texture set: 5,922 triangles",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1393428,
+              "sha256": "2da53409660a5a82224f214469a1858d1caacf6cc80dcf7a7e2f1f0d73cb7a17"
+            },
+            {
+              "name": "rider-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2580192,
+              "sha256": "f43efe7755a8fd40592ed24f6afad35df5a0064b58122bdf317684390ebb24ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/check_rig.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:07:33.997Z",
+          "author": "claude",
+          "note": "35 bones: the horse of the kit (22), the rider with legs of his own (12) and weapon_r. Reins follow head and neck",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1395429,
+              "sha256": "100b891b1b80e8ee1235ac8c0317dbad127cbce90fbbb95bdcc6fcf10ab2c160"
+            },
+            {
+              "name": "rider.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2606392,
+              "sha256": "1b37ac9fcc6f7164d4a0ad0354f2709fe51a771ac493ffa9b410ccf686a47320"
+            },
+            {
+              "name": "SK_Rider.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2395468,
+              "sha256": "f2486870cc4dd0c94fd4607a67972050f21af4155d76b53789179c7c3cdc9ffb"
+            },
+            {
+              "name": "rider.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2377247,
+              "sha256": "632f61cf86cc0213bf2b918365e7f069a7e667aab7feeb98988e0686b75ca943"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 812,
+              "sha256": "f7f069e64b32f6deb16b6588bdb7fd0b799786ecfe186c83fdf9a3066ad9213e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/check_rig.py passes; bent and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -604,6 +709,11 @@
     },
     "light": {
       "done": "2026-12-30T01:10:41.212Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "blender": {
+      "done": "2026-12-30T02:07:34.657Z",
       "by": "claude",
       "concept": "v001"
     }

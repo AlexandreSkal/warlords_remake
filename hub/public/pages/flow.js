@@ -6,6 +6,7 @@ import { heading } from '../components/page.js';
 import { artUrl, firstRun, lightPicture } from '../art-data.js';
 import { artName, entriesOf, isUnitArt, kinds, racesOf } from '../art-compare.js';
 import { levelPictures } from '../components/building-levels.js';
+import { racesRunning } from '../components/race-run.js';
 import { stageTrack } from '../components/flow-panel.js';
 import { isOpen, loadRuns, pictureButton, runButton, runDetails, stateBadge, voiceButton, whileVisible } from '../components/runs.js';
 
@@ -85,7 +86,7 @@ export default async function render() {
   main.append(el('p', { class: 'muted' }, 'From the concept to the Unreal game. Each button starts Claude on the PC; it stops when there is something for you to decide. "Do everything" goes on by itself: another agent reviews each result.'));
   const board = el('div');
   const starter = el('div');
-  main.append(el('p', {}, link('Start a unit or building', '#start')), board, starter);
+  main.append(el('p', {}, link('Start a unit or building', '#start')), racesRunning(), board, starter);
   let shown = '';
   async function draw(first = false) {
     const [units, { paired, runs }] = await Promise.all([api('/api/flow'), loadRuns()]);

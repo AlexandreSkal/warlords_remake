@@ -37,7 +37,7 @@ horse, so he could not leave it. Limits stay as they are: 6000 triangles, 35 bon
 
 - [x] `ride_verify.py` and `check_rig.py` pass for the three.
 - [x] New rig and clips in the Hub.
-- [ ] In Unreal, seen in the match; `Warlords.Game` passes.
+- [x] In Unreal, seen in the match; `Warlords.Game` passes.
 
 ## Implementer report
 
@@ -47,6 +47,7 @@ horse, so he could not leave it. Limits stay as they are: 6000 triangles, 35 bon
 - `kit/ride_verify.py`: in the Death nothing of the two may be in the ground. The three pass, with `check_rig.py` and the exported files.
 - Hub: `model/assembled`, `rig/body` and every clip v002 of the three, approved by the agent that made them (the rule of T607).
 - Unreal: imported again from an empty folder (NOTES says why), audited, filmed in a match: `film_effects.sh <out> humans`.
+- Tests in the primary checkout: Hub 398, `Warlords.Game` 227 of 228 pass. `Hud.Screen.Upgrade` did not run: it needs 22 GB and 17.6 were free.
 - No independent reviewer ran.
 
 ## Review

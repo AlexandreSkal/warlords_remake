@@ -45,23 +45,23 @@ export default async function render() {
   const army = armies(provinces);
   const side = el('select', { 'aria-label': 'Play as' }, army.troops.map(troop => el('option', { value: troop.race }, troop.race)));
   if (army.troops.some(troop => troop.race === 'Humans')) side.value = 'Humans';
-  // From the side of one civilization: its troop attacks the neighbours of where it stands, what it went through is taken.
+  // From the side of one civilization: every province on the border of its lands can be attacked (war-table.js).
   const own = () => army.troops.find(troop => troop.race === side.value);
   let steps = new Map();
   const measure = () => { steps = own() ? army.steps(own()) : new Map(); };
   measure();
   function state(item) {
     if (!own() || !on(reach) || marked) return null;
-    if (own().march.includes(item)) return 'yours';
+    if (own().lands.has(item)) return 'yours';
     const far = steps.get(item) ?? Infinity;
     return far === 1 ? 'attack' : far === 2 ? 'near' : 'far';
   }
   function distance(item) {
     if (!own()) return null;
     const far = steps.get(item);
-    const troop = 'the troop of the ' + side.value;
-    if (own().march.includes(item)) return 'Taken by ' + troop;
-    return far === 1 ? 'Can be attacked now by ' + troop : far ? far + ' steps from ' + troop : 'Out of reach of ' + troop;
+    const side = 'the ' + own().race;
+    if (own().lands.has(item)) return 'Held by ' + side;
+    return far === 1 ? 'Can be attacked now by ' + side : far ? far + ' steps from the lands of ' + side : 'Out of reach of ' + side;
   }
   const menu = el('details', { class: 'etheria-view' }, el('summary', {}, 'View'),
     el('div', {}, names, capitals, reach, tint, el('label', {}, 'Play as ', side), el('label', {}, 'Picture ', look)));
@@ -77,7 +77,8 @@ export default async function render() {
         if (item === selected) return [255, 215, 0, 0.55];
         if (marked?.(item)) return [255, 255, 255, 0.5];
         if (selected && !marked && !on(reach) && [...selected.land, ...selected.sea].includes(item.id)) return [255, 255, 255, 0.3];
-        if (state(item) === 'yours') return [...raceColor(side.value), 0.4];
+        const holder = on(reach) && !marked ? army.holder(item) : null;
+        if (holder) return [...raceColor(holder.race), 0.45];
         return on(tint) ? [...raceColor(item.race), look.value === 'war' ? 0.13 : 0.22] : null;
       } });
     map.node.classList.add('war');
@@ -97,6 +98,7 @@ export default async function render() {
 
   const list = troopList(army, {
     move(troop, item) { army.move(troop, item); moved(); },
+    undo() { army.undo(); moved(); },
     home() { army.home(); moved(); },
   });
   function moved() {

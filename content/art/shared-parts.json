@@ -169,7 +169,7 @@
     {
       "id": "horse-wing",
       "name": "Wing of the winged horses",
-      "summary": "Our two approved drawings are nearly the same wing: cream feathers, brown tips, two blue bands. One wing and its mirror, with the wing bones and the beat of the Pegasus (T607).",
+      "summary": "Our two approved drawings are nearly the same wing: cream feathers, brown tips, two blue bands. One wing and its mirror, with the wing bones and the beat of the Pegasus (T607). A winged horse with a rider: `wing` in RIDE of its unit.py, kit/horse.py `wing()` and `mirror()`, three bones a wing (T651).",
       "base": {
         "art": "barbarians/titan-barbarian",
         "slot": "model/wing"
