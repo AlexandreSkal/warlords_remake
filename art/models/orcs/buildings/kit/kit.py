@@ -412,7 +412,7 @@ class Building(base.Building):
     def shield(self, c, out, r=.95, phase="ware", at=None, n=12):
         """The round shield with the sign of the horde."""
         o, c = unit(out), np.asarray(c, float)
-        s = np.cross(UP, o) if abs(o[2]) < .9 else vec(1, 0, 0)
+        s = unit(np.cross(UP, o)) if abs(o[2]) < .9 else vec(1, 0, 0)
         u = np.cross(o, s)
         a = np.arange(n) * math.tau / n
         ring = c + np.cos(a)[:, None] * s * r + np.sin(a)[:, None] * u * r
@@ -428,9 +428,11 @@ class Building(base.Building):
         faces.append(Face(back, np.stack([(back - c) @ s, (back - c) @ u], 1), None, "darklog"))
         return self.put("shield", faces, phase, at)
 
-    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False):
-        """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark."""
-        f = np.load(HERE / "skull.npz") if (HERE / "skull.npz").exists() else None
+    def skull(self, c, out, size=1.0, phase="ware", at=None, soot=False, ox=False):
+        """The beast skull (make_skull.py); c: its middle between the eyes, size: 1.2 of it is the whole height; soot: a burnt mark.
+        ox: the longer head with a broad brow and no horns, 1.44 of size high (T686)."""
+        file = HERE / ("ox_skull.npz" if ox else "skull.npz")
+        f = np.load(file) if file.exists() else None
         o = unit(out)
         s = np.cross(UP, o)
         m = np.stack([s, -o, UP], 1)  # the skull looks to -Y
@@ -439,7 +441,7 @@ class Building(base.Building):
             q = self.box("bone", (c[0] - .4 * size, c[0] + .4 * size), (c[1] - .4 * size, c[1] + .4 * size), (c[2] - .5 * size, c[2] + .5 * size), phase, solid=False)
             q.at = at
             return q
-        skin = "burntskull" if soot else "skull"
+        skin = "oxskull" if ox else "burntskull" if soot else "skull"
         faces = [Face(t[:, :3] * size @ m.T + c, t[:, 6:8], t[:, 3:6] @ m.T, skin) for t in f["t"].astype(float)]
         return self.put("skull", faces, phase, at)
 
