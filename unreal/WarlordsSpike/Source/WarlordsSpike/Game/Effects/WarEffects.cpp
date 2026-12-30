@@ -1,4 +1,5 @@
 #include "Game/Effects/WarEffects.h"
+#include "Game/Effects/WarBoulders.h"
 #include "Game/Effects/WarShafts.h"
 #include "Game/Effects/WarStones.h"
 
@@ -543,7 +544,7 @@ void UWarEffects::Ended(const FWarShot& Shot, const FVector& At)
 	{
 		Flare(At, Shot.By.Sheet ? MagicOf(Shot.By.Sheet->Id) : EWarMagic::Blue);
 	}
-	else if (Kind == TEXT("stone") || Kind == TEXT("rock"))
+	else if (const UWarBoulders* Boulders = GetWorld()->GetSubsystem<UWarBoulders>(); (Kind == TEXT("stone") || Kind == TEXT("rock")) && !(Boulders && Boulders->Draws(Shot)))
 	{
 		FVector Ground = At;
 		Ground.Z = Shot.To.Z;

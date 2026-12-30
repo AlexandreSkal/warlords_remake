@@ -835,6 +835,43 @@ def photo(path, size="1920x1080"):
     unreal.SystemLibrary.execute_console_command(world(), f'HighResShot {size} filename="{path}"')
 
 
+class Spot:
+    """A place that stands for a building in the steps that count from one."""
+    def __init__(self, at):
+        self.at = at
+
+    def get_actor_location(self):
+        return self.at
+
+
+def land(used, low, high):
+    """The nearest place 20 to 80 m from the last of used, and 20 from the others, whose ground is that steep over 5 m, with nothing on it."""
+    near = used[-1]
+
+    def height(x, y):
+        hit = unreal.SystemLibrary.line_trace_single(world(), unreal.Vector(x, y, near.z + 5000), unreal.Vector(x, y, near.z - 5000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, True, [], unreal.DrawDebugTrace.NONE, True)
+        if hit is None:
+            return None
+        got = hit.to_tuple()
+        actor = next((g for g in got if isinstance(g, unreal.Actor)), None)
+        return got[4].z if isinstance(actor, unreal.LandscapeProxy) else None
+
+    for far in range(2000, 8001, 300):
+        for turn in range(0, 360, 12):
+            x, y = near.x + far * math.cos(math.radians(turn)), near.y + far * math.sin(math.radians(turn))
+            if any(math.hypot(x - u.x, y - u.y) < 2000 for u in used[:-1]):
+                continue
+            z = [height(x + 250 * i, y + 250 * j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+            if None in z:
+                continue
+            rise = math.hypot(z[7] - z[1], z[5] - z[3]) / 500
+            bent = max(abs(z[1] + z[7] - 2 * z[4]), abs(z[3] + z[5] - 2 * z[4]))
+            if low <= math.degrees(math.atan(rise)) <= high and bent < 25:
+                print(f"HUD ground {math.degrees(math.atan(rise)):.1f} degrees at {x:.0f} {y:.0f}")
+                return unreal.Vector(x, y, z[4])
+    raise RuntimeError(f"no ground between {low} and {high} degrees")
+
+
 def tick(_):
     s["n"] += 1
     if s["reel"] and s["n"] % s["reel"] == 0:
@@ -959,6 +996,19 @@ def tick(_):
         for right, up in zip(map(float, places[::2]), map(float, places[1::2])):
             x, y = at.x + 100 * (up * math.cos(a) - right * math.sin(a)), at.y + 100 * (up * math.sin(a) + right * math.cos(a))
             unreal.SystemLibrary.execute_console_command(world(), f"warlords.Guest {kind} {side} {x:.0f} {y:.0f} {yaw}")
+        return
+    if step.startswith("ground "):  # "ground MIN MAX": the nearest free land so steep, in degrees, 20 to 80 m from the "house" and 20 from those before; "beside", "guests" and "look house" count from it then (T679)
+        s.setdefault("used", []).append(s["house"].get_actor_location())
+        s["house"] = Spot(land(s["used"], *map(float, step[7:].split())))
+        return
+    if step.startswith("runs "):  # "runs Type Side Right Up Right Up": a new unit goes from one place to the other, counted as in "guests" (T679)
+        kind, side, *places = step[5:].split()
+        a, at = math.radians(135), s["house"].get_actor_location()
+        (x, y), (u, v) = ((at.x + 100 * (up * math.cos(a) - right * math.sin(a)), at.y + 100 * (up * math.sin(a) + right * math.cos(a))) for right, up in zip(map(float, places[::2]), map(float, places[1::2])))
+        unreal.SystemLibrary.execute_console_command(world(), f"warlords.Guest {kind} {side} {x:.0f} {y:.0f} {math.degrees(math.atan2(v - y, u - x)):.0f} {u:.0f} {v:.0f}")
+        return
+    if step.startswith("fall "):  # "fall Type": all of that type die now (T679)
+        unreal.SystemLibrary.execute_console_command(world(), "warlords.Fall " + step[5:])
         return
     if step.startswith("teach "):  # experience for the hero, so that the end has all to show
         unreal.SystemLibrary.execute_console_command(world(), "warlords.HeroExperience " + step[6:])

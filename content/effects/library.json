@@ -131,6 +131,25 @@
         "aoe4": "Dust, rubble and walls that crumble into pieces. Cannons add a flash and white smoke."
       }
     },
+    "boulder": {
+      "name": "Boulder of the Troll",
+      "state": "made",
+      "units": [
+        "orcs/troll"
+      ],
+      "tells": "Who throws, and which one it hit.",
+      "ours": [
+        "The boulder he holds is the one that flies: brown stone, turning, low, with a thin tail of dust, as in WBC2. It leaves his left hand on the frame his clip shows.",
+        "Where it strikes it throws up dust and clods no wider than the one it hits, drops, rolls a little, lies for a second and sinks into the ground. No flash, and nobody beside is hurt."
+      ],
+      "clips": [
+        {
+          "file": "troll",
+          "label": "Two Trolls, by the rules"
+        }
+      ],
+      "games": {}
+    },
     "goblin": {
       "name": "Thrown goblin",
       "state": "made",

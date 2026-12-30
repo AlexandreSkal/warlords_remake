@@ -961,7 +961,7 @@ bool FWarCombatCrowdTest::RunTest(const FString&)
 }
 
 /** To look at a fight in any map: warlords.Battle <units a side> [x y], in cm. */
-static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle"), TEXT("Two Dwarf armies meet: <units a side> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle"), TEXT("Two Dwarf armies meet: <units a side> [x y] [who stands in every second row]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -971,6 +971,7 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 	}
 	const int32 Count = Args.IsEmpty() ? 25 : FCString::Atoi(*Args[0]);
 	const FVector Middle = Args.Num() > 2 ? FVector(FCString::Atof(*Args[1]), FCString::Atof(*Args[2]), 0.f) : FVector::ZeroVector;
+	const FString Shooter = Args.Num() > 3 ? Args[3] : FString(TEXT("dwarf-crossbow"));
 	Match->AddSide(1);
 	Match->AddSide(2);
 	for (const int32 Side : {1, 2})
@@ -978,7 +979,7 @@ static FAutoConsoleCommandWithWorldAndArgs BattleCommand(TEXT("warlords.Battle")
 		for (int32 Index = 0; Index < Count; ++Index)
 		{
 			const int32 Row = Index / 10;
-			const FName Type = Index == 0 ? TEXT("dwarf-hero") : Index == 1 ? TEXT("runelord") : Index == 2 ? TEXT("catapult") : Row % 2 ? TEXT("dwarf-crossbow") : TEXT("dwarf-infantry");
+			const FName Type = Index == 0 ? TEXT("dwarf-hero") : Index == 1 ? TEXT("runelord") : Index == 2 ? TEXT("catapult") : Row % 2 ? *Shooter : TEXT("dwarf-infantry");
 			// Sixty rows deep, then a second block beside the first: deeper, the last rows of a large
 			// army stood past the edge of the ground of L_TerrainLook and fell for ever (T368).
 			constexpr int32 Deep = 60;
