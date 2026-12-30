@@ -82,8 +82,8 @@ top = lambda v: v.argmax() + 1
 for c, (B, V, cuts) in data.items():
     check(all(np.allclose(b['root'], B[0]['root']) for b in B), f'{c}: in place, root does not move')
     for who, name, deep in ((skin, 'body', .03), *(((wood, 'piece', .01),) if HAS else ())):
-        if name == 'body' and U.get('robe') and c == 'Death':                    # the hem of a robe goes into the ground when he kneels and lies on it; nobody sees it there
-            hem = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; low = V[:, hem, 2].min(1); check(low.min() > -.18, f'{c}: hem of the robe {-low.min() * 100:.1f} cm in the ground at most (frame {low.argmin() + 1})'); who = who & ~hem
+        if name == 'body' and (U.get('robe') or 'rags' in U) and c == 'Death':                    # the hem of a robe goes into the ground when he kneels and lies on it; nobody sees it there
+            hem = np.array([d.value for d in mesh.data.attributes['cloth'].data]) == 3; hem &= co0[:, 2] < U.get('rags', 9); low = V[:, hem, 2].min(1); check(low.min() > -.18, f'{c}: hem of the robe {-low.min() * 100:.1f} cm in the ground at most (frame {low.argmin() + 1})'); who = who & ~hem
         low = V[:, who, 2].min(1); check(low.min() > -deep, f'{c}: {name} not in the ground (lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
     room = C.get('LIMITS', {}).get(c, {})                                       # captured blows and falls are faster than keyed ones (T648)
     n = cuts[:, 0]
