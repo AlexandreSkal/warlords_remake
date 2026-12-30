@@ -40,6 +40,11 @@
       "done": "2026-12-30T13:56:43.351Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T14:23:25.372Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -802,7 +807,7 @@
     },
     "model/assembled": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -844,6 +849,55 @@
             "reason": "The being of the concept with cap, fur, blue flaps, buckle, tusks and black nails; no holes; club in the right hand; 5,908 triangles, one mesh, textures 2048/1024/1024.",
             "date": "2026-12-30T13:56:42.723Z"
           }
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:25:14.285Z",
+          "author": "claude",
+          "note": "In a real match beside Dwarf Runner, Infantry, Pikeman and Dwarf Lord, 1.35 m tall; the model is that of v001. Film: runs, strikes, dies",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4041282,
+              "sha256": "b1b4c1a483384b49240dd7d0639a33a354355e3005c71ea1a088ca68dac20b98"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3852117,
+              "sha256": "8d794e6293dde2158586077a751c6e8ff77724a2e26e9461a9c9ed78f9dea866"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1991647,
+              "sha256": "7dc2812b524e24f38435e54ee8c4750ac8dbf356ec288391fecb350bd30af841"
+            },
+            {
+              "name": "goblin-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9764212,
+              "sha256": "8fb98a19a4082b79a5d627db6cc9154ba3ff3b70805ad6efb800a86dba4054e7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "audit without warnings: 5,908 triangles, 24 bones, 394 far points, 4 versions; seen running, striking and dying in a match"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1040,8 +1094,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1189,7 +1243,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Plays at 1.45 for 571 cm/s, the loop closes, standing feet hold the ground, the left hand is clear of the jaw, the club stays in the right hand; inside the limits of the kit without exceptions. Remark: the club swings little.",
+            "date": "2026-12-30T14:23:25.272Z"
+          }
         }
       ]
     },
