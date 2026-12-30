@@ -21,6 +21,11 @@
       "done": "2026-12-30T11:49:50.735Z",
       "by": "owner",
       "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T19:48:09.436Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -110,8 +115,8 @@
       ]
     },
     "views/body": {
-      "approved": "v004",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -334,7 +339,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same solid as v004, stronger red eyes as in WBC2; four sides agree, six horns, two rings of spikes, blue band and stones all there",
+            "date": "2026-12-30T19:46:52.921Z"
+          }
         }
       ],
       "title": "Totem: quatro lados"
@@ -576,8 +586,8 @@
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -690,14 +700,19 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four ropes of the sling run free from the turns under the shoulder to the hook; same foot as stage 1, orderly site, load over the axis",
+            "date": "2026-12-30T19:46:52.980Z"
+          }
         }
       ],
       "title": "Meia obra"
     },
     "views/stage-2": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -866,7 +881,12 @@
             "provider": "blender",
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The four sides show the same moment as the concept at one scale; the sling is clear of the wood in all four",
+            "date": "2026-12-30T19:46:53.045Z"
+          }
         }
       ],
       "title": "Meia obra: quatro lados"
