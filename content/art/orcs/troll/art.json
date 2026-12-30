@@ -782,8 +782,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1083,7 +1083,12 @@
           "sources": [
             "model/light@v003"
           ],
-          "code": "VA06"
+          "code": "VA06",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The same being as the concept, seen throwing, running and dying in a real match, on level ground and on a slope; numbers inside the limits, tests pass. Remarks: skin greyer and cloth paler than the concept in the light of the match",
+            "date": "2026-12-30T19:11:48.849Z"
+          }
         }
       ]
     },
@@ -2337,8 +2342,8 @@
       ]
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2444,7 +2449,12 @@
           "sources": [
             "vfx/concept@v003"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The boulder of his hand leaves it at the release, thin tail of dust, one enemy struck, a miss goes on to the ground, none through another; no value of the rules changed. Remarks: dust of a miss faint, rim of earth barely seen",
+            "date": "2026-12-30T19:11:48.943Z"
+          }
         }
       ]
     }
