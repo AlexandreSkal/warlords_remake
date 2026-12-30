@@ -283,16 +283,17 @@ def log_end(b, p, out, long=.9, size=.5, sink=.5, mat="pole", at=None, phase="tr
     return b.put(mat, faces, phase, at)
 
 
-def turned_about(b, degrees):
-    """The whole design turned round the middle of its plot, against the clock from above: walls, scaffold and simple shapes."""
+def turned_about(b, degrees, to=(0, 0)):
+    """The whole design turned round the middle of its plot, against the clock from above: walls, scaffold and simple shapes. `to` then
+    moves it in metres, to stand in the middle of its plot (test Buildings.Works)."""
     a = math.radians(degrees)
     m = np.array(((math.cos(a), -math.sin(a), 0), (math.sin(a), math.cos(a), 0), (0, 0, 1)))
     for f in {id(f): f for p in b.pieces for f in p.faces}.values():
-        f.co = f.co @ m.T
+        f.co = f.co @ m.T + (*to, 0)
         if f.no is not None:
             f.no = f.no @ m.T
-    flat = lambda x, y: tuple((m @ (x, y, 0))[:2])  # noqa: E731
+    flat = lambda x, y: tuple((m @ (x, y, 0))[:2] + to)  # noqa: E731
     b.scaffolds = [(*flat(x0, y0), *flat(x1, y1), *rest) for x0, y0, x1, y1, *rest in b.scaffolds]
-    b.hulls = [[tuple(m @ np.array(q)) for q in h] for h in b.hulls]
+    b.hulls = [[tuple(m @ np.array(q) + (*to, 0)) for q in h] for h in b.hulls]
     b.turn = degrees
     return b

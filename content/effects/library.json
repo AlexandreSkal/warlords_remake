@@ -194,7 +194,7 @@
       "clips": [
         {
           "file": "gaze",
-          "label": "On earth elementals, by the rules"
+          "label": "By the rules, on plain shapes: neither beast is in the game yet, so the eyes hang in the air"
         }
       ],
       "games": {}
@@ -372,6 +372,21 @@
           "label": "Black: Drain Mana, on two RuneLords"
         }
       ],
+      "games": {}
+    },
+    "shaman-magic": {
+      "name": "Magic of the Goblin Shaman",
+      "state": "idea",
+      "units": [
+        "orcs/goblin-shaman"
+      ],
+      "tells": "Who cast, whom it helps or hurts.",
+      "ours": [
+        "In the game, after his approved concept; not filmed with him, because his model is not ready yet (T680).",
+        "Attack: a pale blue heart leaves the head of his staff with two threads of light, as WBC2 throws it, and bursts softly on the target.",
+        "Lightning: a bent bolt falls from the sky on each enemy near him. Berserker: embers rise round him and his friends and stay as long as the rage. Light/Darkness: a column of gold for the day, of violet for the night."
+      ],
+      "clips": [],
       "games": {}
     },
     "magic": {

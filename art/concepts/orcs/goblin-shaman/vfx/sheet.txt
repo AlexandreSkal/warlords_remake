@@ -1,0 +1,14 @@
+A sheet for the magic of one unit in our strategy game, the GOBLIN SHAMAN of the Orcs. Wide 16:9, plain dark grey-brown ground and backdrop, TWO rows of FOUR moments, read from left to right, all figures in one and the same scale and from the same side, thin even gaps, no frames.
+subject-1.png is the approved DESIGN of the Goblin Shaman: every one looks exactly like it, crown of blue feathers, staff and all. subject-2.png is his approved picture in the game.
+UPPER ROW, his ATTACK, a bolt of pale blue magic at a dwarf warrior in armour:
+1. BORN: he pushes the staff ahead with both hands; the head of the staff lights up pale blue with a small bright heart, no bolt yet.
+2. FLIES: the bolt has left the head of the staff, a bright pale blue heart as big as a fist with two thin strands of light that wind round each other as its tail.
+3. HITS: a soft pale blue burst with a thin ring and a few sparks on the breast of the dwarf, not wider than he is; the dwarf can still be read.
+4. LEAVES: a last faint blue glow on the ground and two or three sparks that go out beside the dwarf, who still stands.
+LOWER ROW, his three SPELLS:
+5. LIGHTNING: one jagged blue-white bolt with two short side arms falls out of the sky on a dwarf warrior, sparks at his feet and a small scorched mark.
+6. BERSERKER: a friendly green orc warrior in a column of red and orange embers that rise round him from the ground, no flames on his body.
+7. LIGHT: the Shaman holds the staff up, a tall slender column of pale gold light stands on him, motes of light wind up in it.
+8. DARKNESS: the same pose, the column is deep violet and dim, violet motes wind up in it.
+Photographed realism, natural proportions, warm low light on the figures, the effect the brightest thing in each moment. No smoke clouds, no blood, no text, no numbers, no logo, no interface.
+Save the picture as out.png in this folder, 1672 x 941 or larger.

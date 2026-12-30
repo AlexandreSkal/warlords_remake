@@ -378,6 +378,14 @@
       "art": "orcs/beast-pit",
       "painted": true
     },
+    "goblin-shaman": {
+      "art": "orcs/goblin-shaman",
+      "painted": true
+    },
+    "battleyard": {
+      "art": "orcs/battleyard",
+      "painted": true
+    },
     "shamans-hut": {
       "art": "orcs/shamans-hut",
       "painted": true

@@ -37,7 +37,7 @@ def unreal(which, level, src, tex, art):
     t, mark = d["t"].astype(float), d["mark"].astype(float)
     paint = [bpy.data.materials.new(PICTURES)]
     fbx.write(str(out), f"SM_{name}", [fbx.to_object(f"SM_{name}", t, 1, paint, extra=(mark,)), *fbx.hulls(f"SM_{name}", info["hulls"], 1)])
-    b = {"scale": 1, "triangles": len(t), "site": level == 1, "side": DYE, "flags": False, "pictures": PICTURES}
+    b = {"scale": 1, "triangles": len(t), "site": level == 1, "side": DYE | info.get("dye", {}), "flags": False, "pictures": PICTURES}
     kind = "Site" if level == 1 else "Raise"
     works, data = fbx.site(str(src / f"{file}-{'going-up' if level == 1 else 'upgrade'}.npz"), SIDE)
     mesh = f"SM_{name}{kind}"

@@ -89,6 +89,8 @@ public:
 	EWarBlood BloodOf(const UWarBody& Body) const;
 	/** The colour of the magic of a type, from the settings. */
 	EWarMagic MagicOf(FName Type) const;
+	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
+	FVector SeenAt(const FWarShot& Shot, float Time) const;
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
@@ -113,6 +115,8 @@ public:
 	/** Where lightning strikes; a Ring wider than 0 opens on the ground, so many cm. */
 	void Strike(const FVector& At, float Size, float Ring);
 	void Shock(EWarShock Kind, const FVector& At, float Radius, float Seconds);
+	void Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength = 1.f);
+	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
 	/** Where the magic of a mage strikes. */
 	void Flare(const FVector& At, EWarMagic Colour, float Size = 1.f);
 	/** A light that goes out by itself; Strength 1 is that of a Titan's blow. */
@@ -149,8 +153,6 @@ private:
 	/** A lamp that shines on what stands around a breath or a flash. */
 	void Shine(const FVector& At, float Strength, const FLinearColor& Colour = FLinearColor(1.f, 0.36f, 0.08f), float Reach = 900.f);
 	/** One flash of lightning between two places. */
-	void Bolt(const FVector& From, const FVector& To, float Width, float Seconds, float Strength = 1.f);
-	void BlueSparks(const FVector& At, int32 Count, float Speed, float Up, float Size);
 	/** The orb round a dying titan; false when it has burst. */
 	bool Grow(FOverload& Each, float DeltaTime);
 	/** The straight lightning of an attack, from the shooter to what it struck. */
@@ -191,6 +193,7 @@ private:
 	TArray<TWeakObjectPtr<AActor>> Fallen; // oldest first
 	TMap<FName, EWarBlood> BloodOfRace, BloodOfUnit;
 	TMap<FName, EWarMagic> MagicOfUnit;
+	TMap<FName, FVector2f> Staffs; // cm ahead of him and over the ground
 	TMap<FName, FWarGazer> Gazers;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;

@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -83,10 +83,10 @@ static FName MageOf(FName Spell)
 {
 	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-spells"));
 	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[1]) == Spell; }) : nullptr;
-	return Row && (*Row)[0].EndsWith(TEXT("-mage")) ? FName(*(*Row)[0]) : FName();
+	return Row && ((*Row)[0].EndsWith(TEXT("-mage")) || (*Row)[0] == TEXT("goblin-shaman")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -224,6 +224,18 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		}
 		Match->Begin();
 	}
+	else if (Args[0] == TEXT("shaman")) // he throws by the rules, at one far off and one nearer (T680)
+	{
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			const float Y = (Index - 0.5f) * 420.f;
+			UWarUnit* Shaman = Scene.Unit(TEXT("goblin-shaman"), 1, -420.f, Y, 0.f);
+			UWarUnit* Target = Scene.Unit(Infantry, 2, Index ? 80.f : 420.f, Y, 180.f);
+			Target->Hits = Target->MaxHits = 100000.f;
+			Shaman->Stance = Target->Stance = EWarStance::StandGround;
+		}
+		Match->Begin();
+	}
 	else if (Args[0] == TEXT("gaze")) // the Titan of the Orcs by the rules (T676): one can take it, two before him fall apart
 	{
 		UWarUnit* Titan = Scene.Unit(TEXT("titan-orc"), 1, -520.f, 0.f, 0.f);
@@ -315,17 +327,18 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	{
 		// The spell itself, by the rules, with mana he would not have yet (T662).
 		const FName Spell(*Args[0]);
-		const bool bFriends = Spell == TEXT("heal-group") || Spell == TEXT("cure") || Spell == TEXT("resist-fire");
+		const bool bFriends = Spell == TEXT("heal-group") || Spell == TEXT("cure") || Spell == TEXT("resist-fire") || Spell == TEXT("berserker") || Spell == TEXT("light-darkness");
+		const bool bOrcs = Caster == TEXT("goblin-shaman");
 		const TWeakObjectPtr<UWarUnit> Mage(Scene.Unit(Caster, 1, bFriends ? -100.f : -250.f, 0.f, bFriends ? 180.f : 0.f));
 		const FVector2D Places[] = {{-520.f, -330.f}, {-560.f, 300.f}, {260.f, -420.f}, {330.f, 330.f}, {470.f, -60.f}, {120.f, 560.f}};
-		const FName Friends[] = {TEXT("pikeman"), TEXT("knight"), TEXT("pikeman"), TEXT("mercenary"), TEXT("pikeman"), TEXT("knight")};
+		const FName Friends[] = {TEXT("pikeman"), TEXT("knight"), TEXT("pikeman"), TEXT("mercenary"), TEXT("pikeman"), TEXT("knight")}, Orcs[] = {TEXT("orc"), TEXT("goblin"), TEXT("orc"), TEXT("troll"), TEXT("goblin"), TEXT("orc")};
 		TArray<TWeakObjectPtr<UWarUnit>> Others;
 		for (int32 Index = 0; Index < 6; ++Index)
 		{
 			const bool bRow = Spell == TEXT("hand-of-ice"), bDrain = Spell == TEXT("drain-mana"); // two files of three; two with mana
 			if (bDrain && Index > 1) { break; }
 			const FVector2D At = bRow ? FVector2D(330.f + Index / 2 * 230.f, Index % 2 ? 330.f : -230.f) : bDrain ? FVector2D(480.f, Index ? 260.f : -230.f) : Places[Index] * (bFriends ? 1.f : 1.25f) - FVector2D(bFriends ? 0.f : 250.f, 0.f);
-			UWarUnit* Made = Scene.Unit(bFriends ? Friends[Index] : bDrain ? FName(TEXT("runelord")) : Infantry, bFriends ? 1 : 2, At.X, At.Y, bFriends ? 180.f : FMath::RadiansToDegrees(float(FMath::Atan2(-At.Y, -250.0 - At.X))));
+			UWarUnit* Made = Scene.Unit(bFriends ? (bOrcs ? Orcs : Friends)[Index] : bDrain ? FName(TEXT("runelord")) : Infantry, bFriends ? 1 : 2, At.X, At.Y, bFriends ? 180.f : FMath::RadiansToDegrees(float(FMath::Atan2(-At.Y, -250.0 - At.X))));
 			Others.Add(Made);
 			if (!bFriends) { Made->Hits = Made->MaxHits = 500.f; }
 			if (bFriends) { Made->Hits = Made->MaxHits * 0.3f; }
