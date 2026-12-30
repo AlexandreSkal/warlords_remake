@@ -66,9 +66,9 @@ def attack(f):
 
 def death(f):
     """WBC2 shows a cloud of dust and nothing left. Ours: an axle breaks, the wheels come off, the beam falls on its nose, the left limb snaps and he is thrown out."""
-    drop = fall(f, 4, 11); go = glide(f, 9, 34); limp = ease(f, 6, 22)
-    loose = {'wheel_fl': (.635 + .78 * glide(f, 4, 16), -1.30 - .18 * glide(f, 4, 16), 10 * glide(f, 4, 16), 88 * fall(f, 5, 16) - abs(ring(f, 16, 6, 5, 4)) * (f >= 16), 24 * glide(f, 1, 10)),
-             'wheel_fr': (-.635 - .42 * glide(f, 7, 22), -1.30 - .62 * go, 26 * go, 0, 76 * go)}
+    drop = fall(f, 4, 11); go = glide(f, 5, 24); limp = ease(f, 6, 22)
+    loose = {'wheel_fl': (.635 + 1.0 * glide(f, 4, 17), -1.30 + .82 * glide(f, 4, 17), 10 * glide(f, 4, 16), 88 * fall(f, 5, 16) - abs(ring(f, 16, 6, 5, 4)) * (f >= 16), 24 * glide(f, 1, 10)),       # behind the horns, not through them
+             'wheel_fr': (-.635 - .86 * go, -1.30 + .74 * go, 48 * go, 88 * fall(f, 13, 26) - abs(ring(f, 26, 6, 5, 4)) * (f >= 26), -70 * go)}
     if f < 5: loose = {'wheel_fl': (.635, -1.30, 0, 0, 0), 'wheel_fr': (-.635, -1.30, 0, 0, 0)}; loose = loose if f > 1 else None
     jolt = hop(f, 1, 5, 1); t = min(max((f - 4) / 17, 0), 1); state = dict(loose=loose, ground=f > 4, tip=(1.6 * jolt + 8.5 * drop + ring(f, 11, -1.2, 6, 4) * (f >= 11), 4.5 * fall(f, 5, 13), .03 * jolt - .47 * drop + hop(f, 11, 16, .05)),
         winch=-120 * glide(f, 6, 26), seat=.42 * glide(f, 6, 14), broken=46 * fall(f, 9, 15) + ring(f, 15, 6, 5, 4) * (f >= 15), limbs=[k * glide(f, 5, 8) + ring(f, 8, r, 5, 3) * (f >= 8) for k, r in ((-9, -2), (-15, -3), (-13, -4))])

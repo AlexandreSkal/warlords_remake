@@ -8,6 +8,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../../..'); sys.path[:0] = [os.path.join(HERE, '../rig'), os.path.join(HERE, '../../../../pipeline/tools')]
 import pace
 from machine import GOBLIN, HUBS, PARTS, R, RUN
+from state import crossing
 out, *fbx = sys.argv[sys.argv.index('--') + 1:]; load = lambda p: json.load(open(p)); info = load(os.path.join(out, 'clips.json')); bad = []
 
 
@@ -50,7 +51,8 @@ check(size[:go].min() > .5 and size[go] < .001, f'Attack: he is there until fram
 tip = [np.degrees(np.arcsin(np.clip(b['body'][2, 1], -1, 1))) for b in B]; check(30 < max(tip) < 40, f'Attack: the machine tips {max(tip):.0f} degrees over its wheels, frame {int(np.argmax(tip)) + 1}')
 m = C[go - 1][of('goblin')].mean(0); print(f'     Attack: he leaves {-m[1]:.2f} m in front of the middle, {m[2]:.2f} m over the ground')
 blow = dict(map(tuple, next(t for t in load(ROOT + '/content/mechanics/attack-rate.json')['tables'] if t['id'] == 'blow-seconds')['rows']))[pace.speed_of('gobshooter')]; mine = (len(C) - 1) / info['Attack']['fps']; check(.9 < blow / mine < 1.1, f'Attack: lasts {mine:.2f} s, the game wants {blow}')
-B, C = data['Death']; check(gap(stand, B[0]) < 1e-3, 'Death: starts on Idle frame 1'); check(np.abs(C[-1] - C[-6]).max() < .005, 'Death: lies still at the end'); check(C[-1][of('goblin')][:, 2].max() < .50 and C[-1][of('goblin')][:, 2].min() < .02, f'Death: he lies on the ground, {C[-1][of("goblin")][:, 2].max():.2f} m high'); body = C[-1][of('body')]; check(body[body[:, 1] < -1][:, 2].min() < .05, f'Death: the beam lies on its nose ({body[body[:, 1] < -1][:, 2].min() * 100:.1f} cm)')
+B, C = data['Death']; hit = {i + 1: x for i in range(6, len(C)) if (x := crossing(me, C[i], part))}; check(max(hit, default=0) < 16, f'Death: the wheels come to lie clear of the rest, the last touch at frame {max(hit, default=0)} {hit.get(max(hit, default=0), "")}')
+check(gap(stand, B[0]) < 1e-3, 'Death: starts on Idle frame 1'); check(np.abs(C[-1] - C[-6]).max() < .005, 'Death: lies still at the end'); check(C[-1][of('goblin')][:, 2].max() < .50 and C[-1][of('goblin')][:, 2].min() < .02, f'Death: he lies on the ground, {C[-1][of("goblin")][:, 2].max():.2f} m high'); body = C[-1][of('body')]; check(body[body[:, 1] < -1][:, 2].min() < .05, f'Death: the beam lies on its nose ({body[body[:, 1] < -1][:, 2].min() * 100:.1f} cm)')
 step = np.abs(np.diff(C, axis=0)).max((1, 2)); print(f'     Death: fastest point {step.max() * 100:.0f} cm at frame {step.argmax() + 1}'); bones = {b.name for b in rig.data.bones}
 for path in fbx:
     c = os.path.basename(path)[:-4].split('_')[-1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path); r = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); n = r.animation_data.action.frame_range; sc = bpy.context.scene

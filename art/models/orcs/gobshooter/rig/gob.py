@@ -21,11 +21,11 @@ def through(a, m, b, t):
 
 
 SIT = dict(p=(0, .125, .135), lean=(10, 19, 26, 29, 14), turn=0, head=(-6, 0))
-for s in 'lr': SIT.update({'foot_' + s: (.105, -.225, .100), 'toe_' + s: (.20, -.86, -.30), 'sole_' + s: (0, .3, -1), 'knee_' + s: (.55, -.35, 1), 'hand_' + s: (.245, -.165, .245), 'elbow_' + s: (.9, .55, .1), 'finger_' + s: (-.10, -.50, -.86), 'palm_' + s: (-.45, .75, -.45)})
+for s in 'lr': SIT.update({'foot_' + s: (.105, -.225, .100), 'toe_' + s: (.20, -.86, -.30), 'sole_' + s: (0, .3, -1), 'knee_' + s: (.55, -.35, 1), 'hand_' + s: (.300, -.030, .250), 'elbow_' + s: (.9, .55, .2), 'finger_' + s: (.34, -.62, -.70), 'palm_' + s: (-.60, .30, -.74)})
 both = lambda **k: {a + s: v for a, v in k.items() for s in ('_l', '_r')}
 FIST = dict(hand_r=(.24, .02, .86), elbow_r=(1, .2, -.2), finger_r=(-.1, -.15, 1), palm_r=(0, -1, -.1))
 WAVE = {**SIT, **FIST, 'lean': (4, 10, 14, 15, 4), 'head': (-12, 0)}                                 # upright, right fist over his head
-BRACED = {**SIT, 'p': (0, .150, .135), 'lean': (4, 14, 24, 28, 18), 'head': (-10, 0), **both(hand=(.250, -.10, .235))}      # pressed into the seat by the start
+BRACED = {**SIT, 'p': (0, .150, .135), 'lean': (4, 14, 24, 28, 18), 'head': (-10, 0), **both(hand=(.300, .000, .265))}      # pressed into the seat by the start
 FLY = dict(p=(0, 0, 0), lean=(78, 74, 70, 68, 60), turn=0, head=(28, 0),                              # flat on his belly in the air, arms and legs spread
            **both(foot=(.27, .47, .10), toe=(.25, .9, -.1), sole=(0, .1, 1), knee=(.8, -.3, -.6), hand=(.44, -.58, .14), elbow=(.6, .3, .6), finger=(.4, -.9, .1), palm=(0, .1, -1)))
 LIMP = dict(p=(0, 0, 0), lean=(-88, -90, -91, -90, -84), turn=0, head=(-78, 24),                      # flat on his back, head to the rear

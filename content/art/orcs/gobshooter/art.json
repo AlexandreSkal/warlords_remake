@@ -25,6 +25,11 @@
       "done": "2026-12-30T14:30:25.525Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T14:41:38.308Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -1626,6 +1631,728 @@
             "reason": "The approved Goblin, unchanged",
             "date": "2026-12-30T14:30:25.045Z"
           }
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:23.204Z",
+          "author": "claude",
+          "note": "The machine in high detail, as a Blender solid written from the approved views (art/concepts/orcs/gobshooter/build_machine.py). No Tripo credits.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2027107,
+              "sha256": "845d9f7058f2c1f55329b2d043ec27b83e5f2547b5cb2f241a15982dbc50092d"
+            },
+            {
+              "name": "body-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18279196,
+              "sha256": "8be9fc630ac05b2cecbcd805c9fb69516ef0ba169ccf9e8662083332c559bc5c"
+            }
+          ],
+          "tool": {
+            "name": "Blender solid by script"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/body@v004"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Beam, plates, clamp, axle and foot whole, as the views",
+            "date": "2026-12-30T14:41:37.916Z"
+          }
+        }
+      ]
+    },
+    "model/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:23.432Z",
+          "author": "claude",
+          "note": "One wheel, in high detail; both wheels are this one. Bone and place as the wheels of the Ballista.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wheel-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6498512,
+              "sha256": "26d11f9bcaec16cb2f163fce8fe5e86317da9a57ffdf2fe30bced87c6601bc33"
+            },
+            {
+              "name": "wheel-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13519040,
+              "sha256": "a0b023a57cb1189cfcc2920f28c1ccc723c4686ab36f0af26501cd67016e7e78"
+            }
+          ],
+          "tool": {
+            "name": "Blender solid by script"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/wheel@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Iron, wood, nails and hub as the views",
+            "date": "2026-12-30T14:41:37.985Z"
+          }
+        }
+      ]
+    },
+    "model/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:23.894Z",
+          "author": "claude",
+          "note": "The bow of two horns with its string, in high detail.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bow-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 819214,
+              "sha256": "4c7fcd2d9452d716ebd9a28ca3e25b1fbe841270f14603e46cb281c829ef2549"
+            },
+            {
+              "name": "bow-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15186544,
+              "sha256": "0b8448bc3980104f9af49c3cc74412de38acc439340b5afa50a013aebd930f09"
+            }
+          ],
+          "tool": {
+            "name": "Blender solid by script"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/bow@v002"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Horn enters the grip, rope and strings as the views",
+            "date": "2026-12-30T14:41:38.038Z"
+          }
+        }
+      ]
+    },
+    "model/winch": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:24.209Z",
+          "author": "claude",
+          "note": "The winch, in high detail; its make follows the winch of the Ore Mine and the crank of the Ballista.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "winch-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2349869,
+              "sha256": "db50b4889d70c1307b609e79f703c2d8b9494793c123c3f12c889c75d6fa0787"
+            },
+            {
+              "name": "winch-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13715832,
+              "sha256": "852f59819b7e7e9852f89300ac98687611ad314e5c9635ef536da3aa90bc82a4"
+            }
+          ],
+          "tool": {
+            "name": "Blender solid by script"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/winch@v002"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Gears, drum and crank as the views, nothing crosses",
+            "date": "2026-12-30T14:41:38.088Z"
+          }
+        }
+      ]
+    },
+    "model/seat": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:24.398Z",
+          "author": "claude",
+          "note": "The leather seat on its sledge, in high detail, with the cloth of the team.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "seat-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3681217,
+              "sha256": "00f29ae3295ec8bd395e2ce4363e1265be14b290cb80e710434e1955373e3221"
+            },
+            {
+              "name": "seat-solid-hd.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16678616,
+              "sha256": "8d943eee3e3b7e78aa27f3dbcbcbde17960a055da437b36ee9fc5021c215b484"
+            }
+          ],
+          "tool": {
+            "name": "Blender solid by script"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/seat@v003"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Closed shell, cloth, rings and tow rope as the views",
+            "date": "2026-12-30T14:41:38.139Z"
+          }
+        }
+      ]
+    },
+    "model/goblin": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:24.649Z",
+          "author": "claude",
+          "note": "The goblin who is shot: the approved high detail body of the Goblin, unchanged.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1144570,
+              "sha256": "0793efa5ce955d9eb8f059ebe5b4a3e65342b036f1074dd9d3443a575a2b614f"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4922384,
+              "sha256": "9254baf69391089f6d9bae816a4fa0760ea1b12a47d6dad0af5bc42cd3e03795"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14617848,
+              "sha256": "89c6a6a1e48ebd5512a14579e7d1498e8d886e2bff86a2a496531677ad7837fc"
+            }
+          ],
+          "tool": {
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "views/goblin@v001"
+          ],
+          "code": "VA01",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved high body of the Goblin, byte for byte",
+            "date": "2026-12-30T14:41:38.199Z"
+          }
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:38:40.196Z",
+          "author": "claude",
+          "note": "Light model, 5,859 triangles with both wheels and the goblin; parts still apart, each in its place. Baked from the high detail parts.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4078764,
+              "sha256": "5d064aa68edb99b8fec648ce747db6ee15a7ce84131014276fc115fe19c7977d"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5362929,
+              "sha256": "ccb7ed84eb13cd61ff0bc5280b91ac0118aeb72f314831da13eb852cd4ea35ed"
+            },
+            {
+              "name": "goblin-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4174829,
+              "sha256": "2d9f7e93c4198bf666b9ace79e782d553eb1eada54c5c14679785711757179b6"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 22472,
+              "sha256": "d26cbef662e30d760501b9d7a5c4691b4813307aab81af1b08d0ea99e45d87e9"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34887136,
+              "sha256": "29ee215da72b9f147e06274cbae8174918f0d12938cd7197bddbc9d1caba4a66"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12032712,
+              "sha256": "442355bbc18bd435115c26ccfea9823e594847822dba7b90fa355a4b048b0ae7"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11670193,
+              "sha256": "afcee41a1c2cea246faf8fcec2985260dd638666408dfbbc2c49c86ae95fa5fa"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3650352,
+              "sha256": "aaf0fd5fe748b005f9eaf3779627499fd64c2d0030f84b13a8c1cd0cd852c3e5"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3590756,
+              "sha256": "7d3503be06a80c343c289ae4ef2deea84f42e05f1ca60cd9a97424f3bf356071"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3796836,
+              "sha256": "635f3595890a05c2b5b3761587d3137ac91d2c3f9221499c11fc5ab3dabd0c85"
+            },
+            {
+              "name": "bow-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3729634,
+              "sha256": "2dec6b6db86edb2e2e110a85c072454b5e90140321498059c33899a81584a213"
+            },
+            {
+              "name": "winch-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3785048,
+              "sha256": "4e506c9edb2a514abb2a297a830f29f6007046e78f320c40a3dff97a310c95ab"
+            },
+            {
+              "name": "winch-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3719866,
+              "sha256": "5145f38128976ae4973294f524803f8b19a0d2ea7f779dd56b1ccdba6d419187"
+            },
+            {
+              "name": "seat-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3862264,
+              "sha256": "06a2e4264420e781542527c08b5c31a61759ce5850d18c31393837799c296720"
+            },
+            {
+              "name": "seat-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3789231,
+              "sha256": "5e4f8976e57b6be62bb1a224c6a7752f1c35965a98a369267f487dc998809730"
+            },
+            {
+              "name": "goblin-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7827852,
+              "sha256": "0378780a1cdc1c7172af9380a3aaf80e2ceca83913d136f555ea14b2062d675c"
+            },
+            {
+              "name": "goblin-seated.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16746603,
+              "sha256": "00152a00ffd540cb72113b74028f30dff6d79e99b460d308b6eab9ba9fc8f283"
+            }
+          ],
+          "tool": {
+            "name": "Blender"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wheel@v001",
+            "model/bow@v001",
+            "model/winch@v001",
+            "model/seat@v001",
+            "model/goblin@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:45:27.483Z",
+          "author": "claude",
+          "note": "Light model again, 5,866 triangles with both wheels and the goblin; parts still apart, each in its place. New: the axle is whole, the horns go into the grip, the rod before the drum, no slot under the rear crosspiece, both hands of the goblin on the edge of the seat.",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4090764,
+              "sha256": "2d41387b948bb6c066abd08a1cabc7b25d791a811d0457f88ebda79092ff72f4"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5362512,
+              "sha256": "63ef0bd85abde4784ac4a6fd0cf5376bbf8db92a592d4a5dd8961ad19aa64fe1"
+            },
+            {
+              "name": "goblin-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4377602,
+              "sha256": "80b0816ae29b3cfde4df37e04c2a3efd258ac96a3a0824bb8bc7bb6032b78394"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 22500,
+              "sha256": "2f7a26cf34097002c09de7ca66d1a3d13c235d3b7244b724dc891aceffc5c234"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34388228,
+              "sha256": "83610640385bf696f0421e01b6cc8dc6f5fab3d8c56606b144c277651f9f1c97"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11865132,
+              "sha256": "1b1970eabfdfd57e8f49fd0742688ee37df326590c257d6fd0cab35c13e6328a"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11512195,
+              "sha256": "e29257c807466495f989ba33c38453637759d0ee295acb5a270bfdeb504c2729"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3650352,
+              "sha256": "aaf0fd5fe748b005f9eaf3779627499fd64c2d0030f84b13a8c1cd0cd852c3e5"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3590756,
+              "sha256": "7f6aef46830035ba28b0e789d2d2be27fcbf340b56392807847ff12f66e91f00"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3702916,
+              "sha256": "75ced9fb648f44f21b8dea782ce8d5f8eb06b8308b94e203c53c3f100a64690f"
+            },
+            {
+              "name": "bow-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3639538,
+              "sha256": "f5c961c693feca751ffcf0b6b3af19395e9293e2185d9b6924a7f5ba66bc90cd"
+            },
+            {
+              "name": "winch-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3785048,
+              "sha256": "4e506c9edb2a514abb2a297a830f29f6007046e78f320c40a3dff97a310c95ab"
+            },
+            {
+              "name": "winch-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3719868,
+              "sha256": "e3f6e66865f076b16dfbc0a8cdf6fa6db6d98918c01eb7fcd4d895c5849d146a"
+            },
+            {
+              "name": "seat-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3880932,
+              "sha256": "b1d4a15edd73a13d26e12b2a24e819942986915c773de88dabbf838401ba1968"
+            },
+            {
+              "name": "seat-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3806242,
+              "sha256": "911fff2cdd24c3db761dddd39b61c80eb8d6a560abd5823ee491c9000fff43a6"
+            },
+            {
+              "name": "goblin-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7572676,
+              "sha256": "2f48d165f6c789aa375f67a43e927503ee9827703a268de3d5036aee28cc26bb"
+            },
+            {
+              "name": "goblin-seated.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16493990,
+              "sha256": "58146e6277ada9c1ef8645dc5c2c037e7950e0a715b10887426a2c3e67c357c0"
+            }
+          ],
+          "tool": {
+            "name": "Blender"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wheel@v001",
+            "model/bow@v001",
+            "model/winch@v001",
+            "model/seat@v001",
+            "model/goblin@v001"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:52:37.425Z",
+          "author": "claude",
+          "note": "Light model again, 5,870 triangles with both wheels and the goblin; parts still apart, each in its place. New: the axle is whole, the horns go into the grip, the rod before the drum, the end of the beam is closed by its nailed plate, as in the high model, both hands of the goblin on the edge of the seat.",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4089641,
+              "sha256": "d4d9de5144ca83ec3ec536af28f2e2e0328b8540a3fd89bcbf807be5cd222c1d"
+            },
+            {
+              "name": "high-left-light-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5362012,
+              "sha256": "3d64cadcde0020f5cfbd6bce2e117bbc30b572107432bfe4de4d525d84168c15"
+            },
+            {
+              "name": "goblin-light.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4377602,
+              "sha256": "80b0816ae29b3cfde4df37e04c2a3efd258ac96a3a0824bb8bc7bb6032b78394"
+            },
+            {
+              "name": "light-game-size.png",
+              "kind": "image",
+              "store": "content",
+              "size": 22488,
+              "sha256": "c9c51351b5af1e253ff8edce5b6e10684d0bd0a5d5d4dda0c4c82fa0b23953b2"
+            },
+            {
+              "name": "light-set.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 34306112,
+              "sha256": "f9707ace26b0f716e7fa1155d9f8c3a3284a4398f48c9c6372f95ab563c8a90e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11783208,
+              "sha256": "001e14cba3771af194298db630fc2e9b27310b104ab981963efdbbae9d4786ca"
+            },
+            {
+              "name": "body-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 11428575,
+              "sha256": "e5628ec70626ecf1250f402e8b377d4f6feaf868022851d0c37dfe60001f9ba8"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3650352,
+              "sha256": "aaf0fd5fe748b005f9eaf3779627499fd64c2d0030f84b13a8c1cd0cd852c3e5"
+            },
+            {
+              "name": "wheel-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3590756,
+              "sha256": "7f6aef46830035ba28b0e789d2d2be27fcbf340b56392807847ff12f66e91f00"
+            },
+            {
+              "name": "bow-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3702916,
+              "sha256": "75ced9fb648f44f21b8dea782ce8d5f8eb06b8308b94e203c53c3f100a64690f"
+            },
+            {
+              "name": "bow-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3639538,
+              "sha256": "f5c961c693feca751ffcf0b6b3af19395e9293e2185d9b6924a7f5ba66bc90cd"
+            },
+            {
+              "name": "winch-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3785048,
+              "sha256": "4e506c9edb2a514abb2a297a830f29f6007046e78f320c40a3dff97a310c95ab"
+            },
+            {
+              "name": "winch-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3719868,
+              "sha256": "e3f6e66865f076b16dfbc0a8cdf6fa6db6d98918c01eb7fcd4d895c5849d146a"
+            },
+            {
+              "name": "seat-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3880932,
+              "sha256": "b1d4a15edd73a13d26e12b2a24e819942986915c773de88dabbf838401ba1968"
+            },
+            {
+              "name": "seat-light.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 3806242,
+              "sha256": "911fff2cdd24c3db761dddd39b61c80eb8d6a560abd5823ee491c9000fff43a6"
+            },
+            {
+              "name": "goblin-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7572676,
+              "sha256": "2f48d165f6c789aa375f67a43e927503ee9827703a268de3d5036aee28cc26bb"
+            },
+            {
+              "name": "goblin-seated.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 16493990,
+              "sha256": "58146e6277ada9c1ef8645dc5c2c037e7950e0a715b10887426a2c3e67c357c0"
+            }
+          ],
+          "tool": {
+            "name": "Blender"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "model/body@v001",
+            "model/wheel@v001",
+            "model/bow@v001",
+            "model/winch@v001",
+            "model/seat@v001",
+            "model/goblin@v001"
+          ],
+          "code": "VA03"
         }
       ]
     }

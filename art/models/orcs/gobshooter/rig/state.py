@@ -9,6 +9,13 @@ import numpy as np
 from mathutils import Euler, Matrix, Vector as V
 from machine import BONES, GOBLIN, HUBS, PARTS
 from gob import Goblin, SIT
+def crossing(me, points, part):
+    """Which parts a loose wheel passes through: {(wheel, part): faces}."""
+    from mathutils.bvhtree import BVHTree
+    of = np.array([part[q.vertices[0]] for q in me.polygons]); tree = {k: BVHTree.FromPolygons([V(p) for p in points], [me.polygons[i].vertices[:] for i in np.flatnonzero(of == PARTS.index(k))]) for k in PARTS}
+    pairs = {(w, k): len(tree[w].overlap(tree[k])) for w in HUBS for k in PARTS if k != w}; return {k: n for k, n in pairs.items() if n}
+
+
 REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, ground=False)
 rad = math.radians
 

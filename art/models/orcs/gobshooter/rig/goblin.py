@@ -11,50 +11,22 @@ import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../../concepts/orcs/gobshooter'), os.path.join(HERE, '../../../dwarves/dwarf-infantry/light')]
-from machine_plan import SEAT_Y, SEAT_Z
+from gob import Goblin, SIT
+from machine import GOBLIN
 SIZE = .75
 
 
-def frame(d, f):
-    """Axes along d with f as near as can be to the second one."""
-    d = d.normalized(); g = (f - d * f.dot(d)).normalized(); return Matrix((d, g, d.cross(g))).transposed()
-
-
 class Body:
-    """Poses the Goblin in metres of the game, facing -Y: every bone by the way to the next joint and one more direction."""
+    """The Goblin in the pose his file has at rest."""
     def __init__(self, rig):
-        self.rig = rig; self.b = rig.pose.bones; self.rest = {b.name: b.matrix_local.copy() for b in rig.data.bones}; self.at = {k: m.translation.copy() for k, m in self.rest.items()}
+        self.b = rig.pose.bones
         for b in self.b: b.rotation_mode = 'QUATERNION'; b.matrix_basis = Matrix()
-    def put(self, name, head, rest_way, way, rest_side, side):
-        r = frame(way, side) @ frame(rest_way, rest_side).transposed(); self.b[name].matrix = Matrix.Translation(head) @ r.to_4x4() @ self.rest[name].to_3x3().to_4x4(); bpy.context.view_layer.update(); return r
-    def where(self, name): return self.b[name].matrix.translation.copy()
-    def limb(self, a, b, c, target, pole, side):
-        """Two bones from where a is now to target; pole: where the knee or the elbow looks. side: what looks there at rest."""
-        p, l1, l2 = self.where(a), (self.at[b] - self.at[a]).length, (self.at[c] - self.at[b]).length; d = target - p; far = min(d.length, (l1 + l2) * .995); d.normalize()
-        k = (l1 * l1 + far * far - l2 * l2) / (2 * far); q = (pole - d * pole.dot(d)).normalized(); mid = p + d * k + q * math.sqrt(max(l1 * l1 - k * k, 0)); end = p + d * far
-        self.put(a, p, self.at[b] - self.at[a], mid - p, side, pole); self.put(b, mid, self.at[c] - self.at[b], end - mid, side, pole); return end
 
 
-def spine(body, pelvis, leans, turn=0, head=(0, 0)):
-    """Pelvis at a place; then lean forward in degrees of pelvis, spine_01, 02, 03, neck; head: nod, turn."""
-    up, fwd = V((0, 0, 1)), V((0, -1, 0)); chain = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']; p = pelvis
-    for i, k in enumerate(chain):
-        lean = head[0] if k == 'head' else leans[i]; yaw = math.radians(head[1] if k == 'head' else turn * i / 4); a = math.radians(lean)
-        r = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(a, 3, 'X'); body.b[k].matrix = Matrix.Translation(p) @ (r @ body.rest[k].to_3x3()).to_4x4(); bpy.context.view_layer.update()
-        if i < 5: p = p + r @ (body.at[chain[i + 1]] - body.at[k])
-    for s in 'lr': body.b['clavicle_' + s].matrix_basis = Matrix()
-    bpy.context.view_layer.update()
-
-
-def seated(body, k=1 / SIZE, base=V((0, 0, 0))):
-    """Bent forward on the seat, both hands on its front corners, feet against the lip. k: size of the bones in the file."""
-    P = lambda x, y, z: V((x, y, z)) * k
-    spine(body, P(0, SEAT_Y + .125, SEAT_Z + .135), (10, 19, 26, 29, 14), head=(-6, 0))
-    for s, m in (('l', 1), ('r', -1)):
-        foot = body.limb('thigh_' + s, 'calf_' + s, 'foot_' + s, P(m * .105, SEAT_Y - .225, SEAT_Z + .100), V((m * .55, -.35, 1)), V((0, -1, 0)))
-        way = V((m * .22, -1, .30)); body.put('foot_' + s, foot, body.at['ball_' + s] - body.at['foot_' + s], V((m * .20, -.86, -.30)), V((0, 0, 1)), V((0, -.3, 1)))
-        hand = body.limb('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, P(m * .245, SEAT_Y - .165, SEAT_Z + .245), V((m * .9, .55, .1)), V((0, 1, 0)))
-        body.put('hand_' + s, hand, V((m, 0, 0)), V((m * -.10, -.50, -.86)), V((0, 0, -1)), V((m * -.45, .75, -.45)))
+def seated(body):
+    """The pose SIT of gob.py, on the bones of the file; so the rest of the model and the clips cannot differ."""
+    g = Goblin().pose(SIT)
+    for k in GOBLIN: n = 'pelvis' if k == 'goblin' else k; m = g[k].copy(); m.translation = m.translation / SIZE; body.b[n].matrix = m; bpy.context.view_layer.update()
 
 
 def peak(o):

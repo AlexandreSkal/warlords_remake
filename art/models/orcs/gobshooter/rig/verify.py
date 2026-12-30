@@ -8,7 +8,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '../../../../..')); sys.path[:0] = [HERE]
 from machine import BONES, GOBLIN, HUBS, PARTS
 from poses import POSES
-from state import Machine
+from state import Machine, crossing
 src, light = sys.argv[sys.argv.index('--') + 1:][:2]; limit = json.load(open(ROOT + '/content/art/unit-standard.json'))['limits']; bad = []; want = {n: p for n, p, *_ in BONES}
 def check(ok, text):
     print(('ok   ' if ok else 'FAIL ') + text)
@@ -39,6 +39,7 @@ for name, state in POSES.items():
     it.set(state); bpy.context.view_layer.update(); p = np.array([v.co for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices])
     low = {k: p[of(k), 2].min() * 100 for k in PARTS}; k = min(low, key=low.get); check(low[k] > -.6, f'{name}: nothing under the ground, lowest {k} {low[k]:.1f} cm'); check(max(abs(low[w]) for w in HUBS) < .7, f'{name}: both wheels on the ground')
     g = length(p, wood) / length(co, wood); check(.6 < g.min() and g.max() < 1.6, f'{name}: edges of the bow {g.min():.2f} to {g.max():.2f} of their length')
+    if state.get('loose'): x = crossing(me, p, part); check(not x, f'{name}: the loose wheels lie clear of the rest {x or ""}')
     if name == 'seated': check(np.abs(p - co).max() < 2e-3, f'seated: the pose of gob.py is the model itself ({np.abs(p - co).max() * 1000:.1f} mm)')
     if state.get('gob', 1): g = length(p, skin) / length(co, skin); q = np.percentile(g, [1, 99]); check(q[0] > .35 and q[1] < 2.2, f'{name}: skin of the goblin {q[0]:.2f} to {q[1]:.2f} (1 to 99 %), worst {g.min():.2f} and {g.max():.2f}')
     else: check(np.ptp(p[of('goblin')], axis=0).max() < .001, f'{name}: the goblin is gone')
