@@ -1,0 +1,6 @@
+T630 rider-horse-right-2
+Edit image 1, the right side of a horse for a 3D game model. Keep everything exactly as it is, to the pixel: outline, size, place, raised neck, head, ears, legs, hooves, tail, bridle, reins, saddle, girth, blue cloth, coat, light and white background.
+
+Change ONLY the mane: the long mane of this horse falls over to the far side of the neck. On this side the neck is bare: smooth white-grey coat from the crest down to the shoulder, with the same muscles and light as the rest of the body. Only a short sandy brown fringe, the root of the mane, stands along the upper edge of the neck, and the forelock stays on the brow. The strap of the bridle behind the ears and the rein are whole where hair covered them.
+
+No other change. No text, no logo.

@@ -1,0 +1,6 @@
+T630 titan-views-2
+Edit image 1, a finished turnaround sheet with four figures of the same man. Keep every figure exactly as it is: pose, size, face, helmet, crest, paint, gold bands, cuffs, kilt, sandals, light and materials.
+
+Change ONLY the spacing: the left hand of the first figure touches the chest of the second figure. Make all four figures a little smaller, all by the same factor, and set them further apart in one row on one ground line, in the same order, so that there is a clear white gap between every hand and its neighbour. Every hand is whole, with four fingers and a thumb. The chest of the second figure is clean, without any piece of a foreign hand; its broad blue stroke is seen at the lower ribs as now.
+
+Plain pure white background, no floor, no shadow, no text, no logo.

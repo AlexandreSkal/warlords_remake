@@ -1,0 +1,18 @@
+// An arrow in the air (T611). The CPU writes it when it leaves and when it ends;
+// this carries it along its arc, tip first, and spins it by its feathers.
+// Form: height of the arc, when it ends, length in cm, first turn.
+float t = Time - Birth.w;
+if (Goal.w <= 0.0 || t < 0.0 || Time > Form.y) return Birth.xyz - P;
+float part = saturate(t / Goal.w);
+float3 at = lerp(Birth.xyz, Goal.xyz, part) + float3(0, 0, 4.0 * Form.x * part * (1.0 - part));
+float3 way = normalize(Goal.xyz - Birth.xyz + float3(0, 0, 4.0 * Form.x * (1.0 - 2.0 * part)) + float3(0.001, 0, 0));
+float3 side = normalize(cross(way, float3(0, 0, 1)) + float3(0, 0.0001, 0)), up = cross(side, way);
+float s, c;
+sincos(Form.w + t * 14.0, s, c);
+float2 q = (Across - 0.5) / 5.0;
+q = float2(q.x * c - q.y * s, q.x * s + q.y * c) * Form.z;
+// Far away it gets no thinner than the eye can follow, up to twice its size.
+float ortho = View.ViewToClip[3][3] > 0.5 ? 1.0 / View.ViewToClip[0][0] : length(at - Eye) / View.ViewToClip[0][0];
+float pixel = 2.0 * ortho / View.ViewSizeAndInvSize.x;
+q *= clamp(1.1 * pixel / (0.0105 * Form.z), 1.0, 2.2);
+return at - way * UV.x * Form.z + side * q.x + up * q.y - P;

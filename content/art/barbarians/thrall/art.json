@@ -94,6 +94,97 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.395Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1257937,
+              "sha256": "8b9684b9130a045140a3923fe469847d044a3d92b774437c9d3e15ecc085f3b2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.437Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1257937,
+              "sha256": "8b9684b9130a045140a3923fe469847d044a3d92b774437c9d3e15ecc085f3b2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 815253,
+              "sha256": "9bd9a1a95da6e7bbb26c2e1729fae6cb4cce599066b3bee574df6dbb23bf9001"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1266972,
+              "sha256": "588c38e5fe0b6d58dc8dd6b92440012fd92dc744814d23ee8310b92a3133bfe4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 817480,
+              "sha256": "0f7c03ca04b4504e1bf7fba6c9a815790152dfbb615cd8a50b98c13353278993"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

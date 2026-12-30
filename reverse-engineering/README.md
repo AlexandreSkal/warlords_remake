@@ -73,7 +73,8 @@ python3 reverse-engineering/scripts/seed_balance.py reverse-engineering/extracte
 ```
 
 Findings: `notes/xcr-format.md`, `notes/units.md`, `notes/buildings.md`,
-`notes/spells.md`, `notes/combat.md`, `notes/heroes.md`, `notes/sprites.md`.
+`notes/spells.md`, `notes/combat.md`, `notes/heroes.md`, `notes/sprites.md`,
+`notes/effects.md`.
 
 `transcribed/` holds hand transcriptions that no script can regenerate
 (e.g. the scanned reference card); it is versioned.

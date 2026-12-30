@@ -3,29 +3,128 @@
   "version": 1,
   "race": "minotaurs",
   "name": "Minotaurs",
-  "summary": "Proud herding people of dry highlands. All they own comes from the herd and the hills: raw hide, thick wool, horn, bone, rope, rough wood and a little old dark bronze. Heavier and shaggier than any other race. A grown-up war game, never cartoonish.",
-  "basis": "Taken from the approved Minotaur (concept/character v001, VA02). WBC2 gives the design of each unit and its details; the body, materials and palette come from here. Option A (Fiel) follows WBC2 even where this style differs.",
+  "summary": "The minotaurs of Greek myth: the body of a mighty man, the head of a fighting bull. Bare scarred skin over muscle, one dark mane, sharp forward horns, black hooves, the double axe and the maze as signs. Dark leather and old bronze. A grown-up war game, never cartoonish.",
+  "basis": "Owner, 2026-12-29 (T629): the first Minotaur (T224) looked like a cow or a buffalo; the race now follows the myth. WBC2 gives the design of each unit, modernised where possible. The model in the game is still the old one until the new concept is approved and built.",
   "body": [
-    { "name": "Height", "value": "2.10 m to the top of the skull, horns above; a human is 1.70 m, a dwarf 1.40 m" },
-    { "name": "Proportions", "value": "About 7 heads tall; straight human-like legs with the knees forward" },
-    { "name": "Shoulders", "value": "Very wide and high, thick neck, a hump of mane behind it" },
-    { "name": "Build", "value": "Heavy working bull with a thick waist and some fat; not a bodybuilder" },
-    { "name": "Head", "value": "Real bull's head of natural size, calm and heavy; thick horns set wide" },
-    { "name": "Hair", "value": "Short coarse brown hair on the whole body, shaggy dark mane, in big soft clumps" },
-    { "name": "Hands and feet", "value": "Human hands with five fingers; big cloven hooves; no tail" }
+    {
+      "name": "Height",
+      "value": "2.10 m to the top of the skull, horns above; a human is 1.70 m, a dwarf 1.40 m"
+    },
+    {
+      "name": "Proportions",
+      "value": "About 7 heads tall; straight human legs with the knees forward"
+    },
+    {
+      "name": "Build",
+      "value": "A powerful man: huge shoulders, carved chest, hard belly, narrow waist. Clearly muscular, as the WBC2 King"
+    },
+    {
+      "name": "Skin",
+      "value": "Warm brown, human-like, scarred. No fur on chest, belly, arms and thighs"
+    },
+    {
+      "name": "Hair",
+      "value": "One dark rough mane from between the horns to between the shoulder blades; short dark hair from the knee down"
+    },
+    {
+      "name": "Hands and feet",
+      "value": "Human hands with five fingers; black cloven hooves; no tail (the shared skeleton has none)"
+    }
   ],
   "palette": [
-    { "name": "Team colour", "hex": "#2F5FA8", "use": "One large felt cloth, easy to spot from above and behind; nothing else is blue" },
-    { "name": "Raw hide", "hex": "#7A5A3C", "use": "Breeches, belts, straps" },
-    { "name": "Undyed wool", "hex": "#A89878", "use": "Thick bands on collars and hems" },
-    { "name": "Old bronze", "hex": "#6E5A34", "use": "Weapons and few fittings, dark and dull" },
-    { "name": "Bone and horn", "hex": "#CDBF9F", "use": "Horns with dark tips, buckles" },
-    { "name": "Dark brown coat", "hex": "#4A3024", "use": "Hair of the body; the mane is darker" }
+    {
+      "name": "Team colour",
+      "hex": "#2F5FA8",
+      "use": "One large piece of cloth, easy to spot from above and behind; nothing else is blue"
+    },
+    {
+      "name": "Skin",
+      "hex": "#8A5F42",
+      "use": "Torso, arms, thighs"
+    },
+    {
+      "name": "Mane and face",
+      "hex": "#2A1F1A",
+      "use": "Head, mane, shins"
+    },
+    {
+      "name": "Dark leather",
+      "hex": "#4A3224",
+      "use": "Belts, straps, kilts"
+    },
+    {
+      "name": "Old bronze",
+      "hex": "#7A6236",
+      "use": "Buckles, bands, fittings; the maze line"
+    },
+    {
+      "name": "Bone and horn",
+      "hex": "#CDBF9F",
+      "use": "Horns with dark tips"
+    }
   ],
   "rules": [
-    { "name": "Materials", "text": "Felt, matted wool, raw hide, horn, bone, hemp rope, rough wood, old dark bronze. No iron plates, mail or rivets: that is the Dwarves." },
-    { "name": "Clothes", "text": "Few heavy pieces, hand-sewn, ragged hems, dried mud near the bottom." },
-    { "name": "Shapes", "text": "Horns, mane and one big blue surface read from the game camera (38 degrees). Weapons are huge, blunt and simple." },
-    { "name": "Avoid", "text": "Cartoon looks, inflated muscles, skulls, runes, nose rings, glowing eyes, shiny metal, crackled or wavy patterns." }
+    {
+      "name": "Materials",
+      "text": "Dark scarred leather, heavy cloth, old bronze, bone, dark fur as a trim. Weapons may have worn steel blades, as in WBC2."
+    },
+    {
+      "name": "Signs",
+      "text": "The double axe and one plain angular maze line. No letters, no runes: that is the Dwarves."
+    },
+    {
+      "name": "Shapes",
+      "text": "Horns, mane and one big blue surface read from the game camera (38 degrees). Weapons are huge and simple."
+    },
+    {
+      "name": "Avoid",
+      "text": "Cow, buffalo, bison and highland ox: full woolly coat, hanging ears, wide pale muzzle, gentle eyes, fat belly. Also cartoon looks, nose rings, yokes, glowing eyes."
+    }
+  ],
+  "face": [
+    {
+      "name": "Test",
+      "value": "Cover the horns: brow, eyes and muzzle alone must still say warrior. If it could stand in a field and graze, draw it again"
+    },
+    {
+      "name": "Head",
+      "value": "Lean, short and wedge-shaped, like a black Spanish fighting bull; natural size for the body, on a thick human neck"
+    },
+    {
+      "name": "Brow and eyes",
+      "value": "Heavy frowning brow ridge; eyes turned forward, amber, fierce and clever; never round, wet and gentle at the sides"
+    },
+    {
+      "name": "Muzzle",
+      "value": "Narrow, dark, flared nostrils, strong jaw; never broad, pale or pink"
+    },
+    {
+      "name": "Ears",
+      "value": "Small, pointed, held back in the mane; big hanging ears make a cow"
+    },
+    {
+      "name": "Horns",
+      "value": "Thick at the root, out to the sides, then forward and up to sharp dark points"
+    },
+    {
+      "name": "Women",
+      "value": "Narrower head, slimmer horns that rise like a lyre, mane in thick braids"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Greek myth and vase painting",
+      "take": "Asterion of Crete: a man's body, a bull's head, the maze. The ancient pictures show bare human skin, not a furry animal"
+    },
+    {
+      "name": "WBC2, minotaur units",
+      "file": "reverse-engineering/extracted/reference-sheets/minotaurs/",
+      "take": "Design of each unit: muscular bare torso, mane down the back, wide horns, double axe"
+    },
+    {
+      "name": "Baldur's Gate 3",
+      "url": "https://store.steampowered.com/app/1086940/",
+      "take": "Skin over heavy muscle, hide round the hips. Not its long face and ringed horns"
+    }
   ]
 }
