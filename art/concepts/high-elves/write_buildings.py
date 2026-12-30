@@ -36,7 +36,7 @@ SEEN={
 'WHITE TOWER':('the round steps, one sloping wall with its golden sphere and the edge of the blue arch stand out at the LEFT edge; the golden sphere in the wall is seen near the left; NO window','the round steps, the other sloping wall with its golden sphere and the edge of the blue arch stand out at the RIGHT edge; the dark window is seen near the right; NO golden sphere in the wall'),
 'TREE OF GOLD':('the plank stair and the edge of the door frame stand out from the trunk at the LEFT; no door seen from the front','the plank stair and the edge of the door frame stand out from the trunk at the RIGHT; no door seen from the front'),
 'HEALER':('the two steps stand out at the LEFT between the feet of the sloping piers','the two steps stand out at the RIGHT between the feet of the sloping piers'),
-'SHOOTING RANGE':('the whole LONG side wall with its blue signs: the open end at the LEFT, the round end with the golden hoops and the targets at the RIGHT','the whole LONG side wall with its blue signs: the open end at the RIGHT, the round end with the golden hoops and the targets at the LEFT; the table stands behind this wall near the open end'),
+'SHOOTING RANGE':('the whole LONG side wall with its blue signs: the open end at the LEFT, the round end with the golden hoops and the targets at the RIGHT','the whole LONG side wall with its blue signs: the open end at the RIGHT, the round end with the golden hoops and the targets at the LEFT; the table stands behind this wall near the open end','seen level from the ground, as low and wide as the back: the open end with its two golden spheres on the wall ends, the table behind the left one, far behind them the three targets under the golden hoops; the field is only a thin line, its white lines are NOT seen'),
 'MERCHANT':('ONE lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the LEFT','the other lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the RIGHT'),
 'TOWER OF THE MOON':('the golden arch of the door stands out a little at the LEFT edge of the foot','the golden arch of the door stands out a little at the RIGHT edge of the foot'),
 'DRAGON SHRINE':('the golden crescent on top is seen on its EDGE, thin; the golden signs are on the face that points LEFT and are not seen','the golden crescent on top is seen on its EDGE, thin; the golden signs are on the face that points RIGHT and are not seen'),
@@ -50,10 +50,10 @@ REFERENCE
 Image 1 is the DESIGN, three views of it: draw exactly this building, every part, number, place, proportion, material and colour. Its third view shows the back.
 
 PARTS, the same in every elevation:
-'''+'\n'.join('- '+p for p in parts)+'''
+'''+'\n'.join('- '+p for p in parts)+f'''
 
 FOUR FIGURES in one row, from left to right, on one ground line, exactly the same scale and height, every edge, band and roof line at the same height in all four:
-(1) strict FRONT;
+(1) strict FRONT{': '+SEEN[n][2] if len(SEEN[n])>2 else ''};
 (2) the side seen when standing at the building's OWN LEFT, that is with its front pointing to the LEFT edge of the picture: {SEEN[n][0]};
 (3) strict BACK;
 (4) the side at its OWN RIGHT, its front pointing to the RIGHT edge of the picture: {SEEN[n][1]}.

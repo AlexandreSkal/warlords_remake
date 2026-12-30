@@ -13,9 +13,9 @@ PARTS, the same in every elevation:
 
 FOUR FIGURES in one row, from left to right, on one ground line, exactly the same scale and height, every edge, band and roof line at the same height in all four:
 (1) strict FRONT;
-(2) the side seen when standing at the building's OWN LEFT, that is with its front pointing to the LEFT edge of the picture: {SEEN[n][0]};
+(2) the side seen when standing at the building's OWN LEFT, that is with its front pointing to the LEFT edge of the picture: ONE lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the LEFT;
 (3) strict BACK;
-(4) the side at its OWN RIGHT, its front pointing to the RIGHT edge of the picture: {SEEN[n][1]}.
+(4) the side at its OWN RIGHT, its front pointing to the RIGHT edge of the picture: the other lower side tower stands in front of the tall middle tower and hides its foot; the blue arch and the step stand out a little at the RIGHT.
 Orthographic elevations like an architect's drawing, camera level at half the height of the building: no perspective, not from above, no top surfaces seen. What stands on the left in the front stands on the right in the back. Everything that stands out in front (steps, arch, stair, wall ends) is still seen from the side, in profile.
 
 PICTURE: a wide sheet, everything whole with a margin, clear white space between the figures. Plain pure white background, no ground, no loose things, no people, no shadow, flat even light. Photographed realism with worn materials, calm surfaces, no cracks pattern. No text, no labels, no lines.
