@@ -19,42 +19,41 @@
     {
       "id": "horse",
       "name": "Horse",
-      "summary": "One bare horse for every rider and for every animal with the body of a horse, on one skeleton with one set of gaits. The skeleton and the gaits exist: art/models/humans/kit/horse.py and ride_clips.py (T607), used by the three riders of the Humans and the Pegasus. Every horse still to rig uses them.",
+      "summary": "One skeleton and one set of gaits for every horse: art/models/humans/kit/horse.py and ride_clips.py (T607). Six horses are made and stay (owner, 2026-12-29): Barbarian Rider (heavy, hair at the hooves), Barbarian Titan (bare), Mercenary, Knight, Knight Lord and Pegasus. Any other horse starts from the one of these that is nearest to it, as reference or as mesh, and adds only its own coat and pieces; never a new horse from nothing.",
       "base": {
         "art": "barbarians/titan-barbarian",
         "slot": "model/horse"
       },
-      "open": "The meshes were not shared so far: Mercenary, Knight, Knight Lord, Pegasus, Barbarian Rider and Barbarian Titan each have a Tripo horse of their own (six). Proposed: the horse of the Barbarian Titan, already bare but for a blue band on its tail, becomes the one base for every horse from now on; the six made ones stay as they are unless the owner wants them made again on it.",
       "uses": [
         {
           "unit": "rider",
           "how": "base",
-          "own": "white-grey coat, pale mane, long hair at the hooves; saddle with fur, reins, blue cloth. Its own horse is modelled, not rigged"
+          "own": "white-grey coat, pale mane, long hair at the hooves; saddle with fur, reins, blue cloth. Has its own horse, kept"
         },
         {
           "unit": "titan-barbarian",
           "how": "base",
-          "own": "much larger, cream coat, short stiff mane, two feathered wings; no saddle. Its own horse is modelled, not rigged"
+          "own": "much larger, cream coat, short stiff mane, two feathered wings; no saddle. Has its own horse, kept"
         },
         {
           "unit": "mercenary",
           "how": "base",
-          "own": "dun coat, dark mane; saddle, reins, torn blue cloth with tassels, wraps on the legs. In the game with a horse of its own (T607)"
+          "own": "dun coat, dark mane; saddle, reins, torn blue cloth with tassels, wraps on the legs. In the game with its own horse, kept"
         },
         {
           "unit": "knight",
           "how": "base",
-          "own": "grey coat; plates on neck, chest and rump, skirt of mail, blue leg covers, saddle. In the game with a horse of its own (T607)"
+          "own": "grey coat; plates on neck, chest and rump, skirt of mail, blue leg covers, saddle. In the game with its own horse, kept"
         },
         {
           "unit": "knight-lord",
           "how": "base",
-          "own": "white coat, pale mane; golden plates on head, neck and rump, blue leg covers, saddle. In the game with a horse of its own (T607)"
+          "own": "white coat, pale mane; golden plates on head, neck and rump, blue leg covers, saddle. In the game with its own horse, kept"
         },
         {
           "unit": "pegasus",
           "how": "base",
-          "own": "white coat, braided tail, golden collar, wraps on the legs, two feathered wings. In the game with a horse of its own (T607)"
+          "own": "white coat, braided tail, golden collar, wraps on the legs, two feathered wings. In the game with its own horse, kept"
         },
         {
           "unit": "unicorn",

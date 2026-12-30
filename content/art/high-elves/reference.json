@@ -101,5 +101,9 @@
     }
   ],
   "links": [],
-  "proofs": []
+  "proofs": [],
+  "approved": {
+    "date": "2026-12-30",
+    "hash": "4a2cc5bcf582b4842be90188ab5a4e17bfe4c4c13a843bfeb1dd8be9630ca6d6"
+  }
 }
