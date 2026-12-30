@@ -9,8 +9,13 @@ def green(rgb):
     return rgb[:, 1] > .88 * rgb[:, 0]
 
 
+def throat(y, z):
+    """Weights under the chin: more of the head the nearer to the jaw, more of the chest the lower."""
+    t, s = ((-.035 - y) / .110).clip(0, 1), ((1.445 - z) / .070).clip(0, 1); return {'head': t * (1 - s), 'neck_01': (1 - t) * (1 - s), 'spine_03': s}
+
+
 U = dict(
-    wbc2='AOSX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16}, size=.75,   # frames of each WBC2 sheet
+    wbc2='AOSX', stands=2, sheets={'w': 16, 'f': 16, 'a': 16, 'd': 16}, size=.75, flat=.55,   # frames of each WBC2 sheet; lying on his face his big head is higher than the .50 m of others
     name='Goblin', slug='goblin', height=1.80, piece='club',
     fit={'club': (.90, (0, 0, -.5))}, hold=.15, tall=.90,                        # metres and origin of the light club: its foot
     thumb=lambda c: c.y < .014 and c.x < .812,
@@ -22,5 +27,6 @@ U = dict(
     hem=.70, waist=.97, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.28, tint=True,
     legs=lambda x, y, z, rgb: (z < .70) | ((z < 1.0) & green(rgb)),
     rigid=[(lambda x, y, z, rgb: (abs(x) < .16) & (y < -.142) & (z > 1.40), 'head'),                        # the long jaw hangs before the chest
+           (lambda x, y, z, rgb: (abs(x) < .075) & (y > -.142) & (y < -.045) & (z > 1.375) & (z < 1.475), lambda x, y, z: throat(y, z)),   # shares the way between chest and jaw when he lifts his head
            (lambda x, y, z, rgb: (abs(x) > .10) & (z > 1.535), 'head')],                                    # ears
 )
