@@ -1,0 +1,6 @@
+Idle: spear upright, the wings half open over his back and breathing with the horse; it turns its head and swishes its tail
+Walk: four beats of a real walk, 115 cm/s, the wings held up and swaying; for when he is slowed
+Run: gallop with a leap under one wing beat a stride, 600 cm/s played at .90 for his balance speed of 541; the way to move in the match
+Attack: lightning, his kind of attack (as the Dwarf Titan): the spear goes up to the sky and the wings with it, then he levels it at the foe and the wings strike down; the bolt leaves the point on `hit`, frame 18
+IdleRear: now and then the horse rears with the wings thrown open
+Burst: his death, as every titan: the horse rears, the wings are thrown wide and the spear goes to the sky; on `burst`, frame 24, nothing is left of them

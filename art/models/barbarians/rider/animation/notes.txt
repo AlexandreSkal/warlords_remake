@@ -1,0 +1,6 @@
+Idle: spear upright in his right hand, reins in the left; the horse breathes, turns its head and swishes its tail
+Walk: four beats of a real walk, 115 cm/s; hooves follow the ground
+Run: gallop with a leap, 606 cm/s, his balance speed; he leans over the neck and gives with its back
+Attack: a thrust, his kind of attack: the spear comes down level at his hip, is drawn back and driven forward and down past the right shoulder of the horse; `hit` frame 15
+IdleRear: now and then the horse rears; he leans to its neck
+Death: struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, the spear leaves his hand; the horse rolls on its side, kicks and lies still (the death of T649)

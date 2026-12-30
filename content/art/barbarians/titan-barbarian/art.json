@@ -752,7 +752,7 @@
       "versions": [
         {
           "id": "v001",
-          "created": "2026-12-30T02:07:34.368Z",
+          "created": "2026-12-30T02:49:20.701Z",
           "author": "claude",
           "note": "35 bones: horse 22, three a wing (shoulder, elbow, wrist), rider 6 and weapon_r; no bones for his legs, low back, head and hands",
           "basedOn": null,
@@ -761,36 +761,36 @@
               "name": "pose-test.png",
               "kind": "image",
               "store": "content",
-              "size": 1310736,
-              "sha256": "0ea4704fee9dc3496a20f1f1125c119994be723f3927aafc06b357e787de9ff6"
+              "size": 1310966,
+              "sha256": "c929bfb136ff8c11ff99e2e73e4fa28f6149b7ac8b70a51ab66f05d85e12ea6c"
             },
             {
               "name": "titan-barbarian.glb",
               "kind": "model",
               "store": "media",
-              "size": 3502084,
-              "sha256": "80d936c2d7c27bc0209ed822ead032cb28c944639ed458c8461b2894c95e80f3"
+              "size": 3502040,
+              "sha256": "5d7a564f4838aece8569e988341d0dd08239a9ea15a72d66c01c690c07ce1b72"
             },
             {
               "name": "SK_Titan.fbx",
               "kind": "file",
               "store": "media",
-              "size": 3159260,
-              "sha256": "9a290f121e0f5995d156541ac4d07c1c16347f8bafbec00cfb94bffd6fb50499"
+              "size": 3159372,
+              "sha256": "c8d2d0cd39878546597cb7c1dac0b1046fb430a264d2d3af6ca5fe521bb2c647"
             },
             {
               "name": "titan-barbarian.blend",
               "kind": "file",
               "store": "media",
-              "size": 3268170,
-              "sha256": "5ed2176d0a7ba6b18469a3e70c9c3fb575adaad1b86fe0089c8259f2fba08b2e"
+              "size": 3268057,
+              "sha256": "5c21218ec97ead5ee97ec59c66c9eb7b96a4666c22d014808c0c805b0dcd3353"
             },
             {
               "name": "grip.json",
               "kind": "file",
               "store": "media",
-              "size": 813,
-              "sha256": "6701acc71e6b8c62eddcb406bb66fc528e40e3f18d9acd2ff77ba93a82dfc5ed"
+              "size": 1289,
+              "sha256": "4e07fba6e6d95300dc93270ce899d51168d4f960bf8f229210519b4a46977e8c"
             }
           ],
           "tool": {
@@ -803,6 +803,398 @@
           },
           "sources": [
             "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:20.927Z",
+          "author": "claude",
+          "note": "spear upright, the wings half open over his back and breathing with the horse; it turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 363603,
+              "sha256": "54198de454b5ef5ff4d3f0aef39ae72af3e96ea00119a2d729aa88e05d1c3926"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 188622,
+              "sha256": "36e0551dd9f5c32e5fc6b906e4068673fd563ce1c1d1d0c932dcd2773b670a4f"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 708004,
+              "sha256": "b6810b3336b0e85db2d82c95038be3a2fc2807254cacedf6ad7376227ea26731"
+            },
+            {
+              "name": "A_Titan_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 418348,
+              "sha256": "63ee8c7b76991607804b45b1ef2efb83afae418fb4bccf7bad8ed9da2641caee"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:21.100Z",
+          "author": "claude",
+          "note": "four beats of a real walk, 115 cm/s, the wings held up and swaying; for when he is slowed",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 450157,
+              "sha256": "8db1ff65655571c4e47cfe1e4e6c284e3b1d63f57c9f8587909fb260fad3251b"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 277486,
+              "sha256": "762a2bfa6c49382c5fe5bd2e15738896a9033e15e6f4879d4af3257b5301d430"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 689272,
+              "sha256": "db449fb11f7de0eb12b77fb39b7144e502027ebe5e787059948352f5e57bf083"
+            },
+            {
+              "name": "A_Titan_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315676,
+              "sha256": "494288bb884fa6a0a6ec58067b2d841dc63b6e8c492a1a7e23fabbe395c0fb9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:21.285Z",
+          "author": "claude",
+          "note": "gallop with a leap under one wing beat a stride, 600 cm/s played at .90 for his balance speed of 541; the way to move in the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 443302,
+              "sha256": "2aaf04be4ccf5c12d78cd9419d2c49c2ed7eeddd61bbf58c74b300b3a22b8dcb"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 449216,
+              "sha256": "f9c6939bf3f2cdc6d2171ffe136e90e71bc3e0dad25c31e7fa3e9aa1fb8906ea"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 682408,
+              "sha256": "634b2293f7163f1159e441ce39fbbc65d6d19af2f20239b3fa65ba4a48408eca"
+            },
+            {
+              "name": "A_Titan_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272908,
+              "sha256": "1a00ee8f44c77656621c06b58fe0a2c1e0efd45aa4894b2074114795cdde61bd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:21.471Z",
+          "author": "claude",
+          "note": "lightning, his kind of attack (as the Dwarf Titan): the spear goes up to the sky and the wings with it, then he levels it at the foe and the wings strike down; the bolt leaves the point on `hit`, frame 18",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 462038,
+              "sha256": "973be046e3afd1391617d62ce7096d80e4570f80f16e676b536a95b5acea8e9f"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 516561,
+              "sha256": "7aa86236e1f36a4cb0dece3816e01733431c70cc123dd94dcd0e2c596c4091ed"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 693856,
+              "sha256": "331c401cd6268af420559530c1d1ceeee41a9c9154aec507b3f5c271d407de26"
+            },
+            {
+              "name": "A_Titan_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 338268,
+              "sha256": "4a4a61caa29bdedeae9f7209ce3ff2b70039df80adeb5ade3498ca5417c579a8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle-rear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:21.656Z",
+          "author": "claude",
+          "note": "now and then the horse rears with the wings thrown open",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "IdleRear-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 474085,
+              "sha256": "46719a437054ecd3181ee66832a5ede4de5ebb6f635ea394f852e480d5971b3f"
+            },
+            {
+              "name": "IdleRear.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 427939,
+              "sha256": "4284a63caf1362512425faf192b458cb32a4951aa43ab36c31ac176ef2c826b1"
+            },
+            {
+              "name": "IdleRear.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 700596,
+              "sha256": "8162517699c47762a5a4181fef61d38e578908c553a0c66e988bf83c2a264240"
+            },
+            {
+              "name": "A_Titan_IdleRear.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 368460,
+              "sha256": "cad7b2864c849efa6cdadd3c4b67479bf98c2b18488ee1cf7c0f7e549901a644"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/burst": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:21.838Z",
+          "author": "claude",
+          "note": "his death, as every titan: the horse rears, the wings are thrown wide and the spear goes to the sky; on `burst`, frame 24, nothing is left of them",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 384286,
+              "sha256": "1f57abd006e7292f2aaf28ad51f6d0780847bed41001dff6e83900c1f234f6b7"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 489515,
+              "sha256": "b0de6da8d559c27987b7adad1fb233433f162ba65affdc0348ef77586a090292"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 691548,
+              "sha256": "23b93b568c4e4b92ebe987d97286970f34b51a91cc3854156b4617e95b9a0a1a"
+            },
+            {
+              "name": "A_Titan_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 326700,
+              "sha256": "f123a8e967023bed8747e0fea018a8d397e5a263848312e81302afd64450bd0e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:49:48.889Z",
+          "author": "claude",
+          "note": "His death is the burst: the same clip as animation/burst, the one the match plays for a titan. He has no fall of his own: without leg bones he cannot leave the horse",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Burst-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 384286,
+              "sha256": "1f57abd006e7292f2aaf28ad51f6d0780847bed41001dff6e83900c1f234f6b7"
+            },
+            {
+              "name": "Burst.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 489515,
+              "sha256": "b0de6da8d559c27987b7adad1fb233433f162ba65affdc0348ef77586a090292"
+            },
+            {
+              "name": "Burst.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 691548,
+              "sha256": "23b93b568c4e4b92ebe987d97286970f34b51a91cc3854156b4617e95b9a0a1a"
+            },
+            {
+              "name": "A_Titan_Burst.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 326700,
+              "sha256": "f123a8e967023bed8747e0fea018a8d397e5a263848312e81302afd64450bd0e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit, KIT_UNITS=art/models/barbarians"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/ride_verify.py passes; film looked at"
+          },
+          "sources": [
+            "rig/body@v001"
           ],
           "code": "VA01"
         }
@@ -842,6 +1234,11 @@
     },
     "blender": {
       "done": "2026-12-30T02:07:34.749Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T02:49:49.093Z",
       "by": "claude",
       "concept": "v001"
     }
