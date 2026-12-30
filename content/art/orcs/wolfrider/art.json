@@ -946,8 +946,8 @@
       ]
     },
     "model/light": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1226,7 +1226,12 @@
             "model/shield@v001",
             "model/tack@v003"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Wolf grey, cap and mantle clearly blue; colours only",
+            "date": "2026-12-30T18:36:48.525Z"
+          }
         }
       ]
     },
@@ -1603,8 +1608,8 @@
       ]
     },
     "rig/body": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1838,13 +1843,18 @@
           "sources": [
             "model/light@v004"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Poses hold, cap and mantle dyed, wolf 0; 5,905 triangles, 35 bones",
+            "date": "2026-12-30T18:36:48.586Z"
+          }
         }
       ]
     },
     "animation/idle": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2000,13 +2010,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.637Z"
+          }
         }
       ]
     },
     "animation/walk": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2162,13 +2177,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.688Z"
+          }
         }
       ]
     },
     "animation/run": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2324,13 +2344,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.743Z"
+          }
         }
       ]
     },
     "animation/attack": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2486,13 +2511,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.801Z"
+          }
         }
       ]
     },
     "animation/idle-howl": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2648,13 +2678,18 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA03"
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.855Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2860,7 +2895,12 @@
           "sources": [
             "rig/body@v004"
           ],
-          "code": "VA04"
+          "code": "VA04",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved movement with the new colours",
+            "date": "2026-12-30T18:36:48.907Z"
+          }
         }
       ]
     }
