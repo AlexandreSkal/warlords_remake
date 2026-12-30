@@ -875,7 +875,7 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -913,11 +913,46 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:46.874Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, the hand closed round the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 644566,
+              "sha256": "ada53ff378a5e749bf4f376b330d37e59b3200eb720cd802bf6ff881c115bb27"
+            },
+            {
+              "name": "mercenary-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10189352,
+              "sha256": "9a72be458ecdce9b3f5f2b9043409c34d027634fd36986fe4840fce8756366cf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "rig/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -976,11 +1011,67 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.050Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and the bones of the piece",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 897131,
+              "sha256": "bf2bbf845af0ee413f09452311bb834aab74967713fe51a24341a3589d4481c4"
+            },
+            {
+              "name": "mercenary.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10218728,
+              "sha256": "66692f4d4267ac1a7c514a4ea5bb55c8b3e2d4b442bebac3efc2444d92eb1265"
+            },
+            {
+              "name": "SK_Mercenary.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8691212,
+              "sha256": "e7a1fd2108e67acf494b445814dd1f5e18a8a2a2ae996113633903be9e82452c"
+            },
+            {
+              "name": "mercenary.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9840590,
+              "sha256": "40807b65f35d444053644afcdd32d25a094e5890773a1191850364d81f4fa6c1"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 894,
+              "sha256": "c9606a79afd8d7727658c717dd17980dfa30669c68e498147609eeac64ead207"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/idle": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1032,11 +1123,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.516Z",
+          "author": "claude",
+          "note": "sword upright, reins in the left hand; the horse breathes, turns its head and swishes its tail",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 407078,
+              "sha256": "db0ca0aa08ae3e4451b3b12f1598fd0a999787fa0f7b424f622aa1c10842a2ff"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 180165,
+              "sha256": "9a14946fde900e3ebf0b781cfae1cd88bb9aa917db32bac221fde3c8801a76a9"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1060360,
+              "sha256": "08b1f554fef3aa87fa063dd2d4475bf384cf63d1ed2ba7b64538d2094ce521ff"
+            },
+            {
+              "name": "A_Mercenary_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 415708,
+              "sha256": "7f631c37db59de417c9da44e6eec21bf39bae99860beabf3b6c46cba36d0acb9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/walk": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1095,11 +1235,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:47.793Z",
+          "author": "claude",
+          "note": "four beats, 115 cm/s; hooves follow the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 509300,
+              "sha256": "9b43fcee9e348e2ea25e4fa364a04d1dd3501023bb31ae06667071d7cc045282"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 281437,
+              "sha256": "09254e0784db54cffe9828653f2d0ed18ba23fde2cda4c2c4148d4a7f89cef1a"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 695637,
+              "sha256": "621c4dc250bfa2cf439b6d28941c84f87a25226b90bb2e2f024a543362e2826c"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1044032,
+              "sha256": "1dca9eba16b637dcfcb51d971da33c87f0fb31fedb8757afa5ef646680a68cc5"
+            },
+            {
+              "name": "A_Mercenary_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 315660,
+              "sha256": "b4351916dfed3c81fee2eb45677d7ad331114f4803e50204f4e82794fae59f54"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/run": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1151,11 +1347,60 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.133Z",
+          "author": "claude",
+          "note": "gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 499367,
+              "sha256": "b60b64d3ce775ae701e1858436d0336b037582fdd22431cc49456e9e27f2ba1d"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 398966,
+              "sha256": "cb531dc9cba68eee95dda7002ada8b092cd2f64cc19509cc084bbee3e11d9656"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1037792,
+              "sha256": "dfd81adf903fb01cc740271600049e1d3646d29042dd16c0dfa14814029268d7"
+            },
+            {
+              "name": "A_Mercenary_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 272892,
+              "sha256": "68cd04ec83434a9f970fb97f65ae62533c94c8cfaa865f49817e69b99af9f1d9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/attack": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1214,11 +1459,67 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.408Z",
+          "author": "claude",
+          "note": "sword back over the shoulder, then low and forward beside the horse, as AHCXf; `hit` frame 15",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 496212,
+              "sha256": "ed91b2866fd73c2038ca1c0f71fe2800ff4bc5662f29b8f525d386057a81a5bc"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 409865,
+              "sha256": "26559b7a44853c49618eed1df27313982689f717b26d7f28b7fabd591997b23c"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1019483,
+              "sha256": "9bed19244076b10543e8f357878329a901f0a0c2bf33da3c9ef58511fe089e5d"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1045708,
+              "sha256": "5212216f427c7e7388cd92b4b0bcc38816c47cb0ec68bba049884211ce045157"
+            },
+            {
+              "name": "A_Mercenary_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 323004,
+              "sha256": "690bf0345068895374fd097a3f9f45291550d0d24853711114fb907dbbe431c5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "animation/death": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1277,6 +1578,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:57:48.742Z",
+          "author": "claude",
+          "note": "struck at speed, the forelegs give way and the chest of the horse strikes the ground; he is thrown over its right shoulder, loses the sword, lands on his shoulder and comes to rest on his face under his cloak. The horse rolls on its left side, kicks, lifts its head and lies still. Not after WBC2 (owner, T649)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 456014,
+              "sha256": "5d3a52d8fd06ac570c6641e60931f9d23d776029380e6c77a263b582ad8d7ba2"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 674084,
+              "sha256": "6f027a27424e29d355d3a675710673fc46ca07395e3432eeb76ab9afa2049714"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1070712,
+              "sha256": "9d312452cf071bcf7fd4f56b02a0d77ed26b1a70784c7a0510723d6d824f22a8"
+            },
+            {
+              "name": "A_Mercenary_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 419036,
+              "sha256": "c6759842c115c8ccfca4f22d30c5a3fa53f0981e3afbced61466417a6e24d71b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }
