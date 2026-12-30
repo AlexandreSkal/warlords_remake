@@ -28,39 +28,37 @@ namespace
 	constexpr float MapBright = 1.6f;    // the ground alone, without light, is dark
 
 	FLinearColor Hex(const TCHAR* Code) { return FLinearColor(FColor::FromHex(Code)); }
+}
 
-	/** A picture with its smaller versions, so that it does not break up in a small place; null when it cannot be read. */
-	/** CutOut: told whether its first corner is empty. */
-	UTexture2D* ReadShrinking(const FString& File, bool* CutOut = nullptr)
+UTexture2D* FWarScreenArt::ReadShrinking(const FString& File, bool* CutOut)
+{
+	FImage Image;
+	if (!FImageUtils::LoadImage(*File, Image))
 	{
-		FImage Image;
-		if (!FImageUtils::LoadImage(*File, Image))
-		{
-			return nullptr;
-		}
-		Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
-		if (CutOut) { *CutOut = Image.AsBGRA8()[0].A < 255; }
-		UTexture2D* Made = UTexture2D::CreateTransient(Image.SizeX, Image.SizeY, PF_B8G8R8A8, NAME_None, Image.RawData);
-		if (!Made)
-		{
-			return nullptr;
-		}
-		for (int32 Wide = Image.SizeX / 2, High = Image.SizeY / 2; Wide >= 8 && High >= 8; Wide /= 2, High /= 2)
-		{
-			FImage Small;
-			FImageCore::ResizeImageAllocDest(Image, Small, Wide, High);
-			FTexture2DMipMap* Mip = new FTexture2DMipMap(Wide, High, 1);
-			Mip->BulkData.Lock(LOCK_READ_WRITE);
-			FMemory::Memcpy(Mip->BulkData.Realloc(Small.RawData.Num()), Small.RawData.GetData(), Small.RawData.Num());
-			Mip->BulkData.Unlock();
-			Made->GetPlatformData()->Mips.Add(Mip);
-		}
-		Made->SRGB = true;
-		Made->Filter = TF_Trilinear;
-		Made->NeverStream = true;
-		Made->UpdateResource();
-		return Made;
+		return nullptr;
 	}
+	Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+	if (CutOut) { *CutOut = Image.AsBGRA8()[0].A < 255; }
+	UTexture2D* Made = UTexture2D::CreateTransient(Image.SizeX, Image.SizeY, PF_B8G8R8A8, NAME_None, Image.RawData);
+	if (!Made)
+	{
+		return nullptr;
+	}
+	for (int32 Wide = Image.SizeX / 2, High = Image.SizeY / 2; Wide >= 8 && High >= 8; Wide /= 2, High /= 2)
+	{
+		FImage Small;
+		FImageCore::ResizeImageAllocDest(Image, Small, Wide, High);
+		FTexture2DMipMap* Mip = new FTexture2DMipMap(Wide, High, 1);
+		Mip->BulkData.Lock(LOCK_READ_WRITE);
+		FMemory::Memcpy(Mip->BulkData.Realloc(Small.RawData.Num()), Small.RawData.GetData(), Small.RawData.Num());
+		Mip->BulkData.Unlock();
+		Made->GetPlatformData()->Mips.Add(Mip);
+	}
+	Made->SRGB = true;
+	Made->Filter = TF_Trilinear;
+	Made->NeverStream = true;
+	Made->UpdateResource();
+	return Made;
 }
 
 const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f3cf80"));

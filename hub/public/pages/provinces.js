@@ -46,7 +46,7 @@ export default async function render() {
   const side = el('select', { 'aria-label': 'Play as' }, table.realms.map(realm => el('option', { value: realm.race }, realm.race)));
   if (table.realms.some(realm => realm.race === 'Humans')) side.value = 'Humans';
   const own = () => table.realms.find(realm => realm.race === side.value);
-  const bannerOf = race => assets + `war/banner-${slug(race)}.webp`;
+  const bannerOf = race => assets + `war/banner-${slug(race)}.png`;
   let open = new Set();
   const measure = () => { open = own() ? table.targets(own()) : new Set(); };
   measure();
@@ -57,10 +57,10 @@ export default async function render() {
   const pictures = await Promise.all([api(assets + 'borders.json'), image(looks.war[1])]).catch(() => null);
   if (pictures) {
     map = zoomMap({ picture: looks.war[1], map: pictures[0], alt: 'Map of Etheria', provinces, choose, menu,
-      castles: new Map(provinces.filter(item => item.capital).map(item => [item, assets + `war/castle-${slug(item.owner)}.webp`])),
+      castles: new Map(provinces.filter(item => item.capital).map(item => [item, assets + `war/castle-${slug(item.owner)}.png`])),
       banner(item) { const realm = table.holder(item); return realm && bannerOf(realm.race); },
       open: item => on(reach) && !marked && open.has(item),
-      chosen: () => selected, sword: assets + 'war/sword.webp',
+      chosen: () => selected, sword: assets + 'war/sword.png',
       fill(item) {
         if (marked) return marked(item) ? [255, 226, 140, 0.45] : null;
         const holder = on(tint) ? table.holder(item) : null;
