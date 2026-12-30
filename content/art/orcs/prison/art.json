@@ -1187,8 +1187,8 @@
       "title": "Picture on the cards"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1329,7 +1329,12 @@
             "provider": "unreal",
             "model": "Unreal 5.9, BP_Prison, camera of the match"
           },
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Grey frame gone in both films, every part of the concept and WBC2 there, all four cages, colour of the side reads, size right beside Goblins and Wolfrider",
+            "date": "2026-12-30T19:19:51.563Z"
+          }
         }
       ],
       "title": "In the game"

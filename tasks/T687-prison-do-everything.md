@@ -50,7 +50,7 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Prison, all that is left: construc
 | Models | v001 fail (seen through at the door, horn roots, spikes in the rocks), v002 pass, v003 pass |
 | Film | v001 fail (cages through the spikes, load inside the logs), v002 fail (cages fly, dark slab falls in), v003 pass |
 | Card | pass |
-| In the game | v001 fail (one flat grey frame as the building is finished), v002 @@ |
+| In the game | v001 fail (one flat grey frame as the building is finished), v002 pass |
 
 Effects: none. The Prison has no attack, spell or missile of its own (`reverse-engineering/notes/effects.md`); dust, fire and fall are those of every
 building. `vfx/attack` stays empty.
