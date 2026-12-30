@@ -1,0 +1,149 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "goblin-tower",
+  "name": "Goblin Tower",
+  "kind": "building",
+  "unitId": "bagt",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:36.589Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3979651,
+              "sha256": "1a9351b8b95bea382061f01c895874255f76ec54f472efb422a9c57eaa736a0d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2857757,
+              "sha256": "e433224237ab8d411f0409d89ebc7f702f3b926efe107fb73f018c9d9c52ed90"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Andaime de Escudos"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:36.680Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3979651,
+              "sha256": "1a9351b8b95bea382061f01c895874255f76ec54f472efb422a9c57eaa736a0d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2857757,
+              "sha256": "e433224237ab8d411f0409d89ebc7f702f3b926efe107fb73f018c9d9c52ed90"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:01:38.297Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1836097,
+              "sha256": "a2132b221297c7817effd1a7f214e40baa4da9505f2a5a9a40b21b9fe305b762"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1434474,
+              "sha256": "e14339b97db8b96f4216d45f469b76fe4c5169196c8132ec726492dab15ea269"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1546146,
+              "sha256": "f068973fa32658ccf213e1296002b2a5ec743bc1ad3a96bbb11183fde18561bb"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1449241,
+              "sha256": "d3c9c8a978e5f6f660cedb6dd91a8752ac53838e368626054f931a68087619e0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  }
+}

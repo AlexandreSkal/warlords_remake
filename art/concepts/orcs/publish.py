@@ -25,6 +25,8 @@ BUILDINGS = {
     'shamans-hut': ("Shaman's Hut", 'basm', 'Fiel: Chifre e Caldeirão'), 'totem': ('Totem', 'bwtp', 'Fiel: Crânio de Ogro'),
     'orc-tower': ('Orc Tower', 'bwto', 'Fiel: Torre de Barro e Chifres'), 'bone-walls': ('Bone Walls', 'bwe0', 'Fiel: Muro de Crânios'),
 }
+SOFT = {'orchold': 'The front has shields on its left only, the sides show them on both. The sheet counts for the model',
+        'shamans-hut': 'Both sides show the cauldron behind the hut; from its left it stands before it, from its right it is hidden. The sheet counts for the model'}
 NEWER = json.load(open(H + '/newer.json')) if os.path.exists(H + '/newer.json') else {}   # "orc-battle": "orc-battle-2"
 RIGHT = set(NEWER.pop('_right', []))   # gear whose edge view looks to the right
 SWAP = set(NEWER.pop('_swap', []))   # drawings whose two profiles came in the other order
@@ -68,7 +70,7 @@ def main():
                 cut(src('views'), d, 'figures', 'left', 'front', 'back', 'top', '--rows', '--free'); put('views/body', [f'{d}/{n}.png' for n in ('front', 'left', 'back', 'top')], None, 'concept/character@v001', 'No right side: it is the left one mirrored but for the crank, which is only on the left. Its goblin is the Goblin')
             elif u == 'bone-walls':
                 cut(src('views'), d, 'figures', 'block-front', 'wall-front', 'wall-end', 'block-side'); put('views/body', [f'{d}/{n}.png' for n in ('block-front', 'wall-front', 'wall-end', 'block-side')], None, 'concept/character@v001', r)
-            elif b: cut(src('views'), d, 'figures', *four('views')); put('views/body', fours(d), None, 'concept/character@v001', r)
+            elif b: cut(src('views'), d, 'figures', *four('views')); put('views/body', fours(d), None, 'concept/character@v001', SOFT.get(u, r), u in SOFT)
             else:
                 cut(src('views'), d, 'figures', *four('views'), '--even'); Image.open(d + '/front.png').save(out + '/body-tpose-front.png')
                 put('concept/body', [out + '/body-tpose-front.png'], None, 'concept/character@v001', r); put('views/body', fours(d), None, 'concept/body@v001', r)

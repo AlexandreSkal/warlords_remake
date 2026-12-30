@@ -135,8 +135,8 @@
             "model": "GPT Image 2.5"
           },
           "verdict": {
-            "result": "pass",
-            "reason": "Four sides compared with the sheet and with each other"
+            "result": "soft_fail",
+            "reason": "The front has shields on its left only, the sides show them on both. The sheet counts for the model"
           },
           "sources": [
             "concept/character@v001"
