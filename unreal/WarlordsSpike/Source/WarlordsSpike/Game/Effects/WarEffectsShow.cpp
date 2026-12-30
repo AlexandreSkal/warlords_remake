@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|troll|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -86,7 +86,7 @@ static FName MageOf(FName Spell)
 	return Row && (*Row)[0].EndsWith(TEXT("-mage")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|troll|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -236,6 +236,22 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 			for (UWarBody* Body : Match->Bodies()) { if (Body->IsAlive() && Body->DistanceTo(To) < 110.f) { Near.Add(Body); } }
 			for (UWarBody* Body : Near) { Body->Hurt(100000.f, nullptr); }
 		});
+	}
+	else if (Args[0] == TEXT("troll")) // two throw by the rules, each at one of three who stand together (T679)
+	{
+		for (int32 Index = 0; Index < 2; ++Index)
+		{
+			const float Y = (Index - 0.5f) * 560.f;
+			UWarUnit* Troll = Scene.Unit(TEXT("troll"), 1, -400.f, Y, 0.f);
+			Troll->Stance = EWarStance::StandGround;
+			for (int32 Each = -1; Each <= 1; ++Each)
+			{
+				UWarUnit* Target = Scene.Unit(Infantry, 2, 300.f + FMath::Abs(Each) * 60.f, Y + Each * 130.f, 180.f);
+				Target->Hits = Target->MaxHits = 100000.f;
+				Target->Stance = EWarStance::StandGround;
+			}
+		}
+		Match->Begin();
 	}
 	else if (Args[0] == TEXT("runelord")) // by the rules, against some who can take it (T640)
 	{

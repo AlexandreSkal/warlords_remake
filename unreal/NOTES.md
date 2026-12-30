@@ -1264,7 +1264,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `troll`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1304,6 +1304,9 @@ timed by itself.
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
   `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- Boulder of the Troll (T679): `UWarBoulders` (`Effects/WarBoulders.h`), one pool of `SM_FxBoulder` (`scripts/blender/make_boulder.py`,
+  `content/effects/boulder.fbx` and `.png`, light material `M_FxBoulder`), moved by the processor: it flies with the shot, drops, rolls, lies and sinks.
+  Who throws one, and how big: `boulders` in `content/effects/settings.json`, without a build. The tower of the Orcs throws the same missile `rock` and keeps the plain one. Scene `troll`.
 - Spells of the mages (T662): rules in `UWarCombat::Cast` from `content/mechanics/spellcaster.json`; looks in `UWarSpells` (`Effects/WarSpells.h`), which hears
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
   moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next
