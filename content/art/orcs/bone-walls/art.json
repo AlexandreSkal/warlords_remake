@@ -197,6 +197,34 @@
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:42.701Z",
+          "author": "claude",
+          "note": "The work at 30 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2024372,
+              "sha256": "eeee919428b7e7ad3bca93dece735c5418ff3f780c312d6d63308ad1a2642ae0"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5249088,
+              "sha256": "d9221a66e73139ef7bb695ba4064cc243ec447e29d8d2ee25f5c63dd08161aaa"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação"
@@ -247,6 +275,48 @@
             "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:46.811Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 495876,
+              "sha256": "fb8669c87001d72982285c847a91da0ea15c04bdd15169a3f8a1b34ef198ee95"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 409475,
+              "sha256": "9c7c8041899b909136555f6f6f61b9747aa0be9d2d15c1b20392ecc80da284fc"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 313896,
+              "sha256": "1b91993d3bd1810649837264efc741543a3e54556315188500de6f7005416d27"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 516886,
+              "sha256": "e7231f159f5aa4e868579b1801fd11d08ae9b8cff148957f649b4032bd941163"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação: quatro lados"
@@ -276,6 +346,34 @@
               "store": "content",
               "size": 5342043,
               "sha256": "fa99551cb56224f7f1642f8b05313956ab30170b4048a8be9d95c6f65aa3f0cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:48.536Z",
+          "author": "claude",
+          "note": "The work at 59 of 100: block, wall and both joined, from three directions; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2849344,
+              "sha256": "39b221794b1b46daf5bb75d92a040b19c90102a56f3d0cd11cccb7f52960ec92"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5370802,
+              "sha256": "7d7ebc778284e01d850ac687a7bdbbade51f305daaedf47c23e4f0138f6797d5"
             }
           ],
           "tool": {
@@ -326,6 +424,48 @@
               "store": "content",
               "size": 888466,
               "sha256": "9a22308041b1c90c5399aaa6288d32927bd7c2b1fd8b4965f163f23484ca8691"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, bone.py)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T21:27:53.235Z",
+          "author": "claude",
+          "note": "The same work straight on, as in the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 803012,
+              "sha256": "242cd9712f7404d0014f00411af6eaad14944f55bcd3c9c3d9e66d4531fd45f8"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 701957,
+              "sha256": "d03c9a530447230c07a499a1bc4f58c7373423ec6548959144e12922ef44d05b"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 527919,
+              "sha256": "ef8abcfae605a89eff5289173555cffdb03d03a9aa9b44e4f3eed58bbd741f17"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 921816,
+              "sha256": "b0efe4b5aa406a3ce443da1a835f1a7d20bd0d89109d00fd7c920199cb10591a"
             }
           ],
           "tool": {
