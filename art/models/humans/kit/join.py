@@ -4,7 +4,7 @@ blender -b --python-exit-code 1 -P join.py -- <unit> <dir with the *-light.glb> 
 The measures are in ../<unit>/rig/unit.py, or in $KIT_UNITS/<unit> for another race (T638). Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
 the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
 the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture,
---foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand. `fit`: size in metres and origin of a light
+--foot too, for a rider. `other` with `strap`: the place on his forearm where a shield is, instead of the hand; `turn` 180 puts its other end at the hand (T677). `fit`: size in metres and origin of a light
 piece that comes 1 long; `other` with `tilt`: a shield in his fist, its bar (own Y) along the hand, turned back this many degrees from where the fist points (T638).
 """
 import json, math, os, runpy, sys
@@ -57,7 +57,10 @@ def held(o, g, by, twist):                                                      
 
 
 if piece: held(piece, g, U['hold'], U.get('twist', 0))
-if second and 'strap' in T: second.data.transform(Matrix(((0, -1, 0, T['strap'][0]), (0, 0, -1, T['strap'][1]), (1, 0, 0, T['strap'][2]), (0, 0, 0, 1))) @ Matrix.Translation((0, 0, -T['hold'])))      # a shield on the back of his left forearm, its top where his thumb is
+if second and 'loops' in T:                                                         # own size: how far behind its board the grip (own +Y) and the strap of a shield reach, for a thick arm (T677)
+    for v in second.data.vertices:
+        if v.co.x < -T['loops']['board']: v.co.x = -T['loops']['board'] - (-v.co.x - T['loops']['board']) * T['loops']['grip' if v.co.y > 0 else 'strap']
+if second and 'strap' in T: second.data.transform(Matrix(((0, -1, 0, T['strap'][0]), (0, 0, -1, T['strap'][1]), (1, 0, 0, T['strap'][2]), (0, 0, 0, 1))) @ Matrix.Translation((0, 0, -T['hold'])) @ ju.rot(T.get('turn', 0), 'X'))      # a shield on the back of his left forearm, its top where his thumb is
 elif second and 'tilt' in T:
     h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; a = math.radians(T['tilt']); x = Vector(h['away']) * math.cos(a) + Vector((0, 0, math.sin(a))); y = -Vector(h['along']); y = (y - x * y.dot(x)).normalized(); z = x.cross(y); y = z.cross(x)
     if x.cross(y).z < 0: y = -y; z = -z

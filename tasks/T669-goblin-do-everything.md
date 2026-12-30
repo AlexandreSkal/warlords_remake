@@ -1,7 +1,7 @@
 ---
 id: T669
 title: Goblin of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T669-goblin-do-everything
@@ -13,8 +13,8 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: look at the Goblin at /production/art (orcs/goblin), above all model/assembled VA03 and its film; hear his voice; mark the step "Check in the game"
 ---
 
 ## Goal
@@ -40,3 +40,18 @@ result approved by a new `art-reviewer`.
 - [x] voice: `voice/lines` v001, nobody heard it
 - [x] picture: `picture/card` v001, in the game
 - [x] VFX: none. He strikes with a club; "Causes Disease" of WBC2 is no rule of the game yet
+
+## Implementer report
+
+- Everything above is approved by the `art-reviewer`, on `main`, and imported in the primary checkout, where `Goblin.Blow` and the tests of the Barbarians pass and he was seen dying with his club in sight.
+- `Goblin.Blow` failed before the row in `attack-rate.json` and passes now. In the worktree 240 tests of `Warlords.Game` passed and none failed; not run: `Hud.Screen.Upgrade` (over 20 GB). Hub: 414 passed.
+- That run took 17.5 GB, more than the 12 of `unreal-tests`.
+- The clips travel inside `SourceArt/Goblin/SK_Goblin.fbx`, not in git: a checkout needs the export of `unreal/units/goblin.json` from the blend in `warlords-media/orcs/t669/rig/`, then the import.
+- Refused by the reviewer: body and light v001 and v002; walk, attack and death v001; run v001 and v002; in the game v002.
+- Remarks left: the run plays at 1.45 of 1.5 at most; skin and leather are close to the dry grass; the blood of the game tints the club when it lies in the pool; WBC2 lets the club fall ahead of his hand, ours beside his hip.
+- New: body, club, card, voice, keys of the clips. Reused: skeleton, captures and the Humans kit, which gained `splay`, `steps`, `nod`, `toes` and `arms`.
+- Waits for the owner: base prompt of the Orcs, voice heard by nobody, step `audit`.
+
+## Review
+
+`art-reviewer`, a new one for each result; its reasons are in `content/art/orcs/goblin/art.json`.

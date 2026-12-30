@@ -1,0 +1,6 @@
+Idle: sword upright in his right hand, shield on the left arm; the wolf breathes with half open jaws, looks to both sides and swings its tail
+Walk: four beats of a walk, 125 cm/s, head low as a wolf goes; paws follow the ground
+Run: gallop, 606 cm/s, his balance speed; the back of the wolf rounds and stretches, he leans over its neck with the sword high
+Attack: a cut, his kind of attack: the wolf crouches while he draws the sword back over the shoulder, lunges with the cut beside its neck and snaps its jaws; `hit` frame 15
+IdleHowl: now and then the wolf throws its head up and howls; he lifts the sword to it
+Death: struck at speed, the forelegs slide ahead and its chest strikes the ground; he is thrown over its right shoulder, the sword leaves his hand; the wolf rolls on its side and lies still

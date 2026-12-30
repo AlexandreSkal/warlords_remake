@@ -82,6 +82,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `art/models/<race>/<unit>/`: editable Blender models, render previews and modeling notes.
 - `art/models/humans/buildings/`: the buildings of the Humans as Blender solids written by script, without Tripo (T607); their concepts and the
   scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
+- `art/models/orcs/buildings/`: the same for the Orcs (T667): `kit/README.md` first, one `<building>.py` each; published by `art/concepts/orcs/buildings/publish.sh`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
   Riders: `horse.py`, `ride.py`, `ride_clips.py`, `ride_verify.py`; `make_gear.py` for loose gear, `check_rig.py` for a pose test.
 - `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 grown inside its own mountains (T618); plan in `plan.py`.

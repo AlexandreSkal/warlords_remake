@@ -502,7 +502,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - `walk_speeds` (the Titan, T571) names the `clips.json` with the `walkSpeed` of clips whose feet are not `ball_l` and `ball_r`. With `size` the
   ways of the clips and these speeds change with the body, so the feet do not slide.
-- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Harpy (T566), the Barbarian, the Reaver, the Thrall (T658) or the Goblin (T669) yet.
+- No building trains the Daemon, the Minotaur (T414), the Firebat (T546), the Barbarian or the Reaver (T658) yet. The Thrall comes by Slavehorde, from the Prison of the Orcs (T666).
   `shooters` in `content/effects/settings.json` gives a thrower a missile of its own look, as the spear of the Barbarian (`make_arrows.py`, `make_effects.py`). To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
@@ -692,6 +692,12 @@ A checkout needs the folders `ArcheryRange` to `Tower`, `Palace2` to `Palace5` a
 `film_effects.sh <out-dir> humans 300 2900` films the last six as they run, strike and fall; `human-titan-death 150 3400` the end of the Titan.
 When a rig changes its bones, delete the folder of that unit in `Content/Warlords` before the import: Unreal adds the new bones to the old skeleton and
 keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight and Knight Lord, whose riders are thrown off since T649).
+
+## Buildings of the Orcs (T667)
+
+Solids by script like those of the Humans, with the same `work.py`, `export.py` and `import_building.py`: `art/models/orcs/buildings/`, how in
+`kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
+`kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
 
 ## Mines: the Ore Mine (T381)
 

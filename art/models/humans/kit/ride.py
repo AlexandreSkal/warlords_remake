@@ -5,6 +5,7 @@ Measures: RIDE in ../<unit>/rig/unit.py. seat: how far back and up he goes; knee
 croup. The horse has the bones of horse.py; the rider hangs on `spine_01` with his own: r_pelvis, r_leg of each side (thigh to foot, bent as he
 sits: he can leave the saddle, T649), r_spine, r_chest, r_head, r_upperarm, r_lowerarm, r_hand of each side, weapon_r and r_cape for a long cloak. 35 bones are the limit: the
 tail of the horse ends in tail_02, and `drop` names bones of the rider whose skin goes with the bone above. `wing`, `without`: a winged horse, and more bones done without (horse.py, T651).
+`tall`: metres to the ears, 2 for a horse; `level`: degrees it is turned to stand on all four; `face`: way the head looks (ahead, up as y, z); `jaw`: dict(at=joint, is_=which skin) gives a beast of prey a lower jaw; `elbow` True: its forelegs bend back at the elbow (T677).
 Other races: KIT_UNITS, as join.py. The attribute `part` marks 0 rider, 1 horse; `piece` 1 sword, 2 shield. Writes <unit>-joined.blend/.glb, <unit>.blend/.glb, SK_<Name>.fbx.
 """
 import json, os, runpy, shutil, sys
@@ -37,9 +38,11 @@ cape = D.get('cape'); hang = cape['is_'](*co.T) & (piece == 0) & (co[:, 2] < cap
 old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=mount); fresh = [x for x in bpy.data.objects if x not in old]; m = next(x for x in fresh if x.type == 'MESH'); t = m.matrix_world.copy(); m.parent = None; m.data.transform(t); m.matrix_world = Matrix(); m.name = 'horse'
 for x in fresh:
     if x != m: bpy.data.objects.remove(x)
-ju.weld(m); p = ju.points(m); m.data.transform(Matrix.Scale(2 / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min()))); hc = np.array([v.co for v in m.data.vertices])
-names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth')); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']; horse.paint(m, names_, HM)
-more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), 2 / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)
+ju.weld(m); p = ju.points(m); m.data.transform(ju.rot(D.get('level', 0), 'X') @ Matrix.Scale(D.get('tall', 2) / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min()))); m.data.transform(Matrix.Translation((0, 0, -min(v.co.z for v in m.data.vertices)))); hc = np.array([v.co for v in m.data.vertices])
+names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth'), look=D.get('face', (-.8, .35)), low=D.get('elbow'), brush=D.get('brush', .15)); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']
+if D.get('jaw'): w = D['jaw']['is_'](*hc.T).astype(float); HM = np.c_[HM * (1 - w[:, None]), w]; names_.append('jaw')      # a wolf bites (T677)
+horse.paint(m, names_, HM)
+more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), D.get('tall', 2) / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)
 
 # --- the weights of the rider: neck and collar bones go with the chest or the head -----------------
 TO = {'pelvis': 'r_pelvis', 'spine_01': 'r_spine', 'spine_02': 'r_spine', 'spine_03': 'r_chest', 'neck_01': 'r_head', 'head': 'r_head', 'weapon_r': 'weapon_r', 'weapon_l': 'r_lowerarm_l'}
@@ -65,7 +68,7 @@ f, w_ = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda
 if more: horse.mirror(o, 2)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True); bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '-joined.glb'), export_format='GLB', export_tangents=True)
 
-g = json.load(open(os.path.join(src, 'grip.json'))); staff = g['staff']; up, front = Vector(staff['up']), Vector(staff['front']); B = [b for b in horse.bones(J) if b[0] != 'tail_03']
+g = json.load(open(os.path.join(src, 'grip.json'))); staff = g['staff']; up, front = Vector(staff['up']), Vector(staff['front']); B = [b for b in horse.bones(J) if b[0] != 'tail_03'] + ([('jaw', 'head', Vector(D['jaw']['at']), horse.LEVEL)] if D.get('jaw') else [])
 def add(name, parent, of): B.append((name, parent, H[of] + S, AX[of]))
 add('r_pelvis', 'spine_01', 'pelvis'); add('r_spine', 'r_pelvis', 'spine_01'); add('r_chest', 'r_spine', 'spine_03'); add('r_head', 'r_chest', 'neck_01')
 for s in ('_l', '_r'): add('r_leg' + s, 'r_pelvis', 'thigh' + s); add('r_upperarm' + s, 'r_chest', 'upperarm' + s); add('r_lowerarm' + s, 'r_upperarm' + s, 'lowerarm' + s); 'r_hand' + s in D.get('drop', ()) or add('r_hand' + s, 'r_lowerarm' + s, 'hand' + s)

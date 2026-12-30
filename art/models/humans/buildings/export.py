@@ -21,8 +21,9 @@ sys.path[:0] = [str(HERE), str(HERE.parents[3] / "unreal/scripts/blender")]
 import building_fbx as fbx
 import work
 
-PICTURES, SIDE = "HumanBuildings", 7
-DYE = {"kind": SIDE, "worn": .11, "share": .46, "pure": .60}  # told by textures.py: usual brightness .11, colour (.026, .106, .360)
+PREFIX = getattr(work.textures, "PREFIX", "humans")  # the Orcs use this script with their own textures.py (T667)
+PICTURES, SIDE = getattr(work.textures, "PICTURES", "HumanBuildings"), 7
+DYE = getattr(work.textures, "DYE", None) or {"kind": SIDE, "worn": .11, "share": .46, "pure": .60}  # told by textures.py: usual brightness .11, colour (.026, .106, .360)
 
 
 def unreal(which, level, src, tex, art):
@@ -61,7 +62,7 @@ def unreal(which, level, src, tex, art):
     shared = art / PICTURES
     shared.mkdir(exist_ok=True)
     for k in ("color", "normal", "orm", "glow"):
-        a, z = tex / f"humans_{k}.png", shared / f"T_{PICTURES}_{k}.png"
+        a, z = tex / f"{PREFIX}_{k}.png", shared / f"T_{PICTURES}_{k}.png"
         if not z.exists() or z.stat().st_mtime < a.stat().st_mtime:
             shutil.copy(a, f"{z}.{os.getpid()}")
             os.replace(f"{z}.{os.getpid()}", z)  # several exports run at once
@@ -97,7 +98,7 @@ def glb(which, level, src, tex, out):
         s = next(x for x in n if x.type == "BSDF_PRINCIPLED")
         img = {}
         for k in ("color", "normal", "orm", "glow"):
-            i = bpy.data.images.load(str(tex / f"humans_{k}.png"))
+            i = bpy.data.images.load(str(tex / f"{PREFIX}_{k}.png"))
             i.scale(size, size)
             if k in ("normal", "orm"):
                 i.colorspace_settings.name = "Non-Color"
