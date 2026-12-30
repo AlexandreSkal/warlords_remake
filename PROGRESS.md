@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T701 in review: gradual combat turns, free melee approaches, contact recovery and last-step speed. 40 tests passed. T698 comparison in `~/Projects/warlords-media/shorts/03/Compare.mp4`. See `tasks/T701-melee-spacing.md`.
 
 - T697 (2026-12-30): choose any of 12 races for a base layout. Esc in a test adds units at either base (1 and 2) and toggles fog (G). Six targeted Unreal tests and independent review passed. Primary validation pending. See `tasks/T697-test-menu.md`.
 - T703 in progress (2026-12-30): skeleton and clips of the High Elves. Longbow, Iceguard, Moonguard, Mystic and the hero are in the Hub (`model/assembled`, `rig/body`, 32 clips, v001), pass `kit/verify.py`, not reviewed by an independent critic, wait for the owner. Next in the same task: Dragon Knight, Titan, Unicorn, Wyvern, Phoenix, Scorpion, both Wisps. See `tasks/T703-high-elf-units-rig.md`.
