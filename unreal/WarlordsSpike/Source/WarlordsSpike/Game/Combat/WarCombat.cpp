@@ -642,7 +642,51 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
 	}
-	if (Unit->WalkTo(Target, Reach) == EWarWalk::Blocked)
+	// Pick a free contact point before the walker runs into the front rank.
+	// Only short ground approaches need this. Long paths still use the nav mesh.
+	const auto Approach = [&]()
+	{
+		const FVector Centre = Target.Place();
+		const FVector From = Unit->Place();
+		const float Radius = Unit->Radius();
+		const float Ring = Target.Radius() + Radius + Reach * 0.65f;
+		if (Self.Range <= 0 && !Self.Arms->bFlies && Target.IsA<UWarUnit>() && FVector::Dist2D(From, Centre) < Ring + 350.f)
+		{
+			const FVector Out = (From - Centre).GetSafeNormal2D();
+			const FVector Side(-Out.Y, Out.X, 0.f);
+			TArray<UWarBody*, TInlineAllocator<12>> Neighbours;
+			Near(Centre, Ring + Radius, [&](UWarBody& Other)
+			{
+				if (&Other != &Target && &Other != Unit && Other.IsA<UWarUnit>())
+				{
+					Neighbours.Add(&Other);
+				}
+			});
+			const auto Occupied = [&](const FVector& At)
+			{
+				return Neighbours.ContainsByPredicate([&](const UWarBody* Other)
+				{
+					return FVector::DistSquared2D(Other->Place(), At) < FMath::Square(Radius + Other->Radius());
+				});
+			};
+			if (Occupied(Centre + Out * Ring))
+			{
+				for (float Angle : {60.f, -60.f, 90.f, -90.f})
+				{
+					const float Radians = FMath::DegreesToRadians(Angle);
+					const FVector Spot = Centre + Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
+					if (!Occupied(Spot))
+					{
+						// Clear the shoulder of the blocker before closing the last gap.
+						const FVector Shoulder = Spot + Out * Radius;
+						return Unit->Walk(Occupied(Shoulder) ? Spot : Shoulder, Reach * 0.25f);
+					}
+				}
+			}
+		}
+		return Unit->WalkTo(Target, Reach);
+	};
+	if (Approach() == EWarWalk::Blocked)
 	{
 		// The places around the target are taken: it asks for a way again in a while.
 		Unit->Halt();
