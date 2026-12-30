@@ -589,7 +589,7 @@
     "width": 3,
     "depth": 3,
     "shape": [".#.", "###", ".#."],
-    "over": {"front": 0.45, "back": 0.45}
+    "over": {"front": 0.45, "back": 0.45, "sides": 0.45}
    },
    "garrison": 4,
    "heroBuilds": false,

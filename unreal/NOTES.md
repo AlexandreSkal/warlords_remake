@@ -711,7 +711,7 @@ A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLoo
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
 `Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are.
 `OrcTower` (T690) throws the boulder of the Troll from its top: `boulders.shooters` in `content/effects/settings.json`, test `Orcs.TowerBoulder`. Its
-horns reach over its plot of 3 x 3: `over` in `content/balance/buildings/orcs.json`.
+horns reach over its plot of 3 x 3: `over` in `content/balance/buildings/orcs.json`, with `sides` for left and right. Where the boulder leaves: `leaves` of `missile-flight.json`.
 
 ## Mines: the Ore Mine (T381)
 
