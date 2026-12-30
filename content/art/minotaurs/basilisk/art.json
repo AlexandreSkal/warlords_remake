@@ -5,6 +5,31 @@
   "unit": "basilisk",
   "name": "Basilisk",
   "unitId": "basilisk",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:50.149Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:50.201Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T12:34:04.398Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T12:34:04.499Z",
+      "by": "claude",
+      "concept": "v002"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T13:10:27.335Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -638,28 +663,6 @@
           "code": "VE01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T00:51:50.149Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T00:51:50.201Z",
-      "by": "claude",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T12:34:04.398Z",
-      "by": "claude",
-      "concept": "v002"
-    },
-    "views": {
-      "done": "2026-12-30T12:34:04.499Z",
-      "by": "claude",
-      "concept": "v002"
     }
   }
 }
