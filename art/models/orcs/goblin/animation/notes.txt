@@ -1,5 +1,5 @@
 Walk: Stooped 24 to 28 degrees, swaying stride with the club hanging low at his side, after sheet w; captured heavyset-walk and swing-shoulders-walk (100STYLE), for when he is slowed
-Run: The way to move in the match at his balance speed (plays at 1.39); captured athlete-run; WBC2 has only the walk
+Run: The way to move in the match at his balance speed (plays at 1.45); captured athlete-run; WBC2 has only the walk
 Idle: Stooped, long arms hanging, the club low and ahead, as WBC2 holds him; captured brute-stand
 Attack: Draws the club back over his right shoulder, steps in and smashes it down ahead on frame 18 of 39, after sheet f; captured sword-combo (Quaternius)
 Death: Arms and club fly up, he reels back two steps and falls on his face, the club drops ahead of his hand, after sheet d; captured fall-on-face (CMU 90_16)

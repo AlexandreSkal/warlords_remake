@@ -916,8 +916,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1030,7 +1030,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Stooped, arms and legs in opposition, the club low in the right hand; standing feet go with the ground, the loop closes, nothing crosses. Remark: less bent than WBC2.",
+            "date": "2026-12-30T14:12:51.186Z"
+          }
         }
       ]
     },
@@ -1136,6 +1141,55 @@
             "rig/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:13:33.533Z",
+          "author": "claude",
+          "note": "The way to move in the match at his balance speed (plays at 1.45); captured athlete-run; WBC2 has only the walk",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 347061,
+              "sha256": "8861a434abb8c2823d1d6a77126872516a2a3767b64ea81450af0c5f97eee7cd"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 361479,
+              "sha256": "176f454b5cf129b11e3dfe36c687aa63d2d411047c5b7e5b9ffc45ed61a669fa"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 831340,
+              "sha256": "c550aa116cfc7ab7141fe50de22b7413eaa18864b4ce4d7d7c847fcf7e855ff4"
+            },
+            {
+              "name": "A_Goblin_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 187580,
+              "sha256": "1d5803ab42e173325abb3435d3adc35bce7d63e2bd4073377c7f2404aab6824f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "inside the limits of the kit without exceptions: 30 cm and 47 degrees between two frames; toes bend less at the push-off"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1201,8 +1255,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1315,13 +1369,18 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Club back over the right shoulder, a step in, ahead at the hit on frame 18; crosses nothing, feet do not slide. Remark: the front foot stands on its heel at the hit.",
+            "date": "2026-12-30T14:12:51.260Z"
+          }
         }
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1434,7 +1493,12 @@
           "sources": [
             "rig/body@v001"
           ],
-          "code": "VA02"
+          "code": "VA02",
+          "approval": {
+            "by": "reviewer",
+            "reason": "Arms and club fly up, he reels back, falls on his face and lies flat, the club ahead of his hand. Remark: the right upper arm cuts slightly into the head, hidden from the game camera.",
+            "date": "2026-12-30T14:12:51.353Z"
+          }
         }
       ]
     },

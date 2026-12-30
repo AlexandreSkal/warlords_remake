@@ -44,8 +44,8 @@
   "motion": [
    "CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, NSF EIA-0196217), BVH release of B. Hahne, 16_45"
   ],
-  "strideMetres": 2.976,
-  "walkSpeed": 549
+  "strideMetres": 2.841,
+  "walkSpeed": 524
  },
  "Idle": {
   "frames": [

@@ -38,6 +38,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             comes up. Between two of them it is lifted over (`lift` metres, .10), after the last one it goes as captured; so no foot slides (T669)
   nod       (clip) [(frame, degrees), ...]: the head bends that much further to the chest than the captured one, the neck half of it (T669)
   lock      (clip) the standing foot of a run stays on its spot of the ground
+  toes      (clip) share of the captured bend of the toes, for a push-off that snaps (T669)
   spread    degrees the captured arms go further from the trunk (left, right)
   lay       (left, right) 1 = the captured arm goes along lu and lf, ru and rf instead, to lie on the ground (T669)
   loose     the arm goes as captured, not along ru and rf
@@ -189,6 +190,7 @@ def main():
                 if 'splay' in clip: a, b, w_ = clip['splay']; pole = pole.normalized().lerp(R['pelvis'] @ W(0, o, 0), w_ * smooth((f - a) / (b - a)))
                 legs(R, P, s, ank, pole)
                 for b, a in (('foot', fp), ('ball', min(fp, 0))): R[b + s] = Matrix.Rotation(w, 3, 'Z') @ Matrix.Rotation(math.radians(a), 3, 'X'); to(b + s)
+                if 'toes' in clip: R['ball' + s] = R['foot' + s].to_quaternion().slerp(R['ball' + s].to_quaternion(), clip['toes']).to_matrix()
             for (s, o), a in zip(SIDES, k['spread'] if m else ()):
                 if a: away = Quaternion(R['spine_03'] @ W(1, 0, 0), math.radians(o * a)); m.update({b + s: away @ m[b + s] for b in ('upperarm', 'lowerarm', 'hand')})
             for (s, _), a in zip(SIDES, k['lay'] if m else ()):
