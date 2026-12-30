@@ -1,0 +1,24 @@
+// A shard of ice (T662): the CPU writes where it is born, how it goes and when it stops; this grows it, points it along its way and takes it away.
+// Birth: place, time. Way: cm/s, how fast it falls. Life: when it stops, when it is gone, cm long, turns in radians a second.
+// Aim: where its point looks; its length is the seconds in which it grows. Form: seed, 1 for a splinter, which tumbles.
+float3 local = float3(XY, ZW.x) - 0.5; // the import turns y round, both the axis and the coordinate
+if (Time < Birth.w || Time >= Life.y || Life.z <= 0.0) return Birth.xyz - P;
+float lasts = max(Life.x - Birth.w, 0.001), t = clamp(Time - Birth.w, 0.0, lasts), grows = length(Aim);
+float3 at = Birth.xyz + Way.xyz * t - float3(0, 0, 0.5 * Way.w * t * t);
+float grown = grows > 0.002 ? saturate((Time - Birth.w) / grows) : 1.0;
+grown = 1.0 - (1.0 - grown) * (1.0 - grown);
+float melts = Form.y > 0.5 ? saturate((Life.y - Time) / 0.35) : 1.0;
+float3 odd = frac(Form.x * float3(7.31, 13.7, 23.9));
+local *= Life.z * float3(lerp(0.35, 1.0, grown), grown, grown) * lerp(float3(0.88, 0.85, 0.85), float3(1.1, 1.25, 1.25), odd) * melts;
+float s, c;
+sincos(Form.x * 6.283 + Life.w * t, s, c);
+local.yz = float2(local.y * c - local.z * s, local.y * s + local.z * c); // round its length
+float3 on = Aim / max(grows, 1e-4);
+if (Form.y > 0.5)
+{
+	float3 axis = normalize(odd * 2.0 - float3(0.9, 1.1, 0.6));
+	sincos(Life.w * 1.7 * t, s, c);
+	on = on * c + cross(axis, on) * s + axis * dot(axis, on) * (1.0 - c);
+}
+float3 aside = normalize(cross(float3(0, 0, 1), on) + float3(1e-4, 0, 0)), up = cross(on, aside);
+return at + on * local.x + aside * local.y + up * local.z - P;

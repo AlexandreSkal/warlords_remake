@@ -367,6 +367,192 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:34.390Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1296721,
+              "sha256": "17ab367fffa68a6d06d0dc13d52425b99ad26f099b7929e9149ef24e2e136685"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 85887160,
+              "sha256": "c01b698fa9ab00b6ee4f2d4bd2bbeb14d93f69db80b7fd6c675dbb8ef3e6a26e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c3-13ed-7b10-b9d9-a25f3753ede2"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Tripo made one of the two tall horns; the other is its mirror (mend.py)"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/bearer": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:34.596Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "bearer-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 743393,
+              "sha256": "1830978cb8d2a2daeb0db681168fe78de2a1002c4c3411b7754891d3a76ad767"
+            },
+            {
+              "name": "bearer-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 39826728,
+              "sha256": "750d880b416f0df6c191522591eae2f98205b3d064bab1762d0af1afa7c89304"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c4c3-1f99-75e0-9831-1d0230672cb5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss lowered and colours brought back to the views"
+          },
+          "sources": [
+            "views/bearer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wheel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:34.747Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wheel-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1838656,
+              "sha256": "0faea128b8f865300dc844e11b67b82b866309b7a781074605cf30c4c2f7cad4"
+            },
+            {
+              "name": "wheel-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5638472,
+              "sha256": "5c1569f7b1d0cdce46c81dce7c036875a6bb2f051ef8c7361dafe0331e4d7c3e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_solids.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Measures and paint of the approved views"
+          },
+          "sources": [
+            "views/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T12:34:35.614Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3787835,
+              "sha256": "8a540ce6739d0795cae1ed49c792f9e6e9b73f7b1faa4ea772eb7b176b02dc1e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14043400,
+              "sha256": "c7ef6cd7a144af82e54a5228a645ac548073a78408cfdc1e09e1d88d97662667"
+            },
+            {
+              "name": "bearer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13573956,
+              "sha256": "a4fc637bfa5e65cdcece1b872c392437b0d4346100203bcb53e17789185226d6"
+            },
+            {
+              "name": "wheel-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2916764,
+              "sha256": "e29148b81d2db0649b7914fbf1d3e42cbc423d1f004113559b06756de39fad36"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,688 of 6,000 triangles with two bearers and four wheels; the ropes are still to come"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/bearer@v001",
+            "model/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {

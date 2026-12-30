@@ -85,6 +85,7 @@ def bake_from_high(high, low, out, size, extrusion=.02, reach=.05, tint=None, an
     nt.links.new(sep.outputs[1], bsdf.inputs['Roughness']); nt.links.new(sep.outputs[2], bsdf.inputs['Metallic'])
     nt.links.new(imgs['normal'][1].outputs[0], nm.inputs['Color']); nt.links.new(nm.outputs[0], bsdf.inputs['Normal'])
     for im in (imgs['color'][0], imgs['normal'][0], orm): im.pack()
+    return mask  # where a ray met the high model
 
 
 def export(low, high, out, name):

@@ -81,6 +81,10 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 		UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
 		Fits(WarHud::Stances({Lord}), TEXT("attitudes"));
 		Fits(WarHud::Spells(*Test.Match, {Lord}), TEXT("spells"));
+		for (const TCHAR* Mage : {TEXT("white-mage"), TEXT("red-mage"), TEXT("black-mage")})
+		{
+			Fits(WarHud::Spells(*Test.Match, {Test.Unit(Mage, 1, 600.f, 0.f)}), Mage);
+		}
 	}
 	// Nothing is there and nothing can be paid; then all is there, and still nothing can be paid.
 	for (const bool bAll : {false, true})
@@ -790,6 +794,67 @@ bool FWarScreenOrdersTest::RunTest(const FString&)
 	Test.Player->Select({Hero});
 	TestFalse(TEXT("a hero does not build"), Screen.PressKey(EKeys::B));
 	TestTrue(TEXT("so nothing opens"), Screen.Dialog() == EWarDialog::None);
+	return true;
+}
+
+/** Every spell of a mage by its key and by a click on its card, and what comes of it (T662). */
+WAR_TEST(FWarScreenMagesTest, "Hud.Screen.Mages")
+bool FWarScreenMagesTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		const auto Casts = [&](FName Type, FName Spell, TFunctionRef<void(FScreenWorld&, UWarCombat&)> Before, TFunctionRef<bool(FScreenWorld&, UWarCombat&)> Works)
+		{
+			FScreenWorld Test;
+			AWarScreen& Screen = *Test.Screen;
+			UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+			UWarUnit* Mage = Test.Unit(Type, 1, 0.f, 0.f);
+			Mage->Stance = EWarStance::StandGround;
+			Combat.GiveMana(*Mage, 100.f);
+			Before(Test, Combat);
+			Test.Player->Select({Mage});
+			const float Full = Combat.Mana(*Mage);
+			const FString Name = Spell.ToString() + (bKeys ? TEXT(" by key") : TEXT(" by click"));
+			bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Press(TEXT("spells"));
+			const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; });
+			if (!TestTrue(Name + TEXT(": S opens his two"), Screen.Dialog() == EWarDialog::Spells && Screen.Cards().Num() == 2 && Card))
+			{
+				return;
+			}
+			const FKey Letter = Card->Key;
+			bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(Spell);
+			TestTrue(Name + TEXT(": he is told"), Mage->Doing(EWarOrder::Cast) && Mage->Now()->What == Spell && Screen.Dialog() == EWarDialog::None);
+			Test.Run(1.5f);
+			TestTrue(Name + TEXT(": he has paid"), Combat.Mana(*Mage) < Full - 15.f);
+			TestTrue(Name + TEXT(": it works"), Works(Test, Combat));
+		};
+		UWarUnit* Other = nullptr;
+		const auto Somebody = [&Other](FName Type, int32 Side, float Lacks = 0.f)
+		{
+			return [=, &Other](FScreenWorld& Test, UWarCombat& Combat)
+			{
+				Other = Test.Unit(Type, Side, 700.f, 0.f);
+				Other->Stance = EWarStance::StandGround;
+				Other->Hits = Other->MaxHits = 1000.f;
+				Other->Hits -= Lacks;
+				Combat.GiveMana(*Other, 40.f);
+			};
+		};
+		Casts(TEXT("white-mage"), TEXT("heal-group"), Somebody(TEXT("pikeman"), 1, 300.f), [&](FScreenWorld&, UWarCombat&) { return Other->Hits >= 800.f; });
+		Casts(TEXT("red-mage"), TEXT("ring-of-fire"), Somebody(TEXT("pikeman"), 2), [&](FScreenWorld&, UWarCombat&) { return Other->Hits <= 1000.f - 90.f; });
+		Casts(TEXT("red-mage"), TEXT("resist-fire"), Somebody(TEXT("pikeman"), 1), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Fireproof(*Other); });
+		Casts(TEXT("black-mage"), TEXT("hand-of-ice"), Somebody(TEXT("pikeman"), 2), [&](FScreenWorld&, UWarCombat&) { return Other->Hits < 1000.f; });
+		Casts(TEXT("black-mage"), TEXT("drain-mana"), Somebody(TEXT("runelord"), 2), [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Mana(*Other) < 15.f; });
+		Casts(TEXT("white-mage"), TEXT("cure"), [&](FScreenWorld& Test, UWarCombat& Combat)
+		{
+			Other = Test.Unit(TEXT("dwarf-infantry"), 1, -900.f, 0.f);
+			Other->Hits = Other->MaxHits = 100000.f;
+			UWarUnit* Beast = Test.Unit(TEXT("daemon"), 2, -2300.f, 0.f);
+			Beast->Hits = Beast->MaxHits = 100000.f;
+			Other->Stance = Beast->Stance = EWarStance::StandGround;
+			Test.Until([&] { return !Combat.Dread(*Other).IsNone(); }, 200.f);
+		}, [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Dread(*Other).IsNone(); });
+	}
 	return true;
 }
 

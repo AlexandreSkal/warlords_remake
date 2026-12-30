@@ -48,6 +48,9 @@ horse, so he could not leave it. Limits stay as they are: 6000 triangles, 35 bon
 - Hub: `model/assembled`, `rig/body` and every clip v002 of the three, approved by the agent that made them (the rule of T607).
 - Unreal: imported again from an empty folder (NOTES says why), audited, filmed in a match: `film_effects.sh <out> humans`.
 - Tests in the primary checkout: Hub 398, `Warlords.Game` 227 of 228 pass. `Hud.Screen.Upgrade` did not run: it needs 22 GB and 17.6 were free.
+- **Left to run:** `unreal/scripts/build_and_test.sh Warlords.Game.Hud.Screen.Upgrade`. Tried again four times on 2026-12-30 and it never started:
+  twice no memory (5.5 GB could be taken the first time), once the scratch folder of its log was gone, once `with-ram.py` stopped
+  while it waited (`FileNotFoundError` in `reserve`: the `.job` file of another session went away between the listing and the reading).
 - No independent reviewer ran.
 
 ## Review

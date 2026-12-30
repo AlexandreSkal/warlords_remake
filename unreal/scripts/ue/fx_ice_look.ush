@@ -1,0 +1,21 @@
+// Ice (T662): clear and dark blue where one looks into it, pale at its edges and in its cracks. Way: the normal of the face. Returns its own colour; Light is what shines through.
+struct FIce
+{
+	float Hash(float3 p) { return frac(sin(dot(p, float3(127.1, 311.7, 74.7))) * 43758.5453); }
+	float Noise(float3 p)
+	{
+		float3 i = floor(p), f = frac(p);
+		f = f * f * (3.0 - 2.0 * f);
+		float4 a = float4(Hash(i), Hash(i + float3(1, 0, 0)), Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)));
+		float4 b = float4(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), Hash(i + float3(0, 1, 1)), Hash(i + float3(1, 1, 1)));
+		float4 m = lerp(a, b, f.z);
+		return lerp(lerp(m.x, m.y, f.x), lerp(m.z, m.w, f.x), f.y);
+	}
+} ice;
+float3 far = (float3(XY, ZW.x) - 0.5) * float3(5.0, 14.0, 14.0) + Seed * 37.0;
+float cloud = ice.Noise(far), crack = smoothstep(0.06, 0.0, abs(ice.Noise(far * 1.9 + 9.0) - 0.5));
+float rim = pow(1.0 - saturate(abs(dot(Way, Parameters.CameraVector))), 2.0);
+float pale = saturate(cloud * 0.35 + crack * 0.6 + rim * 0.8);
+float3 body = lerp(Deep, Pale, pale);
+Light = body * lerp(0.35, 0.8, pale) * Glow;
+return body;

@@ -254,10 +254,10 @@ void UWarMissiles::Tick(float DeltaTime)
 			continue;
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
-		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball")};
+		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball"), TEXT("ice")};
 		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id))
 		{
-			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts and UWarStones
+			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts, UWarStones and UWarSpells
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

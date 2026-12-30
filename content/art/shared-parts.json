@@ -391,7 +391,7 @@
     {
       "id": "minotaur-body",
       "name": "Large Minotaur",
-      "summary": "King and Hero were drawn with the same body, horns, belt, leg fur and spiked anklets. They have no 3D yet: one body, two sets of pieces.",
+      "summary": "King and Hero were drawn with the same body, horns, belt, leg fur and spiked anklets. The approved views went further apart (build, horns, mane, hooves, cape worn on the body), so each got a model of his own (T655); they share skeleton and clips. Another large Minotaur starts from one of the two.",
       "base": {
         "art": "minotaurs/minotaur-king",
         "slot": "model/body"
@@ -404,13 +404,13 @@
         },
         {
           "unit": "minatour-hero",
-          "how": "base",
-          "own": "blue cape on one shoulder, golden bands, standard"
+          "how": "motion",
+          "own": "body of his own: leaner, dark hooves, blue cape on one shoulder, golden bands, standard"
         },
         {
           "unit": "minotaur",
           "how": "motion",
-          "own": "the model in the game is of the older design; a new one starts from this body"
+          "own": "the model in the game is of the older design; the new one (T655) has a body of his own"
         },
         {
           "unit": "horned-skull",
@@ -422,7 +422,7 @@
     {
       "id": "green-small",
       "name": "Goblins",
-      "summary": "One goblin body.",
+      "summary": "One goblin body with its vest, belt, breeches, flaps and shoulder patches.",
       "base": {
         "art": "orcs/goblin",
         "slot": "model/body"
@@ -431,12 +431,12 @@
         {
           "unit": "goblin",
           "how": "base",
-          "own": "leather vest, club"
+          "own": "leather cap, fur collar, club"
         },
         {
           "unit": "goblin-shaman",
           "how": "base",
-          "own": "crown of feathers, bones on the chest, staff"
+          "own": "crown of feathers, apron of bones from the belt, staff"
         },
         {
           "unit": "gobshooter",
@@ -457,7 +457,7 @@
         {
           "unit": "kobold",
           "how": "base",
-          "own": "bare, brown cloth"
+          "own": "bare, blue cloth round the hips"
         },
         {
           "unit": "koboldsniper",
@@ -498,12 +498,12 @@
         {
           "unit": "ogre",
           "how": "motion",
-          "own": "blue skin, mail, spiked club"
+          "own": "blue-grey skin, tunic of raw hide, spiked club"
         },
         {
           "unit": "giant",
           "how": "motion",
-          "own": "golden plates, horned helmet, chain and ball"
+          "own": "golden plates, horned helmet, mace with a spiked ball on a stiff shaft"
         }
       ]
     },

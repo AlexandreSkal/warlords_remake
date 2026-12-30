@@ -15,8 +15,10 @@ class UWarUnit;
 DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnWindUp, const UWarBody& /*By*/, const UWarBody& /*Target*/, float /*Seconds*/);
 /** A spell worked: where, and how many cm around it. */
 DECLARE_MULTICAST_DELEGATE_FourParams(FWarOnCast, const UWarBody& /*By*/, FName /*Spell*/, const FVector& /*Ground*/, float /*Radius*/);
-/** A stone of Doomstones is lifted: to where, within Rises seconds, and after how many it flies if there is somebody to strike. */
-DECLARE_MULTICAST_DELEGATE_FourParams(FWarOnLift, const UWarBody& /*By*/, const FVector& /*Place*/, float /*Rises*/, float /*Flies*/);
+/** A missile of a spell is lifted, a stone or a shard of ice: to where, toward whom, within Rises seconds, and after how many it flies if there is somebody to strike. */
+DECLARE_MULTICAST_DELEGATE_SixParams(FWarOnLift, const UWarBody& /*By*/, FName /*Kind*/, const FVector& /*Place*/, const FVector& /*Goal*/, float /*Rises*/, float /*Flies*/);
+/** A spell worked on this body. By may be null: he fell before it got there. */
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FWarOnTouch, const UWarBody* /*By*/, FName /*Spell*/, UWarBody& /*Body*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnBlow, const UWarBody& /*By*/, const UWarBody& /*Target*/);
 
 /**
@@ -51,6 +53,8 @@ public:
 	float Mana(const UWarBody& Body) const;
 	/** Up to the most it can hold. */
 	void GiveMana(const UWarBody& Body, float Points);
+	/** Resist Fire is on it. */
+	bool Fireproof(const UWarBody& Body) const;
 	void SetStance(UWarBody& Body, EWarStance Stance);
 
 	/** Whether By can strike Target from where it stands. */
@@ -64,6 +68,7 @@ public:
 	FWarOnWindUp OnWindUp;
 	FWarOnCast OnCast;
 	FWarOnLift OnLift;
+	FWarOnTouch OnTouch;
 
 	/** Living bodies whose edge is within Radius of At. */
 	void Near(const FVector& At, float Radius, TFunctionRef<void(UWarBody&)> Do) const;
@@ -105,6 +110,7 @@ private:
 		FName Dread;
 		double DreadUntil = 0.0;
 		double SafeUntil = 0.0;
+		double FireproofUntil = 0.0;
 		double MoraleUntil = 0.0;
 		int32 MoraleSkill = 0;        // of the hero who gave it; it outlives him
 		float Rest = 0.f;             // part of the next hit recovered
@@ -123,7 +129,11 @@ private:
 	};
 	/** What the researches of a side add to a type; Count of them are known. */
 	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0; };
-	struct FMana { float Most, Start, Seconds; int32 Enemies; float Within, Weak; };
+	/** Whom a unit counts before it casts by itself. */
+	enum class EWhom : uint8 { Enemies, Hurt, Afraid, Fire, Mana };
+	/** When it casts one of its spells: with so many of them within reach (cm), or any when it is weak itself. */
+	struct FSelfCast { FName Spell; EWhom Whom; int32 Count; float Within, Weak, Price; };
+	struct FMana { float Most, Start, Seconds; TArray<FSelfCast> Self; };
 
 	FState& State(const UWarBody& Body);
 	const FState* Known(const UWarBody& Body) const;
@@ -147,9 +157,17 @@ private:
 	EWarStep DoGuard(UWarUnit& Unit, FWarOrder& Order);
 	EWarStep DoCast(UWarUnit& Unit, FWarOrder& Order);
 	bool Cast(UWarUnit& Unit, FState& Mine, FName Spell);
+	/** The living bodies within Reach that May says, the nearest first, as many as one spell can work on. */
+	TArray<UWarBody*> Around(const UWarBody& By, float Reach, TFunctionRef<bool(UWarBody&)> May) const;
+	/** Whether a unit is worth counting for it. */
+	bool Counts(const UWarUnit& Unit, UWarBody& Body, EWhom Whom) const;
+	/** Fire that runs outwards from him and burns the units of his enemies as it passes them. */
+	void Burn();
+	/** A shard of ice for each enemy within Reach; false when there is none. */
+	bool Freeze(UWarUnit& Unit, int32 Damage, float Reach);
 	/** Lifts Count stones round Unit, to be hurled one by one; false when nobody is within Reach. */
 	bool Lift(UWarUnit& Unit, FState& Mine, int32 Count, int32 Damage, float Reach);
-	/** The stones that are due. */
+	/** The stones and shards that are due. */
 	void Hurl();
 	/** The nearest enemy within Reach of the place, a unit if there is one. */
 	UWarBody* Nearest(const UWarBody& By, float Reach) const;
@@ -186,17 +204,31 @@ private:
 
 	void Gather() const;
 
-	/** The stones somebody has lifted and not hurled yet. */
+	/** The stones or shards somebody has lifted and not hurled yet. */
 	struct FVolley
 	{
 		TWeakObjectPtr<UWarUnit> By;
 		TWeakObjectPtr<UWarBody> Target;
+		TArray<TWeakObjectPtr<UWarBody>> Own; // when each has a target of its own, as many as Places
+		const FWarMissileKind* Kind = nullptr;
+		EWarDamage DamageType = EWarDamage::Crushing;
+		float Gap = 0.f;          // seconds between two
 		TArray<FVector> Places;   // where they hang; the first is the next to go
 		int32 Damage = 0;
 		float Reach = 0.f;        // cm
 		double NextAt = 0.0;
 	};
 	TArray<FVolley> Volleys;
+	struct FRing
+	{
+		TWeakObjectPtr<UWarUnit> By;
+		TSet<TWeakObjectPtr<UWarBody>> Burnt;
+		FVector At = FVector::ZeroVector;
+		int32 Side = War::Neutral, Damage = 0;
+		float Reach = 0.f, Speed = 0.f; // cm, cm/s
+		double Born = 0.0;
+	};
+	TArray<FRing> Blazes;
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	/** The bodies of the step that is being played; a death or a spell may change the match's own list. */

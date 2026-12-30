@@ -65,7 +65,7 @@ private:
 	void Raise(const UWarBody& By, const FVector& Foot, float High, float Wait, float Rises, double Due, float Size, bool bSpell);
 
 	void WindUp(const UWarBody& By, const UWarBody& Target, float Seconds);
-	void Lift(const UWarBody& By, const FVector& Place, float Rises, float Flies);
+	void Lift(const UWarBody& By, FName Kind, const FVector& Place, const FVector& Goal, float Rises, float Flies);
 	void Cast(const UWarBody& By, FName Spell, const FVector& At, float Radius);
 	void Started(const FWarShot& Shot);
 	void Ended(const FWarShot& Shot, const FVector& At);

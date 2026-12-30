@@ -5,6 +5,31 @@
   "unit": "kobold",
   "name": "Kobold",
   "unitId": "kobold",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:45.639Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:45.776Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:45.904Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:46.031Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T13:13:27.282Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -185,28 +210,6 @@
           "code": "VA01"
         }
       ]
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:45.639Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:45.776Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:45.904Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:46.031Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }
