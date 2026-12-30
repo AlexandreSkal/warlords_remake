@@ -318,13 +318,16 @@ class Building(base.Building):
                     side = p[1] == q[1] and (p[1] == 0 and c == 0 or p[1] == k and c == cols - 1)
                     if (p[0] == q[0] == 0 and r == 0) or side:           # the frayed edge: strands that hang, seen from both sides
                         a, z = top[p], top[q]
-                        for s in np.arange(0, 1, .34 / max(np.linalg.norm(z - a), .34)):
-                            w = min(1, s + .30 / max(np.linalg.norm(z - a), .3))
-                            f0, f1 = a + (z - a) * s, a + (z - a) * w
-                            fall = (f0 + f1) / 2 - UP * g.uniform(.18, .52) + no[p] * .03 + (surface(U[p[1]], v0) - surface(U[p[1]], v0 + .05)) * (0 if side else .25) + (z - a) * g.uniform(-.1, .1)
+                        long, s = np.linalg.norm(z - a), 0
+                        while s < 1:                                        # torn: narrow and broad, short and long, never the same twice
+                            wide = g.uniform(.12, .42) / max(long, .12)
+                            w, f0 = min(1, s + wide), a + (z - a) * s
+                            f1 = a + (z - a) * w
+                            fall = (f0 + f1) / 2 - UP * g.uniform(.08, .22 + .5 * g.random() ** 2) + no[p] * .03 + (surface(U[p[1]], v0) - surface(U[p[1]], v0 + .05)) * (0 if side else .25) + unit(z - a) * g.uniform(-.16, .16)
                             t0, t1 = uv[p] + (uv[q] - uv[p]) * s, uv[p] + (uv[q] - uv[p]) * w
                             tri, on = [f0, f1, fall], [t0, t1, (t0 + t1) / 2 + (0, .3)]
                             faces += [Face(tri, on, None, mat), Face(tri[::-1], on[::-1], None, mat)]
+                            s += wide * g.uniform(.75, 1.15)
                 self.put(mat, [h for f in faces for h in halves(f)], phase, at)
 
     def straw_cone(self, c, r, z0, z1, rows=4, n=12, phase="roof", at=None):
@@ -411,26 +414,26 @@ class Building(base.Building):
         lo, hi = (f if callable(f) else (lambda s, f=f: f) for f in (low, top))
         S = np.unique(np.round(np.concatenate([np.linspace(0, long, max(1, round(long / step)) + 1), list(marks)]), 3))
         base_z = math.floor(min(lo(s) for s in S) / high + 1e-6) * high
-        more = []                                          # a corner where the roof crosses a row, or a notch stays open there
+        more = []                                          # (row, metres along): a corner where the roof crosses a row, or a notch stays open there
         for s, e in zip(S, S[1:]):
             for z in np.arange(math.ceil(min(hi(s), hi(e)) / high), math.floor(max(hi(s), hi(e)) / high) + 1) * high:
                 l, r = s, e
                 for _ in range(20):
                     m = (l + r) / 2
                     l, r = (m, r) if (hi(m) < z) == (hi(s) < z) else (l, m)
-                more.append(l)
-        S = np.unique(np.round(np.concatenate([S, more]), 3))
+                more.append((round(z / high), l))
         def place(s, z, deep=None):
             p = a + d * s
             if deep is None:
                 edge = min(1, min(s, long - s) / .9)
                 deep = -bump * edge * (.5 + .5 * math.sin(p[0] * 1.3 + p[1] * 1.7 + z * 1.9) * math.cos(z * 1.1 - p[0] * .7 + p[1] * .5) + .35 * math.sin(p[0] * 3.1 + p[1] * 2.3 + z * 4.3))
             return np.array((*(p - n * deep), z))
-        k, faces = 0, None
+        k, faces, k0 = 0, None, round(base_z / high)
         out, up = np.array((*n, 0)), max(hi(s) for s in S)
         while base_z + k * high < up:
             z0, z1, faces = base_z + k * high, base_z + (k + 1) * high, []
-            for s, e in zip(S, S[1:]):
+            row = np.unique(np.round([*S, *(m for r, m in more if r in (k0 + k, k0 + k + 1))], 3))   # only in its own rows: the others stay from level to level
+            for s, e in zip(row, row[1:]):
                 hs, he = hi(s), hi(e)
                 if max(hs, he) < z0 + .03:
                     continue
@@ -470,8 +473,8 @@ class Building(base.Building):
                 continue
             if any(abs(np.dot(p[:2] - np.asarray(q)[:2], d)) < e + w and abs(p[2] - q[2]) < h for q, e, h in clear):
                 continue
-            t = np.array((*d, 0)) + UP * g.uniform(-.12, .12)
-            self.add(mat, base.Building.beam(base.Building("x"), mat, p - t * w + o * .14, p + t * w + o * .14, .34, g.uniform(.26, .36), across=o).faces, "trim", solid=False)
+            t = np.array((*d, 0)) + UP * g.uniform(-.05, .05)
+            self.add(mat, base.Building.beam(base.Building("x"), mat, p - t * w + o * .10, p + t * w + o * .10, .34, g.uniform(.26, .36), across=o).faces, "trim", solid=False)
 
     def opening(self, at_, out, wide, high, phase="trim", stand=0.0, bars=0):
         """A small square window: a dark hole with a heavy lintel."""

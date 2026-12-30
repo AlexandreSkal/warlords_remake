@@ -457,9 +457,9 @@ def on_picture(face, mat, most=3.0):
         return [Face(face.co, np.stack([(ix + uv[:, 0] * iw) / S, 1 - (iy + (1 - uv[:, 1]) * ih) / S], 1), face.no)]
     q = face.uv / tile
     size = np.ptp(q, 0)
-    q = q - np.where(size <= 1, np.floor(q.min(0)), 0)  # a small face moves so that it needs no cut
+    q = q - np.floor(q.min(0))  # a small face moves so that it needs no cut
     q = q - np.where((size <= 1) & (q.max(0) > 1), q.min(0) if False else 0, 0)
-    for k in range(2):
+    for k in range(2) if mat not in getattr(textures, "RUNS_ON", ()) else ():  # a skin over many faces is cut instead, or it breaks at each
         if size[k] <= .98 and q[:, k].max() > 1:
             q[:, k] -= q[:, k].min() - .01
     todo = [Face(face.co, q, face.no)]

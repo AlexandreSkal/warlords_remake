@@ -103,6 +103,8 @@ Orchold, and put an orc of 3.7 m beside it when you check doors and stairs. An o
 | Totem | 3 x 2.5 x 6 m | 6 x 5 x 12 m |
 | Bone Walls, block / piece | 2 x 2 x 2.8 / 2 x 1 x 2.4 m | 4 x 4 x 5.6 / 4 x 2 x 4.8 m |
 
+The Orchold of level 1 measures 18.5 x 17.4 m with its boulders: narrower than the plot of 20 on purpose, the brick house of level 2 takes the rest.
+
 The footprint in cells comes from the balance file of the buildings; when it disagrees with this table, the footprint wins.
 
 ### Stages

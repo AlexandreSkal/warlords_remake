@@ -21,9 +21,10 @@ REGIONS = {
     "ember": (3584, 2048, 512, 512, 1.0), "void": (3584, 2560, 256, 256, 1.0), "coal": (3840, 2560, 256, 256, 1.0), "bone": (1024, 2560, 512, 512, 1.5),
     "blue": (1536, 2560, 512, 512, 2.0), "cut": (1024, 3072, 512, 512, 2.0), "clay": (1536, 3072, 512, 512, 3.0),
     "darklog": (2048, 3072, 1024, 1024, 3.0), "pole": (3072, 3072, 1024, 1024, 3.0), "board": (0, 3584, 1024, 512, 3.0),
-    "terrace": (1024, 3584, 1024, 512, 4.0),
+    "terrace": (1024, 3584, 1024, 512, 4.0), "greylog": (3584, 2816, 512, 256, 2.4),
 }
 TEAM = ("shield", "blue")
+RUNS_ON = ("hide",)      # one skin over many faces: never moved on the picture, only cut
 # the names the shared work of the Humans asks for (scaffold, crane, stock)
 ALIAS = {"timber": "darklog", "fresh": "pole", "hay": "rope", "marble": "stone", "shingle": "straw", "rubble": "mound", "dark": "darklog", "cloth": "blue"}
 REGIONS.update({k: REGIONS[v] for k, v in ALIAS.items()})
@@ -137,10 +138,11 @@ def main():
             a = a * (1 - sooty * np.clip((c - .52) * 3.2, 0, 1))[..., None]
         put(name, a * gain, **k)
 
-    tile("hide", flat=.6, relief=5, rough=.78, tone=(176, 98, 46), keep=.45, sooty=.55)
+    tile("hide", flat=.6, relief=5, rough=.78, tone=(158, 92, 40), keep=.30, sooty=.55)
     tile("brick", relief=7, tone=(96, 44, 38), keep=.3)
     tile("straw", relief=7, tone=(176, 112, 52), keep=.5, flat=.5)
-    tile("mound", relief=8)
+    tile("mound", relief=8, tone=(98, 74, 60), keep=.45)
+    tile("greylog", "log", relief=6, tone=(132, 120, 104), keep=.1)
     tile("log", relief=6, tone=(112, 74, 47), keep=.2)
     tile("darklog", "log", relief=6, tone=(104, 72, 48), keep=.2)
     tile("pole", "log", relief=5, tone=(160, 116, 72), keep=.2)
@@ -157,7 +159,9 @@ def main():
     def drawing(name, crop=None, **k):
         put(name, load(name, inner(name), crop), **k)
 
-    drawing("shield", relief=5, rough=.7)
+    a = load("shield", inner("shield"))          # a worn blue: the wood under it comes through
+    grey = (a @ np.array((.3, .59, .11), np.float32))[..., None] * np.array((1.02, 1.0, .94), np.float32)
+    put("shield", a + (grey - a) * (.18 + .45 * clouds(*inner("shield"), (6, 17, 45), 12)[..., None] ** 2), relief=5, rough=.8)
     drawing("logend", relief=6)
     drawing("archdoor", (.25, 0, .75, 1), relief=6)
     drawing("plankdoor", (.25, 0, .75, 1), relief=7)

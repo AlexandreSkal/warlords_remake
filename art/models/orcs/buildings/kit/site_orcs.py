@@ -21,48 +21,51 @@ def knot(b, p, d, r=.17):
     return b.put("rope", b.rope(p, d, r, 3, .10, 5))
 
 
-def scaffold(areas, plan, when=None, leave=(.86, .93)):
-    """[(piece, from, to)]: posts, cross poles, split boards and a ladder round each area (x0, x1, y0, y1, height)."""
+def scaffold(runs, plan, when=None, leave=(.86, .93)):
+    """[(piece, from, to)]: runs of scaffold (x0, y0, x1, y1, foot, heights of the decks, ladder), foot a height or a function of the place, the building at their left hand. The boards
+    reach .73 m towards the building and the cross poles .85: a run stands that far from the outermost post or roof. The ladders stand outside."""
     b, hours = Building("scaffold"), []
-    for x0, x1, y0, y1, h in areas:
-        decks = max(1, int(h / LIFT))
-        ring = [(x0 - OUT, y0 - OUT), (x1 + OUT, y0 - OUT), (x1 + OUT, y1 + OUT), (x0 - OUT, y1 + OUT)]
-        for i in range(4):
-            a, c = np.array(ring[i]), np.array(ring[(i + 1) % 4])
-            d, long = unit(c - a), np.linalg.norm(c - a)
-            inward = np.array((-d[1], d[0]))
-            n = max(2, round(long / 4.2))
-            for k in range(decks):
-                z = LIFT * (k + 1)
-                t0 = max(.09, plan.wall(z - 1.4) - .03) if when is None else when[0] + (when[1] - when[0]) * k / decks
-                t1 = leave[1] - (leave[1] - leave[0]) * k / max(1, decks)
-                first, g = len(b.pieces), rnd(*a, *c, z)
-                for j in range(n):
-                    p = a + d * long * j / n
-                    lean = g.uniform(-.10, .10, 2)
-                    last = k == decks - 1
-                    pole(b, (*p, z - LIFT - .05), (*(p + lean), z + (g.uniform(.7, 1.25) if last else .1)), .15, ((LIFT - .12, 3),))
-                    pole(b, (*(p - inward * .35), z - .22), (*(p + inward * 1.05), z - .20), .10, n=4)
-                for off in (.10, .52):             # split boards of different length, loose ends over the cross poles
-                    m = max(1, round(long / 5))
-                    for j in range(m):
-                        p, q = a + inward * off + d * long * j / m, a + inward * off + d * long * (j + 1) / m
-                        e = g.uniform(.05, .45, 2)
-                        b.beam("board", (*(p - d * e[0]), z - .07 + .05 * (j % 2)), (*(q + d * e[1]), z - .05 + g.uniform(-.03, .05) + .05 * (j % 2)), g.uniform(.34, .42), .07, across=(*inward, 0))
-                if k == decks - 1:
-                    pole(b, (*a, z + .72), (*c, z + .80), .08, n=4, over=.4)
-                j = (i + k) % n
-                pole(b, (*(a + d * long * j / n), z - LIFT + .1), (*(a + d * long * (j + 1) / n), z - .15), .09, n=4, over=.25)
-                if i == 0:                         # the ladder of this deck, in front
-                    foot = a + d * (long * .30 + k * 1.2) - inward * .85
-                    head = foot + inward * .72
-                    for e in (-.28, .28):
-                        pole(b, (*(foot + d * e), z - LIFT), (*(head + d * e), z + .65), .07, n=4)
-                    for s in range(6):
-                        p = np.array((*(foot + (head - foot) * (s + .6) / 7.6), z - LIFT + (LIFT + .65) * (s + .6) / 7.6))
-                        pole(b, p - np.array((*d, 0)) * .42, p + np.array((*d, 0)) * .42, .05, n=3)
-                new = b.pieces[first:]
-                hours += [(p, t0 + .03 * e / len(new), t1 + .02 * (1 - e / len(new))) for e, p in enumerate(new)]
+    for e, (x0, y0, x1, y1, ground, decks, ladder) in enumerate(runs):
+        a, c = np.array((x0, y0), float), np.array((x1, y1), float)
+        d, long = unit(c - a), np.linalg.norm(c - a)
+        inward = np.array((-d[1], d[0]))
+        n = max(1, round(long / 4.2))
+        goes_on = e + 1 < len(runs) and np.allclose(runs[e + 1][:2], (x1, y1))
+        level = ground if callable(ground) else lambda x, y: h0  # noqa: E731
+        h0 = 0 if callable(ground) else ground
+        for k, z in enumerate(decks):
+            under = lambda p: decks[k - 1] if k else level(*p)  # noqa: E731
+            t0 = max(.09, plan.wall(z - 1.4) - .03) if when is None else when[0] + (when[1] - when[0]) * k / len(decks)
+            t1 = leave[1] - (leave[1] - leave[0]) * k / max(1, len(decks))
+            first, g = len(b.pieces), rnd(*a, *c, z)
+            last = k == len(decks) - 1
+            for j in range(n + (not goes_on)):
+                p = a + d * long * j / n
+                pole(b, (*p, under(p) - .05), (*(p - inward * g.uniform(0, .10)), z + (g.uniform(.95, 1.3) if last else .1)), .15, ((z - under(p) - .12, 3),))
+                pole(b, (*(p - inward * .35), z - .22), (*(p + inward * .85), z - .20), .10, n=4)
+            for off in (.10, .52):             # split boards of different length, loose ends over the cross poles
+                m = max(1, round(long / 5))
+                for j in range(m):
+                    p, q = a + inward * off + d * long * j / m, a + inward * off + d * long * (j + 1) / m
+                    o = g.uniform(.05, .45, 2)
+                    b.beam("board", (*(p - d * o[0]), z - .07 + .05 * (j % 2)), (*(q + d * o[1]), z - .05 + g.uniform(-.03, .05) + .05 * (j % 2)), g.uniform(.34, .42), .07, across=(*inward, 0))
+            if last:
+                pole(b, (*a, z + .78), (*c, z + .84), .08, n=4, over=.3)
+            j = (e + k) % n
+            foot = a - inward * .2 + d * long * j / n
+            pole(b, (*foot, under(foot) + .1), (*(a - inward * .2 + d * long * (j + 1) / n), z - .15), .09, n=4, over=.2)
+            if ladder:                         # one from the ground to every deck, side by side
+                foot = a + d * (.65 + k * 1.15) - inward * (.55 + .16 * (z - h0))
+                head = a + d * (.65 + k * 1.15) - inward * .22
+                for s in (-.28, .28):
+                    pole(b, (*(foot + d * s), h0 - .05), (*(head + d * s), z + .65), .07, n=4)
+                m = round((z + .5 - h0) / .5)
+                for s in range(m):
+                    t = (s + .7) / (m + .4)
+                    p = np.array((*(foot + (head - foot) * t), h0 + (z + .65 - h0) * t))
+                    pole(b, p - np.array((*d, 0)) * .42, p + np.array((*d, 0)) * .42, .05, n=3)
+            new = b.pieces[first:]
+            hours += [(p, t0 + .03 * i / len(new), t1 + .02 * (1 - i / len(new))) for i, p in enumerate(new)]
     return hours
 
 
@@ -116,7 +119,7 @@ def crane_pieces(C, up=.045, down=.845):
     take(KINDS["jib"], up + .03, down)
     h, L = C.HOOK, C.LOAD
     mid = lambda p: KINDS["jib"] if p[2] > H - .6 else KINDS["load"]  # noqa: E731
-    rope = b.beam("hay", h + UP * (L + 1.35), h + UP * (H + .15), .07)
+    rope = b.beam("bone", h + UP * (L + 1.35), h + UP * (H + .15), .07)
     for f in rope.faces:
         f.uv = f.uv * .05  # one stretch from end to end: its two ends move on their own
     take(mid, up + .045, down - .005, (0, 0, 0), False)

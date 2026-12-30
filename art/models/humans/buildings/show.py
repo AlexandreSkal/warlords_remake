@@ -87,6 +87,12 @@ def material(tex):
     part = n.new("ShaderNodeSeparateColor"); l.new(img["color"].outputs[0], part.inputs[0])  # only what is blue on the picture takes the colour of the side
     more = n.new("ShaderNodeMath"); more.operation = "SUBTRACT"; l.new(part.outputs[2], more.inputs[0]); l.new(part.outputs[0], more.inputs[1])
     only = n.new("ShaderNodeMapRange"); only.inputs[1].default_value, only.inputs[2].default_value = .015, .06; l.new(more.outputs[0], only.inputs[0])
+    if hasattr(textures, "DYE"):                    # as the material of the match does it: by the share of blue
+        a1, a2, share = (n.new("ShaderNodeMath") for _ in range(3))
+        share.operation = "DIVIDE"
+        l.new(part.outputs[0], a1.inputs[0]); l.new(part.outputs[1], a1.inputs[1]); l.new(a1.outputs[0], a2.inputs[0]); l.new(part.outputs[2], a2.inputs[1])
+        l.new(part.outputs[2], share.inputs[0]); l.new(a2.outputs[0], share.inputs[1]); l.new(share.outputs[0], only.inputs[0])
+        only.inputs[1].default_value, only.inputs[2].default_value = textures.DYE["share"], textures.DYE["pure"]
     both = n.new("ShaderNodeMath"); both.operation = "MULTIPLY"; l.new(s.outputs[0], both.inputs[0]); l.new(only.outputs[0], both.inputs[1])
     l.new(both.outputs[0], mix.inputs[0]); l.new(img["color"].outputs[0], mix.inputs[6]); l.new(dye.outputs[0], mix.inputs[7])
     tone = n.new("ShaderNodeVectorMath"); tone.operation = "SCALE"
