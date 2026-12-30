@@ -1,0 +1,75 @@
+move 960 60
+60
+at dwarf-runner 1 0 0
+bring UNIT 1 -45 -20
+5
+around BODYUnit
+look house 0 0
+wide 14
+30
+beside goblin 1 -3.6 -1.4
+beside dwarf-infantry 1 -3.4 2.2
+beside barbarian 1 -5.4 .4
+20
+on UNIT
+10
+expect selected 1
+look house -1 0
+10
+photo {OUT}/in-game.png
+10
+beside dwarf-runner 1 -14 0
+guests UNIT 1 225 -.6 -2.4 -1.6 2.6
+guests dwarf-infantry 2 45 6 1 6 -1 6 -3 7.6 2 7.6 0 7.6 -2 7.6 -4
+2
+look house 2.5 0
+wide 18
+5
+name battle
+reel 1
+45
+photo {OUT}/in-match-1.png
+14
+photo {OUT}/in-match-2.png
+14
+photo {OUT}/in-match-3.png
+14
+photo {OUT}/in-match-4.png
+14
+photo {OUT}/in-match-5.png
+60
+reel 0
+wide 20
+ground 0 3
+look house 0 0
+20
+name run
+runs UNIT 1 5 3.5 -6.5 -2
+2
+reel 1
+105
+reel 0
+guests UNIT 1 225 1 0
+wide 11
+look house 1 0
+30
+name death-level
+reel 1
+8
+fall UNIT
+52
+reel 0
+photo {OUT}/dead-level.png
+10
+ground 9 16
+look house .5 .5
+guests UNIT 1 225 0 0
+30
+name death-slope
+reel 1
+8
+fall UNIT
+52
+reel 0
+photo {OUT}/dead-slope.png
+20
