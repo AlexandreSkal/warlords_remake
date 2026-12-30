@@ -40,7 +40,7 @@ U = dict(
     thumb=lambda c: c.x < 1.035 and -c.y > .092 + (c.x - .92) * .9,
     hands=dict(r=HAND, l=HAND), over={}, hollow=(.55, .96), face=(1.24, .19), slice=.045, fold=(.42, .017),
     joints=dict(knee=.530, ankle=.15, elbow=.570, wrist=.895, el=.570, wr=.900), leg_x=(.12, .45), broad=1.55, arm_top=1.70,
-    trunk={'pelvis': (0, .060, .960), 'spine_01': (0, .070, 1.050), 'spine_02': (0, .075, 1.170), 'spine_03': (0, .075, 1.300), 'neck_01': (0, -.030, 1.470), 'head': (0, -.115, 1.445), 'clavicle_l': (.050, .035, 1.480), 'upperarm_l': (.285, .045, 1.440), 'thigh_l': (.150, .060, .880)},
+    trunk={'pelvis': (0, .060, .960), 'spine_01': (0, .150, 1.050), 'spine_02': (0, .175, 1.170), 'spine_03': (0, .165, 1.300), 'neck_01': (0, -.030, 1.470), 'head': (0, -.115, 1.445), 'clavicle_l': (.050, .035, 1.480), 'upperarm_l': (.285, .045, 1.440), 'thigh_l': (.150, .060, .880)},
     hem=.76, waist=1.00, trousers=lambda c: c[..., 0] < 0, slack=0, low_sleeve=1.33, sleeve_end=.33,
     legs=lambda x, y, z: (z < 1.0) & ~cloth(x, y, z), stretch=.19, bend=.12, rags=.80, flat=.55,      # flat: from belly to the knobs of his back he is 54 cm deep
     rigid=[(cloth, swing), (lambda x, y, z: sum(heads(x, y, z)) > .02, hang)],
