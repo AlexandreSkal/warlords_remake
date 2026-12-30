@@ -195,7 +195,7 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 	}
 	else if (Args[0] == TEXT("fireball"))
 	{
-		Scene.Unit(TEXT("runelord"), 1, -750.f, 0.f, 0.f);
+		Scene.Unit(TEXT("red-mage"), 1, -750.f, 0.f, 0.f);
 		Scene.Group(Infantry, 1, 250.f, 0.f, 180.f, 4, 2);
 		const FVector From = Scene.Ground(-690.f, 0.f) + FVector(0.f, 0.f, 130.f), To = Scene.Ground(310.f, 0.f);
 		Match->Begin();

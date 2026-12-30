@@ -88,13 +88,12 @@ The 24 units with a file in `unreal/units/` on 2026-12-29, besides the hero.
 
 | State | Units |
 |---|---|
-| Shot made | Dwarf Crossbow, Squire, Ballista (arrows, T611); Catapult (stone); Red Mage, RuneLord (fireball); White Mage, Black Mage (magic); Dragon (breath); Dwarf titan (lightning and his death) |
+| Shot made | Dwarf Crossbow, Squire, Ballista (arrows, T611); Catapult (stone); Red Mage (fireball); RuneLord (a stone lifted from the ground, T640, wish of the owner: WBC2 has a fireball); White Mage, Black Mage (magic); Dragon (breath); Dwarf titan (lightning and his death) |
 | **Needs effects** | see the next table |
 | Needs none of its own | Dwarf Infantry, Berserker, Lord, Runner, Smith, Peasant, Pikeman, Battering Ram, Eagle, Griffon |
 
 | Unit | Missing | The rule is in the match |
 |---|---|---|
-| RuneLord | Doomstones: dust, cracks, light in the ground. Stonecall: the elemental just appears | yes |
 | White Mage | Cure, Heal Group | no |
 | Red Mage | Ring of Fire, Resist Fire | no |
 | Black Mage | Hand of Ice, Drain Mana | no |
@@ -107,7 +106,7 @@ For every unit: the light when it gains a level.
 
 ## Order proposed
 
-1. RuneLord, both spells: the only ones that already work and look unfinished.
+1. RuneLord, both spells: made (T640).
 2. Gaining a level: one effect, all units.
 3. The mages of the Humans, two spells each, together with their rules.
 4. Harpy (poison, Drain Mana), then Daemon (summoning, souls).
