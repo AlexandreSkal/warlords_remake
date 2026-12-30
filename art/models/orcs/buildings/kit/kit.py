@@ -166,8 +166,9 @@ class Building(base.Building):
         return faces
 
     # ---- bone
-    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75):
-        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick."""
+    def horn(self, a, b, r, bend=(0, 0, 0), n=6, k=5, phase="top", at=None, sink=0.0, full=.75, root=False):
+        """A curved horn from its root a to its tip b; bend: how far the middle leaves the line; full: the smaller, the longer it stays thick;
+        root: closed at its thick end, for one that lies about."""
         a, b, bend = (np.asarray(v, float) for v in (a, b, bend))
         t = np.linspace(0, 1, k + 1)
         path = a * ((1 - t) ** 2)[:, None] + ((a + b) / 2 + bend * 2) * (2 * t * (1 - t))[:, None] + b * (t ** 2)[:, None]
@@ -178,6 +179,8 @@ class Building(base.Building):
         for f in faces:
             u = (f.uv[:, 0] / (math.tau * rad.max())) * 2
             f.uv = np.stack([np.clip(1 - np.abs(1 - u), 0, 1), np.clip(sink + (1 - sink) * f.uv[:, 1] / long, 0, 1)], 1)
+        if root:
+            faces.append(Face(np.array([f.co[0] for f in faces[:n]])[::-1], np.stack([.5 + .3 * np.cos(np.arange(n) * math.tau / n), .5 + .3 * np.sin(np.arange(n) * math.tau / n)], 1)[::-1], None, "bone", .55))
         return self.put("horn", faces, phase, at)
 
     def antlers(self, c, size=1.0, turn=0.0, phase="top", at=None):

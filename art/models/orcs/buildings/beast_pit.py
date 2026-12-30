@@ -28,8 +28,13 @@ def out(deg):
     return vec(math.cos(a), math.sin(a), 0)
 
 
+BROKEN = False                                          # while ruin() works
+
+
 def rim(deg):
     """Height of the wall."""
+    if BROKEN:
+        return .95 + .32 * math.sin(deg * .071 + 2) + .25 * math.sin(deg * .19) + .16 * math.sin(deg * .53 + 1) + .11 * math.sin(deg * 1.3)
     return 1.85 + 2.5 * ((1 + math.sin(math.radians(deg))) / 2) ** 1.25 + .05 * math.sin(deg * .21) + .04 * math.sin(deg * .47 + 1)
 
 
@@ -149,7 +154,53 @@ def wall(b):
                 for h in range(2):
                     co = np.array([n[h][j], o[h][j], o[h + 1][j], n[h + 1][j]])[::turn]
                     faces.append(Face(co, np.stack([np.linalg.norm(co[:, :2], axis=1), co[:, 2]], 1), None, "mound"))
+            for d in DENS:
+                if ang[k[0]] < d < ang[k[-1]]:
+                    faces += passage(d, f0, f1, ang)
             b.put("clay" if r else "mound", faces, "wall", HOURS[r] + .066 * e / len(parts))
+
+
+def passage(d, f0, f1, ang):
+    """The sides, the roof and the back of a den between two heights of the wall (parts of it), and the wall behind its back, closed above."""
+    p, n, s = den(d)
+    ring = [(-HALF, -FLOOR - .1), (-HALF, 0), *((x, head(x)) for x in CUTS), (HALF, 0), (HALF, -FLOOR - .1)]
+    rows = [[p + s * x * k + UP * (z * k - .02) + n * deep for x, z in ring] for deep, k in ((.06, 1), (-.32, .97), (-.66, .92))]
+    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.array(ring), axis=0), axis=1))])
+    uv, c, faces = np.array([[(v, w) for v in far] for w in (0, .38, .72)]), p + UP * 1.1, []
+    for f in sheet(rows, "mound", uv):
+        faces.append(f if f.normal() @ (c - f.co.mean(0)) > 0 else Face(f.co[::-1], f.uv[::-1], -f.no[::-1], f.mat))
+    back = np.array(rows[-1])
+    for a, e in zip(range(len(back) // 2), range(len(back) - 1, 0, -1)):
+        if a + 1 < e - 1 or a + 1 == e - 1:
+            q = np.array([back[a], back[a + 1], back[e - 1], back[e]])
+            f = Face(q, np.stack([(q - p) @ s, q[:, 2]], 1), None, "mound")
+            faces.append(f if f.normal() @ n > 0 else Face(q[::-1], f.uv[::-1], None, "mound"))
+    xs, hs = [HALF * v for v in (-1.3, 0, 1.3)], []
+    for x in xs:                                                  # height of the wall along the den
+        q = p + s * x - MID
+        hs.append(rim(math.degrees(math.atan2(q[1] / RY, q[0] / RX)) % 360))
+    tall = lambda co: np.interp((co - p) @ s, xs, hs)  # noqa: E731
+    cut = []
+    for f in faces:
+        for g in halves(f):
+            g = g.cut(tall(g.co) * f1 - g.co[:, 2])
+            g = None if g is None else g.cut(g.co[:, 2] - tall(g.co) * f0) if f0 else g
+            if g is not None:
+                cut.append(g)
+    lid = []
+    for a, e in zip(CUTS, CUTS[1:]):                              # from the back of the den to the outer face
+        if FLOOR + .92 * max(head(a), head(e)) < f1 * hs[1]:
+            continue
+        ends = []
+        for x in (a, e):
+            q = p + s * x * .92 - n * .66
+            h = float(tall(q[None])[0]) * f1
+            t = math.degrees(math.atan2((q - MID)[1] / RY, (q - MID)[0] / RX)) % 360
+            ends.append((np.array((q[0], q[1], h)), outer(t, h)))
+        co = np.array([ends[0][0], ends[0][1], ends[1][1], ends[1][0]])
+        f = Face(co, co[:, :2], None, "clay", .72)
+        lid += halves(f if f.normal()[2] > 0 else Face(co[::-1], f.uv[::-1], None, "clay", .72))
+    return cut + lid
 
 
 def stakes(b):
@@ -171,22 +222,13 @@ def dens(b):
     for i, d in enumerate(DENS):
         p, n, s = den(d)
         ring = [(-HALF, 0), *((x, head(x)) for x in CUTS), (HALF, 0)]
-        rows = []
-        for deep, k in ((.06, 1), (-.32, .97), (-.66, .92)):     # the passage, narrower and darker behind
-            rows.append([p + s * x * k + UP * (z * k - .02) + n * deep for x, z in ring])
-        far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.array(ring), axis=0), axis=1))])
-        uv = np.array([[(v, w) for v in far] for w in (0, .38, .72)])
-        c = p + UP * 1.1
-        faces = [f if f.normal() @ (c - f.co.mean(0)) > 0 else Face(f.co[::-1], f.uv[::-1], None if f.no is None else -f.no[::-1], f.mat) for f in sheet(rows, "mound", uv)]
-        end = np.array(rows[-1])[::-1] if np.cross(s, UP) @ n < 0 else np.array(rows[-1])
-        flat = np.stack([(end - p) @ s, end[:, 2]], 1)
-        f = Face(end, .1 + .2 * (flat - flat.min(0)), None, "void")
-        if f.normal() @ n < 0:
-            f = Face(end[::-1], f.uv[::-1], None, "void")
+        end = np.array([p + s * x * .92 + UP * (z * .92 - .02) - n * .64 for x, z in ring])
+        f = Face(end, .1 + .2 * np.array(ring), None, "void")
+        f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
+        b.put("void", [f], "wall", HOURS[2] - .015 + .008 * i)       # the dark behind
         way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)
-        b.put("mound", faces + [f], "wall", HOURS[2] - .015 + .008 * i)
         # the thick round arch: the door frame of the kit in worn blue wood, its blocks pulled apart and uneven
         first, g = len(b.pieces), rnd(d, 5)
         b.door(p + n * .32, n, 2 * HALF, LEGS + ARCH, "blue", .46, arch=ARCH / HALF, leaf=False)
@@ -316,6 +358,60 @@ def foot(b):
         b.log(spot(a0, .0, z), spot(a1, .0, z + .06), .21, 0, (), "wall", "darklog", n=6, at=.155 + .012 * k)
 
 
+def ruin(level):
+    """What is left of it when it is destroyed: the broken foot of the wall, horns and posts that lie about, clods, a torn chain."""
+    global BROKEN, ROWS
+    b, g, rows = Building("BeastPit"), rnd(12, 34), ROWS
+    BROKEN, ROWS = True, (0, 1)
+    try:
+        ground(b)
+        wall(b)
+        ramp(b)
+        for i, a in enumerate(np.arange(ENDS[0] + 4, ENDS[1] - 3, 9.5)):
+            s = g.uniform(.30, .52)
+            b.stone(spot(a, g.uniform(-.1, .55)), (s * 1.2, s, s * g.uniform(.8, 1.3)), "stone" if i % 3 == 0 else "mound", n=5)
+        for a, z in ((114, 2.0), (66, 1.5), (12, 1.75), (188, 1.35), (-56, 1.2)):       # posts broken off
+            p = spot(a, -.12)
+            q = b.log((*p[:2], -.1), (p[0] + g.uniform(-.2, .2), p[1] + g.uniform(-.2, .2), z), .47, .45, (), n=9, thin=.96, mat="darklog")
+            tinted(q, .62, "darklog"), tinted(q, .62, "pole")
+    finally:
+        BROKEN, ROWS = False, rows
+    for x, y, turn, long, z in ((-2.4, 1.2, .5, 3.6, .95), (2.2, -.6, 2.4, 3.9, .95), (3.4, 4.9, .2, 3.2, .42), (-5.6, -3.6, 1.2, 2.8, .40)):   # and those that fell
+        d = vec(math.cos(turn), math.sin(turn), .04) * long / 2
+        q = b.log(vec(x, y, z) - d, vec(x, y, z) + d, .43, 0, ((long * .8, 3),), n=8, mat="darklog")
+        tinted(q, .62, "darklog"), tinted(q, .50, "logend")
+    for x, y, turn, long, r, z in ((.2, 3.0, 3.6, 5.2, .62, 1.15), (-3.6, 4.4, 2.7, 4.0, .48, .42), (5.7, 1.6, 1.2, 4.2, .50, .44), (4.7, -3.6, 5.6, 3.4, .46, .42),
+                                   (-.9, -5.0, 3.5, 2.9, .46, .42), (.9, -1.7, .7, 3.3, .44, .95), (-5.6, 1.2, 1.9, 3.6, .46, .42)):
+        d = vec(math.cos(turn), math.sin(turn), 0)
+        side = np.cross(UP, d) * long * .16
+        p = vec(x, y, z) - d * long / 2
+        tinted(b.horn(p, p + d * long - UP * (z - .12 if z < .6 else r * .5), r, side, 8, 5, "top", None, .2, .56, True), .86)
+    for a, h, r, lean in ((139, 3.1, .5, 1.5), (-20, 2.6, .46, 1.3)):                      # two still stand, aslant
+        p = spot(a, .3, -.1)
+        tinted(b.horn(p, p + out(a) * lean + UP * h, r, -out(a) * lean * .3, 8, 5, "top", None, .2, .5), .86)
+    for i, d in enumerate(DENS):                                                             # blocks of the arches
+        p, n, s = den(d)
+        for k in range(4):
+            c = p + s * (k - 1.5) * .8 + n * g.uniform(.5, 1.5) + UP * .22
+            t = g.uniform(0, math.pi)
+            e = vec(math.cos(t), math.sin(t), g.uniform(-.12, .25)) * .42
+            tinted(base_beam(b, c - e, c + e), g.uniform(.42, .60))
+    for i in range(22):                                                                      # clods of the wall, inside and out
+        a, inside = g.uniform(ENDS[0], ENDS[1]), i % 3
+        q = spot(a, g.uniform(-2.9, -1.7) if inside else g.uniform(.3, .9), FLOOR - .05 if inside else -.05)
+        s = g.uniform(.28, .62)
+        b.stone(q, (s * 1.2, s, s * .9), "clay", n=5)
+    b.chain((-1.6, 2.1, FLOOR + .16), (1.7, 1.2, FLOOR + .16), .02)
+    b.chain((2.9, -4.7, .25), (5.2, -4.4, .2), .02)
+    return b
+
+
+def base_beam(b, p, q):
+    """A squared block of blue wood."""
+    from kit import base
+    return base.Building.beam(b, "blue", p, q, .46, .5, solid=False)
+
+
 def make(level):
     b = Building("BeastPit")
     b.smoke = None
@@ -349,7 +445,7 @@ def make(level):
     litter(b)
     ring = [spot(a, 1.55) for a in (24, 52, 84, 116, 148, 178)]
     b.scaffolds = [(*p[:2], *q[:2], 0, (1.9,) if i in (0, 4) else (1.7, 3.6), i == 1) for i, (p, q) in enumerate(zip(ring, ring[1:]))]
-    b.goods = "horns"
+    b.goods, b.decks = "horns", (.10, .33)
     b.leave = (.60, .64)                                     # the horns stand where the scaffold stood
     b.hull((-RX, RX), (-3.0, 3.2), (0, 2.6), .3)
     b.hull((-3.6, 3.6), (-RY + .1, RY + .35), (0, 2.4), .3)

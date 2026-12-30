@@ -32,16 +32,18 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
         d, long = unit(c - a), np.linalg.norm(c - a)
         inward = np.array((-d[1], d[0]))
         n = max(1, round(long / 4.2))
-        goes_on = e + 1 < len(runs) and np.allclose(runs[e + 1][:2], (x1, y1))
+        goes_on = lambda z: e + 1 < len(runs) and np.allclose(runs[e + 1][:2], (x1, y1)) and z in runs[e + 1][5]  # noqa: E731  the next run brings the last pole, if it has this deck
         level = ground if callable(ground) else lambda x, y: h0  # noqa: E731
         h0 = 0 if callable(ground) else ground
         for k, z in enumerate(decks):
             under = lambda p: decks[k - 1] if k else level(*p)  # noqa: E731
             t0 = max(.09, plan.wall(z - 1.4) - .03) if when is None else when[0] + (when[1] - when[0]) * k / len(decks)
             t1 = leave[1] - (leave[1] - leave[0]) * k / max(1, len(decks))
+            if when is None and getattr(plan, "decks", None):
+                t0 = plan.decks[k]
             first, g = len(b.pieces), rnd(*a, *c, z)
             last = k == len(decks) - 1
-            for j in range(n + (not goes_on)):
+            for j in range(n + (not goes_on(z))):
                 p = a + d * long * j / n
                 pole(b, (*p, under(p) - .05), (*(p - inward * g.uniform(0, .10)), z + (g.uniform(.95, 1.3) if last else .1)), .15, ((z - under(p) - .12, 3),))
                 pole(b, (*(p - inward * .35), z - .22), (*(p + inward * .85), z - .20), .10, n=4)
@@ -156,7 +158,7 @@ def stock(at, wall):
     if GOODS == "horns":
         for i in range(6):
             p = vec(x + 11.9 + i * .78, y - 1.7, .30)
-            b.horn(p, p + (.25, 3.1 - .3 * (i % 3), -.18), .34, (-.22, 0, 0), 6, 4, full=.6)
+            b.horn(p, p + (.25, 3.1 - .3 * (i % 3), -.18), .34, (-.22, 0, 0), 8, 4, full=.6, root=True)
         return out + [(p, .05 + .002 * i, .64 + .17 * (5 - i) / 6) for i, p in enumerate(b.pieces)]
     for r, m in enumerate((3, 2)):
         for c in range(m):

@@ -37,6 +37,7 @@ _plan = work.Plan.__init__
 def plan(self, b):
     _plan(self, b)
     self.leave = getattr(b, "leave", None)    # hours when the scaffold goes, for a building with pieces in its place
+    self.decks = getattr(b, "decks", None)    # hours when its decks go up, one after the other
     site_orcs.GOODS = getattr(b, "goods", "hides")
 
 
@@ -77,6 +78,9 @@ if __name__ == "__main__":
     what = sys.argv.pop(i)
     if what == "work":
         work.main()
+    elif what == "ruin":
+        import ruin
+        ruin.main()
     elif what == "show":
         import show
         show.main()
