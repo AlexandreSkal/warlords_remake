@@ -1,58 +1,58 @@
-// The rules of the war map (T644, owner 2026-12-29), without any screen. Each race with a capital has lands and one troop.
-// The troop goes anywhere inside its lands in one move, and attacks every province on their border, wherever it stands:
-// what it attacks is taken and the troop stands there. There is no battle yet.
-export const neighbours = item => [...item.land, ...item.sea];
+// The rules of the war map (T644), without any screen, as in WBC2 (0x578ee0, 0x598da0): each race with a capital holds lands, the
+// rest belongs to nobody, and every province on the border of its lands can be attacked. After an attack the other races
+// move too. There is no battle yet: what is attacked is taken.
+const neighbours = item => [...item.land, ...item.sea];
 
-// `load()` gives what `save(data)` kept: { race: { at, lands } } with ids of provinces.
-export function warTable(provinces, { load, save }) {
+// `load()` gives what `save(data)` kept: { race: [ids of provinces] }. Without `random` the other races stay where they are.
+export function warTable(provinces, { load, save, random = null }) {
   const byId = new Map(provinces.map(item => [item.id, item]));
-  const troops = provinces.filter(item => item.capital).map(capital => ({ race: capital.owner, capital, at: capital, lands: new Set([capital]) }));
+  const realms = provinces.filter(item => item.capital).map(capital => ({ race: capital.owner, capital, lands: new Set([capital]) }));
   const past = [];
-  const picture = () => Object.fromEntries(troops.map(troop => [troop.race, { at: troop.at?.id ?? null, lands: [...troop.lands].map(item => item.id) }]));
-  const restore = data => {
-    for (const troop of troops) {
-      const { at, lands } = data[troop.race];
-      troop.at = byId.get(at) ?? null;
-      troop.lands = new Set(lands.map(id => byId.get(id)));
-    }
-  };
+  const picture = () => Object.fromEntries(realms.map(realm => [realm.race, [...realm.lands].map(item => item.id)]));
+  const restore = data => { for (const realm of realms) realm.lands = new Set(data[realm.race].map(id => byId.get(id))); };
   function usable(data) {
-    const all = [];
-    for (const troop of troops) {
-      const { at, lands } = data?.[troop.race] ?? {};
-      if (!Array.isArray(lands) || (lands.length ? !lands.includes(at) : at !== null)) return false;
-      all.push(...lands);
-    }
+    if (!realms.every(realm => Array.isArray(data?.[realm.race]))) return false;
+    const all = realms.flatMap(realm => data[realm.race]);
     return all.every(id => byId.has(id)) && new Set(all).size === all.length;
   }
   const saved = load();
   if (usable(saved)) restore(saved);
 
-  const holder = item => troops.find(troop => troop.lands.has(item)) ?? null;
-  const targets = troop => new Set([...troop.lands].flatMap(neighbours).map(id => byId.get(id)).filter(item => !troop.lands.has(item)));
-  const reach = troop => [...[...troop.lands].filter(item => item !== troop.at), ...targets(troop)];
-  const remember = () => past.push(picture());
+  const holder = item => realms.find(realm => realm.lands.has(item)) ?? null;
+  const targets = realm => new Set([...realm.lands].flatMap(neighbours).map(id => byId.get(id)).filter(item => !realm.lands.has(item)));
+  const any = list => list[Math.floor(random() * list.length)];
 
-  return { troops, holder, targets, reach,
-    // How many provinces away from the lands each province is.
-    steps(troop) {
-      const far = new Map([...troop.lands].map(item => [item, 0]));
-      for (const item of far.keys())                                      // grows while it is read
-        for (const id of neighbours(item)) if (!far.has(byId.get(id))) far.set(byId.get(id), far.get(item) + 1);
-      return far;
-    },
-    move(troop, item) {
-      if (!reach(troop).includes(item)) return false;
-      remember();
-      const loser = holder(item);
-      if (loser && loser !== troop) {
-        loser.lands.delete(item);
-        if (loser.at === item) loser.at = loser.lands.has(loser.capital) ? loser.capital : [...loser.lands][0] ?? null;
-      }
-      troop.lands.add(item);
-      troop.at = item;
+  function take(realm, item) {
+    const from = holder(item);
+    from?.lands.delete(item);
+    realm.lands.add(item);
+    return { race: realm.race, item, from: from?.race ?? null };
+  }
+
+  // The chances are those of WBC2, where the largest realm moves far more often. What nobody holds is taken first. That the
+  // others spare capitals and who has just attacked keeps every race in the game until there are battles.
+  function others(attacker) {
+    const alive = realms.filter(realm => realm !== attacker && realm.lands.size);
+    const most = Math.max(...alive.map(realm => realm.lands.size));
+    const largest = alive.length && any(alive.filter(realm => realm.lands.size === most));
+    return alive.flatMap(realm => {
+      if (random() * 100 > 150 / alive.length + 5 + (realm === largest ? 65 : 0)) return [];
+      const possible = [...targets(realm)].filter(item => !item.capital && !attacker.lands.has(item));
+      if (!possible.length) return [];
+      let item = any(possible);
+      for (let again = 0; again < 2 && holder(item); again++) item = any(possible);
+      return [take(realm, item)];
+    });
+  }
+
+  return { realms, holder, targets,
+    // What changed hands, the attack first, or null when the province is not on the border.
+    attack(realm, item) {
+      if (!targets(realm).has(item)) return null;
+      past.push(picture());
+      const events = [take(realm, item), ...(random ? others(realm) : [])];
       save(picture());
-      return true;
+      return events;
     },
     canUndo: () => past.length > 0,
     undo() {
@@ -62,11 +62,8 @@ export function warTable(provinces, { load, save }) {
       return true;
     },
     home() {
-      remember();
-      for (const troop of troops) {
-        troop.lands = new Set([troop.capital]);
-        troop.at = troop.capital;
-      }
+      past.push(picture());
+      for (const realm of realms) realm.lands = new Set([realm.capital]);
       save(picture());
     } };
 }
