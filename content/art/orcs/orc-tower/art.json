@@ -606,6 +606,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:01.696Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1818509,
+              "sha256": "1c37e23403ab2d27fad5e06830d07b36c38a2b63049cd2ecee42f922feb2a9fa"
+            },
+            {
+              "name": "orc-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10438216,
+              "sha256": "e76a73576771e66485eaf0902cf08c8d6672d8a1e639cf477630b010aeaac8a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orc Tower: sólido"
@@ -684,6 +712,41 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.063Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2550072,
+              "sha256": "40094ffb84280c43c3b9e883d80c20a20eb2a88763ab033f02a9c1196c14b5ec"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 556848,
+              "sha256": "bd5a98c40c8492712df1f05e5caf230e484c0ec833b375f41b62ec70205be125"
+            },
+            {
+              "name": "orc-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7162448,
+              "sha256": "fc1b206f21d3388439920724fbef9b7e73e17f3868a317d2ddeece1f7a0d4657"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orc Tower pronto para o jogo"
@@ -741,6 +804,34 @@
               "store": "media",
               "size": 7004628,
               "sha256": "f4d76e7f3e7af032e0f8bbb739d1f012295c82054ae7ae7675e5e897960aa4d7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.582Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.175, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2333602,
+              "sha256": "624654abb58473771ad3ebceabdfe479ffe066ab6d0189721a2c7010770c89c1"
+            },
+            {
+              "name": "orc-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7018236,
+              "sha256": "7da7cad21f59601ab6ca0e38d1aaae56b336d172fc87dd66880332f72229dd05"
             }
           ],
           "tool": {
@@ -812,6 +903,34 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:02.914Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.337, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373930,
+              "sha256": "715f8e1ab20bcca342f9570243af097568dc5e01feb8b26c9df51a12995f4b8f"
+            },
+            {
+              "name": "orc-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7381596,
+              "sha256": "18be470b7880a19d116112630715833036cb24d2a11bba8b73d892bf13c88f45"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
@@ -855,6 +974,27 @@
               "store": "media",
               "size": 869681,
               "sha256": "4cdbadb8296234f42d3da6cf3cbfd7c28d91d88b9278fa45d33b1bd2a982d836"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T21:44:03.233Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 867223,
+              "sha256": "5e31b97274eb7bcf75a5447b05c9829d9372a5b7a23376c91044ec8a7f4b6dbc"
             }
           ],
           "tool": {

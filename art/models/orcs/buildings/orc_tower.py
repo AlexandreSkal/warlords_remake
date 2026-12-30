@@ -25,6 +25,7 @@ ROWS = [0, .6, 1.2, 1.8, 2.35, 2.86, 3.08, 3.6, 4.2, 4.8, 5.4, 6.0, 6.6, 7.2, 7.
 BAND = (1.28, 2.80)
 DOOR = (.66, 0.12, 2.66)                         # half its width, from, to
 WINDOW, WINDOW_AT = (.46, 6.95, 8.32), math.radians(24)
+HOLE = (.79, 6.80, 8.48)                         # in the wall, wider than the inside of the frame: no clay behind the bars
 HORNS = [math.radians(a) for a in (-33, 33, -83, 83, -133, 133, 180)]
 STUBS = [math.radians(a) for a in (-72, 72, -112, 112)]
 AROUND = 18 / 4.2                                # `turns` of shaped_wall: five times the 3.6 m of the picture `redwall`
@@ -73,7 +74,7 @@ def outer(pieces):
     return [f for p in pieces for f in p.faces if f.no is not None and abs(f.normal()[2]) < .8]
 
 
-def coat(b, faces, mat, lo, hi, off, at, parts=1, tint=1.0):
+def coat(b, faces, mat, lo, hi, off, at, parts=1, tint=1.0, thick=True):
     """Paint on a wall: its own faces between two uneven edges, lifted off it. lo, hi: height as a function of the place."""
     new, sides = [[] for _ in range(parts)], {}
     for f in faces:
@@ -91,7 +92,7 @@ def coat(b, faces, mat, lo, hi, off, at, parts=1, tint=1.0):
     for same in sides.values():
         g, on, k, shade, part = same[0]
         n = (k + 1) % len(g.co)
-        if len(same) == 1 and np.linalg.norm(g.co[k] - g.co[n]) > .02:
+        if thick and len(same) == 1 and np.linalg.norm(g.co[k] - g.co[n]) > .02:
             new[part].append(Face([g.co[n] + g.no[n] * off, g.co[k] + g.no[k] * off, g.co[k] - g.no[k] * .01, g.co[n] - g.no[n] * .01], on[[n, k, k, n]], None, mat, shade * .8))
     for i, q in enumerate(new):
         if q:
@@ -109,14 +110,14 @@ def wavy(z, much, seed):
 def walls(b):
     first = len(b.pieces)
     shaped_wall(b, tower, NECK, ROWS, SIDES, (0, 1), .46, PARTS, "redwall", 1, AROUND,
-                [(0, *DOOR)] + [(s * WINDOW_AT + t, *WINDOW) for t in (0, math.pi) for s in (-1, 1)], upright=True)
+                [(0, *DOOR)] + [(s * WINDOW_AT + t, *HOLE) for t in (0, math.pi) for s in (-1, 1)], upright=True)
     for i, p in enumerate(b.pieces[first:]):
         p.at, p.way = hour(i), (0, 0, .7)
     for f in (f for p in b.pieces[first:] for f in p.faces):     # brown and dirty at the foot, redder upwards
         z = f.co[:, 2].mean()
         if z < 1.8 and f.mat == "redwall":
             f.mat = "footwall"
-        f.tint = float(np.interp(z, (0, 1.8, 3.2, 5.5, 8), (.92, .84, .84, 1.0, 1.05)))
+        f.tint = float(np.interp(z, (0, 1.8, 3.0, 3.6, 5.2, 8), (.92, .84, .66, .74, .98, 1.05)))
     low = outer(b.pieces[first:])
     first = len(b.pieces)
     high = DRUM[1] - DRUM[0]
@@ -135,15 +136,42 @@ def walls(b):
     return low, up
 
 
+def smeared(uv):
+    """Any picture coordinates, moved to where `daub` is pale."""
+    return np.array(uv) * 0 + (2.68, 1.24) + (np.array(uv) % 1.3) / 1.3 * (.60, .66)
+
+
+def smears(b, up):
+    """Pale clay run down over the drum below the pale bricks."""
+    for i, (a, z, w, high) in enumerate(((.02, 11.25, .30, .42), (1.05, 11.35, .22, .34), (2.0, 11.2, .27, .40), (2.75, 11.4, .2, .3), (3.7, 11.25, .28, .42), (5.05, 11.3, .25, .36))):
+        def far(p, a=a, w=w, high=high, i=i):
+            t = (math.atan2(p[0], -p[1]) - a + math.pi) % math.tau - math.pi
+            return high * (1 - (t / w) ** 2) + .05 * math.sin(t * 31 + i)
+        first = len(b.pieces)
+        coat(b, up, "daub", lambda p, z=z, far=far: z - far(p), lambda p, z=z, far=far: z + far(p) * 1.4, .018, .598, thick=False)
+        for f in (f for p in b.pieces[first:] for f in p.faces):
+            t = [((math.atan2(q[0], -q[1]) - a + math.pi) % math.tau - math.pi, q[2] - z) for q in f.co]
+            f.uv = np.array([(2.98 + u * .95, 1.57 + v * .72) for u, v in t])
+            f.tint = 1.05
+
+
 def rim(b):
     """Large worn bricks laid on the edge of the drum, no two alike, some smeared with pale clay."""
     n, z0, g = 19, DRUM[1] - .10, rnd(19, 5)
     edge = np.cumsum(g.uniform(.75, 1.25, n))
     edge = np.concatenate([[0], edge / edge[-1]]) * math.tau + .1
+    under = lambda a, q, z: way(a) * q + UP * z  # noqa: E731
+    for k in range(6):                                           # a bed of clay, seen in the joints
+        faces = []
+        for j in range(k * 3, k * 3 + 3):
+            c, d = j * math.tau / 18, (j + 1) * math.tau / 18
+            for (q0, h0), (q1, h1) in (((2.80, z0), (2.80, DRUM[2] - .22)), ((2.80, DRUM[2] - .22), (2.24, DRUM[2] - .22)), ((2.24, DRUM[2] - .22), (2.24, z0))):
+                faces.append(polygon([under(c, q0, h0), under(d, q0, h0), under(d, q1, h1), under(c, q1, h1)]))
+        b.put("mud", tint_all(faces, .6), "wall", .590 + .001 * k).way = (0, 0, .5)
     for i in range(n):
-        a0, a1 = edge[i] + .012, edge[i + 1] - .012
+        a0, a1 = edge[i] + .007, edge[i + 1] - .007
         top, out = DRUM[2] + g.uniform(-.09, .09), g.uniform(-.03, .08)
-        pale, shade = i in (1, 3, 8, 12, 15, 17), g.uniform(.85, 1.2)
+        pale, shade = i in (0, 3, 6, 9, 12, 14, 17), g.uniform(.85, 1.2)
         cut, m = [], 2 if a1 - a0 < .42 else 3
         for a in np.linspace(a0, a1, m + 1):
             r = 2.86 + out
@@ -163,15 +191,16 @@ def rim(b):
             f.uv = (f.uv - f.uv.min(0) if len(f.co) > 4 else f.uv) * .62 + (.1 + i * .77 % 2.4, .1 + i * .37 % .8)
             f.tint = shade
             f.mat = "redwall"
-        if pale:
+        if pale:                                                 # the smeared place of the picture `daub`
             for f in faces:
-                f.mat, f.tint = "daub", 1.35
+                f.uv, f.mat, f.tint = smeared(f.uv), "daub", 1.15
         b.put("redwall", [h for f in faces for h in halves(f)], "wall", .600 + .0022 * i).way = (0, 0, .5)
 
 
 def floor(b):
     """Boards across, cut to the round of the drum, one iron frame round the hole; a lip of dry clay at the wall."""
-    n, y, i, r = 26, -2.0, 0, 2.02
+    n, r = 26, 2.02
+    lines = [-2.02, -1.66, -1.34, -1.00, -.70, -.33, .03, .36, .70, 1.05, 1.37, 1.72, 2.04]     # a joint under the iron at each side of the hole, never beside it
     ring = lambda q, z: [way(k * math.tau / n) * (q * (1 + .02 * math.sin(k * 2.7))) + UP * (z + .03 * math.sin(k * 1.9)) for k in range(n)]  # noqa: E731
     a, c = ring(2.24, FLOOR + .20), ring(1.90, FLOOR + .09)
     d = ring(1.88, FLOOR - .05)
@@ -181,28 +210,29 @@ def floor(b):
             f.co, f.uv = f.co[::-1], f.uv[::-1]
         f.tint = 1.25
     b.put("clay", faces, "ware", .598).way = (0, 0, 0)
-    while y < 2.0:
-        g = rnd(i, 31)
-        w = g.uniform(.30, .44)
-        m = y + w / 2
+    for i, (y, y1) in enumerate(zip(lines, lines[1:])):
+        g, w, m = rnd(i, 31), y1 - y, (y + y1) / 2
         x = math.sqrt(max(.05, r * r - min(abs(y), abs(y + w), abs(m)) ** 2)) + .04       # under the lip of clay
-        holed = m - w / 2 < HATCH and m + w / 2 > -HATCH
+        holed = abs(m) < .70
         for x0, x1 in [(-x, -HATCH - .02), (HATCH + .02, x)] if holed else [(-x, x)]:
             z = FLOOR + g.uniform(-.025, .025)
             p = b.beam("board", (x0, m, z - .06), (x1, m, z - .06 + g.uniform(-.02, .02)), w - .035, .12, across=(0, 1, 0), phase="ware", solid=False)
             p.at = .582 + .0012 * i
             tinted(p, g.uniform(.85, 1.2))
-        y, i = y + w, i + 1
-    ring = lambda q, z: [way(k * math.tau / 16) * q + UP * z for k in range(16)]  # noqa: E731
+    ring = lambda q, z: [way(k * math.tau / 12) * q + UP * z for k in range(12)]  # noqa: E731
     dark_ = [polygon(ring(1.0, FLOOR - .62))]                       # a dark tray under the boards, from the wall to the wall: nothing shines through
-    for p, q in ((ring(2.42, FLOOR - .15), ring(1.0, FLOOR - .17)), (ring(1.0, FLOOR - .17), ring(1.0, FLOOR - .62))):
-        dark_ += [polygon([p[k], p[(k + 1) % 16], q[(k + 1) % 16], q[k]]) for k in range(16)]
+    for p, q in ((ring(2.50, FLOOR - .15), ring(1.0, FLOOR - .17)), (ring(1.0, FLOOR - .17), ring(1.0, FLOOR - .62))):
+        dark_ += [polygon([p[k], p[(k + 1) % 12], q[(k + 1) % 12], q[k]]) for k in range(12)]
     for f in dark_:
         m, no = f.co.mean(0), f.normal()
         if no[2] < -.5 or abs(no[2]) < .5 and no[:2] @ m[:2] > 0:
             f.co, f.uv = f.co[::-1], f.uv[::-1]
-        f.stay = True
-    b.put("void", dark_, "ware", .581).way = (0, 0, 0)
+    ends = [-9, *lines[1:-1], 9]
+    for i, (y, y1) in enumerate(zip(ends, ends[1:])):               # each strip of it comes with the board over it
+        q = [g for f in dark_ if (g := f.cut(f.co[:, 1] - y)) is not None and (g := g.cut(y1 - g.co[:, 1])) is not None and len(g.co) > 2]
+        for f in q:
+            f.stay = True
+        b.put("void", q, "ware", .582 + .0012 * i).way = (0, 0, 0)
     h, z = HATCH, FLOOR
     for e in (-1, 1):                                            # the sides of the hole
         for p, q in (((e * (h + .04), -h, z - .22), (e * (h + .04), h, z - .22)), ((-h, e * (h + .04), z - .22), (h, e * (h + .04), z - .22))):
@@ -257,7 +287,7 @@ def window(b, a, at):
     g, faces = rnd(a, 12), []
     face = lambda x, z, e: o * (radius(z) + .02 + e) + s * x + UP * z  # noqa: E731
     for e in (-1, 1):
-        timber(b, faces, face(e * (h + .16), z0 - .20, -.06), face(e * (h + .16) + g.uniform(-.03, .03), z1 + .16, -.06), .33, .46, s)
+        timber(b, faces, face(e * (h + .19), z0 - .20, -.06), face(e * (h + .19) + g.uniform(-.03, .03), z1 + .16, -.06), .39, .46, s)
     for z, w in ((z0 - .10, .30), (z1 + .13, .34)):
         t = g.uniform(-.035, .035, 2)
         timber(b, faces, face(-h - .40, z + t[0], .0), face(h + .40, z + t[1], .0), .48, w, o, 1.1)
@@ -269,8 +299,23 @@ def window(b, a, at):
         strap(b, bars, face(x * h * 1.05, z0 - .05, -.12), face(x * h * 1.05 + g.uniform(-.02, .02), z1 + .05, -.12), .07, .07, o)
     strap(b, bars, face(-h, (z0 + z1) / 2, -.07), face(h, (z0 + z1) / 2 + .03, -.07), .06, .07, o)
     b.put("oldiron", bars, "ware", at + .004)
-    q = [o * (radius(z) - .62) + s * x + UP * z for x, z in ((-h - .3, z0 - .3), (h + .3, z0 - .3), (h + .3, z1 + .3), (-h - .3, z1 + .3))]
-    dark(b, q, .575)
+    rows = [z0 - .10, *[z for z in ROWS if z0 < z < z1 - .3], z1 + .10]   # the dark comes with the rows of the wall round it, never at once
+    box = lambda x, z, e: o * (radius(z) - e) + s * x + UP * z  # noqa: E731
+    w = h + .045
+    for lo, hi in zip(rows, rows[1:]):
+        q = [[box(-w, lo, .12), box(-w, lo, .60), box(-w, hi, .60), box(-w, hi, .12)], [box(w, lo, .60), box(w, lo, .12), box(w, hi, .12), box(w, hi, .60)],
+             [box(-w, lo, .60), box(w, lo, .60), box(w, hi, .60), box(-w, hi, .60)]]
+        if lo == rows[0]:
+            q.append([box(-w, lo, .12), box(w, lo, .12), box(w, lo, .60), box(-w, lo, .60)])
+        if hi == rows[-1]:
+            q.append([box(-w, hi, .60), box(w, hi, .60), box(w, hi, .12), box(-w, hi, .12)])
+        q = [polygon(c) for c in q]
+        c = box(0, (lo + hi) / 2, .40)
+        for f in q:
+            f.stay = True
+            if f.normal() @ (c - f.co.mean(0)) < 0:
+                f.co, f.uv = f.co[::-1], f.uv[::-1]
+        b.put("void", q, "ware", hour(PARTS * next(i for i, z in enumerate(ROWS) if z >= hi - .25) - 1)).way = (0, 0, 0)
 
 
 def door(b):
@@ -310,7 +355,7 @@ def door(b):
 def stub(b, a, z, r, start, end, at):
     """The end of a beam that sticks out of the wall."""
     d, g = way(a), rnd(a, z)
-    tinted(b.log(d * start + UP * z, d * end + UP * (z + g.uniform(-.05, .05)), r * g.uniform(.94, 1.06), 0, (), "wall", "wornlog", n=8, at=at, thin=1.0), .55)
+    tinted(b.log(d * start + UP * z, d * end + UP * (z + g.uniform(-.05, .05)), r * g.uniform(.94, 1.06), 0, (), "wall", "wornlog", n=7, at=at, thin=1.0), .55)
 
 
 def horn(b, a, at):
@@ -321,7 +366,7 @@ def horn(b, a, at):
     p = b.horn(root, tip, .45, bend, 10, 9, "ware", at, full=.62)
     for f in p.faces:                                            # stained from its root up, no two alike
         up = float(np.clip(f.uv[:, 1].mean(), 0, 1))
-        f.tint = float(np.interp(up, (0, .30, .55, 1), (.62, .74, .94, 1.05))) * (1 + .10 * math.sin(up * 19 + a * 5))
+        f.tint = float(np.interp(up, (0, .30, .55, 1), (.62, .74, .94, 1.05))) * (1 + .14 * math.sin(up * 19 + a * 5) + .10 * math.sin(f.co[:, 0].mean() * 23 + f.co[:, 2].mean() * 9))
     path = lambda t: root * (1 - t) ** 2 + ((root + tip) / 2 + bend * 2) * 2 * t * (1 - t) + tip * t * t  # noqa: E731
     for t, turns, thick in ((.27, 4, .10), (.68, 3, .05)):
         r = .45 * (1 - t) ** .62 * (1 + .06 * math.cos(t * 9))
@@ -347,7 +392,7 @@ def earth(b):
     for a, c, at in zip(rows, rows[1:], (.025, .028)):             # trodden and dug earth
         faces = [polygon([a[i], c[i], c[(i + 1) % n], a[(i + 1) % n]]) for i in range(n)]
         faces = [f if f.normal()[2] > 0 else Face(f.co[::-1], f.uv[::-1]) for f in faces]
-        out += [(q.put("mound", faces[k:k + 3]), at, .868 + .0018 * k) for k in range(0, n, 3)]      # trodden flat again bit by bit
+        out += [(q.put("mound", faces[k:k + 3]), at, .790 + .0012 * k) for k in range(0, n, 3)]      # trodden flat again bit by bit
     q.pieces.clear()
     n = 19
     for i in range(n):
@@ -355,7 +400,7 @@ def earth(b):
         g = rnd(i, 41)
         s = g.uniform(.36, .56)
         tinted(q.stone((*(way(a) * (3.42 + s * .35))[:2], -.04), (s, s * .85, s * g.uniform(1.1, 1.5)), n=6), .95)
-    out += [(p, .035 + .004 * i, .865 + .002 * i) for i, p in enumerate(q.pieces)]
+    out += [(p, .035 + .004 * i, .775 + .002 * i) for i, p in enumerate(q.pieces)]
     return out
 
 
@@ -379,7 +424,7 @@ def stock(at, wall=None):
     out += [(p, .04 + .002 * i, still(.33 + .27 * (8 - i) / 9)) for i, p in enumerate(b.pieces)]
     b.pieces.clear()
     for i in range(7):
-        x0, z = 2.3 + (i % 4) * .84 + (.4 if i > 3 else 0), .36 + (i // 4) * .52
+        x0, z = 1.55 + (i % 4) * .76 + (.4 if i > 3 else 0), .36 + (i // 4) * .52
         p = b.horn((x0 + .25, y - .9, z), (x0 + .35, y + 1.6, z + .30), .37, (-.42, 0, -.05), 8, 6, full=.62)
         ring = np.array([f.co[0] for f in p.faces[:8]])[::-1]      # broken off the beast: a dark hollow in a rough edge
         c, d = ring.mean(0), unit(np.array(p.faces[0].co[-1]) - p.faces[0].co[0])
@@ -395,7 +440,7 @@ def stock(at, wall=None):
 def make(level):
     b = Building("OrcTower")
     b.smoke, b.stock, b.moments = None, stock, MOMENTS
-    walls(b)
+    _, up = walls(b)
     n = 18
     b.put("earth", [polygon([way(k * math.tau / n) * 3.30 + UP * .05 for k in range(n)])], "base", .03).way = (0, 0, 0)
     for i, a in enumerate(STUBS):
@@ -406,6 +451,7 @@ def make(level):
         window(b, a, .660 + .010 * i)
     door(b)
     rope(b)
+    smears(b, up)
     rim(b)
     floor(b)
     for i, a in enumerate(HORNS):
