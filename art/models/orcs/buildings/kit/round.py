@@ -1,6 +1,7 @@
 """Round houses and bone knobs of the Orcs (T684): first used by the Battleyard. b: a kit.Building; c: (x, y) of the axis.
 
 round_wall   courses of mud brick round an axis, wider at the foot, open inside
+pierce       a real opening for a window through the courses, seen while the wall grows
 straw_dome   a bee hive of straw in shaggy tiers with red ropes round it
 knob         the knuckle of bone on a crossing of logs
 log_end      a squared log that sticks out of a wall"""
@@ -20,7 +21,7 @@ def brick_at(z):
 def daubed(piece):
     """The faces of a masonry wall below DAUB take the smeared brick; the same picture, so nothing shows where they meet."""
     for f in piece.faces:
-        if (f.mat or piece.mat) == "brick" and f.co[:, 2].max() <= DAUB + .01:
+        if (f.mat or piece.mat) == "brick" and f.co[:, 2].max() <= DAUB + .01 and abs(f.normal()[2]) < .7:   # its top stays clean brick
             f.mat = "daub"
 
 
@@ -50,7 +51,7 @@ def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None,
                 for j, flip in ((i, a[i] < g0 + .01), (i + 1, a[i + 1] > g1 - .01)):
                     if flip:                                     # the wall seen in the doorway
                         q = [lo[j], ilo[j], ihi[j], hi[j]][::1 if j == i else -1]
-                        faces.append(Face(q, [(0, q[0][2]), (thick, q[1][2]), (thick, q[2][2]), (0, q[3][2])], None, mat))
+                        faces.append(Face(q, [(0, q[0][2]), (thick, q[1][2]), (thick, q[2][2]), (0, q[3][2])], None, "brick"))
                 continue
             co = np.array([lo[i], lo[i + 1], hi[i + 1], hi[i]])
             uv = [(u[i], z), (u[i + 1], z), (u[i + 1], marks[k + 1]), (u[i], marks[k + 1])]
@@ -58,8 +59,89 @@ def round_wall(b, c, radius, z0, z1, high=.9, n=26, thick=.5, bump=.10, at=None,
             no = [unit(way[j] + UP * lean + flat * .5) for j in (i, i + 1, i + 1, i)]
             faces += halves(Face(co, uv, no, mat))
             faces.append(Face([ilo[i + 1], ilo[i], ihi[i], ihi[i + 1]], np.array(uv)[[1, 0, 3, 2]], None, mat))
-            faces.append(Face([hi[i], hi[i + 1], ihi[i + 1], ihi[i]], [(u[i], 0), (u[i + 1], 0), (u[i + 1], thick), (u[i], thick)], None, mat))
+            faces[-1].dim = .45                                  # or an open doorway looks walled up
+            faces.append(Face([hi[i], hi[i + 1], ihi[i + 1], ihi[i]], [(u[i], 0), (u[i + 1], 0), (u[i + 1], thick), (u[i], thick)], None, "brick"))
         b.put("brick", faces, "wall", None if at is None else at(z))
+
+
+def behind(f, off=.004):
+    """The other side of a thin face, a little behind it: in the same plane a render shows either of the two."""
+    return Face((f.co - f.normal() * off)[::-1], f.uv[::-1], None, f.mat)
+
+
+def pierce(b, pieces, p, out, wide, high, deep=1.6):
+    """A real opening through the courses `pieces`: p the middle of its sill on the wall, out the way it looks. Each course gets its own part
+    of the sides, sill and lintel, so that a wall half built shows a notch. Bricks of edge_bricks in the opening go."""
+    p, o = np.asarray(p, float), unit(out)
+    s, z0, z1, h = np.cross(UP, o), p[2], p[2] + high, wide / 2
+    side, far = (lambda co: (co - p) @ s), (lambda co: (co - p) @ o)
+    for piece in pieces:
+        if not piece.faces:
+            continue
+        co = np.concatenate([f.co for f in piece.faces])
+        x, d, z = side(co), far(co), co[:, 2]
+        if d.min() > deep or d.max() < -deep or x.min() > h or x.max() < -h or z.min() > z1 or z.max() < z0:
+            continue
+        if np.ptp(z) < .5 and np.ptp(x) < 1.2:                   # a single brick on the edge
+            if abs(x.mean()) < h + .3 and abs(d.mean()) < deep and z0 < z.mean() < z1 + .1:
+                piece.faces = []
+            continue
+        kept, edge = [], []
+        for f in piece.faces:
+            if abs(far(f.co).mean()) > deep:
+                kept.append(f)
+                continue
+            left, rest = [], f
+            for value in (lambda c: side(c) - h, lambda c: -h - side(c), lambda c: z0 - c[:, 2], lambda c: c[:, 2] - z1):
+                part = rest.cut(value(rest.co))
+                if part is not None:
+                    left.append(part)
+                rest = rest.cut(-value(rest.co))
+                if rest is None:
+                    break
+            if rest is None or np.linalg.norm(np.cross(rest.co - rest.co[0], np.roll(rest.co, -1, 0) - rest.co[0]).sum(0)) < 1e-4:
+                kept.append(f)
+                continue
+            kept += left
+            if abs(rest.normal()[2]) < .7:
+                edge.append((rest.normal() @ o > 0, rest.co))
+        piece.faces = kept
+        for at, across, looks in ((lambda c: side(c) - h, lambda c: c[:, 2], -s), (lambda c: side(c) + h, lambda c: c[:, 2], s),
+                                  (lambda c: c[:, 2] - z0, side, UP), (lambda c: c[:, 2] - z1, side, -UP)):
+            line = []
+            for front in (True, False):
+                q = [c[np.abs(at(c)) < 1e-4] for e, c in edge if e == front]
+                q = np.concatenate(q) if q else np.zeros((0, 3))
+                q = q[np.argsort(across(q))] if len(q) else q
+                line.append([c for i, c in enumerate(q) if i == 0 or np.linalg.norm(c - q[i - 1]) > .02])
+            if min(map(len, line)) < 2:
+                continue
+            m = max(map(len, line))                              # strips from the outer edge to the inner one
+            t = [across(np.array(l)) for l in line]
+            stops = np.linspace(max(t[0][0], t[1][0]), min(t[0][-1], t[1][-1]), m)
+            a, c = (np.stack([np.interp(stops, e, np.array(l)[:, j]) for j in range(3)], 1) for e, l in zip(t, line))
+            for i in range(m - 1):
+                f = Face([a[i], a[i + 1], c[i + 1], c[i]], [(0, stops[i]), (0, stops[i + 1]), (.5, stops[i + 1]), (.5, stops[i])], None, "brick")
+                piece.faces.append(f if f.normal() @ looks > 0 else Face(f.co[::-1], f.uv[::-1], None, "brick"))
+    b.pieces[:] = [q for q in b.pieces if q.faces]
+
+
+def edge_bricks(b, path, z, at, thick=.5, seed=0):
+    """Single bricks on the edge of a course, so that a wall left half built ends in steps; the next course hides them. path: (x, y) along
+    the outer side, with the wall at its left hand."""
+    path, g = np.asarray(path, float), rnd(*path[0], z, seed)
+    for p, q in zip(path, path[1:]):
+        long = np.linalg.norm(q - p)
+        d = (q - p) / max(long, 1e-9)
+        s = np.array((-d[1], d[0]))
+        t = g.uniform(0, .7)
+        while t < long - .3:
+            if g.random() < .55:
+                w = min(g.uniform(.5, .8), long - t - .05)
+                m = p + d * (t + w / 2) + s * thick * .5
+                a, c = np.array((*(m - d * w / 2), z + .13)), np.array((*(m + d * w / 2), z + .13))
+                b.beam("brick", a, c, thick * .62, .27, across=(*s, 0), phase="wall", solid=False).at = at
+            t += .75
 
 
 def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0):
@@ -97,17 +179,20 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
             w = wide / 2 / max(r0, .5)
             def spot(ang, t, off):
                 z, r = at_(t)
+                r += np.interp(ang % math.tau, a, out) * (1 - t)            # the straw below is not even: half sunk in it, a tuft is black
                 return np.array((*c, z)) + vec(math.cos(ang), math.sin(ang), 0) * (r + off)
-            p, q = spot(x - w, h0, .02), spot(x + w, h0, .02)
-            m = spot(x + g.uniform(-.6, .6) * w, max(h0, 0), lift) - UP * long_
+            p, q = spot(x - w, h0, .05), spot(x + w, h0, .05)
+            low = h0 - long_ / long                                        # the tip follows the dome, which opens downwards; past the edge it hangs
+            m = spot(x + g.uniform(-.6, .6) * w, max(low, 0), lift) + UP * min(low, 0) * long
             u = x * r0
             tri, on = [m, q, p], [(u, .16), (u + wide / 2, .16 + long_), (u - wide / 2, .16 + long_)]
-            faces.append(Face(tri, on, None, "straw"))
-            faces.append(Face(tri[::-1], on[::-1], None, "straw"))
+            up_ = unit(vec(math.cos(x), math.sin(x), 0) * slope[0] + UP * slope[1])
+            faces.append(Face(tri, on, [up_] * 3, "straw"))
+            faces.append(behind(faces[-1]))
         for i in range(round(n * (1.5 if k == 0 else 1.2))):
             strand(i * math.tau / round(n * (1.5 if k == 0 else 1.2)), .03, g.uniform(.18, .52), g.uniform(.16, .5), g.uniform(.03, .16))
         for i in range(round(n * 1.9)):
-            strand(i * math.tau / round(n * 1.9), g.uniform(.22, .95), g.uniform(.28, .62), g.uniform(.16, .42), g.uniform(.05, .17))
+            strand(i * math.tau / round(n * 1.9), g.uniform(.22, .80), g.uniform(.28, .62), g.uniform(.16, .42), g.uniform(.12, .22))
         b.put("straw", faces, "roof", at(k / (len(tiers) - 1)))
         if ropes and k:                                          # wound round, a little askew, sagging between the tufts
             m, tilt = 22, g.uniform(0, math.tau)
@@ -122,7 +207,8 @@ def straw_dome(b, c, tiers, n=28, at=lambda t: .66 + .14 * t, ropes=True, seed=0
         x = i * math.tau / 14
         q = [vec(c[0] + math.cos(x + e) * r * s, c[1] + math.sin(x + e) * r * s, z + h) for e, s, h in ((-.3, 1.05, -.05), (.3, 1.05, -.05), (g.uniform(-.15, .15), g.uniform(.75, 1.2), g.uniform(.3, .6)))]
         on = [(x * 3, .3), (x * 3 + .3, .3), (x * 3 + .15, .9)]
-        faces += [Face(q, on, None, "straw"), Face(q[::-1], on[::-1], None, "straw")]
+        f = Face(q, on, None, "straw")
+        faces += [f, behind(f)]
     b.put("straw", faces, "roof", at(1.0))
 
 

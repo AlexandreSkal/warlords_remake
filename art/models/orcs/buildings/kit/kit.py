@@ -21,17 +21,17 @@ UP, COURSE, vec, unit, Piece, polygon, flat_uv, corners_of, inset = (getattr(bas
 
 
 class Face(base.Face):
-    __slots__ = ("mat",)
+    __slots__ = ("mat", "dim")               # dim: a darker shade than its place gives it, 0 to 1 (the inside of a tower seen through its door)
 
     def __init__(self, co, uv, no=None, mat=None):
         super().__init__(co, uv, no)
-        self.mat = mat
+        self.mat, self.dim = mat, 1.0
 
     def cut(self, value):
         value = np.asarray(value, float)
         f = _cut(self, np.where(np.abs(value) < 1e-6, 0, value))    # a corner a hair off the line was lost, and its triangle with it
         if f is not None and f is not self:
-            f.mat = self.mat
+            f.mat, f.dim = self.mat, self.dim
         return f
 
 
@@ -41,7 +41,10 @@ _on = base.on_picture
 
 
 def on_picture(face, mat, most=3.0):
-    return _on(face, getattr(face, "mat", None) or mat, most)
+    out = _on(face, getattr(face, "mat", None) or mat, most)
+    for f in out:
+        f.dim = getattr(face, "dim", 1.0)
+    return out
 
 
 def rnd(*key):

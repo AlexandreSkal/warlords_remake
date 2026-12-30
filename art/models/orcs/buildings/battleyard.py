@@ -48,6 +48,10 @@ def window(b, p, out, wide, high, t, stand=.2, bars=0):
     b.opening(p, out, wide, high, stand=stand, bars=bars)
     p, o = np.asarray(p, float), unit(out)
     s = np.cross(UP, o)
+    if bars:                                                    # from inside the open yard the hole is as dark
+        for q in b.pieces[k:]:
+            if q.mat == "void":
+                q.faces += [rd.behind(f) for f in list(q.faces)]
     if bars:                                                    # one bar across, and a sill of stone
         for h in (.36, .70):
             q = p + o * stand * .68 + UP * high * h
@@ -60,6 +64,7 @@ def door(b):
     k, y, r, high = len(b.pieces), C[1] - 4.12, 1.32, 4.15
     x0 = C[0] + .15
     b.door((x0, y + .30, 0), (0, -1, 0), 2 * r, high, "daub", .40, True, False)
+    b.door((x0, y + .85, 0), (0, -1, 0), 2 * r, high, "daub", .40, True, False)     # as deep as the round wall falls back
     hour(b, k, .465)                                            # the arch stands before the courses go over it
     k = len(b.pieces)
     wide = 2 * r / 5
@@ -90,7 +95,13 @@ def door(b):
 
 
 def tower(b):
+    first = len(b.pieces)
     rd.round_wall(b, C, radius, 0, WALL, at=tower_hour, gap=(-109.5, -66, 3.6))
+    ring = [(C[0] + math.cos(t) * 1, math.sin(t)) for t in np.radians(np.arange(-64, 251, 15))]
+    for z in np.arange(.9, 6.4, .9):
+        r = radius(z) - .04
+        rd.edge_bricks(b, [(C[0] + (x - C[0]) * r, y * r) for x, y in ring], z, tower_hour(z - .9) + .004)
+    walls = b.pieces[first:]
     door(b)
     a = np.arange(16) * math.tau / 16                           # trodden earth inside
     q = np.stack([C[0] + np.cos(a) * 3.8, C[1] + np.sin(a) * 3.8, 0 * a + .08], 1)
@@ -98,10 +109,12 @@ def tower(b):
     # small windows under the straw and slits in the wall
     for d in (-122, -72, -30, 18, 150, 100):
         p, o = spot(d, 5.72, -.02)
-        window(b, p, o, .52, .60, .80, .13)
+        rd.pierce(b, walls, p, o, .52, .60)
+        window(b, p, o, .52, .60, .505, .13)                    # its frame as soon as the course over it stands
     for d in (-138, -42, 172, 122):
         p, o = spot(d, 3.05, -.02)
-        window(b, p, o, .34, .95, .80, .12)
+        rd.pierce(b, walls, p, o, .34, .95)
+        window(b, p, o, .34, .95, .445, .12)
     # squared logs that stick out under the roof, and a few lower ones
     k = len(b.pieces)
     for d in (-140, -106, -50, -8, 36, 78, 124, 170, 205):
@@ -115,9 +128,9 @@ def tower(b):
     for i in range(12):
         a = i * math.tau / 12
         d = vec(math.cos(a), math.sin(a), 0)
-        path = [vec(*C, z) + d * r for z, r in ((6.45, 3.35), (7.9, 2.85), (9.1, 1.95), (10.35, .22))]
+        path = [vec(*C, z) + d * r for z, r in ((6.72, 3.06), (7.95, 2.72), (9.1, 1.95), (10.35, .22))]
         b.put("pole", tube(path, [.12, .11, .10, .08], 5, "pole", 2.9, cap="ab", cap_mat="logend"), "frame", .525 + .002 * i)
-    for z, r in ((7.7, 2.98), (9.0, 2.05)):
+    for z, r in ((7.7, 2.80), (9.0, 2.03)):
         t = np.arange(17) * math.tau / 16
         b.put("rope", rd.ring_tube(np.stack([C[0] + np.cos(t) * r, C[1] + np.sin(t) * r, 0 * t + z], 1), .07, 4, "rope"), "frame", .548)
     rd.straw_dome(b, C, [(EAVE, 3.80), (7.95, 3.28), (9.05, 2.48), (9.95, 1.55), (10.55, .62)])
@@ -145,6 +158,12 @@ def yard(b):
         b.masonry(a, c, 0, YARD, high=.9, bump=.13, step=1.25)
         for p in b.pieces[first:]:
             p.at = yard_hour(round(p.low() / .9) * .9)
+        for z in np.arange(.9, 4.4, .9):
+            rd.edge_bricks(b, (a, c), z, yard_hour(z - .9) + .004)
+    walls = b.pieces[k:]
+    for x in (1.0, 3.75, 6.5):
+        for y, o in ((Y0, -1), (Y1, 1)):
+            rd.pierce(b, walls, (x, y, 2.05), (0, o, 0), 1.05, 1.15)
     for p in b.pieces[k:]:
         rd.daubed(p)
     x, y = X1 - .2, (Y0 + .2, Y1 - .2)

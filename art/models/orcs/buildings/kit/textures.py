@@ -159,7 +159,7 @@ def main():
     a = color[y + PAD:y + h - PAD, x + PAD:x + w - PAD]
     light = (a @ np.array((.3, .59, .11), np.float32))[..., None]
     up = np.linspace(1, 0, len(a), dtype=np.float32)[:, None]
-    much = np.interp(up, (0, .14, .30, .62, .85), (.86, .72, .60, .50, 0)).astype(np.float32)
+    much = np.interp(up, (0, .14, .30, .62, .85), (.60, .60, .57, .50, 0)).astype(np.float32)
     smear = np.clip((clouds(a.shape[1], len(a), (5, 11, 29, 67), 684) - (1 - much)) * 5, 0, 1)[..., None] * np.clip(light / light.mean() * 1.1, .25, 1)
     mud = np.array((134, 116, 100), np.float32) / 255 * np.clip(light / light.mean(), .45, 1.5) ** .7
     b = np.clip(a * (1 - smear * .85) + mud * smear * .85, 0, 1)

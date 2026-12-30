@@ -63,7 +63,7 @@ def seen(faces, tree):
     twins = {}                                # a strand seen from one side keeps its other side too: the rays are few, the match has many cameras
     for i, f in enumerate(faces):
         if len(f.co) == 3:
-            twins.setdefault(tuple(sorted(map(tuple, f.co.round(4)))), []).append(i)
+            twins.setdefault(tuple(sorted(map(tuple, (f.co if f.no is None else f.co - f.normal() * .004).round(2)))), []).append(i)
     for same in twins.values():
         if len(same) > 1 and any(keep[i] for i in same):
             for i in same:
@@ -71,7 +71,11 @@ def seen(faces, tree):
     return keep
 
 
-work.seen = seen
+def shade(faces, tree, reach=1.8):
+    return [t * getattr(f, "dim", 1.0) for f, t in zip(faces, _shade(faces, tree, reach))]
+
+
+work.seen, _shade, work.shade = seen, work.shade, shade
 
 if __name__ == "__main__":
     i = sys.argv.index("--") + 1
