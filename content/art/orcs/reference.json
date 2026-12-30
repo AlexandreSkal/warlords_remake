@@ -197,5 +197,10 @@
   "auto": {
     "started": "2026-12-30T12:42:37.226Z"
   },
-  "parts": {}
+  "parts": {
+    "base": {
+      "date": "2026-12-30T12:59:41.928Z",
+      "left": "The owner approves the base prompt at /races/orcs/reference: the reviewer failed the guide twice; its findings are mended but not reviewed again. Until then use prompt orcs --draft."
+    }
+  }
 }
