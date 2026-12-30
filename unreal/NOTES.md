@@ -496,7 +496,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
-  `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
+  `around DwarfBerserker` (`around StandInUnit`: one without a model), then `beside Type Side Right Up`, puts others, also buildings, next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
 - A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
   longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.
@@ -678,7 +678,7 @@ How the pieces are made and exported: `art/models/common/walls/README.md`. A che
 
     scripts/headless.sh "scripts/ue/import_walls.py"
 
-once, 90 s (`--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
+once, 90 s (`Bone` only that wall, `--look` only the materials, 20 s), after `import_mine.py OreMine2`, whose fire burns in the braziers. Without
 the pieces plain shapes stand there. Each piece reads its progress and side colour from its custom data, as `RTSBuilding`.
 
 ### What is left of a destroyed building (T452)
@@ -715,7 +715,7 @@ Solids by script like those of the Humans, with the same `work.py`, `export.py` 
 A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard, Hovel, Shaman's Hut, Totem): `kit/run.py ruin` in place of `make_rubble.py`.
 A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
-`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target.
+`Totem` (T691) strikes fliers with the lightning of the Titan (kind `lightning`): its row in `leaves` of `missile-flight.json` is where the eyes of its skull are. For a building the metres in front are along its own front, for it does not turn to its target. The third number is how far to the side it starts at a target behind it, so that its head does not hide the beam.
 
 ## Mines: the Ore Mine (T381)
 

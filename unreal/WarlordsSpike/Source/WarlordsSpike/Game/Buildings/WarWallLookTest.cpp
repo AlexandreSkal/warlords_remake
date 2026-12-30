@@ -24,7 +24,7 @@ namespace
 		TMap<FString, int32> Made;
 		Piece.GetOwner()->ForEachComponent<UStaticMeshComponent>(false, [&](UStaticMeshComponent* Each)
 		{
-			++Made.FindOrAdd(Each->GetStaticMesh()->GetName().Replace(TEXT("SM_Stone"), TEXT("")).Replace(TEXT("SM_Wood"), TEXT("")));
+			++Made.FindOrAdd(Each->GetStaticMesh()->GetName().Replace(TEXT("SM_Stone"), TEXT("")).Replace(TEXT("SM_Wood"), TEXT("")).Replace(TEXT("SM_Bone"), TEXT("")));
 		});
 		return Made;
 	}
@@ -97,6 +97,30 @@ bool FWarWallModelsTest::RunTest(const FString&)
 	Is(TEXT("wood has its own"), *Put(Wood, 20, 0), {{TEXT("Post"), 1}});
 	Put(Wood, 21, 0);
 	Is(TEXT("a wall aslant to nothing stands for itself"), *Put(Stone, 30.25, 0.25, 1), {{TEXT("Post"), 1}, {TEXT("Merlon"), 4}});
+
+	// The wall of the evil races (T692): its blocks are whole on every side, so there are no merlons, steps or fires.
+	const FName Bone(TEXT("orc-wall"));
+	if (!WarWallLook::Mesh(FWarBuildingPlan::Of(Bone), TEXT("Post")))
+	{
+		AddWarning(TEXT("no models of the bone wall in Content: run scripts/ue/import_walls.py Bone"));
+	}
+	else
+	{
+		TestTrue(TEXT("the bone wall has models of its own"), WarWallLook::Mesh(FWarBuildingPlan::Of(Bone), TEXT("Post")) != WarWallLook::Mesh(FWarBuildingPlan::Of(Stone), TEXT("Post")));
+		UWarBuilding *Skulls = Put(Bone, 40, 0), *Ribs = Put(Bone, 41, 0), *Horns = Put(Bone, 42, 0);
+		Is(TEXT("a block of bones"), *Skulls, {{TEXT("Post"), 1}});
+		Is(TEXT("a section of bones"), *Ribs, {{TEXT("Section"), 1}});
+		TestTrue(TEXT("lies along its wall"), Reach(*Ribs, TEXT("Section")).GetSize().X >= UWarWalls::Step() * 0.99);
+		UWarBuilding* Maw = Put(TEXT("orc-wall-gate"), 43.5, 0, 2);
+		Is(TEXT("a gate of bones has its two leaves"), *Maw, {{TEXT("Gate"), 1}, {TEXT("Leaf"), 2}});
+		Is(TEXT("and no fire beside it"), *Horns, {{TEXT("Post"), 1}});
+		Is(TEXT("a site of bones"), *Put(Bone, 40, 5, 0, false), {{TEXT("PostSite"), 1}});
+		Is(TEXT("aslant it begins in the block"), *Put(Bone, 40, 10), {{TEXT("Post"), 1}});
+		Put(Bone, 41, 11);
+		UWarBuilding* Aslant = Put(Bone, 42, 12);
+		Is(TEXT("with its stub"), *Aslant, {{TEXT("Post"), 1}, {TEXT("Stub"), 1}});
+		TestTrue(TEXT("each leaves its own ruin"), WarWallLook::Rubble(FWarBuildingPlan::Of(Bone)) && WarWallLook::Rubble(FWarBuildingPlan::Of(TEXT("orc-wall-gate"))));
+	}
 
 	AActor* Ghost = WarBuildingLook::Ghost(*Second->GetOwner(), Stone, FLinearColor::Gray, 1.f);
 	TestTrue(TEXT("in the fog a section stays one"), Cast<AWarPlainBuilding>(Ghost)->Look() == Cast<AWarPlainBuilding>(Second->GetOwner())->Look() && Cast<AWarPlainBuilding>(Ghost)->HasModel());

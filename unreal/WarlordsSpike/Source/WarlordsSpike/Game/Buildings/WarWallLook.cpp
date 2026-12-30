@@ -15,7 +15,8 @@ namespace
 UStaticMesh* WarWallLook::Mesh(const FWarBuildingPlan& Plan, const TCHAR* Piece)
 {
 	static TMap<FString, TStrongObjectPtr<UStaticMesh>> Known; // also those that are not there: looking for them is slow
-	const FString Name = FString::Printf(TEXT("SM_%s%s"), Plan.Wall == WoodenWall ? TEXT("Wood") : TEXT("Stone"), Piece);
+	const FString Wall = Plan.Wall.ToString(); // stone, wood or bone
+	const FString Name = FString::Printf(TEXT("SM_%s%s%s"), *Wall.Left(1).ToUpper(), *Wall.Mid(1), Piece);
 	if (const TStrongObjectPtr<UStaticMesh>* Found = Known.Find(Name))
 	{
 		return Found->Get();

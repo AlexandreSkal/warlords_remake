@@ -92,7 +92,13 @@ public:
 	/** Where a shot of magic is to be seen: out of the staff of him who holds one ahead (T680), soon on the way the rules fly it. */
 	FVector SeenAt(const FWarShot& Shot, float Time) const;
 	/** Where the lightning of a shot ends: in the body of the flier it struck, which hangs at the top of its capsule, and not under its feet (T691). */
-	static FVector BeamEnd(const FWarShot& Shot, const FVector& At);
+	static FVector BeamEnd(const FWarShot& Shot, const FVector& At, const UWarUnit** Struck = nullptr);
+	/** The middle of the body of a flier as it is drawn now, also while it falls. */
+	static FVector Chest(const UWarUnit& Flier);
+	/** The straight lightning of an attack, from the shooter to what it struck; its end stays on a flier for as long as it is seen. */
+	void Beam(const FVector& From, const FVector& To, const UWarUnit* Flier = nullptr);
+	/** Where the beams that hold a flier end now. */
+	TArray<FVector> Held() const;
 	/** How this one's magic is a look that turns to stone (T676); none for all others, whose magic flies. */
 	const FWarGazer* GazerOf(FName Type) const { return Gazers.Find(Type); }
 	/** Lights of lightning and magic that still go out. */
@@ -153,14 +159,16 @@ private:
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
 	struct FOverload { FVector At, Ground; double Born = 0.0; float Seconds = 0.f, Owed = 0.f; int32 Stage = 0; };
 	/** A light that goes out by itself. */
-	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; FLinearColor Colour = FLinearColor(0.22f, 0.5f, 1.f); };
+	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; FLinearColor Colour = FLinearColor(0.22f, 0.5f, 1.f); TWeakObjectPtr<const UWarUnit> On; };
+	/** A beam on a flier: the places of its line and of the glow at its end in the pool, and when those were born. */
+	struct FHeld { FVector From, To; TWeakObjectPtr<const UWarUnit> On; int32 Line = INDEX_NONE, Glow = INDEX_NONE; double LineBorn = 0.0, GlowBorn = 0.0, Ends = 0.0; };
 	/** A lamp that shines on what stands around a breath or a flash. */
 	void Shine(const FVector& At, float Strength, const FLinearColor& Colour = FLinearColor(1.f, 0.36f, 0.08f), float Reach = 900.f);
 	/** One flash of lightning between two places. */
 	/** The orb round a dying titan; false when it has burst. */
 	bool Grow(FOverload& Each, float DeltaTime);
-	/** The straight lightning of an attack, from the shooter to what it struck. */
-	void Beam(const FVector& From, const FVector& To);
+	/** Moves the ends of the beams with the fliers they struck. */
+	void Hold();
 	/** Nobody there sees it. What began in sight of the player is shown to its end, for the fog falls as soon as his titan is dead. */
 	bool Hidden(const FVector& At) const;
 	/** The arcs and the tail of a ball of lightning in the air. */
@@ -205,6 +213,7 @@ private:
 	TArray<FCrumbling> Crumbles;
 	TArray<FOverload> Overloads;
 	TArray<FFlash> Flashes;
+	TArray<FHeld> Beams;
 	TSet<uint32> Witnessed;                          // the balls of a titan the player saw dying
 	bool bWitnessed = false;                         // what is made now belongs to such a death
 	TArray<double> RingEnds;                         // one for each instance of Shocks
