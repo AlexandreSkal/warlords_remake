@@ -29,4 +29,4 @@ The kit of the Humans with `KIT_UNITS=art/models/orcs`: `join.py`, `rig.py`, `ma
 sources of the motion in `animation/`. Built 1.80 m, drawn at `size` .75.
 
 - The throat shares its weights between chest, neck and head (`throat`), or it tears by 20 cm when he lifts his head.
-- `steps` keeps his feet on their spots in Attack and Death, `nod` puts his face on the ground, `lay` his arms.
+- `steps` keeps his feet on their spots in Attack and Death, `nod` puts his face on the ground, `arms` his arms beside his head.

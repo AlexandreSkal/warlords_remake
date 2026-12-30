@@ -1,0 +1,216 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "walls",
+  "name": "Walls and gate",
+  "kind": "building",
+  "unitId": "bwg0",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:45.001Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2677060,
+              "sha256": "00b3caccc34dab976a8a0e54025b06d5837347d1250fbfa62264c5a0d4a316bb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3235414,
+              "sha256": "ae8293e301b656fd52436b682163412130be9e966dee9fbc45501639e7d87b2a"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, sizes and rules as the stone wall of the Dwarves (common/walls v003): walkway, steps, doors, archers on top"
+          },
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:45.099Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2677060,
+              "sha256": "00b3caccc34dab976a8a0e54025b06d5837347d1250fbfa62264c5a0d4a316bb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3235414,
+              "sha256": "ae8293e301b656fd52436b682163412130be9e966dee9fbc45501639e7d87b2a"
+            },
+            {
+              "name": "slots.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2949800,
+              "sha256": "eccbb803da42d554a9bc0b480c67aadeb94988a9a8120b2b57e94958580749e9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same pieces, sizes and rules as the stone wall of the Dwarves (common/walls v003): walkway, steps, doors, archers on top"
+          }
+        }
+      ]
+    },
+    "concept/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:45.244Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 890567,
+              "sha256": "f9991be632c11a9fe82409344fe21da3623c3d7aa30d84f6eceedee8edb8b881"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the finished wall"
+          }
+        }
+      ]
+    },
+    "concept/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:45.292Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1139337,
+              "sha256": "c7baa1232be3743de7cf787c582963a31bcccf7fad8f688f8ac7e2df845fa2b5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the finished wall"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:12:46.741Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gate-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2708601,
+              "sha256": "7069199dadaeddd8d83c5e44d63ccef704495d785fef0813c17e2c076cb7268c"
+            },
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 788233,
+              "sha256": "fa22fcd214069b737aab18ea71e6fe82dcc1c92177b073d6901c4ee67a062553"
+            },
+            {
+              "name": "section-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1890055,
+              "sha256": "cde264ebe28e74ce9442be5ec414fbd8374a4622ce2ba4b15de62ad4684b181d"
+            },
+            {
+              "name": "gate-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2653469,
+              "sha256": "b0fd9b2af2d31fb716dddc1498a9d7fa71b0a91f7d4d908d921de1c2bca44aa6"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1529318,
+              "sha256": "ee7edf9c63d3b5b609106e06fad4f37ccae656d93bfdda0f98c175e2293212e0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The pieces straight on; sizes come from common/walls"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -5,6 +5,31 @@
   "unit": "wolfrider",
   "name": "Wolfrider",
   "unitId": "wolfrider",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:51.797Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:51.918Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:52.042Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:52.166Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T14:21:32.084Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -364,28 +389,6 @@
         }
       ],
       "title": "Shield"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:51.797Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:51.918Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:52.042Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:52.166Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

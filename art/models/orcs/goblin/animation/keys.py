@@ -20,7 +20,7 @@ SMASH = Take(LEG, STAND, 'sword-combo', [(1, 34.6), (10, 35), (13, 35.8), (16, 3
 FALL = Take(LEG, STAND, 'fall-on-face', [(1, 17), (6, 20), (10, 23), (14, 26), (18, 29.5), (22, 33), (26, 37), (30, 41), (35, 44.5), (39, 50), (48, 50)], into=(1, 7), at=(-.30, 0))
 LOW = dict(hold=(.060, -.420, .960), up=(.90, -.10, -.30), rune=(-.30, -.10, -.92))
 RACE = dict(hold=(.060, -.420, 1.020), up=(.90, -.20, .20), rune=(.20, -.10, -.95))
-DOWN = dict(loose=(1,), ride=(0,), lay=(1, 1), lu=(.25, .78, -.55), lf=(.98, -.05, .03), lt=(0, -1, .15), ru=(.25, -.62, -.76), rf=(.98, -.16, -.05), rt=(0, 1, .15))      # his arms on the ground beside his head
+DOWN = dict(loose=(1,), ride=(0,), arms=(1, 1), lu=(.25, .78, -.55), lf=(.98, -.05, .03), lt=(0, -1, .15), ru=(.25, -.62, -.76), rf=(.98, -.16, -.05), rt=(0, 1, .15))      # his arms on the ground beside his head
 CUT = dict(trace=(1,), own=(1,))
 CLIPS = {
     # Sheet w: a stooped, swaying stride, the club hanging low at his side.

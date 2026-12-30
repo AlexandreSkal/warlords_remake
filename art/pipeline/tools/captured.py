@@ -19,14 +19,20 @@ def load(name):
     with open(os.path.join(HERE, '../mocap', name + '.json')) as f: return json.load(f)
 
 
+def mirrored(d):
+    """The same motion with left and right changed over, for a unit that holds its weapon in the left hand (T674)."""
+    other = {'_l': '_r', '_r': '_l'}; at = [d['bones'].index(b[:-2] + other[b[-2:]] if b[-2:] in other else b) for b in d['bones']]; flip = lambda way: [[-p[0], *p[1:]] for p in way]
+    return {**d, 'pelvis': flip(d['pelvis']), 'foot_l': flip(d['foot_r']), 'foot_r': flip(d['foot_l']), 'turns': [[v for k in at for v in (t[k * 4], t[k * 4 + 1], -t[k * 4 + 2], -t[k * 4 + 3])] for t in d['turns']]}
+
+
 class Mocap:
     """Captured motion (art/pipeline/tools/mocap.py) on this body: turns as they are, travel scaled by the leg (metres, hip to ankle).
     roll: how much more ground the sole covers than the ankle, as it rolls from heel to toes; bob: how much of the rise and fall of the hips stays; start: captured frame a loop begins at;
     head: mean lean of the head in degrees, 0 = looks ahead. Captured heads lean 18 to 45 degrees more than ours, whose T-pose already has the neck forward (T196);
     open: degrees the arms hang further from the body, clear of a bag or a wide coat;
-    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
-    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1):
-        self.d = [load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
+    side: how much of the distance between the feet, side to side, stays, for a narrower stance (T648); mirror: left and right changed over (T674); upright: degrees the back leans less forward; up: metres the hips are higher, for a stance with straighter legs (T648); calm: how much of the twist of the back is taken away, 1 = held still, both to keep what he carries on it clear of the head (T324)."""
+    def __init__(self, leg, *files, mix=0, frames=None, reach=1, sway=1, lift=1, bob=1, roll=1, start=0, times=None, home=None, head=None, open=0, upright=0, calm=0, up=0, side=1, mirror=False):
+        self.d = [mirrored(load(f)) if mirror else load(f) for f in files]; d = self.d[0]; self.mix, self.reach, self.sway, self.lift = mix, reach, sway, lift; self.times, self.home, self.start = times, home, start
         self.loop, self.n = d['loop'], len(d['turns']); self.frames = frames or self.n; self.stride = d.get('stride', 0) * leg * reach * roll; self.leg, self.bob, self.mean = leg, bob, sum(p[2] for p in d['pelvis']) / len(d['pelvis']) * leg
 
         self.level = {b + s: Quaternion((0, 1, 0), math.radians(-open * o)) for b in ('upperarm', 'lowerarm', 'hand') for s, o in (('_l', 1), ('_r', -1))} if open else {}
