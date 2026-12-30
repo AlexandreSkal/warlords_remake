@@ -1,7 +1,7 @@
 ---
 id: T676
 title: Titan of the Orcs, from the approved views to the Unreal game
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T676-titan-orc-everything
@@ -38,7 +38,7 @@ result approved by a new `art-reviewer`.
 
 ## State
 
-- [ ] 3D  - [ ] rig  - [ ] animation  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX (concept approved)
+- [x] 3D  - [x] rig  - [x] animation  - [ ] Unreal  - [x] voice  - [x] picture  - [ ] VFX (concept approved)
 
 Tripo, one run each: rider `01a2c754-95ce-7433-90d2-e7056e1cfdcc`, skull `01a2c757-a236-769c-a2d4-caabb80c14a5`.
 
@@ -59,21 +59,13 @@ Tripo, one run each: rider `01a2c754-95ce-7433-90d2-e7056e1cfdcc`, skull `01a2c7
 - Standard: sides of the skulls plainer than their middle, red eyes a little large, the cloth hangs only from its top edge.
 - Concept of the gaze: the front of the streak must be seen travelling, bright up to the hit, the heap no wider than the victim.
 
-## Where it stopped (2026-12-30)
+## Taken up again (owner, 2026-12-30: "revise todos os orcs que ainda estao parados")
 
-The high body and the harness are refused twice after their first version, so by the order the run stopped there. The light model, rig, clips,
-import, `vfx/attack` and the pictures in a match all stand on them and are not registered. Their scripts are written and ran on v003:
-light 5705 triangles, 34 bones, six clips. The last checks still failed: `raise` 15.0 cm, Attack 14.4 cm and Death 10.5 cm of stretch where the
-right forearm touches the belly (limit 10 cm). The spreading of weights in `rig/titan.py` is meant to cure it and has not been run.
-
-The gaze itself is in Unreal and tested; its film in `/game/effects` shows it on plain shapes. With the real model, set size, eye distance
-and the point it leaves from (`gaze` in `content/effects/settings.json`, `missile-flight.json`, `attack-rate.json`) to the eyes in the clip, and make
-the flares smaller if they cover the eyes.
-
-To go on: mend the findings above (no Tripo run needed for the holes, the crack and the grip; the thumbs can be rebuilt in Blender), then
-`light/`, `rig/`, `animation/` in the order of `art/models/orcs/titan-orc/README.md`, then import, and put
-`"/Game/Warlords/TitanOrc/BP_TitanOrcUnit": "orcs/titan-orc"` in `art` of `content/art/unit-standard.json`.
-The sources that the scripts read, and the unregistered light model, rig and clips, are in `~/Projects/warlords-media/art/orcs/titan-orc/work/`.
+- `model/body` and `model/harness` v004, no new Tripo run: skin runs on inside the arms and under the armpits, the thumbs turn smoothly instead of
+  being torn by the bending script (they were whole in the Tripo figure), the grip is closed.
+- Light 5,706 triangles, 34 bones, six clips; `rig/verify.py` and `animation/verify.py` pass. The stretch came from arm weight across the middle.
+- The eyes of the lizard measured in the clip: `gaze` in `content/effects/settings.json`, `leaves` in `missile-flight.json`.
+- Import, films in a match and `vfx/attack` are done in the shared branch of T674.
 
 ## Only a person can judge
 
