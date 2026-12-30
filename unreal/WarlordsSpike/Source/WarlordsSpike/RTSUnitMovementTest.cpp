@@ -37,6 +37,18 @@ bool FRTSUnitSpacingTest::RunTest(const FString&)
 		return Closest;
 	};
 
+	// The walker has just advanced 15 cm into a large defender's space.
+	// Correct that step once, without bouncing back past the point of contact.
+	TArray<FBody> Contact = {Body(15, 0, 300, 0), Body(110, 0)};
+	Contact[0].Side = 1;
+	Contact[0].Radius = 45.f;
+	Contact[1].Side = 2;
+	Contact[1].Radius = 65.f;
+	Contact[1].bStands = true;
+	const auto Correction = RTSUnitSpacing::Steps(Contact, 0.05f);
+	TestTrue(TEXT("a walker at a solid front does not bounce or sink into it"), FMath::IsNearlyEqual(Correction[0].X, -15.0, 0.1));
+	TestTrue(TEXT("the defender stays put"), Correction[1].IsNearlyZero());
+
 	TArray<FBody> Apart = {Body(0, 0), Body(90, 0)};
 	Walk(Apart, 30);
 	TestTrue(TEXT("units with room stand still"), Apart[0].At == FVector2D(0, 0) && Apart[1].At == FVector2D(90, 0));

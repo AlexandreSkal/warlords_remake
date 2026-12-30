@@ -101,7 +101,8 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 			// Two on the same spot part along X.
 			const FVector2D Toward = Distance > UE_KINDA_SMALL_NUMBER ? Between / Distance : FVector2D(1, 0);
 			FVector2D Step = FVector2D::ZeroVector; // of B; A takes the opposite one
-			if (Distance < Touch)
+			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
+			if (Distance < Touch && !bFirstStays && !bSecondStays)
 			{
 				Step += Toward * ((Touch - Distance) * PartRate / 2);
 			}
@@ -120,7 +121,6 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 					Step += Side * ((Miss < 0.0 ? -1.0 : 1.0) * Speed * SideShare * Near * Need / 2);
 				}
 			}
-			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
 			if (!bFirstStays && !bSecondStays)
 			{
 				Push[Order[Second]] += Step;
@@ -136,8 +136,12 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 				{
 					(*Stopped)[Walks] = true;
 				}
-				// Out again as fast as it can come in, also when a wall beside it holds it against the solid one.
-				Back[Walks] += Out * FMath::Min(Touch - Distance, 2.0 * Bodies[Walks].Velocity.Size() * DeltaTime);
+				// Resolve penetration once. The lateral avoidance above may already have moved us out.
+				const double Depth = Touch - Distance;
+				const double ClosingSpeed = FMath::Max(0.0, -(Bodies[Walks].Velocity | Out));
+				const double Recover = FMath::Max(ClosingSpeed, FMath::Min(double(MostStep), Depth * PartRate));
+				const double Away = FMath::Max(0.0, (Push[Walks] | Out) * DeltaTime);
+				Back[Walks] += Out * FMath::Max(0.0, FMath::Min(Depth, Recover * DeltaTime) - Away);
 			}
 		}
 	}
