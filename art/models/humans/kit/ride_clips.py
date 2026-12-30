@@ -120,6 +120,8 @@ def main():
     for n, (s, leg) in LEGS.items(): toe[n].y = max(toe[n].y, H[f'{leg[-1]}_{s}'].y - float(np.broadcast_to(D.get('toe', 9), 2)[int(n[0] == 'h')]))      # `toe` in RIDE: at most so far ahead of the fetlock, or (front, hind): hooves under long hair, long hooves (T651)
     mount, core = part == 1, (part == 0) & np.isin(main_, ['r_pelvis', 'r_spine', 'r_chest', 'r_head', 'r_leg_l', 'r_leg_r', 'r_upperarm_l', 'r_upperarm_r', 'r_lowerarm_l', 'r_lowerarm_r'])      # each of them comes to rest on the ground by itself
 
+    trunk = mount & np.isin(main_, ['pelvis', 'spine_01', 'spine_02', 'upperarm_l', 'upperarm_r', 'thigh_l', 'thigh_r'])  # `trunk` of Death: the beast comes to rest on it, not on whatever hangs lowest, the edge of a strap neither; its legs are keyed to lie (T677)
+
     def solve(k, lift, rise=0):
         R, P = {'root': I.copy()}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]])); y, p, r = k['turn']; P['root'] = Vector()
         R['pelvis'] = rz(y) @ ry(r) @ rx(p); P['pelvis'] = H['pelvis'] + V(*k['body']) + Vector((0, 0, lift)); miss = {}
@@ -188,7 +190,7 @@ def main():
                     c = body(f)[:, 2]
                     for who, up, rest in ((mount, lifts, clip['settle']), (core, rises, clip['touch'])):
                         if who is core and k['free'][0] < .999: continue
-                        low = c[who].min(); w = min(max((f - rest + 5) / 5, 0), 1); air = first.setdefault((who is core, f), max(low, 0)); up[f] = up.get(f, 0) - (low - air * (1 - w) if w or low < 0 else 0)      # w: how much of his height over the ground is gone
+                        low = c[who].min(); w = min(max((f - rest + 5) / 5, 0), 1); low = low * (1 - w) + np.partition(c[trunk], 2)[2] * w if who is mount and clip.get('trunk') else low; air = first.setdefault((who is core, f), max(low, 0)); up[f] = up.get(f, 0) - (low - air * (1 - w) if w or low < 0 else 0)      # w: how much of his height over the ground is gone
         n = {'stand': 1, 'own': 0, **U['sheets']}.get(clip.get('source', 'w'), 0) if name != 'Run' else 0      # a unit without sheets is not made after the sprites (T651)
         info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'loose', 'land', 'burst') if e in clip}} if {'hit', 'loose', 'land', 'burst'} & set(clip) else {}))
         if name in GAITS: info[name]['hooves'] = dict(order=clip['order'], duty=clip['duty'])
