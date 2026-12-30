@@ -698,6 +698,8 @@ keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight a
 Solids by script like those of the Humans, with the same `work.py`, `export.py` and `import_building.py`: `art/models/orcs/buildings/`, how in
 `kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
 `kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
+The Prison (T687) draws its own ruin: `kit/rubble.py -- prison <work> <SourceArt>` in place of `make_rubble.py`. After a change of `REGIONS` in
+`kit/textures.py` every Orc building is exported and imported again: the places on the sheet are in the models.
 
 ## Mines: the Ore Mine (T381)
 

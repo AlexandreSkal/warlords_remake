@@ -1270,7 +1270,8 @@
           "how": "part",
           "own": "first user"
         },
-        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"}
+        {"building": "baby", "name": "Battleyard", "how": "part", "own": "round tower, straw dome and grid of logs (kit/round.py)"},
+        {"building": "bapr", "name": "Prison", "how": "part", "own": "round mud wall, clay collar, iron cages on chains, barred window, stair; pictures mudwall, mud, oldiron"}
       ]
     }
   ]

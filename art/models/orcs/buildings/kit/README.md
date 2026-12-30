@@ -12,6 +12,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
 | `check_backs.py` | Fails when faces are seen from behind, where the game draws nothing (shields had no back). Takes `<light.npz>`; frayed strands have two faces and do not count |
 | `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
+| `rubble.py` | What a destroyed building leaves, from `ruin()` of its design, when the cut of `make_rubble.py` gives splinters (thin bars) |
 | `prompts.md` | The prompts of the pictures |
 
 Metres of the art, front to -Y, ground at 0; the match shows it at half size. A piece with `at` (0 to 1) says when it is built.
@@ -40,3 +41,9 @@ Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` 
 `knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
 among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
 `publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.
+
+The Prison (`../prison.py`, T687) has pieces others may want: `cage`, `link` and `hoop` (chains), `strap` and `rivet` (riveted iron), `ring` (a
+swollen collar of clay), `skin` and `wall` (uneven round wall with openings); pictures `mudwall`, `mud`, `oldiron`. A design may also set:
+`b.moments` (the two stages of the export), `b.crane`, `b.stock`, and on a piece `way`: where it comes from, first straight up, then in.
+
+**The places on the sheet are baked into the models.** Whoever changes `REGIONS` exports every Orc building to Unreal again with the new sheet.
