@@ -494,7 +494,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
   The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
-- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
+- A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566; the Giant Bat, T671): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
@@ -502,7 +502,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - `walk_speeds` (the Titan, T571) names the `clips.json` with the `walkSpeed` of clips whose feet are not `ball_l` and `ball_r`. With `size` the
   ways of the clips and these speeds change with the body, so the feet do not slide.
-- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Harpy (T566), the Barbarian, the Reaver, the Thrall (T658) or the Goblin (T669) yet.
+- No building trains the Daemon, the Minotaur (T414), the Peasant (T459), the Firebat (T546), the Giant Bat (T671), the Harpy (T566), the Barbarian, the Reaver, the Thrall (T658) or the Goblin (T669) yet.
   `shooters` in `content/effects/settings.json` gives a thrower a missile of its own look, as the spear of the Barbarian (`make_arrows.py`, `make_effects.py`). To see one in a match: `War.Hud bring daemon 1 X Y` in the console (metres
   from the first Dwarven Smith), as the steps of `play_match.sh --steps` do.
   Open ground for a film with `-WarSeed=1`: `bring minotaur 1 -45 -20`, by a quarry; the towers of the base hide what is near them.
