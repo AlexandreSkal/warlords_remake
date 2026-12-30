@@ -21,7 +21,7 @@ from_guard = X0 + .200 * LONG; w = N - int(from_guard); yy, xx = np.mgrid[0:N, i
 p = FOOT + ((xx - from_guard) / scale)[..., None] * WAY + ((yy - AXIS) / scale)[..., None] * side
 u, v = np.clip(p[..., 0], 0, 418), np.clip(p[..., 1], 0, 418); i, j = u.astype(int), v.astype(int); a, b = (u - i)[..., None], (v - j)[..., None]
 s = (pic[j, i] * (1 - a) + pic[j, i + 1] * a) * (1 - b) + (pic[j + 1, i] * (1 - a) + pic[j + 1, i + 1] * a) * b
-s = np.array(Image.fromarray(s.astype(np.uint8)).filter(ImageFilter.UnsharpMask(5, 90, 2)))
+s = np.array(Image.fromarray(s.astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)).filter(ImageFilter.UnsharpMask(9, 40, 3)))
 white = s.min(2) > 222; k = Image.fromarray((~white * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9)); keep = np.array(k) > 127
 from collections import deque                                                  # only the blade: what hangs together from its middle
 seen = np.zeros(keep.shape, bool); start = (AXIS, 60 + int(.1 * LONG)); seen[start] = True; q = deque([start])
