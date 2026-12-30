@@ -12,7 +12,7 @@ work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: 
 | `check_scaffold.py` | Fails when the scaffold goes through posts, walls or roof; run it for every building. On level 5 only feet on the hides |
 | `check_backs.py` | Fails when faces are seen from behind, where the game draws nothing (shields had no back). Takes `<light.npz>`; frayed strands have two faces and do not count |
 | `designs.py`, `run.py` | Find `../<building>.py` with `make(level)`; run `work`, `show`, `film`, `export` of `art/models/humans/buildings/` with these materials |
-| `ruin.py` | `run.py -- ruin <building> <level> <work> [<SourceArt>]`: what is left of a building that makes its own ruin with `ruin(level)`; for one that is open above, where `make_rubble.py` leaves loose shards (Beast Pit) |
+| `ruin.py` | `run.py -- ruin <building> <level> <work> [<SourceArt>]`: what is left of a building that makes its own ruin with `ruin(level)`; for one that is open above, where `make_rubble.py` leaves loose shards (Beast Pit, Prison) |
 | `prompts.md` | The prompts of the pictures |
 
 Metres of the art, front to -Y, ground at 0; the match shows it at half size. A piece with `at` (0 to 1) says when it is built.
@@ -44,6 +44,10 @@ Round houses (`round.py`, T684, first used by `../battleyard.py`): `round_wall` 
 `knob` of bone, `log_end`, `daubed` brick smeared with clay, `turned_about` for a building that stands across its plot; show it with `turn=<degrees>`
 among the views. New pictures: `redrope`, `daub`, in the room `darklog` gave up. Pieces a camera meets first are never dropped (`run.py`).
 `publish.sh … stages` publishes only the two stages, for a building whose sides the owner approved already.
+
+The Prison (`../prison.py`, T687) has pieces others may want: `cage`, `link` and `hoop` (chains), `strap` and `rivet` (riveted iron), `ring` (a
+swollen collar of clay), `skin` and `wall` (uneven round wall with openings); pictures `mudwall`, `mud`, `oldiron`. A design may also set:
+`b.moments` (the two stages of the export), `b.crane` (its `cargo` may change with the hour), `b.stock`, and on a piece `way`: where it comes from; (0, 0, 0): it is simply there.
 
 One sheet of pictures for all: a building in the game keeps the places of `REGIONS` it was exported with. After a material moves or shrinks there,
 export and import every Orc building of the game again. The Beast Pit has large faces in `earth` (its floor), `clay`, `mound` and `stone`.
