@@ -8,8 +8,8 @@
   "unitId": "batg",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -48,8 +48,8 @@
       "title": "Fiel: Árvore Dourada"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -86,8 +86,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -136,6 +136,23 @@
           }
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:44:12.843Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:44:12.997Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:44:13.129Z",
+      "by": "owner",
+      "concept": "v001"
     }
   }
 }
