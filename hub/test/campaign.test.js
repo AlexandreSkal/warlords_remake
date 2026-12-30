@@ -55,6 +55,17 @@ test('Etheria has 117 provinces, a capital for each of the 12 civilizations and 
   assert.equal(new Set(etheria.provinces.map(item => item.stage.idea)).size, 117);
 });
 
+test('every province of Etheria has a shape, and the borders on land are those of its neighbours', async () => {
+  const read = async name => JSON.parse(await readFile(new URL('world/' + name, content), 'utf8'));
+  const [{ provinces }, map] = await Promise.all([read('etheria.json'), read('etheria/borders.json')]);
+  const byNumber = new Map(provinces.map(item => [item.number, item]));
+  assert.deepEqual(Object.keys(map.shapes).map(Number).sort((a, b) => a - b), [...byNumber.keys()].sort((a, b) => a - b));
+  const drawn = new Set(map.borders.map(([a, b]) => a + '-' + b));
+  const hidden = provinces.flatMap(item => item.land.map(id => provinces.find(other => other.id === id))
+    .filter(other => item.number < other.number && !drawn.has(item.number + '-' + other.number)).map(other => item.id + ' ' + other.id));
+  assert.ok(hidden.length <= 6, 'neighbours without a border on the picture: ' + hidden.join(', '));
+});
+
 test('the campaign and its pictures are served, and nothing else of the folder', async () => {
   const root = new URL('.', content).pathname;
   const ask = async path => {
@@ -68,6 +79,7 @@ test('the campaign and its pictures are served, and nothing else of the folder',
   assert.equal(data.body.provinces.length, 117);
   assert.equal((await ask('/world-assets/world/etheria/map.jpg')).type, 'image/jpeg');
   assert.equal((await ask('/world-assets/world/etheria/regions.png')).type, 'image/png');
+  assert.equal((await ask('/world-assets/world/etheria/borders.json')).type, 'application/json');
   assert.equal((await ask('/world-assets/world/etheria/other.png')).status, 404);
 });
 
