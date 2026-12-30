@@ -33,3 +33,9 @@ Tripo, with the approach of the Barbarians and the Humans; say when all of them 
 - Buildings: Orchold with five levels, Battleyard, Goblin Tower, Beast Pit, Hovel, Prison, Shaman's Hut, Totem, Tower, walls. The Eyrie is shared.
   Building stages come later.
 - Technologies: 22 of 22 cards had a picture already (T626); the levels of the Orchold get our own building (T590).
+
+## Use of the Tripo page
+
+T620 says: one request at a time, no queue or schedule on the page, because the terms of Tripo forbid automated access.
+Until 22:19 on 2026-12-29 this task broke that: a script (`all.sh`) sent lists of drawings in the background, one after another.
+It is retired. From then on each drawing is sent by itself and looked at before the next one.

@@ -7,9 +7,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 
-def blobs(im, want, rows=False):
+def white(src):
+    """Some drawings come with a transparent background"""
+    im = Image.open(src).convert('RGBA'); return Image.alpha_composite(Image.new('RGBA', im.size, 'white'), im).convert('RGB')
+
+
+def blobs(im, want, rows=False, near=5):
     """Masks of the largest figures on the white, from left to right; loose bits go to the figure whose frame they are in"""
-    small = im.resize((im.width // 4, im.height // 4)).convert('L').point(lambda v: 255 if v < 236 else 0).filter(ImageFilter.MaxFilter(5))
+    small = im.resize((im.width // 4, im.height // 4)).convert('L').point(lambda v: 255 if v < 236 else 0).filter(ImageFilter.MaxFilter(near))
     found = []
     while True:
         a = np.asarray(small); ys, xs = np.nonzero(a == 255)
@@ -17,6 +22,7 @@ def blobs(im, want, rows=False):
         ImageDraw.floodfill(small, (int(xs[0]), int(ys[0])), 128); m = np.asarray(small) == 128; small = small.point(lambda v: 0 if v == 128 else v)
         if m.sum() > 40: found.append(m)
     found.sort(key=lambda m: -m.sum()); big, rest = found[:want], found[want:]
+    if near > 1 and (len(found) < want or big[-1].sum() < big[0].sum() / 12): return blobs(im, want, rows, near - 2)  # two figures nearly touch
     box = lambda m: (*np.where(m.any(0))[0][[0, -1]], *np.where(m.any(1))[0][[0, -1]])
     frames = [box(m) for m in big]
     for m in rest:
@@ -36,7 +42,7 @@ def alone(im, m):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; flags = set(sys.argv[1:]) - set(args)
-    src, out, kind, names = args[0], args[1], args[2], args[3:]; im = Image.open(src).convert('RGB'); os.makedirs(out, exist_ok=True)
+    src, out, kind, names = args[0], args[1], args[2], args[3:]; im = white(src); os.makedirs(out, exist_ok=True)
     if kind == 'sheet':
         im.resize((2560, round(2560 * im.height / im.width)), Image.LANCZOS).save(out + '/sheet.png'); figs = [alone(im, blobs(im, 3)[0])]; names = ['character-front']; flags.add('--free')
     else: figs = [alone(im, m) for m in blobs(im, len(names), rows='--rows' in flags)]
