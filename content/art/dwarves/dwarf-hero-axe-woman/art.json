@@ -1509,8 +1509,8 @@
       ]
     },
     "animation/convert": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1614,6 +1614,11 @@
     "blender": {
       "done": "2026-12-29T00:08:20.686Z",
       "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-29T00:42:50.617Z",
+      "by": "agent",
       "concept": "v001"
     }
   }

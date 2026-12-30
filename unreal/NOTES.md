@@ -452,6 +452,12 @@ scripts/headless.sh "scripts/ue/build_terrain_look.py --armies" ../art/pipeline/
 LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 ```
 
+- `gear` in the unit's file (T616, first the Axe Woman) lists what a hero holds as a piece of its own, because it must
+  be able to change (owner, 2026-12-28): `name`, `object` in the blend, `bone`, `textures`. It becomes `SK_<gear>` on the
+  skeleton of the body, following only that bone, in a component of its own in the Blueprint; `RTSUnitRenderer` plays the
+  same clip on both. `heroLimits` in `content/art/unit-standard.json` allows one such piece, and its triangles count.
+  `balance` names the unit whose speed another body of a hero has. A checkout made before T616 needs the Axe Woman
+  exported and imported (`units/dwarf-hero-axe-woman.json`), or its hero falls back to the Dwarf Hero.
 - The clips blend of the Runner comes from
   `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
 - No Manny clips, no Anim Blueprint, no physics asset: `RTSUnitRenderer`

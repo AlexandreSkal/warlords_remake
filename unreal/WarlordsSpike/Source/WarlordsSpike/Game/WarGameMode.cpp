@@ -148,6 +148,10 @@ void AWarGameMode::StartPlay()
 	if (FirstComputer > 1)
 	{
 		Heroes.Open(1, StartingHero, bSaves ? Slot : FString());
+		if (UGameplayStatics::HasOption(OptionsString, TEXT("Body")))
+		{
+			Heroes.Wear(*UGameplayStatics::ParseOption(OptionsString, TEXT("Body")));
+		}
 	}
 	bool bPlayer = false, bComputer = false;
 	for (TActorIterator<AWarStart> It(GetWorld()); It; ++It)

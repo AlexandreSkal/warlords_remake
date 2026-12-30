@@ -32,6 +32,8 @@ The rules of a match. The server decides; clients see what is replicated.
   `Saved/SaveGames/WarlordsHeroes.sav`. `?Hero=none` in the address of the map
   plays with a new hero and saves nothing: every check script must use it. In the
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
+  `FWarHero::Body` is the body he wears, looks only: `?Body=axe-woman`, an id of `heroBodies` in
+  `content/art/<race>/style.json` (T616). It is not saved, and a body not in Unreal yet falls back to his own.
 - `Computer/WarComputerLevel` holds the six levels of the computer
   (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
   research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
@@ -164,7 +166,7 @@ about what to play, and never under `-unattended` (`?Menu=1` forces it). Its lay
 `content/test-layouts.json`; those the owner saves go to `Saved/TestLayouts.json`.
 A layout without a map is played on the map that is open, but never on one marked `field`. A
 layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units=5`,
-`?Computers=3` (nobody plays side 2). They set `AWarSide::Cheats` of side 1; ask
+`?Computers=3` (nobody plays side 2). `body` in a layout becomes `?Body=`. They set `AWarSide::Cheats` of side 1; ask
 `Side->Has(EWarCheat::Free)` where a new price, time, requirement or limit is worked out.
 `cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
 `unreal/scripts/play_match.sh --menu <folder>`.

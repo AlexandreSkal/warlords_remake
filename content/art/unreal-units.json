@@ -1,8 +1,35 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-29T00:26:23Z",
+  "audited": "2026-12-29T00:51:59Z",
   "units": [
+    {
+      "blueprint": "/Game/Warlords/AxeWoman/BP_AxeWomanUnit",
+      "name": "BP_AxeWomanUnit",
+      "meshes": 2,
+      "materials": 2,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5982,
+      "vertices": 7394,
+      "farVertices": 538,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 75
+        },
+        {
+          "clip": "Run",
+          "speed": 406
+        }
+      ],
+      "movingClips": []
+    },
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
       "name": "BP_BallistaUnit",

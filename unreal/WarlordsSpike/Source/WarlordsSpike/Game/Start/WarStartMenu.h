@@ -23,6 +23,8 @@ struct FWarLayout
 	/** Above 0 there are no bases, but Armies armies of so many units (WarBigBattle). */
 	int32 Battle = 0;
 	int32 Armies = 2;
+	/** The body of the player's hero, by its id in `heroBodies` (content/art/<race>/style.json); empty: his own. */
+	FString Body;
 	/** Saved from the menu, not part of the game. */
 	bool bOwn = false;
 

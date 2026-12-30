@@ -49,6 +49,8 @@ public:
 	/** Null until his match has ended. */
 	const FWarReward* Reward() const { return bRewarded ? &Given : nullptr; }
 
+	/** The body he has in this match (FWarHero::Body). After Open. */
+	void Wear(FName Body) { Hero.Body = Body; }
 	bool Choose(FName What);
 	bool Buy(EWarAttribute What);
 	/** Outside a match, for trying things out. */

@@ -1,4 +1,5 @@
 #include "Dom/JsonObject.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
@@ -9,6 +10,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "RTSUnitClips.h"
+#include "RTSUnitRenderer.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -397,6 +399,46 @@ bool FWarColoursTest::RunTest(const FString&)
 	}
 	UClass* Hero = WarStandIn::UnitClass(TEXT("dwarf-hero"));
 	TestEqual(TEXT("the Dwarf Hero has a body of his own"), Hero ? Hero->GetName() : FString(), FString(TEXT("BP_DwarfHeroUnit_C")));
+	return true;
+}
+
+/** The bodies a player can choose for his hero (content/art/<race>/style.json) are looks only. */
+WAR_TEST(FWarHeroBodyTest, "Base.HeroBody")
+bool FWarHeroBodyTest::RunTest(const FString&)
+{
+	TestEqual(TEXT("a body by its name"), WarStandIn::HeroBody(TEXT("dwarves"), TEXT("axe-woman")), FName(TEXT("dwarf-hero-axe-woman")));
+	AddExpectedError(TEXT("no body 'giant'"), EAutomationExpectedErrorFlags::Contains, 2);
+	TestEqual(TEXT("an unknown one"), WarStandIn::HeroBody(TEXT("dwarves"), TEXT("giant")), FName());
+
+	FWarTestWorld Test;
+	const FName Type(TEXT("dwarf-hero"));
+	FWarHero Learned;
+	const UWarUnit* Plain = Test.Match->SpawnUnit(Type, 1, FVector::ZeroVector, 0.f, &Learned);
+	Learned.Body = TEXT("axe-woman");
+	const UWarUnit* Axe = Test.Match->SpawnUnit(Type, 2, FVector(3000.f, 0.f, 0.f), 0.f, &Learned);
+	TestEqual(TEXT("he has his own body"), Plain->GetOwner()->GetClass()->GetName(), FString(TEXT("BP_DwarfHeroUnit_C")));
+	TestEqual(TEXT("or the chosen one"), Axe->GetOwner()->GetClass()->GetName(), FString(TEXT("BP_AxeWomanUnit_C")));
+	TestTrue(TEXT("and is the same unit"), Axe->Type == Type && Axe->UnitType().Combat == Plain->UnitType().Combat && Axe->UnitType().Speed == Plain->UnitType().Speed);
+
+	const ACharacter* Woman = Cast<ACharacter>(Axe->GetOwner());
+	const URTSUnitRenderer* Renderer = Test.World->GetSubsystem<URTSUnitRenderer>();
+	int32 Pieces = 0;
+	Woman->ForEachComponent<USkeletalMeshComponent>(false, [&](const USkeletalMeshComponent* Piece)
+	{
+		++Pieces;
+		TestTrue(TEXT("a piece on the skeleton of the body"), Piece->GetSkeletalMeshAsset() && Piece->GetSkeletalMeshAsset()->GetSkeleton() == Woman->GetMesh()->GetSkeletalMeshAsset()->GetSkeleton());
+		TestEqual(TEXT("drawn with the army"), Renderer->Num(Piece->GetSkeletalMeshAsset()), 1);
+	});
+	TestEqual(TEXT("the axe is a piece of its own"), Pieces, 2);
+	UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+	Heroes.Open(1, Type, FString());
+	Heroes.Wear(TEXT("axe-woman"));
+	Heroes.Forget();
+	TestEqual(TEXT("the body of the player's hero, also when he starts anew"), Heroes.Own()->Body, FName(TEXT("axe-woman")));
+	TestTrue(TEXT("she waves her standard when she converts"), Axe->Clips() && Axe->Clips()->Convert && Axe->Clips()->Attack && Axe->Clips()->Death);
+
+	Learned.Body = TEXT("giant");
+	TestEqual(TEXT("without such a body he has his own"), Test.Match->SpawnUnit(Type, 1, FVector(-3000.f, 0.f, 0.f), 0.f, &Learned)->GetOwner()->GetClass()->GetName(), FString(TEXT("BP_DwarfHeroUnit_C")));
 	return true;
 }
 

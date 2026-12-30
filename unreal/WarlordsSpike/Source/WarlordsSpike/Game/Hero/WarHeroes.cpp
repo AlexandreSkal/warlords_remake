@@ -128,7 +128,9 @@ void UWarHeroes::Learn(int32 Experience)
 
 void UWarHeroes::Forget()
 {
+	const FName Body = Hero.Body;
 	Hero = FWarHero();
+	Hero.Body = Body;
 	Save();
 }
 

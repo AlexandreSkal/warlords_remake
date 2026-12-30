@@ -52,6 +52,10 @@ FString FWarLayout::Options() const
 			Parts.Add(FString(War::Name(EWarCheat(Index))) + TEXT("=1"));
 		}
 	}
+	if (!Body.IsEmpty())
+	{
+		Parts.Add(TEXT("Body=") + Body);
+	}
 	if (Units > 0)
 	{
 		Parts.Add(FString::Printf(TEXT("Units=%d"), Units));
@@ -160,6 +164,7 @@ bool UWarStartMenu::Read(const FString& File, bool bOwn)
 		FString Opponent;
 		(*From)->TryGetStringField(TEXT("text"), Each.Text);
 		(*From)->TryGetStringField(TEXT("map"), Each.Map);
+		(*From)->TryGetStringField(TEXT("body"), Each.Body);
 		Each.Opponent = (*From)->TryGetStringField(TEXT("opponent"), Opponent) ? FName(*Opponent) : Asks;
 		(*From)->TryGetNumberField(TEXT("units"), Each.Units);
 		(*From)->TryGetNumberField(TEXT("battle"), Each.Battle);
@@ -203,6 +208,7 @@ bool UWarStartMenu::WriteOwn() const
 		Row->SetStringField(TEXT("name"), Each.Name);
 		Row->SetStringField(TEXT("text"), Each.Text);
 		Row->SetStringField(TEXT("map"), Each.Map);
+		Row->SetStringField(TEXT("body"), Each.Body);
 		Row->SetStringField(TEXT("opponent"), Each.Opponent.ToString());
 		Row->SetNumberField(TEXT("units"), Each.Units);
 		Row->SetNumberField(TEXT("battle"), Each.Battle);
