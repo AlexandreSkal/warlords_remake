@@ -1,6 +1,6 @@
 """Light body or weapon of a hero body, reduced from the high detail model (T599).
 
-    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [face=.15] [unwrap=60] [size=2048]
+    blender -b --factory-startup -P make_light.py -- <high.glb> <out dir> <body|weapon> <triangles> [smooth up to] [lower edge of a fur collar] [blue=RRGGBB] [from=.06] [face=.15] [hands=.38:1.2] [unwrap=60] [size=2048]
 
 The way of the Dwarf Hero (T579) without what was only his: the high model is closed with voxels, the relief of clothes is
 smoothed (it comes back in the normal picture), and it is reduced with more triangles left on head and hands. After the bake
@@ -22,11 +22,12 @@ blue_of = next((a[5:] for a in args if a.startswith('blue=')), None)  # the clot
 start = float(next((a[5:] for a in args if a.startswith('from=')), .06))  # share of the height from which the clothes are smoothed: above a wide robe, whose thin cloth would sink behind the legs and take their colour
 seam = float(next((a[7:] for a in args if a.startswith('unwrap=')), 60))  # lower where two parts share texels, as thin reins did with the chest of a horse (T635)
 face = next((float(a[5:]) for a in args if a.startswith('face=')), None)  # a hunched body: the head is not at the top but in front, farther than this (T673)
-src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size=', 'face='))]
+src, out, piece, target, *top = [a for a in args if not a.startswith(('blue=', 'from=', 'unwrap=', 'size=', 'face=', 'hands='))]
 fur = [float(v) for v in top[1].split(':')] if len(top) > 1 else None  # from:to of the height, off the middle: there the light surface lies under the tips of the fur
 top = float(top[0]) if top else .79  # share of the height up to which the clothes are smoothed; below fur, which would sink into the cloth
 target, body = int(target), piece == 'body'
-HEAD, HANDS = 1.6, 1.2  # how much larger each part counts when reducing
+WRIST, HANDS = (float(v) for v in next((a[6:] for a in args if a.startswith('hands=')), '.38:1.2').split(':'))  # where the hands begin, for arms longer than usual (T673)
+HEAD = 1.6  # how much larger each part counts when reducing
 TEAM = np.array([0x2F, 0x5F, 0xA8]) / 255 * .8
 if blue_of: TEAM = np.array(list(bytes.fromhex(blue_of))) / 255
 os.makedirs(out, exist_ok=True)
@@ -81,8 +82,8 @@ def move(f):
 warps = []
 if body:
     Z = lambda r: bottom + r * H
-    p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > .4]
-    warps = [*([Stretch(1, [(-.40, HANDS), (-.36, 1), (.36, 1), (.40, HANDS)], (hand.mean(0)[0], 0, hand.mean(0)[2]))] if len(hand) else []),  # a horse has none (T607)
+    p = np.array([v.co for v in low.data.vertices]); head, hand = p[p[:, 2] > Z(.86)].mean(0), p[abs(p[:, 1]) > WRIST + .02]
+    warps = [*([Stretch(1, [(-WRIST - .02, HANDS), (-WRIST + .02, 1), (WRIST - .02, 1), (WRIST + .02, HANDS)], (hand.mean(0)[0], 0, hand.mean(0)[2]))] if len(hand) else []),  # a horse has none (T607)
              Stretch(2, [(Z(.77), 1), (Z(.85), HEAD)], (head[0], 0, 0))]
     if face: tip = p[(p[:, 0] > face) & (p[:, 2] > Z(.5))].mean(0); warps[-1] = Stretch(0, [(face - .04, 1), (face + .02, HEAD)], (0, 0, tip[2]))
 for q in warps: move(q.go)
@@ -90,7 +91,7 @@ m = low.modifiers.new('d', 'DECIMATE'); m.ratio = target / sum(len(q.vertices) -
 bpy.ops.object.modifier_apply(modifier='d')
 for q in warps[::-1]: move(lambda v: q.go(v, True))
 c = np.array([q.center for q in low.data.polygons]); r = (c[:, 2] - bottom) / H
-if body: print('triangles: head', int((r > .82).sum()), 'hands', int((abs(c[:, 1]) > .385).sum()), 'legs', int((r < .25).sum()), 'all', len(c))
+if body: print('triangles: head', int((r > .82).sum()), 'hands', int((abs(c[:, 1]) > WRIST + .005).sum()), 'legs', int((r < .25).sum()), 'all', len(c))
 bm = bmesh.new(); bm.from_mesh(low.data); bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges); bmesh.ops.triangulate(bm, faces=bm.faces)
 bmesh.ops.join_triangles(bm, faces=bm.faces, angle_face_threshold=.35, angle_shape_threshold=.6)
 print('open edges', sum(len(e.link_faces) == 1 for e in bm.edges), 'edges of more than two faces', sum(len(e.link_faces) > 2 for e in bm.edges))

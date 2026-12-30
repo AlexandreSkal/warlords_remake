@@ -472,6 +472,50 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:31:36.163Z",
+          "author": "claude",
+          "note": "The same Tripo model mended in Blender: four fingers and a thumb on each hand; upper arm and forearm 23 cm longer, so that the hands hang to the shins as in concept/character and in WBC2 (the T-pose drawing foreshortens them)",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1274576,
+              "sha256": "f94e2cef260e3bb1c24e247e9e8d230fa2abc263bd73c10023dd912e31bf2afe"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8558899,
+              "sha256": "15b2cc0697bce0bd208487d770952d978fb9c411b023f25d86c9d425d7e9f20d"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11429112,
+              "sha256": "5183444c7457b1347bf40a7c8742177151e69cc22f3a971270b96dcc2d72fe21"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c718-4fee-7a5b-b315-d86bac5168ea",
+            "settings": "mend_hands.py, long_arms.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Fingers counted from above and below; shape, face, knobs, cloth and colours of the approved pictures"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -521,6 +565,48 @@
             "model/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T13:31:36.379Z",
+          "author": "claude",
+          "note": "5,849 of 6,000 triangles; made again from the mended high model, more triangles in the hands, blue nearer to the views",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1253477,
+              "sha256": "842f8f02e3966146228f991e256c1d4a0c3ed116251066c339bb447f18f1153a"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 8502131,
+              "sha256": "48cc2b29af4ea1995814003bbe3500ace51a092594aa95d4249ed362c3332588"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 15904104,
+              "sha256": "80f6bf48f2031f5b04de1a78db6c6db34cbb731c0087a62772ab7aecde8f9812"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Same look as the high model from every side; fingers counted"
+          },
+          "sources": [
+            "model/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     }

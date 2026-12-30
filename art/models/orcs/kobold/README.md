@@ -11,5 +11,10 @@ The hunched body of the Orcs, base of `green-hunched` in `content/art/shared-par
 ```
 npx @gltf-transform/cli copy raw.glb decoded.glb
 python3 -I art/models/barbarians/units/tune.py decoded.glb body-high.glb
-blender -b --factory-startup -P art/models/dwarves/hero-bodies/make_light.py -- body-high.glb <out> body 5850 from=.79 face=.11 blue=2C4070
+blender -b --factory-startup -P art/models/orcs/kobold/light/mend_hands.py -- body-high.glb mended.glb
+python3 -I art/models/orcs/kobold/light/long_arms.py mended.glb long-high.glb
+blender -b --factory-startup -P art/models/dwarves/hero-bodies/make_light.py -- long-high.glb <out> body 5850 from=.79 face=.11 hands=.455:2 blue=283A62
 ```
+
+- Tripo made five fingers and a thumb: `mend_hands.py` takes the finger beside the thumb off, v001 has it still. Count fingers before anything else.
+- `long_arms.py`: in the T-pose drawing the arms are .70 m long, in the approved concept about 1.1 m (hands at the shins). Now .93 m, with his stoop enough.
