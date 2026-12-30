@@ -1,0 +1,20 @@
+T633 shamans-hut sheet-prompt
+BUILDERS: the Orcs, a crude horde on bad land, in a dark, realistic, grown-up fantasy real-time strategy game.
+MATERIALS: raw bark-stripped logs with pointed ends; low walls of dark red mud brick, uneven, bulging, smeared with clay; roofs of ochre-orange straw and hide in thick rough layers; thick pale hemp rope wound round every joint; long curved ivory-coloured horns and tusks of giant beasts; pitted dark iron; rough grey field stones. Real old use: rain streaks, soot, mud at the foot, frayed edges. No cut stone, no fine carpentry, no crackle over everything.
+TEAM COLOUR: worn greasy blue (#2F5FA8), only on the parts named below; nothing else is blue.
+
+SUBJECT: the SHAMAN'S HUT, where goblin shamans brew and call the lightning. Real size 7 m wide and 5 m deep, 5.5 m high; an orc is 1.85 m high, doors are made for him.
+
+REFERENCES
+Image 1, small and blurred, is the ORIGINAL building of a strategy game of 2002, seen from its front corner; bright green there is the team colour. Whoever knows the old game must recognise it at once: outline, place and number of the parts stay. Only the quality is new.
+Image 2 is the FINISHED sheet of another building of the same camp: take ONLY its realism, materials, light, white background, layout and the camera of the three views, never its shape.
+
+PARTS, all of them must be there and the same in every view:
+- at the left a round HUT of dark red mud brick, wide at the foot and narrow above like a bee hive, thick log ends sticking out under the roof, one barred square window on the right
+- a pointed ROOF of ochre-orange straw with dark red spiral ropes; from its top grows ONE enormous curved ivory HORN, as high as the hut itself
+- a dark plank door with two bone bars, before it a little path of flat pale stones between three big curved horns that stick out of the earth
+- behind at the right, touching the hut, a great round VAT of red clay with an iron rim, as high as a man, full to the edge with a black bubbling brew with green foam; a small barred fire hole at its foot
+- at the far right a smaller iron KETTLE on a round stand of curved bones with a wooden crank, joined to the vat by a thick clay pipe; its rim is painted worn BLUE
+- one long narrow flag of worn BLUE cloth hangs from the great horn
+
+PICTURE: a wide sheet, three views of the same building side by side in one row, same scale, evenly spaced over the full width: (1) strict front at eye level, no perspective; (2) from the front left corner, the camera pitched 38 degrees down, as in a strategy game; (3) from the back right corner, the same camera pitched 38 degrees down. Everything is whole, nothing touches the edge or its neighbour. Plain pure white background, no ground, no grass, no cast shadow, flat even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

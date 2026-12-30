@@ -1,0 +1,276 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "titan-orc",
+  "name": "Titan (Orc)",
+  "unitId": "titan-orc",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:44.595Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3583958,
+              "sha256": "4e981e5a0b764b853b9b23fbf2a87fa531a1b08dd5a15540f208d8e2a55a843d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2793216,
+              "sha256": "1f77fb9ae744e8b0463b829cb4d3224b435db42f1cfd821e2a76ab453cdc2d75"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Senhor da Horda no Lagarto"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:44.688Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2088625,
+              "sha256": "511c282713c07b82f6db8bd600dbb064dec2d26577f6d603e902000ab3327550"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3583958,
+              "sha256": "4e981e5a0b764b853b9b23fbf2a87fa531a1b08dd5a15540f208d8e2a55a843d"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2793216,
+              "sha256": "1f77fb9ae744e8b0463b829cb4d3224b435db42f1cfd821e2a76ab453cdc2d75"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:46.330Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1652905,
+              "sha256": "e3151de6557abb56e269f27c91649b07b5daffa0303753cd448e448b3bea20e6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:46.377Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1652905,
+              "sha256": "e3151de6557abb56e269f27c91649b07b5daffa0303753cd448e448b3bea20e6"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1116258,
+              "sha256": "1c9f203bea7610fcc75d448ae098bebbe44cffbbebe193503646fa99bee502a7"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1650270,
+              "sha256": "b51d74e1ce2dccf518e23d516fff446da71d8ddb66aa69d3da26248ac52a3bc5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1100122,
+              "sha256": "af42e34231e3ba603a69b6a8f3ac171d5a929e500c2aa4f006e4209054f78b41"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:47.865Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-standard.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1120437,
+              "sha256": "d83a58efe76684b62c5508ea6ef4fd73d298a085ff083f9ad7f20848b809c022"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Banner between the skulls"
+    },
+    "views/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:47.907Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1120437,
+              "sha256": "d83a58efe76684b62c5508ea6ef4fd73d298a085ff083f9ad7f20848b809c022"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 378093,
+              "sha256": "42a7bb70cad07451e02472e9f35d687b6c39e8c43dada4c235967287a524996b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1123060,
+              "sha256": "806ef3595e38bce394ab552e88c3c14a37e505d219fc5f9a6c72883c4f49396f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Banner between the skulls"
+    }
+  }
+}

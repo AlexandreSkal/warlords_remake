@@ -2,99 +2,99 @@
   "format": "warlords-race-reference",
   "version": 1,
   "race": "orcs",
-  "background": "",
-  "prompt": "",
+  "background": "A horde of many kinds held together by the strongest fist. Orcs give the orders, goblins do what is quick or dirty, kobolds dig and carry, ogres, trolls and giants come because there is food and a fight. Nobody is born to a rank: it is taken, and lost the same way.\n\nThey live on the bad land that others left, in camps of raw logs, red mud brick, hide and thatch, tied with rope and crowned with the horns and skulls of the beasts they ate. They do not mine or forge well; iron is robbed, beaten flat and nailed on again. What still cuts is good enough.\n\nNext to the Barbarians they are not people of songs: they are crude, loud, cunning and have a cruel sense of humour. Next to the Minotaurs they have no holy past. They are not slaves of a dark lord and not stupid: a goblin who lives to be old is very clever.\n\nWBC2 gives green skin, tusks, pointed ears, the leather cap, the mail coat, the curved broad sword, the wolf, the horns and skulls on every roof and the sign of the black sun with white rays. The Middle-earth games give the single person in each face, scars and iron nailed on leather; Return to Moria the thin quick goblins; War in the North the troll; Heroes V the free tribes with bone and fur.",
+  "prompt": "PEOPLE: an Orc of the horde, from an invented people in a dark, grown-up fantasy war game. A living being of flesh, not a man with green paint, not a cartoon, not a hero of a film.\nBODY: 1.85 m but stooped, about 6.5 heads; very broad heavy shoulders, short thick neck pushed forward, long thick arms with big hands, a hard heavy belly over strong muscle, short strong bowed legs. Weight and power of a wild boar, not a bodybuilder.\nFACE: no human face: a low sloping brow with a heavy ridge, small deep-set amber-red eyes, a short broad flat nose with wide open nostrils like a snout, a wide heavy jaw pushed far forward, and from the LOWER jaw two thick yellowed tusks that stand up over the upper lip, with smaller crooked teeth between them. Long pointed ears, torn at the edge, that stand out to the sides and up.\nSKIN: green, a natural dull olive to moss green, darker on back and shoulders, paler on belly and palms; thick, rough, with real pores, warts, old scars and dirt. Black blunt nails.\nHAIR: almost none: bald or a few coarse black strands; never a beard, never a fine hair style.\nCLOTHES: raw brown leather with ragged edges and coarse stitches, robbed pitted iron mail, beaten iron nailed on leather, bone, horn and tusks, hemp rope. Everything is patched, greasy and used, nothing fits well, nothing is a pair.\nTEAM COLOUR: worn blue (#2F5FA8), greasy and rubbed off, only on the parts named below; nothing else is blue.\nFEELING: brutal, alert, cunning, cruel good humour; never noble, never a clown.\nIMAGE: realistic, photographed, worn real materials, calm surfaces, no cartoon, no plastic skin, no glossy skin, no neon green, no text.",
   "images": [
     {
       "id": "wbc2-face-orc",
       "group": "WBC2, portraits",
       "name": "Orc picture",
       "file": "extracted/xcr/HeroFaces/Orc.bmp",
-      "take": ""
+      "take": "Raised brow, long ears, mail coat, torn leather shoulders"
     },
     {
       "id": "wbc2-face-heropic7",
       "group": "WBC2, portraits",
       "name": "Hero portrait 7",
       "file": "extracted/xcr/HeroFaces/HeroPic7.bmp",
-      "take": ""
+      "take": "Heavy wrinkled skin, tusk with an iron ring, old wounds"
     },
     {
       "id": "wbc2-face-heropic17",
       "group": "WBC2, portraits",
       "name": "Hero portrait 17",
       "file": "extracted/xcr/HeroFaces/HeroPic17.bmp",
-      "take": ""
+      "take": "Snout, great tusks, ears like blades; the snout less like a pig"
     },
     {
       "id": "wbc2-face-heropic42",
       "group": "WBC2, portraits",
       "name": "Hero portrait 42",
       "file": "extracted/xcr/HeroFaces/HeroPic42.bmp",
-      "take": ""
+      "take": "A mask of bone and leather straps"
     },
     {
       "id": "wbc2-orc",
       "group": "WBC2, units",
       "name": "Orc",
       "file": "extracted/reference-sheets/orcs/orc-portrait.png",
-      "take": ""
+      "take": "Cap, mail to the thigh, curved broad sword"
     },
     {
       "id": "wbc2-goblin",
       "group": "WBC2, units",
       "name": "Goblin",
       "file": "extracted/reference-sheets/orcs/goblin-portrait.png",
-      "take": ""
+      "take": "Small orc: bent, long arms, wooden club, bare feet"
     },
     {
       "id": "wbc2-goblin-shaman",
       "group": "WBC2, units",
       "name": "Goblin shaman",
       "file": "extracted/reference-sheets/orcs/goblin-shaman-portrait.png",
-      "take": ""
+      "take": "Fan of feathers, staff, apron of bones"
     },
     {
       "id": "wbc2-gobshooter",
       "group": "WBC2, units",
       "name": "Gobshooter",
       "file": "extracted/reference-sheets/orcs/gobshooter-portrait.png",
-      "take": ""
+      "take": "A giant bow on two wheels, the goblin sits on the seat"
     },
     {
       "id": "wbc2-kobold",
       "group": "WBC2, units",
       "name": "Kobold",
       "file": "extracted/reference-sheets/orcs/kobold-portrait.png",
-      "take": ""
+      "take": "Head low before the chest, huge back and arms, no weapon"
     },
     {
       "id": "wbc2-ogre",
       "group": "WBC2, units",
       "name": "Ogre",
       "file": "extracted/reference-sheets/orcs/ogre-portrait.png",
-      "take": ""
+      "take": "Blue-black skin, fat, grey hide, club with stone spikes"
     },
     {
       "id": "wbc2-troll",
       "group": "WBC2, units",
       "name": "Troll",
       "file": "extracted/reference-sheets/orcs/troll-portrait.png",
-      "take": ""
+      "take": "Lumps on the hide, two tusks, stone in the arm"
     },
     {
       "id": "wbc2-wolfrider",
       "group": "WBC2, units",
       "name": "Wolfrider",
       "file": "extracted/reference-sheets/orcs/wolfrider-portrait.png",
-      "take": ""
+      "take": "The Orc on a wolf as large as a horse, round shield"
     },
     {
       "id": "wbc2-titan-orc",
       "group": "WBC2, units",
       "name": "Titan orc",
       "file": "extracted/reference-sheets/orcs/titan-orc-portrait.png",
-      "take": ""
+      "take": "Orc lord on an armoured lizard, banner between two horned skulls"
     },
     {
       "id": "mordor-uruk",
@@ -151,6 +151,20 @@
       "file": "media/references/orcs/mom-orc.webp",
       "take": "Low brow, tusks, wide ears. Too red",
       "url": "https://store.steampowered.com/app/1623070/"
+    },
+    {
+      "id": "wbc2-giant",
+      "group": "WBC2, units",
+      "name": "Giant",
+      "file": "extracted/reference-sheets/orcs/giant-portrait.png",
+      "take": "Golden plates, long horns, ball and chain mace"
+    },
+    {
+      "id": "wbc2-orc-hero",
+      "group": "WBC2, units",
+      "name": "Orc hero",
+      "file": "extracted/reference-sheets/neutral/orc-hero-portrait.png",
+      "take": "Golden cap and shoulders, blue plates, standard of the black sun"
     }
   ],
   "links": [],

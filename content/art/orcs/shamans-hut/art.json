@@ -1,0 +1,149 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "shamans-hut",
+  "name": "Shaman's Hut",
+  "kind": "building",
+  "unitId": "basm",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:18:17.129Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2732422,
+              "sha256": "9144b63b457490eb4f169d54964af3c717b05f10bae2eadf4e47479759818fc9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2904705,
+              "sha256": "a03af403a7d9c92022c4d388923742085ed57c0dce9c50727cbb95c40fc438d9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Chifre e Caldeirão"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:18:17.225Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2732422,
+              "sha256": "9144b63b457490eb4f169d54964af3c717b05f10bae2eadf4e47479759818fc9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2904705,
+              "sha256": "a03af403a7d9c92022c4d388923742085ed57c0dce9c50727cbb95c40fc438d9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:18:18.678Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1909948,
+              "sha256": "8679582c2902b797cd87636186e3ebe191f0fd27ba229d009b5b96eddfa3f446"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1625543,
+              "sha256": "75c2c16720e76111a7962c9ae5911981a5bb55ed285f4d1eb66eda392ef03c8e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1791738,
+              "sha256": "08bf4c171095de9cd1618dd13d70b666d28df85af6969cd95ee55a54ee66d022"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1846962,
+              "sha256": "6f01b9393eac6aa7a2182e8ee7d0034c56f581af09c7891e5db4a09e5d1b3b4f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "soft_fail",
+            "reason": "Both sides show the cauldron behind the hut; from its left it stands before it, from its right it is hidden. The sheet counts for the model"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  }
+}

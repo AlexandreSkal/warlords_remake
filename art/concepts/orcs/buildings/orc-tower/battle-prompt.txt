@@ -1,0 +1,9 @@
+T633 orc-tower battle-prompt
+SUBJECT: a picture of our strategy game with the ORC TOWER, the guard tower of the camp that throws rocks.
+
+REFERENCES
+Image 1 is the DESIGN of the building, three views of it: the building looks exactly like that, seen from its front left corner as in the second view.
+Image 2 is an approved picture of our game: take from it exactly the camera (38 degrees down), the dark muddy ground with tufts of grass, the low warm light and the long shadows. Its people are not in this picture.
+Image 3 is the common Orc: every orc in the picture looks like that.
+
+PICTURE: wide 16:9, camera, ground and light of image 2. The building stands in the middle on trodden earth, whole, about a third of the picture wide; it is 3.5 m wide and deep, 7.5 m high. Two orcs stand on the top with rocks in their hands, three orcs stand at the foot. The orcs are small, true to that scale. Photographed realism, natural proportions. No other building, no interface, no health bars, no blood, no text, no logo, no watermark.

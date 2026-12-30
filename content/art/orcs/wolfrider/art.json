@@ -1,0 +1,369 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "wolfrider",
+  "name": "Wolfrider",
+  "unitId": "wolfrider",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:25.043Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3723769,
+              "sha256": "9905b7e494f3c344104dfaee9b02515ff6c70abb758617994da30eccc52b035f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2726142,
+              "sha256": "4f35133388d90a34de33a3c9753b024c7e7381de26c09b28ca7c9c80bade2439"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Lobo Gigante e Cimitarra"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:25.134Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1932864,
+              "sha256": "43a5bf1b3071f410723dc151016a7d68c8fd28c0f6c7b604c28dd7f33d0d69e5"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3723769,
+              "sha256": "9905b7e494f3c344104dfaee9b02515ff6c70abb758617994da30eccc52b035f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2726142,
+              "sha256": "4f35133388d90a34de33a3c9753b024c7e7381de26c09b28ca7c9c80bade2439"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:26.636Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1986246,
+              "sha256": "1c1a4dc12756e88fbf5c25be2e344ad7525d05c36a4b7217ad985b28dd06b693"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:26.684Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1986246,
+              "sha256": "1c1a4dc12756e88fbf5c25be2e344ad7525d05c36a4b7217ad985b28dd06b693"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1218317,
+              "sha256": "fd91d7357d197f3d05987380d486d310de9fa68019c6c3891a00523ea9802b08"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2001609,
+              "sha256": "aaec2d88dd21e7dcc2ccd2a7cff2ce8d4cd42f60f44004d34d025fd9031934bf"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1177874,
+              "sha256": "b73fc382af763e579eaa825343910009b983014ae87a1132427415952d73d185"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wolf": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:28.860Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wolf.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1963033,
+              "sha256": "091a68d3c0aead4b88bfdb38af09a2735bd2c35c19dcf7db4d703a95372d54b1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Right side: the left one mirrored; the beast is symmetrical"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wolf"
+    },
+    "views/wolf": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:28.928Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1041437,
+              "sha256": "225fb2d099376eec9d4406cf4983b8145d8eb69544b9d20fff36a9d7271081fb"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1963033,
+              "sha256": "091a68d3c0aead4b88bfdb38af09a2735bd2c35c19dcf7db4d703a95372d54b1"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1099014,
+              "sha256": "da358a60d312ce0dfbaa7b9189c6b989bf9c950b7405dc7186c452cfc776d92f"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1934720,
+              "sha256": "0c5c8ad05e70e90a3fda07eadb85dc5bc7a49231e36d583be85c312b2a3960a8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Right side: the left one mirrored; the beast is symmetrical"
+          },
+          "sources": [
+            "concept/wolf@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Wolf"
+    },
+    "concept/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:30.963Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-shield.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4064315,
+              "sha256": "e2ffd37b32e3b89bdb74be214b7ecc45eb84bfefb203005fa294773e53b82d8f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Shield"
+    },
+    "views/shield": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:51:31.013Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4064315,
+              "sha256": "e2ffd37b32e3b89bdb74be214b7ecc45eb84bfefb203005fa294773e53b82d8f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 723790,
+              "sha256": "55c01b6755f5f410adeb597c670858161bf356d25d1902675c30cd1448c02470"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3755721,
+              "sha256": "54ab764c5ed2d1eb18d5afe5604188fbe3aa09f9b93e71ca35e36f3d22636601"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the sheet"
+          },
+          "sources": [
+            "concept/shield@v001"
+          ],
+          "code": "VA01"
+        }
+      ],
+      "title": "Shield"
+    }
+  }
+}

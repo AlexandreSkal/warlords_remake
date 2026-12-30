@@ -1,0 +1,22 @@
+T633 orc-tower views-prompt
+SUBJECT: the four sides of the ORC TOWER, the guard tower of the camp that throws rocks, for a 3D game model: the SAME finished building four times.
+
+REFERENCE
+Image 1 is the DESIGN, three views of it (front, front corner from above, back corner from above): draw exactly this building, its parts, their number, place and size, materials and colours. 
+
+PARTS:
+- ONE thick ROUND TOWER of uneven dark red-brown mud brick, a little wider at the foot, about two and a half times as high as wide
+- at two thirds of the height a round step with a thick rope and two small barred windows under it
+- the top part is a broader round DRUM of smeared mud brick with a thick round edge, short log ends stick out below
+- on top a flat floor of ochre planks a little below the edge, with one square dark iron-framed hatch in the middle
+- round the drum seven large curved ivory HORNS that point outward and up
+- round the foot, a hand over the ground, one broad band of worn BLUE paint; a low dark plank door in it at the front
+
+FOUR FIGURES in one row, from left to right, on one ground line, same scale, foot, eaves and top at exactly the same heights:
+(1) the strict FRONT;
+(2) its LEFT side: the camera stands at the building's own left (the right hand of someone who looks at its front); the front of the building points to the LEFT edge of the picture;
+(3) exactly from BEHIND: left and right are swapped against the front;
+(4) its RIGHT side: the front of the building points to the RIGHT edge of the picture.
+Each part stands at the place that image 1 shows: a part at the left in the front view is at the right in the back view and hidden or near in the side views.
+
+PICTURE: orthographic elevations, camera at half height, straight on, no perspective, nothing seen from above. Clear white space between the figures; everything whole. No loose props. Plain pure white background, no ground, no shadow, soft neutral even light. Photographed realism like a real old building, calm surfaces, few and large shapes that read from far away. No cartoon, no toy look, no people, no text, no labels, no logo, no watermark.

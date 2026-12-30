@@ -1,0 +1,149 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "orcs",
+  "unit": "bone-walls",
+  "name": "Bone Walls",
+  "kind": "building",
+  "unitId": "bwe0",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:20:07.860Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3706163,
+              "sha256": "1f680e0907ec67ec68a8e35d46d617438110e10ff98139a4829943808de5eb47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2796612,
+              "sha256": "cc06fe67f0c7bd90401fb6c1d5eef5ea6edd1526a75d68baa0c0cead167ae771"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Every part of wbc2-details.md looked for in every view"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Muro de Crânios"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:20:07.953Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3706163,
+              "sha256": "1f680e0907ec67ec68a8e35d46d617438110e10ff98139a4829943808de5eb47"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2796612,
+              "sha256": "cc06fe67f0c7bd90401fb6c1d5eef5ea6edd1526a75d68baa0c0cead167ae771"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet, cut out; not approved yet"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T04:20:09.598Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2818060,
+              "sha256": "a5623fcce2ecac6dd9edf1d9464b08cea3116a018865c93a8f82a41e8534ebd1"
+            },
+            {
+              "name": "wall-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3772080,
+              "sha256": "88bbf56bb2464cd43724c2cf1b48b1667845de8db4fd28ca8134950e383f33fb"
+            },
+            {
+              "name": "wall-end.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1766682,
+              "sha256": "7759c12d3ce62a312540fce05dea939b6ee5733c8eec1fab65d6381e44ff1741"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2881491,
+              "sha256": "3f7da3c18376e2bd942aaea13800e533d3cf27d2844f8db20d685247ac4166b6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four sides compared with the sheet and with each other"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  }
+}
