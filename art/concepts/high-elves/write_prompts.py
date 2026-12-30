@@ -13,8 +13,10 @@ Image 3 is a FINISHED sheet of another army of our game: take ONLY its photograp
 JOINTS='Look at every joint and strap: hands close truly round what they hold, two arms, two hands of five fingers. '
 MEN='three views of the same person side by side in one row, same scale, evenly spaced over the full width: (1) strict front at eye level; (2) from the front, the camera pitched 38 degrees down, as in a strategy game; (3) from behind, the same camera pitched 38 degrees down.'
 def three(who,first): return f'three views of {who} side by side in one row, same scale, evenly spaced over the full width: (1) {first}; (2) from the front left, the camera pitched 38 degrees down, as in a strategy game; (3) from behind right, the same camera pitched 38 degrees down.'
+ELF=REF[:REF.index('Image 3')]+'''Image 3 is a FINISHED sheet of the same army, the Longbow: take its photographed realism, light, white background, layout, camera of the three views, and the same people: the same kind of long face, ears, skin and metal. Never copy its man, his armour, clothes or weapons, except where the text says so.
+'''
 def sheet(name,what,parts,views,people=True):
-    return (base if people else image)+f'\n\nSUBJECT: {name}. {what}\n\n{REF}\nPARTS, all of them must be there and the same in every view:\n'+'\n'.join('- '+p for p in parts)+f'''
+    return (base if people else image)+f'\n\nSUBJECT: {name}. {what}\n\n{ELF if people and 'LONGBOW' not in name else REF}\nPARTS, all of them must be there and the same in every view:\n'+'\n'.join('- '+p for p in parts)+f'''
 
 PICTURE: a wide sheet, {views} The figures fill the height of the picture with a small margin; everything is whole, nothing touches the edge or its neighbour. {JOINTS if people else ''}Plain pure white background, no ground, no shadow, flat even light. Photographed realism, calm surfaces, few and large shapes that read from far away. No other people, no extra weapons, no text, no labels, no logo, no watermark.
 '''
