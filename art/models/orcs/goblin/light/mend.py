@@ -65,8 +65,8 @@ for name, k in dict(chin=(np.hypot(co[:, 0] - .0715, co[:, 1]) < .0085) & (co[:,
                     capL=(np.hypot(co[:, 1] - .0586, co[:, 2] - .3453) < .0058) & (co[:, 0] > .0475) & (co[:, 0] < .07),
                     capR=(np.hypot(co[:, 1] + .0595, co[:, 2] - .3466) < .0058) & (co[:, 0] > .0475) & (co[:, 0] < .07)).items():
     own = grow(k, 1 if name == 'chin' else 2); flat(own); print('PEG', name, int(own.sum()), 'moved up to', round(float(np.linalg.norm(co - first, axis=1)[own].max()), 4) if own.any() else 'NOTHING')
-    if name == 'chin' and own.any():
-        inside = own[F].any(1); ring = grow(own, 4)[F].all(1) & ~grow(own, 1)[F].any(1); c = np.median(mean()[ring], 0); print('  colour', c.round(2)); px[texels(inside, 2), :3] = c
+    if own.any():  # the rim of the cap was grey under the pegs
+        inside = own[F].any(1); ring = grow(own, 4)[F].all(1) & ~grow(own, 1)[F].any(1); c = np.median(mean()[ring], 0); print('  colour', c.round(2)); k = texels(inside, 2); px[k, :3] = c if name == 'chin' else np.where(np.ptp(px[k, :3], axis=1, keepdims=True) < .10, c, px[k, :3])
 # tusks: the right one is the pattern
 right = (co[:, 0] > .08) & (co[:, 1] < -.03) & (co[:, 1] > -.058) & (co[:, 2] > .318) & (co[:, 2] < .37)
 c3 = mean(); ivory = (c3[:, 0] > .62) & (c3[:, 1] > .50) & (c3[:, 2] > .28) & (c3[:, 0] > c3[:, 1] * 1.03)
@@ -90,8 +90,8 @@ for y, z in ((-.0253, .3804), (.0300, .3796)):
 m = co[F].mean(1); body = texels((abs(m[:, 1]) < .2) & (m[:, 2] < .27) & (m[:, 2] > -.17)); q = px[..., :3]
 w = np.clip((q[..., 0] / np.maximum(q[..., 1], .01) - 1.18) / .12, 0, 1) * np.clip((q[..., 0] - .35) / .15, 0, 1) * np.clip((.62 - q[..., 2] / np.maximum(q[..., 0], .01)) / .1, 0, 1) * body
 q *= 1 + (np.array([.84, .90, .76], np.float32) - 1) * w[..., None]
-iron = texels((abs(m[:, 1]) < .045) & (m[:, 2] < .092) & (m[:, 2] > .016) & (m[:, 0] > .05)); s = q.max(-1) - q.min(-1); w = np.clip((.30 - s / np.maximum(q.max(-1), .01)) / .08, 0, 1) * np.clip((q.max(-1) - .35) / .15, 0, 1) * iron
-q *= 1 + (np.array([.58, .60, .62], np.float32) - 1) * w[..., None]; print('jerkin and iron', int(body.sum()), int((w > .5).sum()))
+iron = texels((abs(m[:, 1]) < .043) & (m[:, 2] < .092) & (m[:, 2] > .018) & (m[:, 0] > .02)); top = q.max(-1); w = np.clip((q[..., 2] / np.maximum(top, .01) - .60) / .08, 0, 1) * np.clip((top - .30) / .10, 0, 1) * iron  # the whole frame and its prong; belt and jerkin have far less blue
+q += ((q @ np.array([.3, .59, .11], np.float32))[..., None] * np.array([.62, .62, .61], np.float32) - q) * w[..., None]; print('jerkin and iron', int(body.sum()), int((w > .5).sum()))
 me.vertices.foreach_set('co', co.ravel()); me.update()
 # the twin of the right tusk, without what would lie under the lip: the bake would find it there
 side = (grow(tusk & right, 1) & (co[:, 2] > .3165) & (co[:, 1] < -.03))[F].all(1); face = BVHTree.FromPolygons([Vector(v) for v in co], [tuple(map(int, t)) for t in F]); mirror = co * (1, -1, 1); under = np.zeros(n, bool)

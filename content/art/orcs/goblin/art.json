@@ -523,6 +523,50 @@
             "views/body@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:40:48.605Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1144570,
+              "sha256": "0793efa5ce955d9eb8f059ebe5b4a3e65342b036f1074dd9d3443a575a2b614f"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4922384,
+              "sha256": "9254baf69391089f6d9bae816a4fa0760ea1b12a47d6dad0af5bc42cd3e03795"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14617848,
+              "sha256": "89c6a6a1e48ebd5512a14579e7d1498e8d886e2bff86a2a496531677ad7837fc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c714-3cf4-79f1-9112-dd1afa02ac0b",
+            "settings": "mend.py, teeth.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The whole buckle in one dull iron, no grey rim on the cap; the rest as v002"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -678,6 +722,56 @@
             "model/club@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T13:40:49.033Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1141197,
+              "sha256": "1556be6422457c448195a93d535c78c972b3039004a3e2005a1edbfe66a5d4fa"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6203160,
+              "sha256": "685d8b77d9994a9db58d2a9c8aefebbece0dbadb57e5eeed36fab896f22bdd57"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14406024,
+              "sha256": "1f66225c12b2725ddb94b2cd790c45fc2cb8eedfe1a3678daacf19a5a62b2483"
+            },
+            {
+              "name": "club-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2414560,
+              "sha256": "70c114c3d786220171633166d49bf9da1cfa4d1aa1d36d14706c36d6ad9712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py, teeth.py, make_club.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Baked from close by all over: clean buckle, thighs and collar; 5,844 triangles, body and club"
+          },
+          "sources": [
+            "model/body@v003",
+            "model/club@v001"
+          ],
+          "code": "VA03"
         }
       ]
     }
