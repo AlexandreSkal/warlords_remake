@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T698 done (2026-12-30): 24-second gameplay edit with a new Camelot skirmish and an Unreal base battle. See `tasks/T698-gameplay-short.md`.
 
 - T679 done (2026-12-30), approved by the owner: the Troll of the Orcs is in the Unreal game, "Do everything" finished. The reviewer approved 3D, rig, five clips, voice, card, his look in a real match (`model/assembled` v006) and the effect of his throw (`vfx/attack` v003): the boulder he holds is the one that flies, strikes one, rolls and sinks (`boulders` in `content/effects/settings.json`). One Tripo run. `Hud.Screen.Upgrade` was not run (memory). See `tasks/T679-troll-do-everything.md`.
 - T687 done (2026-12-30), approved by the owner: the Prison of the Orcs is in the Unreal game, "Do everything" finished. The reviewer approved stages, high and light model, construction film, card and its look in a real match (`model/assembled` v002); no effect to make, no Tripo. For every building: a flat grey frame as it was finished is gone (`AskForShaders`). See `tasks/T687-prison-do-everything.md`.
