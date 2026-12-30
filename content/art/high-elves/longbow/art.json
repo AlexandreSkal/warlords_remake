@@ -1,0 +1,338 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "longbow",
+  "name": "Longbow",
+  "unitId": "longbow",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:05.267Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3377413,
+              "sha256": "5afe5352e7f971e394a6433867b502a0dd0de841ff926f0af842106aa989ce40"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2668571,
+              "sha256": "0873985197cb7ced4ffdde384e0b78390adb844217c8bdce939e0ddcd1f09e3b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: scale mail, golden leaf shoulders, blue scarf and gloves, long dark bow"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Escamas e Folhas de Ouro"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:05.420Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1676550,
+              "sha256": "6f51d976acd2f7d6c56e3c553d1cd786d86d99aeaf17cf15378a3d63a98d9af2"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3377413,
+              "sha256": "5afe5352e7f971e394a6433867b502a0dd0de841ff926f0af842106aa989ce40"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2668571,
+              "sha256": "0873985197cb7ced4ffdde384e0b78390adb844217c8bdce939e0ddcd1f09e3b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: scale mail, golden leaf shoulders, blue scarf and gloves, long dark bow"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:05.698Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1565353,
+              "sha256": "ae221b0e763a217d44ab28c0017c7810387829e4b63f3038f0c9de508d8dc21b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:05.781Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1565353,
+              "sha256": "ae221b0e763a217d44ab28c0017c7810387829e4b63f3038f0c9de508d8dc21b"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 973981,
+              "sha256": "62b08914ded7215058cabcc415eb59dc7bcb9c94ec3b9a63539e790f6ea1fb17"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1634803,
+              "sha256": "ba52f8de3f8273559cf54dc74060a519213e412cac466259a37498201eadd7ad"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 973174,
+              "sha256": "634cbad9f5771fd3ecabc49cad7de28329b947fce6a285c5fcfe32c10d25b2c4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:06.390Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 182630,
+              "sha256": "b3c6f68102c60f8fd72c3a7d60c3b0111a94785092897464fe328bdbd1cf40f2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/bow": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:06.487Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 182630,
+              "sha256": "b3c6f68102c60f8fd72c3a7d60c3b0111a94785092897464fe328bdbd1cf40f2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 235042,
+              "sha256": "fcff7a4a9207653147fab553f84bffb3acc83bff70419ce203197562f768d523"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:06.666Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-quiver.png",
+              "kind": "image",
+              "store": "content",
+              "size": 571569,
+              "sha256": "39671172ffdc4ab8e77e429f992e7e0ffcdf8545fd9e718f1c4e8eb629a53ceb"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/quiver": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:57:06.757Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 571569,
+              "sha256": "39671172ffdc4ab8e77e429f992e7e0ffcdf8545fd9e718f1c4e8eb629a53ceb"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 857689,
+              "sha256": "0573184a27dbc2c8cecc94f5aec6c4ca6fea5be6fa12d64f2bd62559cc380b20"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:44:12.847Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:44:12.993Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T01:44:13.134Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:44:13.286Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 1
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at /heroes/items and say which items to draw again
+owner_action: Look at /heroes/items, and say if shield and standard share one place
 ---
 
 ## Goal
@@ -49,15 +49,18 @@ shields and standards get 3D models, worn by the hero.
 - Known: the poles of the standards are short in the picture; the 3D ones must reach the ground. The barbs of the Vampiric Blade are
   on one side only.
 
-## Open, for the owner
+## Second round (owner, 2026-12-29, chat)
 
-- The heroes carry the standard in the left hand, the hand of the shield. With places for both, where is the standard when a shield is
-  worn? Proposal: on the back.
-- No axe or hammer among the items: WBC2 has only swords and staffs.
+- Axe and hammer added: Skullcleaver, Forgemaster's Hammer. 36 items now, weapon 11 and standard 4.
+- Only weapons, shields, helms, armor and standards change the look of the hero: 24 items get a 3D model, the other 12 are pictures for
+  the inventory. The Hub page says which.
+- Shield worn: a basic standard on the back (`plain-standard`, drawn). A standard item worn: that one, more elaborate, in the hand.
+- To confirm: so shield and standard share the left hand, as in WBC2, and only one of the two items is worn at a time. The
+  approved hero sheet has a place for each; it is not changed yet.
 
 ## Next
 
-After the approval: views and 3D of weapons, shields and standards; the places in the Unreal hero sheet; values with the balance.
+After the approval: views and 3D of the 24 items that change the look; the places in the Unreal hero sheet; values with the balance.
 
 ## Review
 

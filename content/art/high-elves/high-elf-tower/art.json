@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "high-elf-tower",
+  "name": "Tower",
+  "kind": "building",
+  "unitId": "bwtm",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:50.821Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3829372,
+              "sha256": "a4f683c22a345c0442cbe4ff3209ba443062b6687d89b4f13a9f96d67776dab6"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3109751,
+              "sha256": "574642f97bde2128d7b4f8e4153ac031ffe79346d3b0c40e8fa88c32ad3098a0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: round tower, wide tiled roof, golden spire, blue band"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Torre de Beiral Largo"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:50.922Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3829372,
+              "sha256": "a4f683c22a345c0442cbe4ff3209ba443062b6687d89b4f13a9f96d67776dab6"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3109751,
+              "sha256": "574642f97bde2128d7b4f8e4153ac031ffe79346d3b0c40e8fa88c32ad3098a0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: round tower, wide tiled roof, golden spire, blue band"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:53:51.025Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1660192,
+              "sha256": "ff7a08c0fe3d131a9839b87ac5246f6763874b01c251f317b94a7221eeee45cd"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1654007,
+              "sha256": "2be49ad3f67044e6be5762a6b4523f4e1f4b68e2e8636d32a180e903ec0a597e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1681142,
+              "sha256": "ba514061313ead8552e63647426b6bd4468953813af32d092a7c89ffc94e00f8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1684057,
+              "sha256": "d7f43a61dbd534ccc8ad76d287aa1cd37072439440fe2b8e2df15e6c53afefe6"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

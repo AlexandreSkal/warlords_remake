@@ -18,6 +18,8 @@ That is the only way Claude works on Warlords.
   the Hub and commits.
   When Codex is at its image limit, `agy` does the same (owner, 2026-12-24):
   "Images with Antigravity" in `art/pipeline/README.md`.
+- Waiting for memory is not scheduling: `agents/with-ram.py` may wait in the background and be started again after a 75, inside
+  the session the owner opened (owner, 2026-12-29; "Memory of the PC" in `agents/README.md`).
 - The Hub's Update button runs Codex (T075) and has no fallback. Agents do not
   press it or call its endpoint; the owner decides when to run it.
 - The active profile in `AGENTS.md` stays profile-2. Nobody edits it to switch.
@@ -32,7 +34,7 @@ request for one stage of one unit.
   unless the owner asks for the code in that chat. Tests use a fake Orca.
 - Commit first the pending `content/art/<race>/<unit>` changes on `main` (the
   owner's approvals and notes), and nothing else. Leave the changes of others.
-- Do only the stage asked, in your own worktree and task, merge it as review
+- But for "Do everything" (below), do only the stage asked, in your own worktree and task, merge it as review
   and stop. The owner starts the next stage in the Hub. Never start another run.
 - Other runs may be working on other units. Get your task number from
   `agents/new-task.sh` ("Task numbers" in `agents/README.md`), never by looking.
@@ -44,7 +46,21 @@ request for one stage of one unit.
 
 Owner, 2026-12-28 (chat): as a test with one civilization, the agent of T607 approves its own art of `humans/**` and goes on
 to the next step. Rules and the list of what it approved: `tasks/T607-humans-autonomous-flow.md`. The same for the
-concepts of the other units of the Barbarians, only in T627 (owner, 2026-12-29). Everywhere else the owner approves.
+concepts of the other units of the Barbarians, only in T627 (owner, 2026-12-29). Everywhere else the owner approves, but for the runs below.
+
+## Do everything: a reviewer approves
+
+Owner, 2026-12-29 (T650): the Hub button "Do everything" takes one unit or building from where it is to the Unreal game in one
+chat, with voice, picture, upgrades and effects. In that run, and only for that unit:
+
+- The subagent `art-reviewer` (`.claude/agents/art-reviewer.md`) judges each result, started anew each time and without the
+  opinion of the maker. The press of the button is the owner's request for these subagents. Nobody reviews their own work.
+- Only after its `pass` the agent writes `art-cli.js approve ... --by reviewer --reason "..."` and goes on. The Hub lists these
+  for the owner, whose word is the last one.
+- The press gives the permission (`auto` in `art.json`), and `art-cli.js auto <race> <unit> end` takes it away at the end. The
+  command refuses the reviewer without it. Never write `auto` by hand.
+- Two failed new versions of the same thing: stop trying it and leave it for the owner.
+- It approves nothing of the whole race (base prompt, style), no limit and no other unit.
 
 ## How the owner switches
 

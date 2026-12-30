@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "tower-of-the-moon",
+  "name": "Tower of the Moon",
+  "kind": "building",
+  "unitId": "bpmt",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:11.933Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3830861,
+              "sha256": "d7251a3afcda032745dbb65879c292103fe562614eab9f79428556973cc032f9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3052312,
+              "sha256": "c37e0709d5898b8bf0d6450dac35dc9e7042d8db69e50d65e605aed59d8e0b3d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: lobed tower, blue terrace, tall tiled roof"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Terraço em Flor"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:12.032Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3830861,
+              "sha256": "d7251a3afcda032745dbb65879c292103fe562614eab9f79428556973cc032f9"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3052312,
+              "sha256": "c37e0709d5898b8bf0d6450dac35dc9e7042d8db69e50d65e605aed59d8e0b3d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: lobed tower, blue terrace, tall tiled roof"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:44:12.124Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1616634,
+              "sha256": "342cffb4dfee6dc21d7e4520613c7f31a154fd7c6566dc3fe2aa0b749c593104"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1611177,
+              "sha256": "acc18c92e44160637d646ba6a84cb10f369702841e1e4f5a68732af36b8ae59b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1592385,
+              "sha256": "1960e16376334d9bb18674fd37ae1aaac63fdd479d53786c85df5449cd980412"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1646840,
+              "sha256": "60a923bd966e9a266a61e1ffba5514d26c0ac593c616cca0f4cae300ac5f79cc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

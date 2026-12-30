@@ -7,6 +7,8 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${UE_ROOT:-$HOME/UnrealEngine/UE_5.9}"
+# Waits for free memory first, 75 when there is none ("Memory of the PC" in agents/README.md).
+[ -n "${WARLORDS_RAM_HELD:-}" ] || exec "$here/../../agents/with-ram.py" "${WARLORDS_RAM:-unreal}" -- "$here/$(basename "$0")" "$@"
 log="${UE_LOG:-/tmp/claude-1000/ue_look.log}"
 mkdir -p "$1"
 LOOK_RES="${LOOK_RES:-1920x1080}"

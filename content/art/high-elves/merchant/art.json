@@ -1,0 +1,158 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "merchant",
+  "name": "Merchant",
+  "kind": "building",
+  "unitId": "bpme",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:01.034Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3595571,
+              "sha256": "9f5f4860979cc7668d510d8718b14bcc170b37d5e3a503fe1c57715dd7a986eb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3082531,
+              "sha256": "5b1fe17b0fb25263d4f183cdea892be10aab6901a7d22add0328b9f7188ffa4e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: tall tiled tower between two lower ones, blue arch"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Três Torres"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:01.173Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3595571,
+              "sha256": "9f5f4860979cc7668d510d8718b14bcc170b37d5e3a503fe1c57715dd7a986eb"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3082531,
+              "sha256": "5b1fe17b0fb25263d4f183cdea892be10aab6901a7d22add0328b9f7188ffa4e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: tall tiled tower between two lower ones, blue arch"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:01.271Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2304707,
+              "sha256": "ea30b43b4925af216a2fa21c9bf37cc9c30f2335baaf6f42139d06cbf61c9936"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1341517,
+              "sha256": "a41d367877c844b7157d26ef7abb5878b0b7ba700998dc9365c21017c05dc325"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2385185,
+              "sha256": "1994f518a9edaf79e7721d98a7a7341c4ecb70e6098a2c695a620b0832b960ba"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1363841,
+              "sha256": "f9214a7e22e81bfbe1aa5290568d759c59084efba83e579f03c3d035bf6d4f44"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:44:12.851Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:44:12.989Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:44:13.135Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  }
+}

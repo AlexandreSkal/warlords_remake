@@ -71,7 +71,9 @@ function startForm(catalog, all, done) {
       select('start-race', 'Race', racesOf(catalog, units).map(entry => [entry.id, entry.name]), pick.race, value => { pick.race = value; draw(); }),
       select('start-kind', 'Type', kinds, pick.kind, value => { pick.kind = value; draw(); }),
       ...(free.length ? [select('start-unit', 'Name', free.map(entry => [entry.id, artName(entry)]), pick.id, value => { pick.id = value; show(); }), picture, levels,
-        runButton('Create three concepts', () => firstRun(pick.race, pick.kind, chosen()), done)] : [empty('All of them have art already.')]));
+        runButton('Create three concepts', () => firstRun(pick.race, pick.kind, chosen()), done),
+        runButton('Do everything, up to Unreal', async () => ({ ...await firstRun(pick.race, pick.kind, chosen()), stage: undefined, auto: true }), done, { class: 'quiet' }),
+        el('small', { class: 'muted' }, 'Everything: concept, 3D, animation, voice, picture, effects and Unreal in one chat. Another agent reviews and approves for you. It takes hours and uses Tripo credits.')] : [empty('All of them have art already.')]));
     show();
   }
   draw();
@@ -80,7 +82,7 @@ function startForm(catalog, all, done) {
 
 export default async function render() {
   heading('Flow');
-  main.append(el('p', { class: 'muted' }, 'From the concept to the Unreal game. Each button starts Claude on the PC; it stops when there is something for you to decide.'));
+  main.append(el('p', { class: 'muted' }, 'From the concept to the Unreal game. Each button starts Claude on the PC; it stops when there is something for you to decide. "Do everything" goes on by itself: another agent reviews each result.'));
   const board = el('div');
   const starter = el('div');
   main.append(el('p', {}, link('Start a unit or building', '#start')), board, starter);

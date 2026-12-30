@@ -116,6 +116,7 @@ export function validateArt(art) {
   if (art.steps !== undefined && (!art.steps || typeof art.steps !== 'object' || Array.isArray(art.steps) ||
       Object.entries(art.steps).some(([id, mark]) => !idPattern.test(id) || typeof mark?.done !== 'string' || typeof mark.by !== 'string' ||
         (mark.concept !== null && !versionPattern.test(mark.concept ?? ''))))) errors.push('steps must hold done, by and concept');
+  if (art.auto !== undefined && typeof art.auto?.started !== 'string') errors.push('auto must hold started');
   if (!art.slots || typeof art.slots !== 'object' || Array.isArray(art.slots)) return [...errors, 'slots must be an object'];
   const codes = new Set();
   for (const [key, slot] of Object.entries(art.slots)) {
@@ -463,15 +464,35 @@ export async function titleSlot(content, input) {
   });
 }
 
+// The owner lets a reviewer agent approve this unit, until that run ends (T650).
+export async function setAuto(content, { race, unit, on }) {
+  return serialized(async () => {
+    const art = await readArt(content, { race, unit });
+    if (!art) throw fail(404, 'No art for this unit.');
+    const { auto, slots, ...head } = art;
+    const updated = { ...head, ...(on ? { auto: { started: new Date().toISOString() } } : {}), slots };
+    await writeJson(await unitDirectory(content, race, unit), manifestName, updated);
+    return updated;
+  });
+}
+
+// `by` is empty when the owner approves. The reviewer needs a reason and the owner's
+// permission, and is written on the version, so the owner finds what he did not see (T650).
 export async function approveVersion(content, input) {
+  const by = text(input.by, 'approver');
+  if (by && by !== 'reviewer') throw fail(400, 'Only the reviewer approves in the place of the owner.');
+  const reason = by ? text(input.reason, 'reason', { required: true }) : '';
   if (!versionPattern.test(input.version ?? '')) throw fail(400, 'Invalid version.');
-  return updateSlot(content, input, async (slot, { directory }) => {
+  return updateSlot(content, input, async (slot, { art, directory }) => {
+    if (by && !art.auto) throw fail(409, 'The owner did not press "Do everything" for this unit.');
     const target = slot.versions.find(entry => entry.id === input.version);
     if (!target) throw fail(404, 'Version not found.');
     if (target.verdict?.result === 'hard_fail') throw fail(409, 'A version with a hard failure cannot be approved.');
     // The cards of the game show what the owner approved (T534).
     if (input.stage + '/' + input.slot === pictureSlot) await publishPicture(content, directory, target);
     if (input.stage === upgradeStage) await publishUpgrade(content, input.race, directory, input.stage + '/' + input.slot, target);
+    if (by) target.approval = { by, reason, date: new Date().toISOString() };
+    else delete target.approval;
     slot.approved = target.id;
     slot.status = 'approved';
   });
