@@ -226,6 +226,96 @@
           }
         }
       ]
+    },
+    "concept/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:24:03.125Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4528503,
+              "sha256": "e71965e3f075f3b7368a9d1297eb2648111b92dec167ee37da8f51971dbe5c1b"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3112163,
+              "sha256": "3896f94a5f140c3b7e4e717b3e36af2bd26ddf1de52f457971e8e75b16f9a90e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against level 1 and BKE1 of WBC2"
+          }
+        }
+      ]
+    },
+    "views/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:24:03.595Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2163379,
+              "sha256": "1705e53af343121a1ffc4715a9ad020072e3cb8c05adac5e60548104169f9473"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2027418,
+              "sha256": "f155895d33f7475cd16c4552fd6f8bad69f1dae47cc7fc58a420e1986d22e360"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2056297,
+              "sha256": "796f1dbd0883461f035d71dbd73f48a712ce792e5231b750bc2990d45b829372"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2073120,
+              "sha256": "8c4d3735103e9f3998a01110b5130e8bdcb44253c81d9bbfa74ce909eae6dac5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT 2.5 Sunburst"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet; crane and stock are loose and left out"
+          }
+        }
+      ]
     }
   }
 }

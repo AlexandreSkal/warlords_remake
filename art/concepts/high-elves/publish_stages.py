@@ -24,6 +24,7 @@ def set_(u,name,reason):   # one stage or level: its drawing, its picture in the
     put(u,'concept',name,[picture(p,d+'/sheet.png',(2560,1460)),picture(p+'-in-game',d+'/in-game.png',(1672,954))],reason)
     put(u,'views',name,[f'{d}/{n}.png' for n in ('front','left','back','right')],'Looked at against the sheet; crane and stock are loose and left out')
 k,*a=sys.argv[1:]
+if k not in ('stage','level','walls','bright','scorpion'): sys.exit('unknown: '+k)
 if k=='stage': set_(a[0],'stage-'+a[1],'Looked at against the finished building: same plot, less of it stands')
 elif k=='level': set_('white-tower','level-'+a[0],f'Looked at against level {int(a[0])-1} and BKE{int(a[0])-1} of WBC2')
 elif k=='walls':
