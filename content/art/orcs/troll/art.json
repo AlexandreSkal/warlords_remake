@@ -289,6 +289,201 @@
         }
       ],
       "title": "Boulder"
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:43:16.711Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 182530,
+              "sha256": "e8abd548b665d31c20d123fdf2662303ec30f3e93627e07fa4fb394e709753ad"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 94800,
+              "sha256": "b437b4baff40758e6191e5d9d18687e6cd9b9c23a767169380b23641b335db86"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 130476,
+              "sha256": "876469479e8864b0a3f5a8f45922ba7e49e5d35f0edf12ed1d9949ae768904ac"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 66384,
+              "sha256": "7437d802ae620676f1f9dfad68606a6f053d591479131904e520ed73a8713a54"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 258306,
+              "sha256": "f0e1f0659dbcc590204a30b5b92c27ce7046d152e2dd757da27521513942fd53"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 137872,
+              "sha256": "55b48fc4e8dbf7771b59cd87a802bf8a02afbbff65e399ce4e7da2363740d380"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 221228,
+              "sha256": "7ee8e908fdf458c67ffda258e5a156eae718c77abd33785f08e4d35f3191739c"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 111760,
+              "sha256": "c51e492313ab787afa1e7df92ed456c5ab5ef46cdbb700456631e44250543c62"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 75734,
+              "sha256": "02f90cc15817046b9e10e78029cc26230a43bd74665a5babe3b3ed1d9f8b1c75"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 39098,
+              "sha256": "e4196fed9b30702b8db1c89e0c2d65679b7cf013e4eaa9debe0dc64404623560"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 184876,
+              "sha256": "cf93a21211f35e16a8844237b1c77a1cec9eafa9eba1feea27d12dc0dc08e67f"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 93584,
+              "sha256": "3e497631f2fa888c853d8623a1defe06b68cbc156694f6e9bdf50be942efb60c"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 139736,
+              "sha256": "0037a8b7d2d6003562e342b302bee865ae08a6bb7a8a087fcb73cf8084878a29"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 72980,
+              "sha256": "80898159781917fa76782bad013e0426c93310a1a05f680b8a5e73733f5df057"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 278614,
+              "sha256": "7ed2c7ea6ce764c9bfd5dd65e39bef8ad0b7d8030909e5ea28c2b2a9a639961e"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 140816,
+              "sha256": "94868e6e8bd4dd9b58d438dcab4ed7b94c14e26a682713fac76c688fa8f4034d"
+            },
+            {
+              "name": "ready.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 171350,
+              "sha256": "0c7a2740fa43e230a47e79e30e1591cbf1057e2c64e694ac582d0640f67a905f"
+            },
+            {
+              "name": "ready-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 86928,
+              "sha256": "6086aa82e63f51cfa216ef6af94bb763b4be2261c198f54730d1cfc1362bbe23"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T14:46:30.487Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 163457,
+              "sha256": "f20219b5f9ce837ebf0cd3b78beb8d5edd2805128b14fb217391e227fbb957ac"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 250964,
+              "sha256": "6db1665317558e95d2c9850a65ea458e834d864475767cb5432d434dbf3a21b9"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "troll",
+              "art": "orcs/troll",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Same being, pose and cloth as the approved sheet and WBC2, boulder in the left arm; place of the archers; clear at 60 pixels",
+            "date": "2026-12-30T14:46:30.572Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }
