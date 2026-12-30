@@ -32,6 +32,9 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Wheels;
 
+	/** Where a large body touches the ground when it lies dead, cm from its middle, front to +X: it sinks onto a slope as it falls (T679). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Lies;
+
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;

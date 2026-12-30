@@ -369,6 +369,11 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 		{
 			Clips->Wheels = Wheels;
 		}
+		else
+		{
+			Clips->Lies = Wheels;
+			Clips->Death = Idle; // any clip will do
+		}
 		Clips->RegisterComponent();
 		Unit->AddInstanceComponent(Clips);
 		Unit->FinishSpawning(At);
@@ -406,6 +411,12 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 	World->Tick(LEVELTICK_All, 0.05f);
 	Renderer->Tick(0.05f);
 	TestTrue(TEXT("a man stands upright on a slope"), Drawn(Man).GetUnitAxis(EAxis::Z).Equals(FVector::UpVector, 0.001));
+	URTSUnitClips* Dying = Man->FindComponentByClass<URTSUnitClips>();
+	Dying->Action = Dying->Death;
+	Renderer->Tick(0.05f);
+	TestTrue(TEXT("one who dies does not jump"), Drawn(Man).GetUnitAxis(EAxis::Z).Z > 0.99);
+	for (int32 i = 0; i < 60; ++i) { Renderer->Tick(0.05f); }
+	TestTrue(FString::Printf(TEXT("and lies on the slope: %.1f cm"), Off(Man)), Off(Man) < 3.0);
 	TestTrue(FString::Printf(TEXT("a machine has its wheels on it: %.1f cm"), Off(Machine)), Off(Machine) < 3.0);
 	TestTrue(FString::Printf(TEXT("also across it: %.1f cm"), Off(Across)), Off(Across) < 3.0);
 	double Worst = 0.0;

@@ -479,7 +479,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `at` in `wheel` says where its wheels stand (cm to the front and to the side of the model, one of each pair): the renderer
   looks for the ground under each and draws the machine leaning with it, also its wreck (`URTSUnitRenderer::Lean`, T452). It
   is stiff, so over a hump the middle wheels may be some centimetres in the ground. Only the look leans: capsule, ring and
-  rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope.
+  rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope;
+  `lies` in the unit's file (cm to the front and to the left, where the dead body touches the ground) lets a large one go over with the ground as it falls (Troll, T679).
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
   the map in metres; on `L_Match` an even slope of 13 degrees goes up from (-22, -14) to (-12, -8). `MATCH_OPTIONS="?Free=1?Instant=1?Unlocked=1"`.

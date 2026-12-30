@@ -26,7 +26,7 @@ namespace RTSUnitAnimation
 	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action);
 }
 
-/** How a machine rests on the ground (T452). */
+/** How a machine (T452) or a large body that lies dead (T679) rests on the ground. */
 struct FRTSUnitRest
 {
 	double Height = 0.0;                      // of the ground under its middle

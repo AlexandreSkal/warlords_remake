@@ -42,6 +42,7 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "fast": f"{u['folder']}/A_{u['name']}_{u['move_fast']}" if "move_fast" in u else None,
             "speeds": known_speeds(u),
             "wheel": u.get("wheel"),
+            "lies": u.get("lies", ()),
             "forward": u.get("capsule", {}).get("forward", 0),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "convert", "death", "get_up") if k in u},
         }
@@ -139,6 +140,7 @@ def add_clips(path, spec):
         clips.set_editor_property("move_fast_speed", speeds["fast"])
     clips.set_editor_property("wheels", [unreal.Vector2D(front + spec["forward"], side * way)
                                          for front, side in (spec["wheel"] or {}).get("at", ()) for way in (1, -1)])
+    clips.set_editor_property("lies", [unreal.Vector2D(front, -left) for front, left in spec["lies"]])
     for name, clip in spec["others"].items():
         clips.set_editor_property(name, eal.load_asset(clip))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)

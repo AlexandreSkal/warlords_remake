@@ -237,9 +237,9 @@ void UWarBoulders::Tick(float DeltaTime)
 			New.Kind = EWarPuff::Dust;
 			New.At = FMath::Lerp(Was, One.At, (Each + FMath::FRand()) / Puffs) + FMath::VRand() * One.Size * 0.2f;
 			New.Speed = Way * 60.f + FMath::VRand() * 18.f;
-			New.Seconds = FMath::FRandRange(0.28f, 0.5f);
-			New.Size = One.Size * 0.55f;
-			New.Grown = One.Size * 1.05f;
+			New.Seconds = FMath::FRandRange(0.2f, 0.36f);
+			New.Size = One.Size * 0.5f;
+			New.Grown = One.Size * 0.85f;
 			New.Strength = 0.95f;
 			New.Age = 0.04f; // a puff is seen a little after its birth, and by then the boulder is far
 			if (FMath::FRand() < 0.04f)

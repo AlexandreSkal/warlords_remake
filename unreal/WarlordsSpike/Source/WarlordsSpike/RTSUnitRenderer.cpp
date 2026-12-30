@@ -36,7 +36,7 @@ namespace
 	// The engine calls a thing rendered for 0.2 s after it was last marked.
 	constexpr float SeenEvery = 0.1f;
 	// Of machines: how far over and under a wheel its ground is looked for, the steepest it leans and how fast.
-	constexpr double WheelReach = 150.0, Steepest = 0.7, LeanRate = 9.0;
+	constexpr double WheelReach = 150.0, Steepest = 0.7, LeanRate = 9.0, FallRate = 3.5;
 }
 
 bool FRTSUnitRest::On(TConstArrayView<FVector> Ground, FRTSUnitRest& Rest)
@@ -309,10 +309,12 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 
 bool URTSUnitRenderer::Lean(FUnit& Unit, const FVector& At, const FQuat& Turned)
 {
-	const TArray<FVector2D>& Wheels = Unit.Clips->Wheels;
+	const bool bDead = Unit.Clips->Wheels.IsEmpty() && Unit.Clips->Death && Unit.Clips->Action == Unit.Clips->Death;
+	const TArray<FVector2D>& Wheels = bDead ? Unit.Clips->Lies : Unit.Clips->Wheels;
 	const ACharacter* Machine = Wheels.IsEmpty() ? nullptr : Cast<ACharacter>(Unit.Owner);
 	if (!Machine)
 	{
+		Unit.bRests = Unit.bSettles = false;
 		return false;
 	}
 	const FVector Foot = At - FVector(0.f, 0.f, Machine->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
@@ -337,6 +339,11 @@ bool URTSUnitRenderer::Lean(FUnit& Unit, const FVector& At, const FQuat& Turned)
 		Unit.bRests = bFound;
 		Unit.Rest = Unit.Ground;
 		Unit.bSettles = false;
+		if (bFound && bDead) // it was upright until now, and goes over with its fall
+		{
+			Unit.Rest = {Foot.Z, FVector2D::ZeroVector};
+			Unit.bSettles = true;
+		}
 		return bFound;
 	}
 	if (!bFound)
@@ -345,7 +352,7 @@ bool URTSUnitRenderer::Lean(FUnit& Unit, const FVector& At, const FQuat& Turned)
 	}
 	// It goes on along the slope it is on, so that on an even one nothing lags behind.
 	Unit.Rest.Height = Unit.Rest.At(Went);
-	const double Share = 1.0 - FMath::Exp(-LeanRate * Frame);
+	const double Share = 1.0 - FMath::Exp(-(bDead ? FallRate : LeanRate) * Frame);
 	Unit.Rest.Height += (Unit.Ground.Height - Unit.Rest.Height) * Share;
 	Unit.Rest.Slope += (Unit.Ground.Slope - Unit.Rest.Slope) * Share;
 	Unit.bSettles = FMath::Abs(Unit.Ground.Height - Unit.Rest.Height) > 0.1 || !Unit.Ground.Slope.Equals(Unit.Rest.Slope, 0.001);
