@@ -1,0 +1,16 @@
+{
+  "name": "Basilisk",
+  "folder": "/Game/Warlords/Basilisk",
+  "blend": "minotaurs/basilisk",
+  "clips": ["Walk", "Run", "Idle", "Attack", "IdleLook", "Death"],
+  "idle": "Idle",
+  "move": "Walk",
+  "move_fast": "Run",
+  "attack": "Attack",
+  "idle_extra": "IdleLook",
+  "death": "Death",
+  "walk_speeds": "art/models/minotaurs/basilisk/animation/clips.json",
+  "capsule": {"radius": 60, "half_height": 60},
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
+}
