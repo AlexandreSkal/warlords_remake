@@ -316,6 +316,11 @@
           34
         ],
         [
+          "giant-bat",
+          15,
+          34
+        ],
+        [
           "harpy",
           16,
           34
@@ -463,5 +468,5 @@
       ]
     }
   ],
-  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the griffon's in aari, the dragon's in aadr, the firebat's in aafb, the harpy's in aaha, the titan's in atdx, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the catapult's in asca, the minotaur's in art/models/minotaurs/minotaur, the Gobshooter's in art/models/orcs/gobshooter: 21 is the last frame with the goblin in his seat, so that he is seen without a gap, those of the Humans in art/models/humans/<unit>, or on `Attack` in its notes.txt); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); godot-final:simulation/ has its own rate."
+  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the griffon's in aari, the dragon's in aadr, the firebat's in aafb, the giant bat's in art/models/orcs/giant-bat, the harpy's in aaha, the titan's in atdx, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the catapult's in asca, the minotaur's in art/models/minotaurs/minotaur, the Gobshooter's in art/models/orcs/gobshooter: 21 is the last frame with the goblin in his seat, so that he is seen without a gap, those of the Humans in art/models/humans/<unit>, or on `Attack` in its notes.txt); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); godot-final:simulation/ has its own rate."
 }

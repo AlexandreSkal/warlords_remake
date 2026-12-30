@@ -1,5 +1,5 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuildings.h"
@@ -86,7 +86,7 @@ static FName MageOf(FName Spell)
 	return Row && ((*Row)[0].EndsWith(TEXT("-mage")) || (*Row)[0] == TEXT("goblin-shaman")) ? FName(*(*Row)[0]) : FName();
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|gaze|stone|troll|gobshooter|runelord|doomstones|stonecall|heal-group|cure|ring-of-fire|resist-fire|hand-of-ice|drain-mana|shaman|lightning|berserker|light-darkness|level|breath|dragon|titan|titan-death|totem|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -420,6 +420,21 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 				Wait.Kind = EWarOrder::Garrison;
 				Unit->Give(Wait);
 			}
+		}
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("totem")) // by the rules, at fliers that can take it, one on each side of it and one behind (T691)
+	{
+		World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("totem"), 1, Scene.Ground(0.f, 0.f), Args.Num() > 3 ? FCString::Atoi(*Args[3]) : 0, true);
+		for (const FVector2D& Place : {FVector2D(650.f, -620.f), FVector2D(820.f, 420.f), FVector2D(-560.f, 700.f)})
+		{
+			UWarUnit* Bird = Scene.Unit(TEXT("griffon"), 2, Place.X, Place.Y, FMath::RadiansToDegrees(FMath::Atan2(-Place.Y, -Place.X)));
+			Bird->Hits = Bird->MaxHits = 100000.f;
+		}
+		Scene.Group(Infantry, 2, 950.f, -900.f, 180.f, 2, 2); // nothing happens to who walks
+		for (UWarBody* Body : Match->Bodies())
+		{
+			if (UWarUnit* Each = Cast<UWarUnit>(Body)) { Each->Stance = EWarStance::StandGround; }
 		}
 		Match->Begin();
 	}
