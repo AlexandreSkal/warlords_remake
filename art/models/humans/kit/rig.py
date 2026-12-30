@@ -137,6 +137,14 @@ for where, times in U.get('melt', []):                                          
     k = (skin & where(X, Y, Z))[:, None]
     for _ in range(times): W = np.where(k, .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
 for lump in U.get('lumps', []): k = skin & lump(X, Y, Z); W[k] = W[k].mean(0)       # hard knobs that move as one piece, or they stretch into blades (T673)
+if 'locks' in U:                                                                 # loose pieces that lie whole in this place, such as locks of hair: each moves as one, or it is drawn long between head and back (T680)
+    k = skin & U['locks'](X, Y, Z); piece_of = np.arange(n)
+    while True:
+        low_ = np.minimum(piece_of[edges[:, 0]], piece_of[edges[:, 1]]); new_ = piece_of.copy(); np.minimum.at(new_, edges[:, 0], low_); np.minimum.at(new_, edges[:, 1], low_)
+        if (new_ == piece_of).all(): break
+        piece_of = new_
+    own_ = [q for q in np.unique(piece_of[k]) if k[piece_of == q].all()]; print('locks', len(own_))
+    for q in own_: W[piece_of == q] = W[piece_of == q].mean(0)
 W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear(); strip = hang.strip(U, o, co, skin) if 'hang' in U else np.zeros(n, bool)

@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T18:31:39Z",
+  "audited": "2026-12-30T22:34:40Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -436,6 +436,60 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Giant/BP_GiantUnit",
+      "name": "BP_GiantUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5970,
+      "vertices": 5476,
+      "farVertices": 467,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 465,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 176
+        },
+        {
+          "clip": "Run",
+          "speed": 451
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/GiantBat/BP_GiantBatUnit",
+      "name": "BP_GiantBatUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 18,
+      "topBone": "root",
+      "triangles": 5026,
+      "vertices": 3518,
+      "farVertices": 281,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 400
+        },
+        {
+          "clip": "Run",
+          "speed": 580
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Goblin/BP_GoblinUnit",
       "name": "BP_GoblinUnit",
       "meshes": 1,
@@ -450,6 +504,33 @@
       "otherTexture": 1024,
       "instanced": true,
       "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 87
+        },
+        {
+          "clip": "Run",
+          "speed": 393
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/GoblinShaman/BP_GoblinShamanUnit",
+      "name": "BP_GoblinShamanUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 26,
+      "topBone": "root",
+      "triangles": 5965,
+      "vertices": 5810,
+      "farVertices": 498,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
       "gaits": [
         {
           "clip": "Walk",
@@ -625,6 +706,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/Kobold/BP_KoboldUnit",
+      "name": "BP_KoboldUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 23,
+      "topBone": "root",
+      "triangles": 5928,
+      "vertices": 4601,
+      "farVertices": 362,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 421,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 432
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Mercenary/BP_MercenaryUnit",
       "name": "BP_MercenaryUnit",
       "meshes": 1,
@@ -701,6 +809,60 @@
         {
           "clip": "Run",
           "speed": 304
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/Orc/BP_OrcUnit",
+      "name": "BP_OrcUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 24,
+      "topBone": "root",
+      "triangles": 5967,
+      "vertices": 4870,
+      "farVertices": 411,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 465,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 106
+        },
+        {
+          "clip": "Run",
+          "speed": 462
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/OrcHero/BP_OrcHeroUnit",
+      "name": "BP_OrcHeroUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 25,
+      "topBone": "root",
+      "triangles": 5989,
+      "vertices": 5618,
+      "farVertices": 498,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 381,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 104
+        },
+        {
+          "clip": "Run",
+          "speed": 468
         }
       ],
       "movingClips": []
@@ -971,6 +1133,33 @@
         {
           "clip": "Run",
           "speed": 441
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/TitanOrc/BP_TitanOrcUnit",
+      "name": "BP_TitanOrcUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5706,
+      "vertices": 5601,
+      "farVertices": 428,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 144
+        },
+        {
+          "clip": "Run",
+          "speed": 512
         }
       ],
       "movingClips": []

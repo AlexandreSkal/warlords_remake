@@ -1,0 +1,17 @@
+{
+  "name": "OrcHero",
+  "folder": "/Game/Warlords/OrcHero",
+  "blend": "orcs/orc-hero",
+  "clips": ["Walk", "Run", "Idle", "Attack", "Convert", "Death"],
+  "idle": "Idle",
+  "move": "Walk",
+  "move_fast": "Run",
+  "attack": "Attack",
+  "death": "Death",
+  "convert": "Convert",
+  "walk_speeds": "art/models/orcs/orc-hero/animation/clips.json",
+  "capsule": {"radius": 48, "half_height": 100},
+  "top": 300,
+  "textures": {"color": 2048, "normal": 1024, "orm": 1024},
+  "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
+}

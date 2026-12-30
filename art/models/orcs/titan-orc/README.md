@@ -4,7 +4,7 @@ The rider, his gear and the standard on the stone lizard of the Basilisk (`minot
 Frame of all scripts: metres, the lizard looks along -Y, +X is its left, 0 is the ground. The game shows him twice as large (`size` in `unreal/units/titan-orc.json`).
 The heavy files are in `~/Projects/warlords-media/`, one folder for each version in the Hub.
 
-The high body and harness v003 were refused (2026-12-30): what to mend is in `tasks/T676-*.md`, "Where it stopped". The parts between the steps are in
+The parts between the steps are in
 `~/Projects/warlords-media/art/orcs/titan-orc/work/`.
 
 ## From nothing to the game

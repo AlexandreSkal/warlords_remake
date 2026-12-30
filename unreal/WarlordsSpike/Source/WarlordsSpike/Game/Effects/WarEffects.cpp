@@ -160,6 +160,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 		Gazers.Add(FName(*FString(Each.Key)), {float(Gaze->GetNumberField(TEXT("size"))), float(Gaze->GetNumberField(TEXT("aside"))) * 100.f,
 			FVector2f(HeadBack[0]->AsNumber(), HeadBack[1]->AsNumber()) * 100.f});
 	}
+	for (const auto& [Id, Size] : Json->GetObjectField(TEXT("blows"))->Values)
+	{
+		Blows.Add(FName(*FString(Id)), float(Size->AsNumber()));
+	}
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
 	{
@@ -179,6 +183,10 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	if (UWarExperience* Lessons = Collection.InitializeDependency<UWarExperience>())
 	{
 		Lessons->OnLevel.AddUObject(this, &UWarEffects::Ascend);
+	}
+	if (UWarCombat* Combat = Collection.InitializeDependency<UWarCombat>())
+	{
+		Combat->OnBlow.AddUObject(this, &UWarEffects::Pound);
 	}
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
@@ -466,6 +474,19 @@ void UWarEffects::Plunge(const FVector& Ground)
 		Puff(New);
 	}
 	Stain(EWarStain::Dent, Ground, 85.f, 0.35f);
+}
+
+void UWarEffects::Pound(const UWarBody& By, const UWarBody& Target)
+{
+	const float* Size = Blows.Find(By.Type);
+	if (!Size)
+	{
+		return;
+	}
+	const FVector Way = (By.Place() - Target.Place()).GetSafeNormal2D();
+	FVector At = Target.Place() + Way * Target.Radius();
+	At.Z = UWarCombat::GroundOf(Target);
+	Thud(At, *Size);
 }
 
 void UWarEffects::Thud(const FVector& At, float Size)

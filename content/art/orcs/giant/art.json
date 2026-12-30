@@ -606,6 +606,41 @@
             "views/body@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:33:03.634Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2018710,
+              "sha256": "089fc0e524ac6d7de44b081e84a04e438af79d1e90de732c2a72045b85f99196"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 12299432,
+              "sha256": "0985c662c90a1efe5f6f794117c57f22e64f91739818b9a6da59e0b5fe749333"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "art/models/orcs/giant/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Five digits on each hand, the back edge of both shoulder plates without thorn and lump; the rest as v003"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -801,6 +836,49 @@
             "model/mace@v001"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T19:33:03.855Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1981512,
+              "sha256": "2518448a584d7351241ea9e92803ec2f3428f50a7466b844890d043a580b61d0"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 16574324,
+              "sha256": "282e08747f38b992440619656b38a850f12efa8b79982db6b0e113359b94911e"
+            },
+            {
+              "name": "mace-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3540324,
+              "sha256": "44b695e0133c6ba4b88e013dc2c4bd848211d3bc2cd8b5a9015c5d892e0c90a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Made again from the mended body: five digits, rounder fingertips, clean plates. 5,365 and 440 triangles"
+          },
+          "sources": [
+            "model/body@v004",
+            "model/mace@v001"
+          ],
+          "code": "VA04"
         }
       ]
     },
@@ -843,6 +921,97 @@
             "model/light@v003"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:04.283Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 398329,
+              "sha256": "32a5542b171923f439a834c3cd79d1ff5d160d4b256ca5a21cdcf8701a614f30"
+            },
+            {
+              "name": "giant-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2585712,
+              "sha256": "69b46c4b1a504b2dd0a3927e58b8db0ff768f610461cd93b027b64d4356dc830"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,970 triangles, one mesh, one texture set, on the mended body"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T22:23:03.931Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3898994,
+              "sha256": "ad2cf9af0cd0f5787ab6e5873c336964775fa06fc126356ca63509fa8410a24e"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2842551,
+              "sha256": "bed11de030c8945b9bc1b7b9f153e1165d23e957940d04cfcc02225292d2ffa3"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2842901,
+              "sha256": "562af44267531396f585506ce1519a87bb32b3287d0ef24c0fbc65af9958f9c0"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2926889,
+              "sha256": "7648485edd2e80e509b81a8fd39888a89adf0d108d70eadce0586780f32671e8"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3523902,
+              "sha256": "41178cc71e172a916f7a5b22e3f497e3ca07a75613aeaa0656f5dbd1d42d7f03"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/giant.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -906,6 +1075,62 @@
             "model/assembled@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:04.627Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1219165,
+              "sha256": "0100113be91ee9d07114306db0c4ff39448ff5c5f68b573d809bd92925a82ec3"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2614180,
+              "sha256": "3ed503b10b6d35dc2612fc2e871ee1684d17113722b83cfa5b87d8cee21034c5"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2371564,
+              "sha256": "a2f04bd78955d09c0d293b8faf903e1c5176adf4a1844755369bad131e3d64f7"
+            },
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2404175,
+              "sha256": "4233542f273b2e0232a2a420767ce7e64646ae4a415b59f68bede7c0e7e34358"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "02f60f228ab773bab5095fa2cba521b917ed6ea6cf7d7316883f56cbd7d32dfb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shared humanoid skeleton and a bone for the mace, 24 bones; kit/verify.py passes"
+          },
+          "sources": [
+            "model/assembled@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -969,6 +1194,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:05.534Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 433735,
+              "sha256": "fbb1b5b102ef11c5d78e5b89a9b60704b642148572b7cbdcb1d5bf26a1a2f769"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 292758,
+              "sha256": "c461c7408881b477260751bd6faff578a8e84c4e80b2d882d77edb02d96d6bbf"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 816370,
+              "sha256": "2ad3ee91390620833c7306429a0fe3f4cbbf5ec5139378e54a504ed84e457a73"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 615752,
+              "sha256": "c60d50ccf8530f86cccf5ca160414e5bd85c11a7883b81a1253732c0db145579"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 223452,
+              "sha256": "ab85157ab81a8c081b99d9dca527527a9c68e078355c7a49221fa7c23015f99a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "A heavy, swaying stride, the mace low at his side, after sheet w; captured walk, for when he is slowed On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1025,6 +1306,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:06.429Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 436858,
+              "sha256": "97c25566fd05a0831a205e0749bb091a4195449d05425f87def47d39a10a4827"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 427061,
+              "sha256": "b6649a8e2485dfea8967a5d757da3166b16cdd15f8a9088ed284c713f64e1fa4"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 611128,
+              "sha256": "fa7e6ca18000eaca5a42d6e6689a15887dde178bd5fbe556f4d0a08de892d8c5"
+            },
+            {
+              "name": "A_Giant_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 200636,
+              "sha256": "ea655ae414f205a6fe6e8ec40c5d9d90caf0c168de8109bbbf38d78c4ba9b853"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The way to move in the match: a lumbering captured jog; WBC2 has only the walk On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1081,6 +1411,55 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:06.888Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 413922,
+              "sha256": "65fcf77b4cbeb8f31655c5d75c40a92358a7c440f56b2a6e99e84ce871e90990"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 206204,
+              "sha256": "a0eb0f70d796a1d6f33a2f53dc47013e9f9e7bd3be4b22bb4efdfa5421b220de"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 622152,
+              "sha256": "e21590ad5962ac1e9afb0beb28e4aa1f45439373dfdddad9175c6a82552c9432"
+            },
+            {
+              "name": "A_Giant_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 280844,
+              "sha256": "aafccc75107a2b8e4dd404f3e8a006f31cef48e56abd66bf3316937b972c1957"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Stands broad and breathes, the mace hanging in his left hand, ball low before him; captured stance On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1144,6 +1523,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:07.508Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 435935,
+              "sha256": "eb9d65b875101ed2333a51c65a6ce5fc4a9c98c03b3ed520f81f831d2f1bcb72"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 407682,
+              "sha256": "e146f6ba552fbd229b39446cce7d4c0000bce33ccc0239d9ef659a02af573f49"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 897900,
+              "sha256": "857069d8c643e97f0ad480918a31ad2c03b85bb77b6a2512f1d55faf1784273e"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 620752,
+              "sha256": "5080d199d0fad340402281c9fb83a8a0c7aa00be6077d41928a844b77c3a669b"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262716,
+              "sha256": "c0be4f846130637a019b3ccc6e927e7beef5d83678a56b656a8b68f7882503a0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The mace goes out and up over his head, his trunk turns back with it, and it comes down before him with all his weight, after sheet f; captured one-handed chop, mirrored for his left hand On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1207,6 +1642,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:07.954Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428080,
+              "sha256": "d13f7af8c5d4ccbccf267ac16036fb5a9159fa01f4d745d2352d987d44231df0"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 544861,
+              "sha256": "7aa54521153fde0a1747922a0d648c7248d3b7cb426b8bb96647f5e5d2e47fad"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1121790,
+              "sha256": "ae63ddcda320897d05732fed04067ed5ba43fa57c247fb3a2355fc9ae5bea5da"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 631216,
+              "sha256": "da3cb4c207a6fe1c98be829a3e52d033dab5decf4b24b87105082f3fba91fd87"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 306604,
+              "sha256": "84e437dc9062a79d06c7f134e3b9d294290c0692983b53e23a7f70f0cc5b3c94"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Lifts the mace, lays it across his shoulders behind his head and roars, chest out, then brings it down again, after sheet c; starts and ends as he stands, so it plays over and over On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1270,6 +1761,62 @@
             "rig/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T19:33:08.431Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 389978,
+              "sha256": "d3080951bad2d9647a1998c0cc320dcc8d2ba1b9594192e1ba649827aa667f23"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 491036,
+              "sha256": "8d1d1764f534a4bfaf98e0256b300629fbb5dd315b42b13eb1d17b12dfeb3e1a"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 978393,
+              "sha256": "3d831b5023ac37c4bbc61c3d72f63db03fd9dfad358c36b342b749a9f94779ce"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 624652,
+              "sha256": "efbf2d8d3c61e91278408568c352b263f16374d0e9a40dcfcbc532ff3aa58198"
+            },
+            {
+              "name": "A_Giant_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262908,
+              "sha256": "8c92f354184f71dcdd7cef1d430d32c1bd8c7234d9ff725e0555a2f791f2aabc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Doubles over the blow in his belly, then goes over backwards and lies on his back, the mace beside him, after sheet d; captured fall On the mended body; kit/verify.py passes."
+          },
+          "sources": [
+            "rig/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -1311,6 +1858,44 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:36:45.971Z",
+          "author": "claude",
+          "note": "The mace raises dust where it lands: who stands beside the victim is hit too. v001 had a film of half a second",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1467801,
+              "sha256": "36573752135967da1d538df510ab9beaa4262f9a4ff09831eff9bac816776256"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1786315,
+              "sha256": "79f2c68a3481018f26075cb9000f587b8afdb1145c7d5aafcf4c38092b9a2069"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "content/effects/settings.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Filmed in the game with the real model"
+          }
+        }
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@
   "race": "orcs",
   "unit": "orc-hero",
   "name": "Orc Hero",
-  "unitId": "orc-hero",
+  "unitId": "aohx",
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -350,6 +350,988 @@
         }
       ],
       "title": "Sword"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:36.082Z",
+          "author": "claude",
+          "note": "One Tripo run; the sixth finger of each hand drawn in by light/mend_body.py",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3640635,
+              "sha256": "ef99ec886b30569190088c0db38e9843346d171ae6c6e4ff9c75bec9a10c458b"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18762668,
+              "sha256": "9b322b879f047b9b9ddbe36395911174e9c36e925cef280ea562441a12e99400"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c8f5-07c6-70f9-8a44-e6a5059ddbc2",
+            "script": "orcs/orc-hero/light/mend_body.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Five fingers on each hand, closed, compared with the four views"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/standard": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:36.438Z",
+          "author": "claude",
+          "note": "A solid made by script on the outline of its views, no Tripo run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "standard-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2882164,
+              "sha256": "4f13ae9b27349fec369fdb06f92a9538c0bc29fc2545ef8dddc20f481fddd5f2"
+            },
+            {
+              "name": "standard-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4708516,
+              "sha256": "7b64a07d6fed66b39ed03282497099008bb9902a5f392c15108e1f73690a2fa1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/orc-hero/light/make_standard.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the views"
+          },
+          "sources": [
+            "views/standard@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/sword": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:36.722Z",
+          "author": "claude",
+          "note": "A solid made by the script of the sword of the Orc, no Tripo run",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sword-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1966770,
+              "sha256": "533299aadf7b0d41fa0f4e4c426d8c665e413dcfdacfac8210704cf9d88324d2"
+            },
+            {
+              "name": "sword-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11490896,
+              "sha256": "63350f7cc2baf9835d3aef5acee158da32679f24b0f6e9c8e67ac8ba27764bc8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "orcs/orc/light/make_sword.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Compared with the views"
+          },
+          "sources": [
+            "views/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:37.187Z",
+          "author": "claude",
+          "note": "Body, standard and sword light",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3568379,
+              "sha256": "6a6d253e19e9908d54b6b067b05467d188e57d1e1233485ebc8780c8f87b70a5"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18138576,
+              "sha256": "947b2227dfdfee34aedfa10c21ff23792c1e64bac27ff9163769e406ab17f42a"
+            },
+            {
+              "name": "standard-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4574748,
+              "sha256": "8c54b6d95eb93f572342143d8ae077c46b750022809696209b58c237c42e6790"
+            },
+            {
+              "name": "sword-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3258768,
+              "sha256": "43bc85ade1068f2af9140dbb56891804258ced178fbed77d61fa7b6dc26110f5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "dwarves/hero-bodies/make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,989 triangles in all, limit 6,000"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/standard@v001",
+            "model/sword@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:38.070Z",
+          "author": "claude",
+          "note": "Joined in Blender from the light pieces",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 466548,
+              "sha256": "aedc968a7f7cb0df1516593e79e4d4e03ed18d7465261a78ec252b3fff9afc0c"
+            },
+            {
+              "name": "orc-hero-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11221640,
+              "sha256": "eb5a6e07c5e27cf7817fbf825f0f3dcd4794f9782d4a722a4b9ce70acf1597f8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:43:16.327Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3935685,
+              "sha256": "d1e950fb7829e7e8604f955cc954c40da09c827abe04c438643bf7f8b26985fa"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2858884,
+              "sha256": "6377cb3309c440a32478c8ea1a714108cf873f4ae47708340eb0a52cba515980"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2855647,
+              "sha256": "5ca5fe6e2f525a295e73f65bbb8594d23b4325d261329bc8c4b214c19d135e04"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3013474,
+              "sha256": "4869f53cc0045b9baf8faf0755aa2fc9cc101ebdaa0995477277a20df311a70b"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2608977,
+              "sha256": "ea012ca8d4c838da746297b8f38ecf14dd060d230f6c110c5ed9e5860515cae2"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/orc-hero.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:38.203Z",
+          "author": "claude",
+          "note": "The rig of the Orc, wider; standard in the left hand",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "poses.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1536066,
+              "sha256": "2d2ab12d18f69027dff5c7125d3de57df62b1cd48be612612a7f528cbd5ffa08"
+            },
+            {
+              "name": "orc-hero.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11244756,
+              "sha256": "1f539ee44ffdbfd85dac1c8d2d40b0d58005a8fbd36c90cce09f0e79def3c41f"
+            },
+            {
+              "name": "SK_OrcHero.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 9623340,
+              "sha256": "62bed8264c1471b492fe8eb470b39fbe2155b7bdd283228fd8e41b64da0b3ee4"
+            },
+            {
+              "name": "orc-hero.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 10897415,
+              "sha256": "1344a18cdf5fa5453aeb8ce51819974767b84a606f2a92ea53a058d2aaf99d9b"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 1038,
+              "sha256": "a55145f705a5f4744d97398141c202cd72e65fbad98cf7dc056980c0a0b19d8e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; test poses looked at from both sides"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:38.535Z",
+          "author": "claude",
+          "note": "Walk made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 589037,
+              "sha256": "d79a01273b7c3deb4096de0d778e9d4b3e5ac1a377eb7b0219b9d248255fdd4a"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432651,
+              "sha256": "4aa438cf08ed61dc6fd05b22c35fe92980d8b5835566dd20a8f4079180822502"
+            },
+            {
+              "name": "Walk-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 923173,
+              "sha256": "ffb5eb9a03228316f2c2dcadc36fa5b580b891a8a3d8659f9d3aae6e71b536ab"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1070748,
+              "sha256": "05770e3e656c0fa4491317fea845b76c5a0790b7e968fdbd3a57ee114fd81754"
+            },
+            {
+              "name": "A_OrcHero_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 231132,
+              "sha256": "780bb4b7d2ce2fa9675117910db5d91e78fb4a68422e53d0f83ac325c26a2180"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:38.833Z",
+          "author": "claude",
+          "note": "Run made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 590294,
+              "sha256": "c3e54a669699fe72749f65765f74c809a59a6dad32f6507525d22adec159280d"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 512491,
+              "sha256": "db4eb02610e6794ef0e1536b10dff342e3a0590c109bbb09fb7095dbfcd12e7e"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1065840,
+              "sha256": "0dd116a166e4dc71ca20c855a7e82c1baa58564c58e8e5a435db49b3fbcf7d09"
+            },
+            {
+              "name": "A_OrcHero_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 200716,
+              "sha256": "fba1ac50e056ff8fd2193f5217211e1781f490833909a114f68c691f472e5e53"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:39.089Z",
+          "author": "claude",
+          "note": "Idle made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 415487,
+              "sha256": "f5034399aab0bb6c3c1b4127282b80a143d275e8c1620a758682a63276be0db4"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 207406,
+              "sha256": "3f2bb054c3bd4def68133ee64382984c69016e86419daa67e84982ec3f509a1c"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1078096,
+              "sha256": "6c2e4eca1afebec992c0c471e6ffd40ee44f018f43744a8b0059317d85975408"
+            },
+            {
+              "name": "A_OrcHero_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 282476,
+              "sha256": "6984e89704fd287c66317eae68526ea5d77c108292d75ef29dcd8916017712d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:39.347Z",
+          "author": "claude",
+          "note": "Attack made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 517135,
+              "sha256": "d4b897ab0d3cfe74e338fd11416032d47c70f25ea178d4b70c4b3a851f8b6352"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 632182,
+              "sha256": "30c2a0ebeed570811b81af8f79819bd840b8e8e5db7c5c90c94f57b2813f4a57"
+            },
+            {
+              "name": "Attack-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1434332,
+              "sha256": "99dac6acfa5cf3ae8326a08bbd338b6b2c73d511c77c0cab8df6cb15f9052df5"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1075312,
+              "sha256": "6d4ee97b5f37a5b4fbbf286c588b35c26f2431ea2a475cf17252ab99097c4443"
+            },
+            {
+              "name": "A_OrcHero_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 259596,
+              "sha256": "0f28b1c7ba9faa7cb1a628bd2261263ff4e125865b7a69eee47735a079e835bd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/convert": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:39.683Z",
+          "author": "claude",
+          "note": "Convert made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 559311,
+              "sha256": "2b85ec9a37c2ead71ff88e7fa80ec900e64b2ed49b5682ce6973538fbf7ae5e0"
+            },
+            {
+              "name": "Convert.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 630165,
+              "sha256": "d844684d8207be921135ceb51285e60cf5dbf7b673990caa7310961f3c15a16c"
+            },
+            {
+              "name": "Convert-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1458740,
+              "sha256": "a365b6a0a17e10e544a768c0c67e543f1b1840fbdcace780faa2ded64614a9ba"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1087792,
+              "sha256": "d49773ddaabce548f89a2da8c0fa889c2265f2919045de4d4da4085a90d46cb3"
+            },
+            {
+              "name": "A_OrcHero_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 318812,
+              "sha256": "0936a9c6b1e5fc20251da91a19eaf110aad8ae8ffc2354c072b9520a3e548bdf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:29:40.011Z",
+          "author": "claude",
+          "note": "Death made again on this rig",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 510752,
+              "sha256": "b56d2cfb83b97c57d55ead8faadbf68b694503aee27c6120891aa529b1225dd8"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 673421,
+              "sha256": "e516c5fe5b3b5c2af03f626c1fe1a38c93870aa10673b2647d7807b0a9e30a6a"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1068181,
+              "sha256": "e0e7edcfc99e7d613ef43b53ad3b9204e764451dc722411e4b104d39e516013e"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1082564,
+              "sha256": "8b6389a03344a505efa15eb6860806f5cd4c41db0a6037b9916c2365c30c14a9"
+            },
+            {
+              "name": "A_OrcHero_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 273100,
+              "sha256": "38b4a69d7ba4eb029f60a384cb4d661b887eef1a3a376b4323ad912fc86531cd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; frames looked at from two sides"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "voice/lines": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:30:50.969Z",
+          "author": "hub",
+          "note": "Voice D, Almost identical: the WBC2 lines, a little changed (T267)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "select-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 216834,
+              "sha256": "0eae433a21ae30a63783df88a50dfbed019b89415dea5595871d00a58e86d41a"
+            },
+            {
+              "name": "select-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 117814,
+              "sha256": "0c0157c04977643c3266ab199fe909671094d05c00a0715c3f9de6d54cc3f707"
+            },
+            {
+              "name": "select-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 189186,
+              "sha256": "fa4de29058fb7b616abdfe33457a1dda8b6b2129784fcb6f999f76e6fd283f07"
+            },
+            {
+              "name": "select-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 104852,
+              "sha256": "a4fbd22c9bdced23015cfb85c466110257caaeb2a4c60cb37a962419a665c85d"
+            },
+            {
+              "name": "select-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 225026,
+              "sha256": "211e80c0158d13ad8829cf01fae654a6bc0742fc171f40d32a4d7d452e4fc07e"
+            },
+            {
+              "name": "select-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 122674,
+              "sha256": "d8a9666efe0bbea87c405bfd121cca1ff91b330ad7517b165b435def246cb89b"
+            },
+            {
+              "name": "select-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 181762,
+              "sha256": "c7e0259e930c729fff6ab43d75ad78df3163eef5a7b344cf69e025ded0979f94"
+            },
+            {
+              "name": "select-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 104852,
+              "sha256": "f51772a6c66faef6e7efce03bdfb4e2904cb390b18a23aab24a5a06db4aa2956"
+            },
+            {
+              "name": "order-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 106754,
+              "sha256": "a39ec01cafc62db0eb206d45d604742f226634da2745ea77366dbb082012b842"
+            },
+            {
+              "name": "order-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 59182,
+              "sha256": "207aeb59f1b3c543a2bd26213a1e800b66a080ac2c1026f600bf20c618c0b353"
+            },
+            {
+              "name": "order-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 134402,
+              "sha256": "8f22a7abf53f498173381085ac753185a284e0d67d65856d099e92c74bb6a4d0"
+            },
+            {
+              "name": "order-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 68864,
+              "sha256": "0d91e6c49c7b9bc807e9f089c554d514c8ced12c7ad0dcaf15c978bddec79ca9"
+            },
+            {
+              "name": "order-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 203142,
+              "sha256": "991fc73a1fac60c6caada6072196adab52f3e766c25eaf8583d0cb110f2238ef"
+            },
+            {
+              "name": "order-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 103464,
+              "sha256": "f233b441db8057403c509de32fcac4f1cf6ae6ed0422c934961a0998af0d7815"
+            },
+            {
+              "name": "order-4.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 220674,
+              "sha256": "968bd433d4736f1c27955288156e2ed1240b7503c85aceb195637d2d9968bc3b"
+            },
+            {
+              "name": "order-4-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 113718,
+              "sha256": "283b49924422da63ca69201171116dd829106bf69af7d50ac0c374c20c0cdb97"
+            },
+            {
+              "name": "deathblow.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 195842,
+              "sha256": "9bddabd4715ff3b54eb1cc073da8fab67b5ff1b52c868a1e426b929f2e967a83"
+            },
+            {
+              "name": "deathblow-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 106004,
+              "sha256": "b5e133e5aa09a0cd6902377eaa9755b3c9ca49102af2598ea7bdbd34dec0a1ac"
+            },
+            {
+              "name": "cant-build.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 100554,
+              "sha256": "21e1eae3ccdd4cb392dee7b58f915ded099d305ccc0d0a383099f32b0a8ac9af"
+            },
+            {
+              "name": "cant-build-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 52426,
+              "sha256": "24ed5388b18c4babdd1ceed6c826deb8e8bbd546f237ffe2cff9fbd1bce3d9bd"
+            },
+            {
+              "name": "conversion.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 304272,
+              "sha256": "6fbd12a0135dcabb5b3fed619bedebb5c01a337ca30a8604650b4ec6cd9bfa9e"
+            },
+            {
+              "name": "conversion-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 153282,
+              "sha256": "388c37a7e9c358f7268c4eb522bc9cc5843235e1d459f10966c9ca8877fff96e"
+            },
+            {
+              "name": "mana.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 376578,
+              "sha256": "905d41433e245fe12840348b1d9ae1e719fbdb4f7095cb972a910edcaa22a86d"
+            },
+            {
+              "name": "mana-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 192794,
+              "sha256": "d985291e9199f66d349ec95e85f351eadb46f8d99cd53963810426eadd38cdf7"
+            },
+            {
+              "name": "spell-1.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 216322,
+              "sha256": "1a2f1c2d5185c142e764b2a09316c18cd932ef638fef7d62e2d702ee09241305"
+            },
+            {
+              "name": "spell-1-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 120490,
+              "sha256": "db070ba57cd30ee8697313edf513de66d6464e1091e32ace89de69203ed68d5e"
+            },
+            {
+              "name": "spell-2.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 175230,
+              "sha256": "7febe0a8be4780e813c62522c629c86f0450bcd07a7fca6ece0440e2ccb084ae"
+            },
+            {
+              "name": "spell-2-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 90660,
+              "sha256": "00a394d07528220edfbc0ea1152bc65fb73771add4c3c96c699310d825ed5726"
+            },
+            {
+              "name": "spell-3.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 233474,
+              "sha256": "334322ad21c85d7186c12da440456bf0e921b50d7cca866551332781cd0106e9"
+            },
+            {
+              "name": "spell-3-original.wav",
+              "kind": "audio",
+              "store": "media",
+              "size": 126560,
+              "sha256": "1a40bf6cfc8928265c2ef6352bebca7687b588ea433e0e6c96064b20b775de8c"
+            }
+          ],
+          "tool": {
+            "provider": "Praat",
+            "recipe": "D",
+            "throat": 0.96,
+            "pitch": 0.96,
+            "grit": 0
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Voice"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T22:31:57.185Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 106145,
+              "sha256": "1da798f087cecff259f815659e5cfe72da37dc9aaadfa9fa9d4732e269f5ad72"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "orc-hero",
+              "art": "orcs/orc-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   },
   "steps": {
