@@ -1,0 +1,141 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "tree-of-gold",
+  "name": "Tree of Gold",
+  "kind": "building",
+  "unitId": "batg",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:53.146Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4461934,
+              "sha256": "f28cfe5396b4a0250607d21bb5fcfa4a5b982739dfabb89f8b5d952c863c0f01"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3144643,
+              "sha256": "3ce73dd3e836d11352f952eb5ae566744b431766ccdbdedb800fac5cf7289c50"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: golden crown, door in the trunk, blue banded stones"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Árvore Dourada"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:53.250Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4461934,
+              "sha256": "f28cfe5396b4a0250607d21bb5fcfa4a5b982739dfabb89f8b5d952c863c0f01"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3144643,
+              "sha256": "3ce73dd3e836d11352f952eb5ae566744b431766ccdbdedb800fac5cf7289c50"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the building of WBC2: golden crown, door in the trunk, blue banded stones"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:53.357Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2785794,
+              "sha256": "39e6ea34e71df86fa60d21a2541249226df8b09c43c2f72f4c41635551ff1109"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2476651,
+              "sha256": "2bf10ef095cd552c0575c4b3d44248a6a2dbb5359eb7c78d1af43dd74a4def2b"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2568348,
+              "sha256": "bbc5d0be5930367acedfe62f3161b614199a0dffda7cfa053be3546c1563d23d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2650621,
+              "sha256": "22e3f02df8cae63125596f0bf46c1f108e4968bd62984e1e24200195679712fc"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

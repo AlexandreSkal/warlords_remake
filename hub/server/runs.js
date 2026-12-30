@@ -291,12 +291,12 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     }
     const standard = standardFor(await loadStandards(content), art);
     const levels = levelsOf(standard, art);
-    const converting = standard && stepProgress(standard, art).converting;
+    const { converting, reuse } = standard ? stepProgress(standard, art) : {};
     const numbers = levels ? [level, ...along.map(entry => entry.level)] : [];
     const style = await styleOrders(content, art);
     // The upgrades of a building are drawn along with its concept (T553).
     if (track === 'art' && isBuilding(art) && order.stage === 'concept' && !order.redo && level === 1 && (await upgrades?.stateOf(art))?.state === 'todo') order.upgrades = upgradesAlong(art);
-    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style, converting }));
+    const session = await launch(order.state ? buildUpgradesPrompt(art, order.state, note) : track === 'vfx' ? buildVfxPrompt(art, order) : buildPrompt(art, { ...order, level, along: along.map(entry => entry.level), levels, style, converting, reuse }));
     return keep({ session, race, unit, name: art.name + (track === 'vfx' ? ' · VFX' : track === 'upgrades' ? ' · Upgrades' : '') + (style ? ' · ' + style.name : '') + (numbers.length > 1 || level > 1 ? ' · ' + levelText(numbers) : ''),
       ...(numbers.length ? { levels: numbers } : {}), stage: order.stage ?? null, slot: order.slot ?? null,
       ...(track === 'vfx' ? { track, alone } : track === 'upgrades' ? { track } : {}), ...(order.effect ? { effect: order.effect.id } : {}), redo: Boolean(order.redo), note });

@@ -1,0 +1,316 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "iceguard",
+  "name": "Iceguard",
+  "unitId": "iceguard",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:16:59.851Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2683152,
+              "sha256": "7c248cdc89aafc349a9030971e9042463818730d26577e60c1980b105c24fa64"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2940922,
+              "sha256": "c3748966bdcc08f0bd7765c6398cb17c23fa3bcc037b7224904a8f756e84cb55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: blue scarf and gloves, leather apron with crescent, long spear"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Lua Crescente e Lança Longa"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.009Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1346107,
+              "sha256": "eb39ad6ca1f91cb6c11030c40c26c286cf4358a4eee42ca30dbc03e0a74129d6"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2683152,
+              "sha256": "7c248cdc89aafc349a9030971e9042463818730d26577e60c1980b105c24fa64"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2940922,
+              "sha256": "c3748966bdcc08f0bd7765c6398cb17c23fa3bcc037b7224904a8f756e84cb55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: blue scarf and gloves, leather apron with crescent, long spear"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.187Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1125680,
+              "sha256": "763babc7235374c628cdf67eca07e3ad7d7ee16e0991c30d9511a6b2f8027d67"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.261Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1125680,
+              "sha256": "763babc7235374c628cdf67eca07e3ad7d7ee16e0991c30d9511a6b2f8027d67"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 724507,
+              "sha256": "3cb0e49d3464a5fae890da3ce8011526335608eb43a37863bf73ba41d74e6620"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1143342,
+              "sha256": "6b70c66aca6c77caca1e840590f3ae9724440438bd9b7fbc0c93d9da3a39b6f9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 722373,
+              "sha256": "442caf85e73f6a50333793af371fbe22143fc30850a67a41756a1c69a26dc291"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/point": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.582Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-point.png",
+              "kind": "image",
+              "store": "content",
+              "size": 565668,
+              "sha256": "20c00482938a624e23410f97fa7d7ec5a975c73827bd679f5d69b23d2b1c2ec3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/point": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.684Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 565668,
+              "sha256": "20c00482938a624e23410f97fa7d7ec5a975c73827bd679f5d69b23d2b1c2ec3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 352087,
+              "sha256": "84d4f4ee56d9da4540334a6c807dc32270476197196c2aaec5969cb15c3618e0"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.783Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-spear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164832,
+              "sha256": "5b7604947ab54d59bfade13abe3e36139bfcdc89f9919421527fc9d4a2736e82"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/spear": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:17:00.862Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 164832,
+              "sha256": "5b7604947ab54d59bfade13abe3e36139bfcdc89f9919421527fc9d4a2736e82"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148475,
+              "sha256": "38c49ae78c80af9f27cfb6798dcae0a4e23518652ba8e36987e956724397a6e3"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

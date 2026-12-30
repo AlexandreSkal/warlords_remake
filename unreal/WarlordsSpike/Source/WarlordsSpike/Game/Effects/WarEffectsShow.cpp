@@ -1,10 +1,12 @@
 // Small scenes to look at the effects (T280):
-//   warlords.Effect <blood|colours|death|field|arrows|bolts|fireball|stone|breath|dragon|titan|titan-death> [x y]
+//   warlords.Effect <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
+#include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarMissiles.h"
 #include "Game/Combat/WarRules.h"
 #include "Game/Effects/WarEffects.h"
+#include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -60,6 +62,7 @@ namespace
 			Shot.From = From;
 			Shot.To = To;
 			Shot.bHarmless = true;
+			Shot.Side = 1;
 			World->GetSubsystem<UWarMissiles>()->Launch(Shot);
 		}
 		void Group(FName Type, int32 Side, float X, float Y, float Yaw, int32 Wide, int32 Deep, float Gap = 130.f) const
@@ -72,7 +75,7 @@ namespace
 	};
 }
 
-static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|bolts|fireball|mages|stone|breath|dragon|titan|titan-death> [x y]"),
+static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect"), TEXT("Shows an effect: <blood|colours|death|field|arrows|arrows-slow|arrows-wall|bolts|fireball|mages|stone|breath|dragon|titan|titan-death|human-titan-death|humans> [x y]"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 {
 	UWarMatch* Match = World->GetSubsystem<UWarMatch>();
@@ -111,12 +114,29 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		}
 		Match->Begin();
 	}
-	else if (Args[0] == TEXT("arrows"))
+	else if (Args[0] == TEXT("arrows-wall"))
+	{
+		// At a tower, by the rules; those that miss go into the ground.
+		World->GetSubsystem<UWarBuildings>()->SpawnBuilding(TEXT("tower"), 2, Scene.Ground(200.f, 0.f), 0, true);
+		Match->Begin();
+		const FWarFighter Bow = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("dwarf-crossbow")));
+		for (int32 Index = 0; Index < 60; ++Index)
+		{
+			FWarShot Shot;
+			Shot.Kind = Bow.Missile;
+			Shot.By = Bow;
+			Shot.Side = 1;
+			Shot.From = Scene.Ground(1300.f + Index % 5 * 90.f, Index % 7 * 130.f - 900.f) + FVector(0.f, 0.f, 110.f);
+			Shot.To = Scene.Ground(200.f, 0.f) + FVector(FMath::FRandRange(-90.f, 90.f), FMath::FRandRange(-260.f, 260.f), FMath::FRandRange(80.f, 420.f));
+			Scene.Later(0.6f + Index * 0.04f, [=] { World->GetSubsystem<UWarMissiles>()->Launch(Shot); });
+		}
+	}
+	else if (Args[0].StartsWith(TEXT("arrows")))
 	{
 		// No unit of ours shoots arrows yet: the Crossbows stand in, the volley is staged.
 		static FWarMissileKind Arrow;
 		Arrow.Id = TEXT("arrow");
-		Arrow.Speed = 8000.f; // 40 cells a second, content/mechanics/missile-flight.json
+		Arrow.Speed = Args[0] == TEXT("arrows") ? 8000.f : 3000.f; // 40 cells a second, content/mechanics/missile-flight.json; or 15, to compare (T611)
 		Arrow.Arc = 0.12f;
 		Scene.Group(TEXT("dwarf-crossbow"), 1, -900.f, 0.f, 0.f, 8, 2);
 		Scene.Group(Infantry, 2, 700.f, 0.f, 180.f, 6, 3);
@@ -154,6 +174,21 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		const TWeakObjectPtr<UWarBody> Victim(Falls), Killer(Strikes);
 		Scene.Later(3.f, [=] { if (Victim.IsValid()) { Victim->Hurt(100000.f, Killer.Get()); } });
 		Falls->Stance = EWarStance::StandGround;
+		Match->Begin();
+	}
+	else if (Args[0] == TEXT("humans")) // They run in, strike by the rules, and fall (T607)
+	{
+		const FName Types[] = {TEXT("titan-human"), TEXT("human-hero"), TEXT("mercenary"), TEXT("knight"), TEXT("knight-lord"), TEXT("pegasus")};
+		for (int32 Index = 0; Index < 6; ++Index)
+		{
+			const float Y = (Index - 2.5f) * 420.f;
+			UWarUnit* Human = Scene.Unit(Types[Index], 1, -800.f, Y, 0.f);
+			UWarUnit* Target = Scene.Unit(Infantry, 2, 200.f, Y, 180.f);
+			Human->Hits = Human->MaxHits = Target->Hits = Target->MaxHits = 100000.f;
+			Target->Stance = EWarStance::StandGround;
+			const TWeakObjectPtr<UWarBody> Falls(Human);
+			Scene.Later(7.f, [=] { if (Falls.IsValid()) { Falls->Hurt(1000000.f, nullptr); } });
+		}
 		Match->Begin();
 	}
 	else if (Args[0] == TEXT("fireball"))
@@ -221,9 +256,9 @@ static FAutoConsoleCommandWithWorldAndArgs EffectCommand(TEXT("warlords.Effect")
 		}
 		Match->Begin();
 	}
-	else if (Args[0] == TEXT("titan-death"))
+	else if (Args[0].EndsWith(TEXT("titan-death")))
 	{
-		const TWeakObjectPtr<UWarBody> King(Scene.Unit(TEXT("titan-dwarf"), 2, 0.f, 0.f, -45.f));
+		const TWeakObjectPtr<UWarBody> King(Scene.Unit(Args[0] == TEXT("titan-death") ? TEXT("titan-dwarf") : TEXT("titan-human"), 2, 0.f, 0.f, -45.f));
 		Scene.Group(Infantry, 1, 1150.f, 800.f, 225.f, 3, 2);
 		Scene.Group(Infantry, 2, -1000.f, 1000.f, -45.f, 3, 2);
 		for (UWarBody* Body : Match->Bodies())

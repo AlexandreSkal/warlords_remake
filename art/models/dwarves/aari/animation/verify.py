@@ -1,6 +1,6 @@
 """Check one clip of the Griffon and its FBX (T509). build.sh runs one Blender per clip at the same time.
 
-blender -b --factory-startup --python-exit-code 1 -P verify.py -- <out dir of make_clips.py> <clip>
+blender -b --factory-startup --python-exit-code 1 -P verify.py -- <out dir of make_clips.py> <clip> [<slug> <Name>]     another unit with the same parts, as the Pegasus of the Humans (T607)
 """
 import json, os, sys
 import bpy
@@ -10,13 +10,13 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '../rig'), os.path.join(HERE, '../../../../pipeline/tools')]
 import pace
 from griffon import PARTS
-out, c = sys.argv[sys.argv.index('--') + 1:][:2]; info = json.load(open(os.path.join(out, 'clips.json'))); me_ = info[c]; last = me_['frames'][1]; bad = []
+out, c, *who_ = sys.argv[sys.argv.index('--') + 1:]; SLUG, NAME = who_ or ('griffon', 'Griffon'); info = json.load(open(os.path.join(out, 'clips.json'))); me_ = info[c]; last = me_['frames'][1]; bad = []
 def check(ok, text):
     print(('ok   ' if ok else 'FAIL ') + text)
     if not ok: bad.append(text)
 
 
-bpy.ops.wm.open_mainfile(filepath=os.path.join(out, 'griffon-clips.blend')); rig, o, sc = bpy.data.objects['Armature'], bpy.data.objects['Griffon'], bpy.context.scene; me = o.data
+bpy.ops.wm.open_mainfile(filepath=os.path.join(out, SLUG + '-clips.blend')); rig, o, sc = bpy.data.objects['Armature'], bpy.data.objects[NAME], bpy.context.scene; me = o.data
 co0 = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); of = lambda *k: np.isin(part, [PARTS.index(x) for x in k])
 E = np.array([e.vertices[:] for e in me.edges]); length = lambda p: np.linalg.norm(p[E[:, 0]] - p[E[:, 1]], axis=1); rest = length(co0); faces = [tuple(f.vertices) for f in me.polygons if part[f.vertices[0]] == 0]
 WAYS = [Vector(d).normalized() for d in ((1, .13, .21), (-1, .17, .11), (.19, -1, .15), (.07, 1, .23), (.11, .09, 1))]
@@ -68,8 +68,8 @@ if c == 'Death':
     check(np.abs(C[-1] - C[-6]).max() < .002 and np.percentile(C[-1][:, 2], 99) < .95, f'Death: lies still, {np.percentile(C[-1][:, 2], 99):.2f} m high')
     for x in 'lr': check(C[-1][paw[x], 2].min() < .04, f'Death: paw {x} rests on the ground ({C[-1][paw[x], 2].min() * 100:.1f} cm)')
     for n in ('body', 'wing_l', 'wing_r'): check(C[-1][of(n), 2].min() < .03, f'Death: {n} rests on the ground ({C[-1][of(n), 2].min() * 100:.1f} cm)')
-if c == 'Run': check(*pace.fitting({k: i['flySpeed'] for k, i in info.items() if 'flySpeed' in i}, pace.of_unit('griffon')))
-bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(out, f'A_Griffon_{c}.fbx')); r = next(x for x in bpy.data.objects if x.type == 'ARMATURE'); n = r.animation_data.action.frame_range; sc = bpy.context.scene; worst = 0
+if c == 'Run': check(*pace.fitting({k: i['flySpeed'] for k, i in info.items() if 'flySpeed' in i}, pace.of_unit(SLUG)))
+bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=os.path.join(out, f'A_{NAME}_{c}.fbx')); r = next(x for x in bpy.data.objects if x.type == 'ARMATURE'); n = r.animation_data.action.frame_range; sc = bpy.context.scene; worst = 0
 for k in (0, last // 2, last - 1): sc.frame_set(round(n[0]) + k); worst = max(worst, max(np.linalg.norm(np.array(r.matrix_world @ r.pose.bones[b].head) - B[k][b][:3, 3]) for b in B[0]))
 check({b.name for b in r.data.bones} == set(B[0]) and round(n[1] - n[0]) == last - 1 and worst < .003, f'{c}.fbx: same bones, frames and poses ({worst * 1000:.1f} mm)')
 print('RESULT', 'FAILED' if bad else 'passed'); sys.exit(bool(bad))

@@ -1,0 +1,5 @@
+Idle: sword upright, reins in the left hand; the horse breathes, turns its head and swishes its tail
+Walk: four beats, 115 cm/s; hooves follow the ground
+Run: gallop with a leap, 600 cm/s, his balance speed; he leans over the neck and gives with its back
+Attack: sword back over the shoulder, then low and forward beside the horse, as AHCXf; `hit` frame 15
+Death: struck, the horse throws up its head, its legs give way and it falls on its right side with him; the sword flies ahead. AHCXd

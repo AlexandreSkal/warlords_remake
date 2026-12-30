@@ -22,11 +22,14 @@ uv run world.py $W $X/campaign.json    # old map stretched, new lands, provinces
 uv run terrain.py $W             # erosion by rivers (erode.c), volcanoes, height.png                    60 s
 uv run paint.py $W               # colours by climate, water, trees                                      20 s
 uv run verify.py $W $X/campaign.json
-uv run provinces.py $W <approved picture>   # the map fields of content/world/etheria.json, its map.jpg and regions.png    5 s
+uv run provinces.py $W <picture> [--far]    # the map fields of content/world/etheria.json, its map.jpg, borders.json and regions.png    10 s
+uv run test_borders.py           # the tracing of borders (borders.py)
 blender -b --python build.py -- $W --views old,top,undead --samples 48 --save     # Cycles on the processor, up to 1 min a view
 uv run chart.py $W $W/top.png $X/campaign.json $W/provinces.jpg
 ```
 
+- `paint.py --far` and then `build.py --far` (T631): the same land as big as a continent, without single trees. It writes over `ground.png`, `water.png`, `foam.png` and
+  the views: use another folder to keep both. The picture that goes to Tripo must have no trees: it copies them, and the map looks like a toy.
 - `plane.py`: the WBC2 screen is a square map seen by a 45 degree lens; view `old` is that same camera over the whole world.
 - Traced by eye: woods and mountain chains of the old map (`extract.py`). Guessed: its two southern corners, hidden by the frame.
 - The world is 200 units wide. Heights are about ten times too large, as on a relief map.

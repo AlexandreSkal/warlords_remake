@@ -1,0 +1,145 @@
+{
+  "format": "warlords-race-style",
+  "version": 1,
+  "race": "high-elves",
+  "name": "High Elves",
+  "summary": "An old proud people of white towers. Pale stone, silver steel, soft old gold and pale cloth, slim long shapes and the crescent moon. Clean but used for centuries; a grown-up war game, never a fairy tale.",
+  "basis": "Proposed by the agent in T632 from the WBC2 units and the reference page; the owner has not approved it yet. Option A (Fiel) follows WBC2 even where this style differs.",
+  "body": [
+    {
+      "name": "Height",
+      "value": "1.85 m; a human is 1.70 m, a dwarf 1.40 m"
+    },
+    {
+      "name": "Proportions",
+      "value": "About 8 heads tall, long limbs and neck"
+    },
+    {
+      "name": "Shoulders",
+      "value": "Straight, not wide; the armour makes them wide"
+    },
+    {
+      "name": "Build",
+      "value": "Lean trained muscles of an archer; never bulky"
+    },
+    {
+      "name": "Face",
+      "value": "Long, narrow, calm, ageless"
+    },
+    {
+      "name": "Hair",
+      "value": "Smooth pale gold or silver, behind the ears"
+    }
+  ],
+  "face": [
+    {
+      "name": "Test",
+      "value": "Cover the ears: it must still look older, longer and colder than a Human. If it could be a fashion model or a Human in a costume, draw it again"
+    },
+    {
+      "name": "Head",
+      "value": "Long and narrow on a long neck, about 8 heads tall"
+    },
+    {
+      "name": "Brow and eyes",
+      "value": "High smooth brow, thin straight eyebrows; large, slightly slanted pale eyes"
+    },
+    {
+      "name": "Nose",
+      "value": "Straight and fine"
+    },
+    {
+      "name": "Cheeks and jaw",
+      "value": "High cheekbones, narrow jaw, long chin, thin closed mouth"
+    },
+    {
+      "name": "Ears",
+      "value": "Long, pointed, rising straight up beside the head; always seen, also under a helmet as its shape"
+    },
+    {
+      "name": "Skin",
+      "value": "Fair and cool, fine lines; no paint"
+    },
+    {
+      "name": "Hair",
+      "value": "Smooth, pale gold or silver, never a beard"
+    },
+    {
+      "name": "Women",
+      "value": "The same long cold faces and the same armour; no make-up"
+    }
+  ],
+  "sources": [
+    {
+      "name": "WBC2, High Elf portrait",
+      "file": "reverse-engineering/extracted/xcr/HeroFaces/HighElf.bmp",
+      "take": "The first source: golden hair, silver band, proud look"
+    },
+    {
+      "name": "WBC2, high elf units",
+      "file": "reverse-engineering/extracted/reference-sheets/high-elves/",
+      "take": "Design of each unit"
+    },
+    {
+      "name": "High Elf, Master of Magic (2022)",
+      "url": "https://store.steampowered.com/app/1623070/",
+      "take": "Long narrow face, cold calm"
+    },
+    {
+      "name": "Elf in Rivendell, Lord of the Rings Online",
+      "url": "https://store.steampowered.com/app/212500/",
+      "take": "Long coat with thin leaf lines"
+    }
+  ],
+  "palette": [
+    {
+      "name": "Team colour",
+      "hex": "#2F5FA8",
+      "use": "A few large pieces of cloth or leather, and one band or door frame on a building; nothing else is blue"
+    },
+    {
+      "name": "Silver steel",
+      "hex": "#A9AEB5",
+      "use": "Scales, plates, helmets"
+    },
+    {
+      "name": "Old gold",
+      "hex": "#B08D3E",
+      "use": "Leaf shoulders, spheres, spires, bands"
+    },
+    {
+      "name": "Pale stone",
+      "hex": "#CDBFA4",
+      "use": "Walls of every building"
+    },
+    {
+      "name": "Pale cloth",
+      "hex": "#D8D0BC",
+      "use": "Robes, tunics"
+    },
+    {
+      "name": "Warm leather",
+      "hex": "#6E4A2C",
+      "use": "Belts, boots, straps"
+    },
+    {
+      "name": "Roof wood",
+      "hex": "#A5673A",
+      "use": "Roof shingles, doors"
+    }
+  ],
+  "rules": [
+    {
+      "name": "Materials",
+      "text": "Polished steel with small scratches, old gold with dark corners, pale hewn stone, smooth cloth, warm leather. Wear comes from use and weather."
+    },
+    {
+      "name": "Shapes",
+      "text": "Long leaves, crescents, spheres and twisted spires; few big clear shapes that read from the game camera (38 degrees)."
+    },
+    {
+      "name": "Avoid",
+      "text": "Glow, chrome, thin filigree over everything, bare fairy dresses, high heels, muscles of a Barbarian."
+    }
+  ]
+}

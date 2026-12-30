@@ -1,0 +1,394 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "titan-minotaur",
+  "name": "Titan (Minotaur)",
+  "unitId": "titan-minotaur",
+  "slots": {
+    "concept/option-a": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:38:14.813Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3623807,
+              "sha256": "d4874f093a6f777fa4b03a4c071e0e83ae5b66cfc51b926962570b5010205857"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2641488,
+              "sha256": "610f312841e4111d044069ff34aede13edb3078b8b0cf273330fae46e0260bc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second drawing: clear blue crown ring. The bearers still wear boots; in the battle three Minotaurs, not four"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Caldeirão de Crânio"
+    },
+    "concept/character": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:51:50.287Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2202379,
+              "sha256": "3577b8992c4a00ed470ace5e11d38702bc604ad0d0b9f36399271a6e0d6c5ddf"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3623807,
+              "sha256": "d4874f093a6f777fa4b03a4c071e0e83ae5b66cfc51b926962570b5010205857"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2641488,
+              "sha256": "610f312841e4111d044069ff34aede13edb3078b8b0cf273330fae46e0260bc9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v001"
+          ],
+          "code": "VA02"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:14.174Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-cauldron.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2017621,
+              "sha256": "90bfba83c4b6f0a53bf59b264e5fe3a79d3f96ce33475c73999f40d0d100af17"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Skull and wagon without wheels, ropes and bearers; right side is the left one mirrored"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:14.268Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2017621,
+              "sha256": "90bfba83c4b6f0a53bf59b264e5fe3a79d3f96ce33475c73999f40d0d100af17"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1956982,
+              "sha256": "cafcb0492c55130c4e7628a51d6c629dce806d6f37257d4c33d8c8db70e8d94e"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1857899,
+              "sha256": "c4af8d35705ae0086e2b496b602d8ee257d6285b4d88ba0d29e40c789bccc00e"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1962730,
+              "sha256": "d2350b11c022019bc7ca89e8b2be6581b697a3212588e1377bc8a6d619dabf8f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Skull and wagon without wheels, ropes and bearers; right side is the left one mirrored"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:14.874Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3708455,
+              "sha256": "7a7f92077570d0242b44b19ddbb9b1f00a047e645681e87a3d742d0c5e45717d"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/wheel": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:15.046Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3708455,
+              "sha256": "7a7f92077570d0242b44b19ddbb9b1f00a047e645681e87a3d742d0c5e45717d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1057878,
+              "sha256": "f63d81f20dc24b58f518d38fc68498f5847d9c5672101798c91f246bcf8dfe69"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3710092,
+              "sha256": "e24e8136bb49667564cd22c9f44e2345367dcac0d69bb529d4b37a5e28a1f5a5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1058660,
+              "sha256": "463928e7df10c338569a5f04f5034879c80032b33b46a29bf0b98f86549fa352"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/wheel@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/bearer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:15.555Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1189995,
+              "sha256": "3f55ab55954a5507bd1dd053cf3223079eaaae3b5f91caf17d9717441cb4727e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/bearer": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:12:15.702Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1189995,
+              "sha256": "3f55ab55954a5507bd1dd053cf3223079eaaae3b5f91caf17d9717441cb4727e"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 722933,
+              "sha256": "8a06181daf2316b0970210f6832fa4cccf2c049d60215d9a7d3b5c7e1a150b49"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1151986,
+              "sha256": "052ba07054ba314f81d3e122694e7da41f1ec3f3f1853bb92ea6406fe6f412c8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 713815,
+              "sha256": "21159d67eb8e2426a30fe27d192262ce6eb08342241c137e568e38835cc5a3f1"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/bearer@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T00:51:50.471Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T00:51:50.521Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T01:17:32.907Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:17:32.971Z",
+      "by": "claude",
+      "concept": "v001"
+    }
+  }
+}

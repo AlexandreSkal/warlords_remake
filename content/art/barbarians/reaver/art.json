@@ -170,8 +170,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -205,8 +205,8 @@
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -259,6 +259,352 @@
           "code": "VA01"
         }
       ]
+    },
+    "concept/axe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.178Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-axe.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646934,
+              "sha256": "3ec658e5485753ff5f0a294d382bcfefb7a433e404cfc46b22bbdc47941bad53"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crescent blades, socket, spear point and ball of the approved sheet; the side shows the blade edge-on along the shaft"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/axe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:53.224Z",
+          "author": "claude",
+          "note": "Back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 646934,
+              "sha256": "3ec658e5485753ff5f0a294d382bcfefb7a433e404cfc46b22bbdc47941bad53"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 250537,
+              "sha256": "4a318ebbdfc76d3499ebcfae66de32c17a402374f6026bf83e057bbb790f5ae6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 647728,
+              "sha256": "85f1fc820461335570c4a2ae367f0fb26e1caf547fed46734c3dbb6dfafba139"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 250446,
+              "sha256": "f5f6f64454487b29637d249d9c044ed314a9f3a3dd8f0c25f1eaf07dffef6587"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Crescent blades, socket, spear point and ball of the approved sheet; the side shows the blade edge-on along the shaft"
+          },
+          "sources": [
+            "concept/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:45.749Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1173943,
+              "sha256": "db17b36c068b5dee5c5ecaef9044412a8f78b3d13023db26acd3627b6df2e06c"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1055209,
+              "sha256": "e9fb88be586e8e762591a1553bd55f47d25566639d692e89eccf15bbc78f6edb"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30013960,
+              "sha256": "f0f739a780ade250de92d90a9fce5e47c2c5ff4e6549b6e7a256f83c97b173e7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46c-a0eb-7e08-8ff3-b7a29eeed608"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/axe": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:46.172Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "axe-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 654950,
+              "sha256": "28d1623ab0e65ae34e772c8b8f719317ddaf1ec3c1e37cd62652efb0f250d817"
+            },
+            {
+              "name": "axe-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13554532,
+              "sha256": "907fe1d613d8f9f11b1820ec05a32c0ff3579574b9d367fb859c4b5677067552"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-5cf0-784d-a169-2130609c2971"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Clean shaft, blade edge-on along it, point and ball of the views"
+          },
+          "sources": [
+            "views/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.478Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 717169,
+              "sha256": "ec319f47f1cb4b8d0ea280c7ee12d5a5d511f3a45368ad98ad7998d53d7c9462"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1051478,
+              "sha256": "c33c6181c4c73611529858c3c366bd750df7bfeca97e007e0898f6043fbb964e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14093376,
+              "sha256": "b537089fc7c458daad2df7daec5a36ae51b32250fb7559edb99417f69327ba86"
+            },
+            {
+              "name": "axe-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 4998540,
+              "sha256": "e17132200fa429f842901e41545ea0474e70518e65f822bd1d675e367649fab0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,900 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/axe@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:11.960Z",
+          "author": "claude",
+          "note": "One mesh, one texture set, 5,835 triangles; the right hand closed round the great axe, the left one ready for it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.png",
+              "kind": "image",
+              "store": "content",
+              "size": 696198,
+              "sha256": "df257b0d62ef7a68f8bbdbfa173ab8afe4fc945c186ef0de77af84b71fa79055"
+            },
+            {
+              "name": "reaver-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10183180,
+              "sha256": "23d6fc7f49b8717c4d9265662a709f4d5a805ceebc1b9d923260a1275631e0b5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:18:12.068Z",
+          "author": "claude",
+          "note": "Shared humanoid skeleton and weapon_r, 24 bones; the hair follows the head, the skirt the thighs. The poses are a test, no animation",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.png",
+              "kind": "image",
+              "store": "content",
+              "size": 558865,
+              "sha256": "d1c4e9a81bab064d5bc5471f8900aa86d69e3a1fd24d9ff24851b3c52cec0f61"
+            },
+            {
+              "name": "reaver.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10213172,
+              "sha256": "b9f7327b94e930ef3090821084b81e7c05a0ee407b68ed1b01e8188f61246871"
+            },
+            {
+              "name": "SK_Reaver.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8549404,
+              "sha256": "e4bb39362f271c76b6eabd85516b644583d6e32728476b117fedaa71831382ac"
+            },
+            {
+              "name": "reaver.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9771429,
+              "sha256": "66294f23d10740928357426cebc3c292819ced505a677241899ca203f084836e"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 804,
+              "sha256": "68b512026a0e0e6dc5a26f6e3926c41906e9015973c79eca2b7a3112b109be76"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py --rig passes; bent in five poses and looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -271,6 +617,26 @@
       "done": "2026-12-29T21:33:03.211Z",
       "by": "claude",
       "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:28.468Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:28.546Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:40.603Z",
+      "by": "claude",
+      "concept": "v002"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:40.671Z",
+      "by": "claude",
+      "concept": "v002"
     }
   }
 }

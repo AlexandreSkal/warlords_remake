@@ -7,7 +7,7 @@
   "unitId": "amix",
   "slots": {
     "concept/option-a": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -48,9 +48,41 @@
             "reason": "Sheet: pass, three views agree, big blue back. In-game: the minotaur who hits holds a straight club instead of the flail; the fix waits for the image limit of Codex"
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T00:38:12.954Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3895455,
+              "sha256": "20ab2c1ec198b6b27ab8c4d9aa75e6cd97fefa941de9ddaa0f6a21bcd7957bf1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2491571,
+              "sha256": "170a2af80e9e19d1417cd7b4b21d2e51a1b58ded72a8916a855df5cab8ce6e77"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "After the myth (T629): human body, head of a fighting bull. Leather kilt in place of the WBC2 breeches"
+          },
+          "code": "VA03"
         }
       ],
-      "title": "Corrente e Lã"
+      "title": "Fiel: Colete Azul e Mangual"
     },
     "concept/option-b": {
       "approved": null,
@@ -296,7 +328,7 @@
       "title": "Voice"
     },
     "concept/character": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -339,11 +371,53 @@
             "concept/option-a@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T00:51:48.541Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2051085,
+              "sha256": "21f9aaa1718e7930e05ed2148eacf76e227ab0e8e1f81cf444dcaafa04896623"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3895455,
+              "sha256": "20ab2c1ec198b6b27ab8c4d9aa75e6cd97fefa941de9ddaa0f6a21bcd7957bf1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2491571,
+              "sha256": "170a2af80e9e19d1417cd7b4b21d2e51a1b58ded72a8916a855df5cab8ce6e77"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The first view of the sheet the owner approved (chat, 2026-12-29), cut out"
+          },
+          "sources": [
+            "concept/option-a@v002"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "concept/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -379,11 +453,39 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:12:09.430Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1369560,
+              "sha256": "a9a6426307022c251db8aa95d9e2eb33632d533c1b47f68cec9c557eb17250b2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "concept/flail": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -418,12 +520,40 @@
             "concept/option-a@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:12:09.896Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-flail.png",
+              "kind": "image",
+              "store": "content",
+              "size": 612067,
+              "sha256": "d764a717ed54aeab086ab4f5ae3bb3e1dbdac74b528e4b15ba537f7b9738793f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/character@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Flail"
     },
     "views/body": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -481,11 +611,60 @@
             "concept/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:12:09.540Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1369560,
+              "sha256": "a9a6426307022c251db8aa95d9e2eb33632d533c1b47f68cec9c557eb17250b2"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 843341,
+              "sha256": "675cbddf0fd1ddabcaa078ebf0e94556f98c767da397c25b6f690775e47e7317"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1363608,
+              "sha256": "8976a48b8a809c6c9f491039394c284ba57a8a72c23c1606ba24522176895ff5"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 848368,
+              "sha256": "c77ad9800605dd8985c75a9d81f9c8c13191a4b4dfd8a698476503b9eb2734a9"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "T-pose, palms down, empty hands; four views of one height, arms of one length"
+          },
+          "sources": [
+            "concept/body@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
     "views/flail": {
-      "approved": "v001",
+      "approved": "v002",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -540,6 +719,55 @@
             "concept/flail@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T01:12:10.002Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 612067,
+              "sha256": "d764a717ed54aeab086ab4f5ae3bb3e1dbdac74b528e4b15ba537f7b9738793f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 550422,
+              "sha256": "1bf1b831520225d8a3db15d7bb4997b83908cf490e9eb1f68ceef1aa0e267f90"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 612355,
+              "sha256": "154c6e863de22fc0d196a23f6c91d39e96e86f6556177c077b83c86e09787b61"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 550688,
+              "sha256": "30cf177f20e428d19e3fbb5709d5e531f885dea7d3e5e961e0789cd5ef9a08ce"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Piece of its own, upright, in the design of the approved sheet; the mirrored sides are named in tasks/T637"
+          },
+          "sources": [
+            "concept/flail@v002"
+          ],
+          "code": "VA02"
         }
       ],
       "title": "Flail"
@@ -731,8 +959,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1253,39 +1481,14 @@
       "concept": "v001"
     },
     "gear": {
-      "done": "2026-12-25T01:07:37.498Z",
-      "by": "owner",
-      "concept": "v001"
+      "done": "2026-12-30T01:17:31.462Z",
+      "by": "claude",
+      "concept": "v002"
     },
     "views": {
-      "done": "2026-12-25T01:07:37.636Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "tripo": {
-      "done": "2026-12-25T01:52:33.130Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "light": {
-      "done": "2026-12-25T01:52:33.171Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "blender": {
-      "done": "2026-12-25T02:10:12.528Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "animation": {
-      "done": "2026-12-25T22:30:32.319Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "unreal": {
-      "done": "2026-12-25T23:11:33.400Z",
+      "done": "2026-12-30T01:17:31.520Z",
       "by": "claude",
-      "concept": "v001"
+      "concept": "v002"
     }
   }
 }

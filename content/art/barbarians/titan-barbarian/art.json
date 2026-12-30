@@ -94,6 +94,614 @@
           "code": "VA02"
         }
       ]
+    },
+    "concept/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.511Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1081718,
+              "sha256": "f7835d03b2cc68366e63dba14d3397b9358dd80279783ea7ced19a76c8d6b123"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet; the helmet stays on, the face is never seen"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.561Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1081718,
+              "sha256": "f7835d03b2cc68366e63dba14d3397b9358dd80279783ea7ced19a76c8d6b123"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 715883,
+              "sha256": "64f4b2710429b1ac874fce4ad02d85158c9a04046cf4a0aa061a6a32d9caafd6"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1033121,
+              "sha256": "3618d85ae0804c6f039c0f623e3c7f346a8378c192b93c903b913f45987ad15a"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 738231,
+              "sha256": "65924f83daf0b8e511f9b4f32c341dc32c39060e1d810a0009007e8f7af64b1e"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Four views on one height, arms of one length, hands empty, paint and clothes of the approved sheet; the helmet stays on, the face is never seen"
+          },
+          "sources": [
+            "concept/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.755Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2113562,
+              "sha256": "fbb35e60d43f88f5981b5780896c91c3985de49944f160cb51894ddc292f61e5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane and blue band of the tail; without wings, they are a piece apart"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.804Z",
+          "author": "claude",
+          "note": "Right side is the left one mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 935272,
+              "sha256": "74729475bd96a8b957a2b945e5322e7a099b3c586dcc421beb03567c03c15373"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2113562,
+              "sha256": "fbb35e60d43f88f5981b5780896c91c3985de49944f160cb51894ddc292f61e5"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1096700,
+              "sha256": "1228162b4b945fd0d4ab1f41372c228a8568f7ed29642b20d54e68afcee48225"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2102578,
+              "sha256": "712b29fffb31c38cbf5a8a85b9972470c487967f67d9fe203b13326c229e04b8"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane and blue band of the tail; without wings, they are a piece apart"
+          },
+          "sources": [
+            "concept/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wing": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:54.995Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-wing.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1476626,
+              "sha256": "83669210c120f761604b14983f756bb2c57f1d2fd647af5805acd16f2e79ee37"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Two blue bands, cream feathers with dark tips; outer side in front, inner side behind"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/wing": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:55.045Z",
+          "author": "claude",
+          "note": "The left wing; the right one is its mirror. No edge-on views",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1476626,
+              "sha256": "83669210c120f761604b14983f756bb2c57f1d2fd647af5805acd16f2e79ee37"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1356724,
+              "sha256": "8ebb9a2d579850bfd02ed7a8683fc16562f5342e31650c83b783841d5e8b6f76"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Two blue bands, cream feathers with dark tips; outer side in front, inner side behind"
+          },
+          "sources": [
+            "concept/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:55.136Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-spear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 297384,
+              "sha256": "58ce4a8b5bbce99961b4c9c6dddc87a2d26d92962e24ce5c49cd013a8ffcddf4"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Iron leaf head, socket and binding of the approved sheet"
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "views/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:43:55.182Z",
+          "author": "claude",
+          "note": "Back and right are mirrored",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 297384,
+              "sha256": "58ce4a8b5bbce99961b4c9c6dddc87a2d26d92962e24ce5c49cd013a8ffcddf4"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 215869,
+              "sha256": "f0c6a9f6142190b85633a3b858e01cda860ae827b8833fd7d00bab62c46bd919"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 297707,
+              "sha256": "f2512ac9f1c97bc9e59082e8eccee231bff9f448377c41d197d4dffb5d0b63ca"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 216161,
+              "sha256": "48db3362494eb4643c911a193ecaf6b38f570f09946ad6ac12066db0dab0f8b7"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Iron leaf head, socket and binding of the approved sheet"
+          },
+          "sources": [
+            "concept/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/body": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.572Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1038116,
+              "sha256": "d841a99dcf5330a3cbf704c843d7566e0a4b1bf072ae5decefde4668173b8682"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 908388,
+              "sha256": "4067b6746c1c426cf9e3663a306d5bde2703c588701299aceeacb2577a6d79e9"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 29570756,
+              "sha256": "a172364a42499061f8412d78cd238ea926f85a61c6fe29d93fa070de0a8af6d5"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-2d96-707f-ab07-63e50739a61f"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Shape, face, clothes and paint of the approved views; gloss of the skin lowered in the picture; helmet back from orange to bronze"
+          },
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/horse": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:47.829Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "horse-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1172938,
+              "sha256": "1b75798b8331df41dc3b4b26f7c050210d79bb14329bb0856f2b9486b0351437"
+            },
+            {
+              "name": "horse-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 773673,
+              "sha256": "883ed8cb56d6730c4f08fbf31b297efe1b6a4e9ba8d9d7d16fa3894ab54896b4"
+            },
+            {
+              "name": "horse-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 30232088,
+              "sha256": "9fabfab58831930aaf318f73b3f2588f9c7d25343311fca828c7866e75658f45"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-31bc-7cd8-b516-4da89c234d6e"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Coat, mane and band of the tail of the approved views"
+          },
+          "sources": [
+            "views/horse@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/wing": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.151Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "wing-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 760720,
+              "sha256": "1c23fed8b14cb70ce46239451efc76e3d076a0c1b468916b60dba63e91e38207"
+            },
+            {
+              "name": "wing-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18796912,
+              "sha256": "8789c7738e18408b2545824932b9c65c61b874ef9c4d19ade258cb4a5583eee2"
+            }
+          ],
+          "tool": {
+            "provider": "tripo",
+            "model": "v3.5-20261108",
+            "task": "01a2c46e-36fc-7572-9d06-f83155cd6594"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Bands, feathers and dark tips of the approved views; the left one"
+          },
+          "sources": [
+            "views/wing@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/spear": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:48.370Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "spear-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 423736,
+              "sha256": "db45ba95f54b0a90706a825a4a0ae66ca505d33e6ab5e29d610af4dcd5063054"
+            },
+            {
+              "name": "spear-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2475976,
+              "sha256": "557b7c25c69294e808a03633bf97c43953da22ca045a0b8be305908ddfc081a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_spear.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Follows the outlines and colours of the approved views"
+          },
+          "sources": [
+            "views/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T01:04:49.564Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1305438,
+              "sha256": "6d280ea571de358df9666ba8176f534025f1e5617d92f97a7ae35832e2d31c11"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1641122,
+              "sha256": "f3f599dc8ec0dc938c7264612ae52b2500e98f7a9225ee358b26635a23146c4c"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 14559380,
+              "sha256": "f95b7a5ab7d1d54b93b32abc8a0c20f11718cf528c3bd262656cd6dbd694f470"
+            },
+            {
+              "name": "horse-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 13809292,
+              "sha256": "7f26cadfce223a67196bd7c33e725d34df8383c49e874ecd3e48dff711057339"
+            },
+            {
+              "name": "wing-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 3300848,
+              "sha256": "747036e6221bf155393b4a4e2e4a738c2024ea5e7a14249fe5032ec62767d603"
+            },
+            {
+              "name": "spear-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1505380,
+              "sha256": "9a0d907f612e33609e15c144e90c64670b04880d54c2dcb6082b9238a0772c3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "5,887 of 6,000 triangles, the wing counted twice"
+          },
+          "sources": [
+            "model/body@v001",
+            "model/horse@v001",
+            "model/wing@v001",
+            "model/spear@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   },
   "steps": {
@@ -104,6 +712,26 @@
     },
     "concept": {
       "done": "2026-12-29T21:33:04.518Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T00:59:29.171Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T00:59:29.263Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:10:41.744Z",
+      "by": "claude",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:10:41.809Z",
       "by": "claude",
       "concept": "v001"
     }

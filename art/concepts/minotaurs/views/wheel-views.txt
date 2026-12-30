@@ -1,0 +1,8 @@
+SUBJECT: ONLY ONE WHEEL of the wagon of the Titan, as an object for a 3D game model. No wagon, no axle, nothing else.
+
+REFERENCE
+Image 1 is the approved design: copy the big wheel of the wagon at the right front of its first view exactly, its build, materials and colours.
+
+THE WHEEL: a thick heavy disc of dark old planks, a broad rim of worn bronze with round rivets, four broad bronze spokes that form the letter X over the wood, a round bronze hub cap in the middle. Round, exact and whole.
+
+PICTURE: two views of the SAME wheel side by side, same height, wide white space between them: (1) at the left, the outer face, exactly flat to the camera, a perfect circle, the spokes as an upright X; (2) at the right, the wheel seen exactly edge-on: an upright rectangle with the bronze tread with its rivets, as thick as a quarter of its height, the hub sticking out a little at both sides. Orthographic look, no perspective, no tilt. Each fills 80 percent of the height of the picture. Plain pure white background, no floor, no shadow, no text, no labels, no lines, no logo, soft neutral even light. Photographed realism with worn materials; calm surfaces, no network of cracks.
