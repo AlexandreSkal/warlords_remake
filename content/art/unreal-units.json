@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T17:17:07Z",
+  "audited": "2026-12-30T17:54:22Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -982,9 +982,9 @@
       "materials": 1,
       "bones": 35,
       "topBone": "root",
-      "triangles": 5883,
-      "vertices": 5659,
-      "farVertices": 456,
+      "triangles": 5905,
+      "vertices": 5667,
+      "farVertices": 467,
       "versions": 4,
       "colorTexture": 2048,
       "otherTexture": 1024,
