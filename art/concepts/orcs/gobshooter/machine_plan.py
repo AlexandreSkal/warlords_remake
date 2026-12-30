@@ -8,6 +8,8 @@ WHEEL_Y, WHEEL_IN, WHEEL_OUT, AXLE, PLANKS = -1.30, .47, .80, .40, 12
 NOSE, TAIL, LOW, TOP = -1.86, 1.66, .50, .86                                                      # beam
 BEAM, GROOVE, RAIL, FLOOR = .185, .085, .030, .74                                                  # half widths; the rail stands on the beam; floor of the groove
 LOZENGES = (-.62, -.08, .46)
+LOZENGE = [(-.215, .030), (-.090, .150), (.060, .158), (.205, .055), (.215, -.035), (.075, -.150), (-.070, -.158), (-.200, -.060)]      # outline of a plate: long, no two sides alike
+GRIP = .094                                                                                       # half side of the square grip of the bow
 BOW_Y, BOW_Z = -1.76, .985
 LIMB = [(0, BOW_Y, BOW_Z, .082), (.22, BOW_Y + .004, BOW_Z, .086), (.52, -1.70, BOW_Z + .006, .084), (.82, -1.57, BOW_Z + .025, .074), (1.06, -1.37, BOW_Z + .055, .062), (1.20, -1.17, BOW_Z + .085, .052), (1.245, -1.06, BOW_Z + .100, .050)]
 BOUND = (.25, .74)                                                                                # where the rope rings are
@@ -44,7 +46,7 @@ def spline(points, steps):
 
 
 # Side line of the seat, from the front lip to the top of the back: y, z, half width, then y, z of the edge of its side wall
-SECTION = [(SEAT_F, .035, .240, SEAT_F - .012, .070), (-.20, 0, .258, -.215, .125), (.06, 0, .268, .02, .215), (SEAT_B - .04, .045, .272, .125, .335), (SEAT_B + .045, .29, .262, .235, .465), (SEAT_B + .10, BACK_H, .238, SEAT_B + .085, BACK_H + .020)]
+SECTION = [(SEAT_F, .035, .240, SEAT_F - .012, .070), (-.20, 0, .258, -.215, .108), (.06, 0, .268, -.045, .180), (SEAT_B - .04, .045, .272, .090, .300), (SEAT_B + .045, .29, .262, .212, .445), (SEAT_B + .10, BACK_H, .238, SEAT_B + .085, BACK_H + .020)]
 
 
 def seat_shell(n, m):
@@ -52,7 +54,8 @@ def seat_shell(n, m):
     line = spline(SECTION, 8); rows = []
     for i in range(2 * n + 1):
         q = i / (2 * n) * (len(line) - 1); k = min(int(q), len(line) - 2); y, z, w, ty, tz = (a + (b - a) * (q - k) for a, b in zip(line[k], line[k + 1]))
-        rows.append([(x * w, SEAT_Y + y + (ty - y) * h, SEAT_Z + z + (tz - z) * h) for x, h in ((-1.10, 1), (-1.05, .5), (-.93, .06), (-.5, 0), (0, 0), (.5, 0), (.93, .06), (1.05, .5), (1.10, 1))])
+        dip = max(0, 1 - q / 7)                                                                   # the front lip rolls forward and hangs in the middle
+        rows.append([(x * w, SEAT_Y + y + (ty - y) * h - .035 * dip * max(0, 1 - x * x), SEAT_Z + z + (tz - z) * h - .020 * dip * max(0, 1 - x * x)) for x, h in ((-1.10, 1), (-1.05, .5), (-.93, .06), (-.5, 0), (0, 0), (.5, 0), (.93, .06), (1.05, .5), (1.10, 1))])
     return rows
 
 
@@ -63,7 +66,7 @@ def seat_rim(n, m):
 
 def cloth_sheet(cols, rows):
     """The blue cloth over the back of the seat: a short flap in front, the long one behind."""
-    y, z = BACK_TOP; line = [(-.055, -.13), (-.035, -.04), (-.005, .035), (.03, .050), (.052, .005), (.045, -.12), (.028, -.25), (.010, -.38), (-.012, -.50)]; out = []
+    y, z = BACK_TOP; line = [(-.055, -.13), (-.035, -.04), (-.005, .035), (.03, .050), (.040, .005), (-.001, -.12), (-.030, -.25), (-.057, -.38), (-.100, -.49)]; out = []
     for i in range(rows):
         dy, dz = line[i]; out.append([(-.235 + .47 * j / (cols - 1), y + dy + (.012 * math.sin(j * 1.9 + i * .7) if i > 4 else 0), z + dz - (.018 * abs(math.sin(j * 2.3)) if i == rows - 1 else 0)) for j in range(cols)])
     return out

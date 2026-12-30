@@ -1,0 +1,46 @@
+"""Puts the Gobshooter in a state (T675); poses of rig/ and clips of animation/ go through here. A state:
+  tip     nose down over the wheels, then left side down (degrees), then up (metres)
+  winch   degrees, + winds      limbs   bend of the three bones of a limb, + draws the tips to the rear      broken  degrees the left limb hangs down
+  seat    metres run to the bow      wheels  roll in degrees, + forward      loose   wheel -> (x, y, heading, tilt outward, roll), its height comes from the mesh
+  gob     pose of gob.py; None: he is gone (size 0)      hop     matrix over him, in metres of the world, instead of the seat's; size: his
+"""
+import math
+import numpy as np
+from mathutils import Euler, Matrix, Vector as V
+from machine import BONES, GOBLIN, HUBS, PARTS
+from gob import Goblin, SIT
+REST = dict(tip=(0, 0, 0), winch=0, limbs=(0, 0, 0), broken=0, seat=0, wheels=0, loose=None, gob=SIT, hop=None, size=1, ground=False)
+rad = math.radians
+
+
+class Machine:
+    def __init__(self, rig, mesh):
+        self.rig, self.mesh, self.b, self.gob = rig, mesh, rig.pose.bones, Goblin(); self.home = {b.name: b.matrix_local.copy() for b in rig.data.bones}; self.up = {b.name: b.parent.name if b.parent else None for b in rig.data.bones}
+        me = mesh.data; co = np.array([v.co for v in me.vertices]); part = np.array([d.value for d in me.attributes['part'].data]); of = lambda k: co[part == PARTS.index(k)]
+        self.wheel = {w: of(w) - np.array(HUBS[w]) for w in HUBS}; self.hull = of('body'); self.man = of('goblin'); g = {x.index: x.name for x in mesh.vertex_groups}; ids = np.flatnonzero(part == PARTS.index('goblin'))
+        self.skin = [[(g[q.group], q.weight) for q in me.vertices[i].groups] for i in ids]
+    def low(self, m, p): return float((p @ np.array(m.to_3x3()).T + np.array(m.translation))[:, 2].min())
+    def low_goblin(self, m):
+        w = np.array([[dict(s).get(k, 0) for k in GOBLIN] for s in self.skin]) if not hasattr(self, 'W') else self.W; self.W = w; d = np.array([np.array(m[k] @ self.home[k].inverted()) for k in GOBLIN]); h = np.c_[self.man, np.ones(len(self.man))]
+        return float(np.einsum('vb,bj,vj->v', w, d[:, 2, :], h).min())
+    def set(self, state):
+        k = {**REST, **state}; m = {}; H = self.home; T = Matrix.Translation; turn = lambda x=0, y=0, z=0: Euler((rad(x), rad(y), rad(z))).to_matrix().to_4x4(); m['root'] = H['root'].copy()
+        x, y, up = k['tip']; m['body'] = T((0, 0, up)) @ H['body'] @ turn(x, y)
+        if k['ground']: d = self.low(m['body'] @ H['body'].inverted(), self.hull); m['body'] = T((0, 0, max(0, .004 - d))) @ m['body']                              # broken: it lies on the ground, never in it
+        def child(n, local=Matrix()): m[n] = m[self.up[n]] @ H[self.up[n]].inverted() @ H[n] @ local
+        child('winch', turn(k['winch'])); child('seat', T((0, -k['seat'], 0)))
+        for s, w in (('l', 1), ('r', -1)):
+            for i, a in enumerate(k['limbs']): child(f'bow_{s}_0{i + 1}', turn(0, k['broken'] if s == 'l' and i == 1 else 0, a * w))
+        for w in HUBS:
+            if not k['loose']: m[w] = H[w] @ turn(k['wheels']); continue
+            px, py, head, tilt, spin = k['loose'][w]; q = turn(z=head) @ turn(y=tilt if w[-1] == 'l' else -tilt) @ turn(spin); m[w] = T((px, py, .001 - self.low(q, self.wheel[w]))) @ q
+        g = self.gob.pose(k['gob'] or SIT); over = k['hop'] if k['hop'] is not None else m['seat'] @ H['seat'].inverted(); g = {n: over @ a for n, a in g.items()}
+        if k['ground'] and k['gob']:
+            d = self.low_goblin(g)
+            if d < .004: g = {n: T((0, 0, .004 - d)) @ a for n, a in g.items()}
+        size = k['size'] if k['gob'] else 0
+        if size != 1: c = g['pelvis'].translation.copy(); g = {n: T(c) @ Matrix.Scale(max(size, .0001), 4) @ T(-c) @ a for n, a in g.items()}
+        m.update(g)
+        for n, b in self.b.items():                                                                 # by hand, so that no update of the scene is needed
+            p = self.up[n]; b.rotation_mode = 'QUATERNION'; b.matrix_basis = (m[p] @ H[p].inverted() @ H[n]).inverted() @ m[n] if p else H[n].inverted() @ m[n]
+        self.m = m; return k

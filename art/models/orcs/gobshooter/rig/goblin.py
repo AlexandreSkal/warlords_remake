@@ -9,7 +9,7 @@ Writes goblin-light.glb and goblin-seated.blend (mesh with weights, armature wit
 import json, math, os, sys
 import bpy, bmesh
 import numpy as np
-from mathutils import Matrix, Vector as V
+from mathutils import Matrix, Vector, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../../../concepts/orcs/gobshooter'), os.path.join(HERE, '../../../dwarves/dwarf-infantry/light')]
 from machine_plan import SEAT_Y, SEAT_Z
 SIZE = .75
@@ -57,13 +57,26 @@ def seated(body, k=1 / SIZE, base=V((0, 0, 0))):
         body.put('hand_' + s, hand, V((m, 0, 0)), V((m * -.10, -.50, -.86)), V((0, 0, -1)), V((m * -.45, .75, -.45)))
 
 
+def peak(o):
+    """The small bent point on top of his cap: the approved concept and WBC2 have it, the Goblin on foot does not. Leather of the cap."""
+    me = o.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); head = o.vertex_groups['head'].index; w = bm.verts.layers.deform.verify(); uv = bm.loops.layers.uv.active; lay = bm.verts.layers.int['part']
+    top = max((v for v in bm.verts if v[lay] == 0 and v[w].get(head, 0) > .5 and abs(v.co.x) < .05), key=lambda v: v.co.z); f0 = max(top.link_faces, key=lambda f: f.calc_area()); mat = f0.material_index; spot = sum((l[uv].uv for l in f0.loops), Vector((0, 0))) / len(f0.loops)
+    rings = []
+    for (y, z, r) in ((0, -.030, .052), (.004, .018, .030), (.012, .046, .015)): rings.append([bm.verts.new(top.co + V((r * math.cos(a), y + r * math.sin(a), z))) for a in [math.pi * k / 3 for k in range(6)]])
+    tip = bm.verts.new(top.co + V((0, .030, .074))); faces = [bm.faces.new((a[k], a[(k + 1) % 6], b[(k + 1) % 6], b[k])) for a, b in zip(rings, rings[1:]) for k in range(6)] + [bm.faces.new((rings[-1][k], rings[-1][(k + 1) % 6], tip)) for k in range(6)]
+    for f in faces:
+        f.material_index = mat; f.smooth = True
+        for l in f.loops: l[uv].uv = spot + Vector((l.vert.co.x - top.co.x, l.vert.co.z - top.co.z)) * .08; l.vert[w][head] = 1
+    bm.to_mesh(me); bm.free()
+
+
 def main():
     src, out, *rest = sys.argv[sys.argv.index('--') + 1:]; draft = '--draft' in rest; want = int(rest[0]) if rest and rest[0].isdigit() else 2600; os.makedirs(out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=src); rig, o = bpy.data.objects['Armature'], bpy.data.objects['Goblin']; me = o.data
     if rig.animation_data: rig.animation_data_clear()
     part = np.array([d.value for d in me.attributes['part'].data]); size = {int(p): float(np.ptp(np.array([v.co for v in me.vertices])[part == p], axis=0).max()) for p in np.unique(part)}; print('parts', size)
     club = [p for p in size if p != 0]; bm = bmesh.new(); bm.from_mesh(me); lay = bm.verts.layers.int['part']; bmesh.ops.delete(bm, geom=[v for v in bm.verts if v[lay] in club], context='VERTS'); bm.to_mesh(me); bm.free()
-    body = Body(rig); seated(body); bpy.context.view_layer.update()
+    peak(o); body = Body(rig); seated(body); bpy.context.view_layer.update()
     # the pose becomes the rest
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     for m in list(o.modifiers):

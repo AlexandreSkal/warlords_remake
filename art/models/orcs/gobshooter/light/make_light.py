@@ -26,13 +26,14 @@ def body():
     along([(-b, LOW), (b, LOW), (b, top), (g, top), (g, FLOOR), (-g, FLOOR), (-g, top), (-b, top)], NOSE + .1, TAIL)
     for s in (-1, 1):
         for y in LOZENGES:
-            w, h, c = .185, .150, (TOP + LOW) / 2 - .035
-            prism(sorted((s * (BEAM - .01), s * (BEAM + .024))), [(y - w, c), (y - .032, c + h), (y + .032, c + h), (y + w, c), (y + .03, c - h), (y - .03, c - h)])
-        strap(sorted((s * .112, s * .193)), [(BOW_Y + .092, TOP), (BOW_Y + .092, BOW_Z + .090), (NOSE - .028, BOW_Z + .090), (NOSE - .028, LOW - .06)], .036)
+            c = (TOP + LOW) / 2 - .035
+            prism(sorted((s * (BEAM - .01), s * (BEAM + .024))), [(y + a, c + b) for a, b in LOZENGE])
+        strap(sorted((s * .112, s * .193)), [(BOW_Y + GRIP, TOP), (BOW_Y + GRIP, BOW_Z + GRIP), (BOW_Y - GRIP, BOW_Z + GRIP), (BOW_Y - GRIP, BOW_Z - GRIP), (NOSE - .030, BOW_Z - GRIP - .02), (NOSE - .030, LOW - .06)][::-1], .032)
         prism(sorted((s * CHEEK, s * (CHEEK + .045))), CHEEKS); prism(sorted((s * .075, s * .118)), LEG)
-        rod((s * (AXLE - .05), WHEEL_Y, R), (s * (WHEEL_IN + .01), WHEEL_Y, R), .112, 8); y, z = WINCH; rod((s * (CHEEK + .03), y, z), (s * (CHEEK + .060), y, z), .085, 8)
-    box((-BEAM - .035, BEAM + .035), (NOSE - .035, NOSE + .20), (LOW - .035, TOP - .02), .012); box((-BEAM - .05, BEAM + .05), (NOSE - .06, NOSE - .02), (LOW + .03, LOW + .12))
-    rod((-.10, NOSE - .10, TOP - .10), (.10, NOSE - .10, TOP - .10), .042, 7); rod((0, NOSE - .02, TOP - .10), (0, NOSE - .09, TOP - .10), .055, 6); dome((0, NOSE - .058, TOP - .24), (0, -1, 0), .062, .8, 7)
+        rod((s * (AXLE - .05), WHEEL_Y, R), (s * (WHEEL_IN + .01), WHEEL_Y, R), .141, 8); y, z = WINCH; rod((s * (CHEEK + .03), y, z), (s * (CHEEK + .060), y, z), .085, 8)
+    box((-BEAM - .035, BEAM + .035), (NOSE - .035, NOSE + .20), (LOW - .035, TOP - .02), .012); box((-.100, .100), (NOSE - .075, NOSE - .02), (LOW + .005, TOP - .055))
+    rod((-.170, NOSE - .110, .790), (.170, NOSE - .110, .790), .046, 6); rod((0, NOSE - .06, LOW + .115), (0, NOSE - .125, LOW + .115), .054, 6)
+    for s in (-1, 1): tube([V((s * x, NOSE + y, z)) for x, y, z in ((.150, -.045, .895), (.135, -.140, .850), (.110, -.158, .765), (.088, -.098, .708))], [.040, .036, .030, .014], 4); tube([V((s * x, NOSE + y, z)) for x, y, z in ((.142, -.035, .500), (.105, -.122, .552), (.066, -.100, .640))], [.034, .028, .011], 4)
     box((-AXLE, AXLE), (WHEEL_Y - .10, WHEEL_Y + .10), (R - .095, R + .095)); box((-BEAM - .06, BEAM + .06), (WHEEL_Y - .125, WHEEL_Y + .125), (R - .12, LOW + .10))
     box((-.095, .095), (1.50, 1.56), (.02, .56)); box((-.20, .20), (1.40, 1.80), (0, .035)); box((-CHEEK, CHEEK), (1.60, 1.70), (TOP + .02, TOP + .30))
 
@@ -43,9 +44,9 @@ def winch():
         o = [(y + r * math.cos(a), z + r * math.sin(a)) for k in range(TEETH) for f, r in ((-.14, .86 * GEAR_R), (.18, GEAR_R), (.54, GEAR_R)) for a in [2 * math.pi * (k + f) / TEETH]]
         prism(sorted((s * GEAR_X, s * (GEAR_X + .062))), o); turned([((s * x, y, z), (s, 0, 0), r) for x, r in ((GEAR_X + .06, .080), (GEAR_X + .095, .076))], 9)
         rod((s * .20, y, z), (s * .28, y, z), .042, 6)
-    rod((-GEAR_X - .10, y, z), (-GEAR_X - .05, y, z), .042, 6); rod((GEAR_X + .05, y, z), (CRANK_X, y, z), .042, 6)
-    turned([((x, y, z), X, r) for x, r in ((CRANK_X - .045, .058), (CRANK_X + .035, .056))], 8); a, b = V((CRANK_X, y, z)), V((CRANK_X, y + .10, z - .30))
-    rod(a, b, .034, 5); rod(b - V((.035, 0, 0)), b + V((.045, 0, 0)), .046, 6); turned([(b + V((x, 0, 0)), X, r) for x, r in ((.04, .036), (.25, .036), (.253, .046), (.285, .044))], 6)
+    rod((-GEAR_X - .118, y, z), (-GEAR_X - .05, y, z), .042, 6); rod((GEAR_X + .05, y, z), (CRANK_X, y, z), .042, 6)
+    turned([((x, y, z), X, r) for x, r in ((CRANK_X - .050, .060), (CRANK_X + .050, .058))], 8); a, b = V((CRANK_X, y, z)), V((CRANK_X, y + .10, z - .30))
+    rod(a, b, .034, 5); rod(b - V((.048, 0, 0)), b + V((.050, 0, 0)), .047, 6); turned([(b + V((x, 0, 0)), X, r) for x, r in ((.04, .036), (.25, .036), (.253, .046), (.285, .044))], 6)
 
 
 def wheel():
@@ -57,7 +58,7 @@ def wheel():
 def bow():
     limb = spline(LIMB, 12); line = [V(p[:3]) for p in limb]; thick = [p[3] for p in limb]; pick = [0, 12, 22, 32, 42, 52, 62, 72]; mirror = lambda p: V((-p.x, p.y, p.z))
     tube([mirror(line[i]) for i in pick[:0:-1]] + [line[i] for i in pick], [thick[i] for i in pick[:0:-1]] + [thick[i] for i in pick], 8)
-    box((-.237, .237), (BOW_Y - .090, BOW_Y + .090), (BOW_Z - .090, BOW_Z + .090))
+    box((-.237, .237), (BOW_Y - GRIP, BOW_Y + GRIP), (BOW_Z - GRIP, BOW_Z + GRIP))
     for m in (lambda p: p, mirror):
         p = [m(q) for q in line]; bound = [i for i, q in enumerate(line) if BOUND[0] <= q.x <= BOUND[1]]; at = [bound[round(k * (len(bound) - 1) / 4)] for k in range(5)]; e0, e1 = (p[at[0]] - p[at[1]]).normalized(), (p[at[-1]] - p[at[-2]]).normalized()
         tube([p[at[0]] + e0 * .020] + [p[i] for i in at] + [p[at[-1]] + e1 * .020], [thick[at[0]] + .005] + [thick[i] + .036 for i in at] + [thick[at[-1]] + .005], 10)

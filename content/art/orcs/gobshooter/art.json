@@ -247,6 +247,90 @@
             "concept/character@v001"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:19:23.875Z",
+          "author": "claude",
+          "note": "After the review: seat, cloth, clamp, nails of the tread and darker wood as in the concept. Five sides of the whole machine and four of the bare frame",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 543405,
+              "sha256": "6a2d64bd03130dd97afaff80effcfa28a6df62059bba4d9de9d4cb73f0f6ea7d"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 734455,
+              "sha256": "db08f363464ae57e8c41cee81c0f9a2a51e8bf4e4aa028b4e6a4b4d1d092a499"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 546219,
+              "sha256": "39e30e072fd69824f9a79b3bd24a6c8c1ef2811f32517093e23026797180d75d"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 737836,
+              "sha256": "26c0a0214222f97d0d08839baddb2dcaf1ec76ae9d8253e59d9fbd40948a1286"
+            },
+            {
+              "name": "top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 955134,
+              "sha256": "06452c528bc8b39d677d2ae8f6f043a44e2a8bd5630f954f1e8f92571d941bf9"
+            },
+            {
+              "name": "frame-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 192462,
+              "sha256": "d830891797a232a769b3f36cea7ae541fc1ba4a3cee9b63993bd0d3ea3e16f54"
+            },
+            {
+              "name": "frame-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 197775,
+              "sha256": "5032881b43381bca4ea78c654a1cd544865418fdd0a6b8058653d825391009ef"
+            },
+            {
+              "name": "frame-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451516,
+              "sha256": "729cd2c492aad7d4efe3e8b7e0f36224066861722e978e61d8a48026c318b8ba"
+            },
+            {
+              "name": "frame-right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 454991,
+              "sha256": "75b07dfa49f892dde5b94a1e02b293d8cd4715af8f892de2fe2df3034fc0ab9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -375,6 +459,55 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:23.494Z",
+          "author": "claude",
+          "note": "After the review: straps tight on the square grip, forged claws round the bolt and the nailed block, longer uneven plates, round collars clear of the axle, darker wood",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-corner.png",
+              "kind": "image",
+              "store": "content",
+              "size": 677834,
+              "sha256": "e6ce726d4406ab8907ab4f8b13f66c9cef41165aeb111993004eb11865a542f6"
+            },
+            {
+              "name": "body-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 197775,
+              "sha256": "5032881b43381bca4ea78c654a1cd544865418fdd0a6b8058653d825391009ef"
+            },
+            {
+              "name": "body-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451516,
+              "sha256": "729cd2c492aad7d4efe3e8b7e0f36224066861722e978e61d8a48026c318b8ba"
+            },
+            {
+              "name": "body-rear.png",
+              "kind": "image",
+              "store": "content",
+              "size": 677009,
+              "sha256": "fbb1db71b03aeb092d446f136060a858193c8c8f7579963eb688619cfbfd8bab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -410,6 +543,34 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:24.577Z",
+          "author": "claude",
+          "note": "Nails round both iron bands of the tread, each pointing out",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-wheel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 691422,
+              "sha256": "ba0c9585097364e4d2da7c53f79dc3d0d0102a0a476af324ee1686ee5b44bf71"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -466,6 +627,55 @@
             "concept/wheel@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:24.680Z",
+          "author": "claude",
+          "note": "Nails round both iron bands of the tread, each pointing out",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 698753,
+              "sha256": "a19cddf36f4cf726cd692a25de97405a273f9af2cfeaaac6c8e613ae0201c4f8"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1396998,
+              "sha256": "8eff59d02e5aea4fcc6d406fff263f8b8ebbc32521ceaadcc087da9c675511db"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 694037,
+              "sha256": "f73433e4411920b184dfa2481cc949c14710aa900844fe32f8439ace8c7bbdb3"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1350999,
+              "sha256": "9fbeecfb5a1d8c4e2d4e358dbc900a5becc2b6434331ea45c795a399ca3803a2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/wheel@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -501,6 +711,34 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.050Z",
+          "author": "claude",
+          "note": "Horns start inside the grip, darker streaks and pits",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-bow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 197903,
+              "sha256": "20abfc6e7bb6e22caeebee794973846e335fbfe8b21bae689647aeac2a0c60f0"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -557,6 +795,55 @@
             "concept/bow@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.145Z",
+          "author": "claude",
+          "note": "Horns start inside the grip, darker streaks and pits",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 198990,
+              "sha256": "5fd62ec460e5d747e311977da14e297af322dce87a2b2555da1c42e9ced964f9"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 117442,
+              "sha256": "a57c7835619a2e0394645badab77dfaf6260ce0b84d5e25ea9cdc41330f55883"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 206293,
+              "sha256": "cc833a332a379dc38e7b6e9f503099f6a530d78595aec95514167ee31adb35f7"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 119263,
+              "sha256": "d181902e2a4684ee2556b27fb779dcb75c13f3d52091332c0eb7c4cc34a26868"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/bow@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -592,6 +879,34 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.407Z",
+          "author": "claude",
+          "note": "Crank boss and axle ends no longer cross",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-winch.png",
+              "kind": "image",
+              "store": "content",
+              "size": 559976,
+              "sha256": "dfd55335eb8d1b20fe596ad9904c4cd51df7599054c3a72fc38453e6680a0130"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -648,6 +963,55 @@
             "concept/winch@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.486Z",
+          "author": "claude",
+          "note": "Crank boss and axle ends no longer cross",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 446090,
+              "sha256": "698bda6d94c6d3e82722d02f74516a38b70f20a61e31a613f22a713a02ffb008"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 313622,
+              "sha256": "9d7c6885e91f55a21d8b699576bc0430760a9e41e7b60d4631db6269732cc8b4"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 435596,
+              "sha256": "4a12d5b78f3a40326d66747055fd016997f49c09c3a6673a8688361e584f7ab0"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 314354,
+              "sha256": "91a326afad4bd0ffb4bc776afc9c7f26f73bf76dbe295182eeacc27b4a1b053a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/winch@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -683,6 +1047,34 @@
             "concept/character@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.828Z",
+          "author": "claude",
+          "note": "Cloth with leather hem, rows of studs, stitched seam and torn end, laid on the back; darker leather with seams, closed rolled edge, lip that hangs",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "gear-seat.png",
+              "kind": "image",
+              "store": "content",
+              "size": 572785,
+              "sha256": "65ffe3b66557bb1de8848b3b7b1c1fc1514a1578a60150960b6cd1d6fb95c494"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/character@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -739,6 +1131,55 @@
             "concept/seat@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T14:19:25.949Z",
+          "author": "claude",
+          "note": "Cloth with leather hem, rows of studs, stitched seam and torn end, laid on the back; darker leather with seams, closed rolled edge, lip that hangs",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 639202,
+              "sha256": "d60a9462497018b751a4555599490de942dc8455e7b345fc203d3b6dde9f6217"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 572012,
+              "sha256": "ab75cebd1e748568eef6e44e7b48a90b452fa6952e8704b79dad66bf71df9f9c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 703379,
+              "sha256": "005e58542df4e12fb86899921f9d12b8c205fe8271eccc2e8c7e9b02eaae68c4"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 556360,
+              "sha256": "bd6912f933e5921c2b399fb6c0e4cc8fe1ee29459b12488fcf70b68aa02af2f8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "EEVEE"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": ""
+          },
+          "sources": [
+            "concept/seat@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },

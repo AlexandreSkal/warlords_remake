@@ -17,4 +17,4 @@ BONES = [('root', None, V((0, 0, 0))), ('body', 'root', V((0, WHEEL_Y, R)))] + [
 for s, k in (('l', 1), ('r', -1)): BONES += [(f'bow_{s}_0{i + 1}', f'bow_{s}_0{i}' if i else 'body', V((k * p.x, p.y, p.z))) for i, p in enumerate(LIMBS)]
 BONES += [('seat', 'body', V((0, SEAT_Y, SEAT_Z)))]
 GOBLIN = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head'] + [f'{b}_{s}' for s in 'lr' for b in ('clavicle', 'upperarm', 'lowerarm', 'hand', 'thigh', 'calf', 'foot')]
-RUN = SEAT_Y + SEAT_F - (NOSE + .10)                                                              # how far the seat can run to the bow
+RUN = SEAT_Y + SEAT_F + 1.63                                                                      # how far the seat can run: its lip stops behind the bow
