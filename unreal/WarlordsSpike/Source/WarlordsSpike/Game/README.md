@@ -25,6 +25,7 @@ The rules of a match. The server decides; clients see what is replicated.
   `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `breath`) stages one. The
   figure of a dead unit lies 30 s, but leaves the match after 6 (`UWarUnit::Die`). Settings: `content/effects/settings.json`.
 - `Effects/WarShafts`: arrows and bolts in the air, and those that missed and stick in the ground or a building (T611).
+- `Effects/WarStones`: the rocks the RuneLord lifts and throws, and those of his spells (T640).
 - A destroyed building leaves an `AWarRuins` (`Buildings/WarRuins.h`): it falls in and its own broken walls stay for a
   while. Only for show; the building itself is dead for the rules at once.
 - `Hero/`: `FWarHero` is what a hero has learned (levels, profession, class,

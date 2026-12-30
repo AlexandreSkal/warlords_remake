@@ -20,7 +20,8 @@ Codex is the default and coordinates, implements and reviews. The owner may
 open a Claude session by hand when Codex runs out of tokens; it then follows
 `agents/profiles/claude-manual.md`. **Never switch agents automatically**: no
 agent, script, hook or schedule may start Claude (owner, 2026-12-15). The one
-exception is the owner pressing a Flow button in the Hub (owner, 2026-12-23;
+exception is the owner pressing a Flow button in the Hub (owner, 2026-12-23), also the
+one for a whole race, after which the Hub opens its chats one by one (T654;
 "Runs from the Hub" in `claude-manual.md`). The runner is
 `agents/runner/codex-coordinator.sh`, started on pc-gamer by the systemd user
 timer `warlords-codex` (units in `agents/runner/systemd/`).
@@ -85,7 +86,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/world/etheria.json`: the 117 provinces of the campaign: owner, neighbours, bonus, idea of each stage (T628), page `/world/provinces`.
   Edit it by hand; after a change of the map `art/models/world/etheria/provinces.py` fills the map fields again.
   Beside it in `etheria/`: the picture, `borders.json` (shapes and borders as lines, T636) and `regions.png`.
-  `etheria/war/`: the war map, castles and troops shown there (T644), made by `art/models/world/etheria/war.py`.
+  `etheria/war/`: the war map, castles, banners and sword shown there (T644), made by `art/models/world/etheria/war.py`.
 - `content/art/shared-parts.json`: what units and buildings share across civilizations (one horse, one skeleton, one Eyrie), page
   `/production/shared-parts` (T645). `art-cli.js step` prints it as `REUSE`: read it before any concept, model or rig.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.

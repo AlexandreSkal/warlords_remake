@@ -1,0 +1,316 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "high-elves",
+  "unit": "mystic",
+  "name": "Mystic",
+  "unitId": "mystic",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.439Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3470109,
+              "sha256": "72a9e80bdfca6b6890e6ccd043440e7fc2f0522000ec7d50a8c1fb82c5ed0688"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3092529,
+              "sha256": "6bdc58045d0e1eda9e8a4301a066d2aa7156e1ee0b2736da319238f18b1a5c16"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: pale robe with brown fur hem, blue mantle, satchel, ice"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Manto Claro e Gola Azul"
+    },
+    "concept/character": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.538Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "character-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1656535,
+              "sha256": "f58e4d80da41675bd2d5ae386e680df1df04624989771b7a949f50adc70c1e9c"
+            },
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3470109,
+              "sha256": "72a9e80bdfca6b6890e6ccd043440e7fc2f0522000ec7d50a8c1fb82c5ed0688"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3092529,
+              "sha256": "6bdc58045d0e1eda9e8a4301a066d2aa7156e1ee0b2736da319238f18b1a5c16"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the unit of WBC2: pale robe with brown fur hem, blue mantle, satchel, ice"
+          }
+        }
+      ]
+    },
+    "concept/bag": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.682Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-bag.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2699595,
+              "sha256": "70afb7006c483e7a3b56b0c86653fe41483ec4c477a268f208d1272d2c6b7481"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/bag": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.735Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2699595,
+              "sha256": "70afb7006c483e7a3b56b0c86653fe41483ec4c477a268f208d1272d2c6b7481"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1410410,
+              "sha256": "a98a77000c05dfab8eb8523f3018122422bd0c2e5d14d59abc1b4d8ee79bec49"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.841Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-tpose-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1561306,
+              "sha256": "26f97ab14718f3d881da52cc80270c2beced1b99e87f279ff281ef2f72dc967f"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:16.895Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1561306,
+              "sha256": "26f97ab14718f3d881da52cc80270c2beced1b99e87f279ff281ef2f72dc967f"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 864479,
+              "sha256": "2c4b939da4ba46e725b0e3f6359325a5001c68d8ae9cb8814d9fe9a2b6af148c"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1523603,
+              "sha256": "5de9205b6dd54ba9fa70103976bc11a963eb1dece80a49685ba9ce66513e6d19"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 874643,
+              "sha256": "2c1f50976bc5254ca6e88e6e339a125b6e30e0fb862e0650aff76b53011a4126"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "concept/satchel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:17.105Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "gear-satchel.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1289234,
+              "sha256": "fca38c9f3d48aedd5bb0380c75d81353c18dbc5cf653454ab10451fbfc7e0fea"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    },
+    "views/satchel": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T02:34:17.156Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1289234,
+              "sha256": "fca38c9f3d48aedd5bb0380c75d81353c18dbc5cf653454ab10451fbfc7e0fea"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 538799,
+              "sha256": "52b216cb0b5433cf43615704896adeb70e25d09b755113ed094416704b057734"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Looked at against the sheet of the concept"
+          }
+        }
+      ]
+    }
+  }
+}

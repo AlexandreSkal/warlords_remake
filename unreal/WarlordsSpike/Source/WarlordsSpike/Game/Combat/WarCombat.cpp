@@ -602,6 +602,7 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	{
 		Mine.Blow = WarRules::Blow(By, Against, Roll);
 	}
+	OnWindUp.Broadcast(Body, Target, float(Mine.LandsAt - Match->Seconds()));
 	Swing(Body, Mine);
 }
 
@@ -1005,19 +1006,7 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 		const float Radius = FCString::Atof(*(*Row)[4]) * War::Cell;
 		TArray<UWarBody*> Struck;
 		Near(Unit.Place(), Radius, [&](UWarBody& Body) { if (Unit.IsEnemyOf(Body)) { Struck.Add(&Body); } });
-		const FWarMissileKind* Stone = FWarArms::Of(*FWarCatalog::Get().Unit(TEXT("catapult"))).Missile;
-		for (int32 Index = 0; Index < 14; ++Index)
-		{
-			// Only to be seen: FMath, so that the dice of the rules stay the same.
-			FWarShot Rock;
-			Rock.Kind = Stone;
-			Rock.bHarmless = true;
-			const FVector2D Aside = FMath::RandPointInCircle(Radius);
-			Rock.To = Unit.Place() + FVector(Aside, 0.0);
-			Rock.From = Rock.To + FVector(300.f, 0.f, 1500.f);
-			Rock.Wait = FMath::FRand() * 0.4f;
-			GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Rock));
-		}
+		OnCast.Broadcast(Unit, Spell, FVector(Unit.Place().X, Unit.Place().Y, GroundOf(Unit)), Radius);
 		for (UWarBody* Body : Struck)
 		{
 			Body->Hurt(WarRules::Through(Damage, Fighter(*Body).Armor[int32(EWarDamage::Crushing)]), &Unit);
@@ -1035,6 +1024,7 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 		FVector At = Unit.Place() + Unit.Facing().Vector() * War::Cell;
 		At.Z = GroundOf(Unit);
 		Match->SpawnUnit(Called, Unit.GetSide(), At, Unit.Facing().Yaw);
+		OnCast.Broadcast(Unit, Spell, At, 0.f);
 	}
 	else
 	{

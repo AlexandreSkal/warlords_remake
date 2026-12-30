@@ -1,17 +1,23 @@
 // Claude runs started by the owner from the Hub (T176). Each one is a chat in
 // Orca, so it survives a Hub restart and the owner can open it on the phone.
-// Only a press of a button starts a run: nothing here starts one by itself.
+// Only a press of a button starts a run. After "Do the whole race" (T654) the Hub opens the
+// chats of that race one after another, until it is done or the owner stops it.
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { conceptOf, levelOf, levelsOf, levelText } from '../public/building-levels.js';
 import { acceptedBy, buildPrompt, isOption, isScreen, levelFlows, stages, usable } from './art-flow.js';
-import { approveVersion, completeSteps, listArt, mediaUrl, readArt, requestVersion, setAuto } from './art.js';
+import { approveVersion, completeSteps, createArt, listArt, mediaUrl, readArt, requestVersion, setAuto } from './art.js';
 import { standardFor, stepProgress } from './art-steps.js';
 import { buildAutoPrompt, leftOf } from './auto-run.js';
+import { raceItems } from './race-items.js';
+import { buildPartPrompt, oneOfMany } from './race-prompts.js';
+import { loadReferenceBoard, setRaceAuto } from './race-reference.js';
+import { createRaceRuns, parts } from './race-run.js';
+import { roomCheck } from './room.js';
 import { styleOrders } from './building-styles.js';
 import { deviceStore } from './devices.js';
 import { loadEffects } from './effects.js';
@@ -205,7 +211,7 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
 
   // Everything that is left, in one chat; a reviewer agent approves in the place of the owner (T650).
   // It touches all of the unit, so it goes alone.
-  async function startAuto(art, flows, note) {
+  async function startAuto(art, flows, note, whole) {
     const { race, unit } = art;
     const left = leftOf(art, flows, await besideOf(art, { effects: await effectsNow() }));
     if (!left) throw fail(409, 'A screen goes one stage at a time.');
@@ -213,7 +219,7 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     const standard = standardFor(await loadStandards(content), art);
     const { converting, reuse } = stepProgress(standard, art);
     const style = await styleOrders(content, art);
-    const prompt = buildAutoPrompt(art, { flows, left, levels: levelsOf(standard, art), style, converting, reuse, note });
+    const prompt = buildAutoPrompt(art, { flows, left, levels: levelsOf(standard, art), style, converting, reuse, note, whole });
     const before = art.auto;
     await setAuto(content, { race, unit, on: true });
     let session;
@@ -230,7 +236,7 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
   // { race, unit, vfx: concept | unreal, effect?, version?, note? }, { race, unit, stage, version?, option?, redo?, note?, level?, to?, versions? } or
   // { race, unit, slot, version?, note }. The run does `level` (1 when it is not given)
   // up to `to`; `versions` has the concept on the screen for each level after the first.
-  const start = input => serialized(async () => {
+  const start = (input, whole = '') => serialized(async () => {
     const { race, unit, slot, version } = input;
     const note = typeof input.note === 'string' ? input.note.trim() : '';
     if (note.length > noteLimit) throw fail(400, 'The note is too long.');
@@ -245,7 +251,7 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     if (runs.filter(active).length >= limit) throw fail(409, limit + ' runs are open already. Wait for one to finish.');
     const flows = await flow(art);
     if (!flows) throw fail(409, 'No art steps for this unit.');
-    if (input.auto === true) return startAuto(art, flows, note);
+    if (input.auto === true) return startAuto(art, flows, note, whole);
     const level = slot ? levelOf(String(slot)) : input.level ?? 1;
     const now = levelFlow(flows, level) ?? (slot ? flows : null);
     if (!now) throw fail(404, 'This building has no level ' + level + '.');
@@ -377,6 +383,61 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     return found;
   }
 
+  // A whole race (T654). The parts of it that are of no unit are chats of their own.
+  const roots = { content };
+  const catalogOf = async race => {
+    const found = (await voices?.load())?.races.find(entry => entry.id === race);
+    if (!found || race === 'common') throw fail(404, 'There is no such race.');
+    return found;
+  };
+  async function plan(race) {
+    const loaded = { effects: await effectsNow() };
+    [loaded.voice, loaded.picture, loaded.upgrades] = await Promise.all([voices?.load(), pictures?.load(), upgrades?.load()]);
+    const standards = await loadStandards(content);
+    return Promise.all((await raceItems(content, await catalogOf(race))).map(async item => {
+      const art = item.exists ? await readArt(content, item) : { ...item, slots: {} };
+      const flows = await flow(art, standards);
+      const left = flows ? (await whole(art, flows, loaded)).auto?.left ?? [] : [];
+      return { ...item, left, auto: Boolean(art.auto) };
+    }));
+  }
+  const hasRoom = roomCheck(project);
+  const races = createRaceRuns({ directory, plan, runs: list, limit: Number(process.env.HUB_RACE_RUNS || 8),
+    board: {
+      read: async race => {
+        const { board, approved } = await loadReferenceBoard(roots, race);
+        const style = await access(join(content, 'art', race, 'style.json')).then(() => true, () => false);
+        return { auto: Boolean(board.auto), ready: approved && style, parts: board.parts ?? {} };
+      },
+      begin: race => setRaceAuto(roots, race, true),
+      end: race => setRaceAuto(roots, race, false),
+    },
+    // Two places stay for what the owner starts by hand.
+    room: async () => ((await list()).filter(active).length >= limit - 2 ? 'Other chats take the places. The next one starts when one ends.' : hasRoom()),
+    startUnit: async (item, { note, race }) => {
+      const { name } = await catalogOf(race ?? item.race);
+      const { race: owner, unit, kind, unitId } = item;
+      const at = item.exists ? { race: owner, unit } : await createArt(content, { race: owner, unit, name: item.name, kind, unitId }).catch(error => { if (error.existing) return error.existing; throw error; });
+      return start({ race: at.race, unit: at.unit, auto: true, note }, oneOfMany(name));
+    },
+    startPart: (race, part, { note, items }) => serialized(async () => {
+      const catalog = await catalogOf(race);
+      const open = part === 'final' ? (await plan(race)).map(item => ({ ...item, state: items[item.key]?.state })).filter(({ state }) => state !== 'done') : [];
+      const session = await launch(buildPartPrompt(catalog, part, { note, items: open }));
+      return keep({ session, race, unit: null, name: catalog.name + ' · ' + parts[part].split(':')[0], track: 'race', part, stage: null, slot: null, redo: false, note });
+    }),
+    goOn: async run => {
+      await orca('agent', 'send', run.session, '--text', 'The Hub: your turn ended, but this work is not finished. Look at the task file and at what is on main, and go on to the end. If nothing more can be done, end it with the last command of your orders and say what is left.');
+      known.at = 0;
+    } });
+  let ticking = false;
+  const timer = setInterval(() => {
+    if (ticking) return;
+    ticking = true;
+    races.tick().catch(error => console.error('Races:', error)).finally(() => { ticking = false; });
+  }, Number(process.env.HUB_RACE_TICK_MS || 60_000));
+  timer.unref();
+
   // Returns false when the path is not ours.
   return async function runsRoute(request, response, pathname, { body, json }) {
     const { method } = request;
@@ -386,7 +447,8 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
     const picturePath = /^\/api\/picture\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(pathname);
     const finishPath = /^\/api\/flow\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
     const vfxPath = /^\/api\/vfx\/([a-z0-9-]+)\/([a-z0-9-]+)\/finish$/.exec(pathname);
-    if (!reply && !flowPath && !finishPath && !vfxPath && !voicePath && !picturePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
+    const racePath = /^\/api\/race-run(?:\/([a-z0-9-]+))?$/.exec(pathname);
+    if (!racePath && !reply && !flowPath && !finishPath && !vfxPath && !voicePath && !picturePath && !['/api/runs', '/api/devices/code', '/api/devices/pair'].includes(pathname)) return false;
     try {
       if (pathname === '/api/devices/code' && method === 'POST') {
         await body(request);
@@ -413,6 +475,10 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
         json(response, art ? 200 : 404, art ? await voices.textsOf(art) : { error: 'No art for this unit.' });
         return true;
       }
+      if (racePath && method === 'GET') {
+        json(response, 200, racePath[1] ? await races.show((await catalogOf(racePath[1])).id) : await races.all());
+        return true;
+      }
       const paired = await devices.isPaired(request);
       if (pathname === '/api/runs' && method === 'GET') {
         // What the owner and Claude wrote is for paired devices only.
@@ -421,7 +487,15 @@ export function createRuns({ content, directory, project, voices, pictures, upgr
         return true;
       }
       if (!paired) throw fail(401, 'This device is not paired with the Hub.');
-      if (finishPath && method === 'POST') {
+      if (racePath?.[1] && method === 'POST') {
+        const { start: begin, stop, note = '' } = await body(request) ?? {};
+        const race = (await catalogOf(racePath[1])).id;
+        if (typeof note !== 'string' || note.length > noteLimit) throw fail(400, 'The note is too long.');
+        if (Boolean(begin) === Boolean(stop)) throw fail(400, 'Say start or stop.');
+        await (begin ? races.start(race, note.trim()) : races.stop(race));
+        if (begin) void races.tick().catch(error => console.error('Races:', error));
+        json(response, 200, await races.show(race));
+      } else if (finishPath && method === 'POST') {
         const { version, level } = await body(request) ?? {};
         json(response, 200, await finish({ race: finishPath[1], unit: finishPath[2], version, level }));
       } else if (vfxPath && method === 'POST') {

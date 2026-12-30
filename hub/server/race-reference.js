@@ -91,10 +91,27 @@ export const saveText = (roots, race, { background, prompt, hash: given }) => up
   return { ...board, background: background.trim(), prompt: prompt.trim() };
 });
 
-export const approvePrompt = (roots, race, { hash: given }) => update(roots, race, (board, hash) => {
-  sameText(given, hash);
+const pressed = board => { if (!board.auto) throw fail(409, 'The owner did not press "Do the whole race" for this race.'); };
+
+// The reviewer approves only while a run of the whole race lets it, with a reason (T654).
+export const approvePrompt = (roots, race, { hash: given, by, reason }) => update(roots, race, (board, hash) => {
+  if (by) {
+    if (by !== 'reviewer') throw fail(400, 'Only the reviewer approves in the place of the owner.');
+    pressed(board);
+    if (!filled(reason)) throw fail(400, 'Provide a reason.');
+  } else sameText(given, hash);
   if (!filled(board.prompt)) throw fail(400, 'There is no prompt to approve yet.');
-  return { ...board, approved: { date: new Date().toISOString().slice(0, 10), hash: sha(board.prompt) } };
+  return { ...board, approved: { date: new Date().toISOString().slice(0, 10), hash: sha(board.prompt), ...(by ? { by, reason: reason.trim() } : {}) } };
+});
+
+// The permission of the owner for a whole race (T654). A new press asks again for the last look and for what was left.
+export const setRaceAuto = (roots, race, on) => update(roots, race, ({ auto, parts, ...board }) => (on
+  ? { ...board, auto: { started: new Date().toISOString() }, parts: Object.fromEntries(Object.entries(parts ?? {}).filter(([id, { left }]) => id !== 'final' && !left)) } : { ...board, ...(parts ? { parts } : {}) }));
+
+export const finishPart = (roots, race, part, left = '') => update(roots, race, board => {
+  pressed(board);
+  if (!['base', 'tech', 'final'].includes(part)) throw fail(400, 'The parts are base, tech and final.');
+  return { ...board, parts: { ...board.parts, [part]: { date: new Date().toISOString(), left } } };
 });
 
 function extension(data) {
@@ -166,7 +183,8 @@ export async function raceReferenceRoute(request, response, pathname, searchPara
         take: searchParams.get('take') ?? '', url: searchParams.get('url') || undefined, data: await received(request) }));
     } else if (request.method === 'POST' && ['text', 'approve'].includes(action) && !id) {
       const input = await body(request) ?? {};
-      json(response, 200, await (action === 'text' ? saveText : approvePrompt)(roots, race, input));
+      // Who presses in the Hub is the owner, never the reviewer.
+      json(response, 200, await (action === 'text' ? saveText(roots, race, input) : approvePrompt(roots, race, { hash: input.hash })));
     } else json(response, 404, { error: 'Not found' });
   } catch (error) {
     if (!error.status) throw error;
