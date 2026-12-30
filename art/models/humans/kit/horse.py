@@ -40,9 +40,9 @@ def armature(B):
 def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
 
-def weights(co, edges, J, cloth=None, skirt=.4, thick=.125, look=(-.8, .35), low=False):
+def weights(co, edges, J, cloth=None, skirt=.4, thick=.125, look=(-.8, .35), low=False, brush=.15):
     """Weights by bone name for the points of a horse. cloth(x, y, z): what hangs round the legs, moves with the trunk and only `skirt` of it with the leg under it.
-    low: a belly that hangs lower than the elbows (a wolf, T677) is told from the leg by its distance."""
+    low: a belly that hangs lower than the elbows (a wolf, T677) is told from the leg by its distance; brush: half the width of the tail."""
     J = {**{k[:-2]: v for k, v in J.items() if k.endswith('_l')}, **J}; n = len(co); X, Y, Z = co.T; W = {b[0]: np.zeros(n) for b in bones(J)}; hang = cloth(X, Y, Z) if cloth else np.zeros(n, bool)
 
     def chain(share, first, keys):
@@ -51,7 +51,7 @@ def weights(co, edges, J, cloth=None, skirt=.4, thick=.125, look=(-.8, .35), low
         W[rest] += left
 
     def past(at, way): way = np.array(way, float) / np.hypot(*way); return (Y - at[1]) * way[0] + (Z - at[2]) * way[1]
-    t1, t2, t3 = (J[f'tail_0{i}'] for i in (1, 2, 3)); tail = ramp(Y, t1[1] - .06, t1[1] + .03) * (abs(X) < .15) * ((Z < t1[2] + .12) | (Y > t1[1] + .02)); tail = np.where(Z < t1[2] - .32, ((Y > J['foot'][1] + .10) & (abs(X) < .15) | (Y > J['foot'][1] + .05) & (abs(X) < .08)), tail)
+    t1, t2, t3 = (J[f'tail_0{i}'] for i in (1, 2, 3)); tail = ramp(Y, t1[1] - .06, t1[1] + .03) * (abs(X) < brush) * ((Z < t1[2] + .12) | (Y > t1[1] + .02)); tail = np.where(Z < t1[2] - .32, ((Y > J['foot'][1] + .10) & (abs(X) < brush) | (Y > J['foot'][1] + .05) & (abs(X) < .08)), tail)
     chain(tail, 'tail_01', [('tail_02', -Z, -t2[2] - .10, -t2[2] + .10), ('tail_03', -Z, -t3[2] - .10, -t3[2] + .10)])
     legs = np.zeros(n)
     middle = J

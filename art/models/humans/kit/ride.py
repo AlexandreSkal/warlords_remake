@@ -39,7 +39,7 @@ old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=mount); fresh = 
 for x in fresh:
     if x != m: bpy.data.objects.remove(x)
 ju.weld(m); p = ju.points(m); m.data.transform(ju.rot(D.get('level', 0), 'X') @ Matrix.Scale(D.get('tall', 2) / np.ptp(p[:, 2]), 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -p[:, 2].min()))); m.data.transform(Matrix.Translation((0, 0, -min(v.co.z for v in m.data.vertices)))); hc = np.array([v.co for v in m.data.vertices])
-names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth'), look=D.get('face', (-.8, .35)), low=D.get('elbow')); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']
+names_, HM = horse.weights(hc, np.array([e.vertices[:] for e in m.data.edges]), J, D.get('cloth'), look=D.get('face', (-.8, .35)), low=D.get('elbow'), brush=D.get('brush', .15)); i, j = names_.index('tail_02'), names_.index('tail_03'); HM[:, i] += HM[:, j]; HM = np.delete(HM, j, 1); names_ = [k for k in names_ if k != 'tail_03']
 if D.get('jaw'): w = D['jaw']['is_'](*hc.T).astype(float); HM = np.c_[HM * (1 - w[:, None]), w]; names_.append('jaw')      # a wolf bites (T677)
 horse.paint(m, names_, HM)
 more = [horse.wing(os.path.join(os.path.dirname(mount), 'wing-light.glb'), D.get('tall', 2) / np.ptp(p[:, 2]), D['wing'])] if D.get('wing') else []      # a winged horse (T651)

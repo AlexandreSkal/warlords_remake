@@ -50,6 +50,7 @@ RIDE = dict(
     J={k: level(*v) for k, v in dict(pelvis=(0, .45, 1.12), spine_01=(0, .10, 1.10), spine_02=(0, -.30, 1.10), neck_01=(0, -.70, 1.16), head=(0, -1.02, 1.17), tail_01=(0, .76, 1.03), tail_02=(0, 1.02, .68), tail_03=(0, 1.25, .42),
            upperarm=(.20, -.62, .86), lowerarm=(.23, -.47, .57), hand=(.25, -.62, .19),
            thigh=(.17, .48, .98), calf=(.23, .38, .66), foot=(.27, .70, .39), ball=(.29, .64, .11)).items()},
+    brush=.21, guard=.17,
     face=(-1, -.1),            # its head looks ahead, not down as that of a horse
     jaw=dict(at=level(0, -1.10, 1.05), is_=lambda x, y, z: (y < -1.10) & (z < 1.0 - (-1.12 - y) * .25) & (abs(x) < .16)),
 )

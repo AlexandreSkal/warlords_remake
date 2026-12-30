@@ -60,8 +60,10 @@ def gait(frames, speed, order, duty, lift, bob, pitch, sway, nod, drop, near, ta
 OFF = {}                                                                         # the hooves of a gait start from under the joints, not from where the drawing has them
 for n, (s, leg) in LEGS.items(): q = horse.own(J, s); OFF[n] = q[leg[-1]][1] - (.5 * (J['upperarm'][1] + q['hand'][1]) * 0 + J['upperarm'][1] - .02 if n[0] == 'f' else J['thigh'][1] + .10)       # forward is -y
 S_ = O.get('SPEED', {}); RIDING = dict(lean=9, hold=(.33, -.31, -.20), up=(.42, -.12, .90), edge=(.90, .1, -.42)); EASY = dict(lean=1, hold=REST['hold'], up=REST['up'], edge=REST['edge'])
-GAITS = {'Walk': gait(28, S_.get('Walk', 115), (.75, .25, .5, 0), .62, (.14, .10), (.012, 2, .6), (1.2, 2, 1.0), .034, (4, 3, 2), .035, (-.06, 0), (6, 5), EASY),
-         'Run': gait(15, S_.get('Run', 600), (.52, .38, .12, 0), .20, (.30, .24), (.055, 1, 2.6), (6, 1, .3), .006, (14, 7, -4), .075, (-.02, .08), (58, 4), RIDING)}
+SHAPE = ('order', 'duty', 'lift', 'bob', 'pitch', 'sway', 'nod', 'drop', 'near', 'tail', 'sword')      # GAIT in keys.py: values of a gait by name, for an animal that is no horse (T677)
+def shaped(name, frames, speed, *v): g = {**dict(zip(SHAPE, v)), **O.get('GAIT', {}).get(name, {})}; return gait(g.pop('frames', frames), S_.get(name, speed), **g)
+GAITS = {'Walk': shaped('Walk', 28, 115, (.75, .25, .5, 0), .62, (.14, .10), (.012, 2, .6), (1.2, 2, 1.0), .034, (4, 3, 2), .035, (-.06, 0), (6, 5), EASY),
+         'Run': shaped('Run', 15, 600, (.52, .38, .12, 0), .20, (.30, .24), (.055, 1, 2.6), (6, 1, .3), .006, (14, 7, -4), .075, (-.02, .08), (58, 4), RIDING)}
 back = dict(hold=(.02, -.42, .24), up=(-.45, -.35, .82), edge=(.75, -.3, .55), er=(-.5, -1, .1))
 SWEEP = dict(hold=(.30, -.42, -.34), up=(.90, -.30, -.32), edge=(-.30, .05, -.95), er=(-.6, -.8, .1))
 CLIPS = {
@@ -130,7 +132,7 @@ def main():
             q = 1 if s == 'l' else -1; f, o, u, pi = k[n]; a, b, c = (f'{x}_{s}' for x in leg[:3]); put(a); own_ = min(max(k['own'][0], 0), 1); W_ = I.to_quaternion().slerp(R['pelvis'].to_quaternion(), own_).to_matrix(); foot = W_ @ rx(pi); hoof = f'{leg[-1]}_{s}'
             T = (toe[n] + V(f, o * q, u)).lerp(P['pelvis'] + R['pelvis'] @ (toe[n] + V(f, o * q, u) - H['pelvis']), own_); F = T + foot @ (H[hoof] - toe[n]); up_ = R['pelvis']
             if n[0] == 'f':
-                kn, e, d = limb(P[a], F, (H[b] - H[a]).length, (H[c] - H[b]).length, up_ @ V(-1 if D.get('elbow') else 1, 0, 0)); P[b], P[c] = kn, e; R[a] = (H[b] - H[a]).rotation_difference(kn - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - kn).to_matrix(); R[c] = foot
+                kn, e, d = limb(P[a], F, (H[b] - H[a]).length, (H[c] - H[b]).length, (up_ @ Vector((1, 0, 0))).cross(F - P[a]) if D.get('elbow') else up_ @ V(1, 0, 0)); P[b], P[c] = kn, e; R[a] = (H[b] - H[a]).rotation_difference(kn - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - kn).to_matrix(); R[c] = foot
             else:
                 canon = H[c] - H[hoof]; near, far = (H[b] - H[a]).length, (H[c] - H[b]).length; rest = (H[c] - H[a]).length; v_ = W_.transposed() @ (F - P[a]); lean = math.degrees(math.atan2(v_.y - (H[hoof] - H[a]).y, H[a].z - H[hoof].z)); bend = min(max((H[hoof] - H[a]).length - (F - P[a]).length, 0), .5)
                 goal = lean * .75 + bend * 70; ways = [(((P[a] - (F + up2 @ canon)).length - (rest - bend * .45)) ** 2 * 60 + (rad(t - goal)) ** 2 * 4 + (1e3 * max((P[a] - (F + up2 @ canon)).length - near - far + .004, 0) ** 2), t) for t in np.arange(-80, 100, .5) for up2 in [W_ @ rx(t)]]
