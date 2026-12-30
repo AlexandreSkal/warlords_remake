@@ -325,6 +325,10 @@
     "barbarian": {
       "art": "barbarians/barbarian",
       "painted": true
+    },
+    "kobold": {
+      "art": "orcs/kobold",
+      "painted": true
     }
   }
 }

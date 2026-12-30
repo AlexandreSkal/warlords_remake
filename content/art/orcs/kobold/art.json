@@ -380,6 +380,50 @@
         }
       ],
       "title": "Voice"
+    },
+    "picture/card": {
+      "approved": "v001",
+      "status": "approved",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T13:18:29.760Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 170415,
+              "sha256": "b9ad065e7a5e14d136428102f2eb59c05618b9c0a7ad393eeae24dbc04ec8954"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 247910,
+              "sha256": "5c92d0180f232ad3c0de3e143a57c9b9395b7f9df7e3819be71598322a574971"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "kobold",
+              "art": "orcs/kobold",
+              "painted": true
+            }
+          },
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "The approved Kobold in the pose of the WBC2 icon, whole as a creature, in the place of the workers, clear at 60 pixels",
+            "date": "2026-12-30T13:18:29.893Z"
+          }
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

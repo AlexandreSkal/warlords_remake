@@ -448,7 +448,7 @@
     {
       "id": "green-hunched",
       "name": "Kobolds and Troll",
-      "summary": "One hunched body with long arms, in two sizes.",
+      "summary": "One hunched body with long arms, in two sizes. The base wears the ragged blue cloth and the rope, drawn as one piece with the body; the Sniper has the same cloth in WBC2.",
       "base": {
         "art": "orcs/kobold",
         "slot": "model/body"
