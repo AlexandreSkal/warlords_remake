@@ -348,6 +348,377 @@
           ]
         }
       ]
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:46.300Z",
+          "author": "claude",
+          "note": "Body, tail and two membrane wings in one mesh, 5,900 triangles, one texture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "joined.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 51859,
+              "sha256": "8786d49a81893fc514b224b652e13627ea141078b7c87153356093ed3df05322"
+            },
+            {
+              "name": "wyvern-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2138824,
+              "sha256": "7bb513c4f4b7702cc5ffcd7c0cf0ed4121355c50a83ac357f8497394c4697709"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/light@v001"
+          ]
+        }
+      ]
+    },
+    "rig/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:46.616Z",
+          "author": "claude",
+          "note": "25 bones: four of the tail, two of the neck, claws and three a wing",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "pose-test.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 200778,
+              "sha256": "816093397567bdad6339cbd7ee26841a9e18cb0c7e17c7f6a2a0a6601d80cbf5"
+            },
+            {
+              "name": "wyvern.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2161884,
+              "sha256": "877f502a8f8a91011eda472dc2332806a24c13b666d9d83dbed2187ed907a02c"
+            },
+            {
+              "name": "SK_Wyvern.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 1987820,
+              "sha256": "abe02874e0648bfb2dc76238a4005d22eb423182ee765146fa9ed8d31c0ddafe"
+            },
+            {
+              "name": "wyvern.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 1961260,
+              "sha256": "9d524e679a41489b05b68e96d555d44e62a02b3f12389db2d88884c749dd6951"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "model/assembled@v001"
+          ]
+        }
+      ]
+    },
+    "animation/idle": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:47.095Z",
+          "author": "claude",
+          "note": "hovers with deep slow beats, the second softer; the tail swings behind like a whip and it looks about",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 407016,
+              "sha256": "c6487e7771189c9d79330dd9920b5bdac6489c1cd5ae1ddfb7fc31b12c5fe5b4"
+            },
+            {
+              "name": "Idle.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 443188,
+              "sha256": "ac5624cbb5225921081b44975d14099fcdfec0714975b076032216b0b9b504d4"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 575688,
+              "sha256": "eee44249e0daaacdb8f7f628de4f3d8d1ff79bd6bd628c227d8441fa119e1b74"
+            },
+            {
+              "name": "A_Wyvern_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 332940,
+              "sha256": "54e37c35b88ce77330a6a1e3ee77474ee3b4af3317df79638a330cf6c965c151"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/walk": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:47.377Z",
+          "author": "claude",
+          "note": "flies at an easy pace, 400 cm/s",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417711,
+              "sha256": "2986cce113144f05194bd73b5bd7d2c2f893396c4602e75f8b2a854706fed1bf"
+            },
+            {
+              "name": "Walk.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 429087,
+              "sha256": "586e93db09bb436e3eb5bfaff0ce6f22db820774bdc2ab632b020569567ed742"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 567416,
+              "sha256": "060e38da5b8abffa0c320be12df6330cc48388c21e8a1601860d905b676eeb38"
+            },
+            {
+              "name": "A_Wyvern_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 290204,
+              "sha256": "73d5ab053f639a4a4eaf4eae851d5e4e147319341ce66d0ce4189ef0948390a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/run": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:47.628Z",
+          "author": "claude",
+          "note": "fast flight, neck and tail stretched, 588 cm/s, its speed in the balance",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 428936,
+              "sha256": "744c6a82aa108cb900ded3a0fdb2bfba05796b9b21be1792d062c92167f0a1b3"
+            },
+            {
+              "name": "Run.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 397513,
+              "sha256": "164d4791cf9f2f8d0bbcd0e0a3866a73f41416777df3bd2ce4f8c2e682419e3c"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 561264,
+              "sha256": "1865ed4765d2bda9a88f38c516abed90c6df0295a7bbbac72c22b0851bfafa98"
+            },
+            {
+              "name": "A_Wyvern_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 256300,
+              "sha256": "9318c7cf9386096229033a2acc50e3768946c0529984b377d343d6586673a7a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:47.861Z",
+          "author": "claude",
+          "note": "rears over the enemy with its wings high, drops claws ahead (hit at frame 16), rakes and climbs back",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 451564,
+              "sha256": "7a5e9773b2243414cb4bc8d48eec3469d3720e6a509d2c621e63da6500b0fc91"
+            },
+            {
+              "name": "Attack.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 627710,
+              "sha256": "bedba7e9ae9547c9ecce3b9a5774658a1d4e29347dfa7fa62f9a8e3fb7942e81"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 557908,
+              "sha256": "85254c98803c2b9cf0cd086af99562b1f5bb8e1ea2e1102721a12aa99fb10ac2"
+            },
+            {
+              "name": "A_Wyvern_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 238316,
+              "sha256": "12e870062ca112e80dc0fea7fb75174b92810e64c9e2aa9b8798af56d011d889"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
+    },
+    "animation/death": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:29:48.143Z",
+          "author": "claude",
+          "note": "thrown up, loses the air, wings and tail stream up as it drops (land at frame 28), neck and wings come down last",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 400971,
+              "sha256": "c397d385884efa6d0e9378888d208407a9becb503865c4e5ecf54e12b0945195"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 478802,
+              "sha256": "bc12e1ed5a7092fe19f9fcd05d0a444cc1641b7b67d9acef5732463c427586ab"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 569880,
+              "sha256": "b5c021961c382f6dcc59ba1fdab60292f92691466fa62c3b3f52245f8bd2e6da"
+            },
+            {
+              "name": "A_Wyvern_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 292780,
+              "sha256": "f12c0dc26bd324f8ccaa4c7a66c84f6e434b3ea2c015de8dcf00adf5eae707a5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the check of the clips passes; looked at"
+          },
+          "sources": [
+            "rig/body@v001"
+          ]
+        }
+      ]
     }
   },
   "steps": {
