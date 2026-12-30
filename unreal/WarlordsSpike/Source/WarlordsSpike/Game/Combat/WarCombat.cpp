@@ -229,7 +229,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Drop(Unit, Mine);
 		Mine.Post = Unit.Place();
 		Mine.bErrand = Mine.bTurn = false;
-		Mine.WaitUntil = 0.0;
+		Mine.WaitUntil = Mine.CrowdedUntil = 0.0;
 		Mine.Breach = nullptr;
 		Mine.bRound = Mine.bRound && Unit.Doing(EWarOrder::Patrol);
 	});
@@ -711,7 +711,10 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 			}
 			if (Mine.SeatUntil == 0.0)
 			{
-				// Do not squeeze through a full front. The next look can pick a closer opponent.
+				// Give the next automatic choice time to close on a different enemy.
+				// An explicit attack bypasses Look and keeps its assigned target.
+				Mine.Crowded = &Target;
+				Mine.CrowdedUntil = Now() + TryAgain * 2.0;
 				Unit->Halt();
 				Mine.WaitUntil = Mine.LookAt = Now() + 0.25;
 				return EWarWalk::Walking;
@@ -1152,7 +1155,11 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	{
 		Best = nullptr;
 	}
-	int32 Most = Best ? Score(Body, Self, *Best) : MIN_int32;
+	// A surrounded enemy stays a fallback. If it moves into reach,
+	// strike immediately instead of waiting for its approach to open.
+	const UWarBody* Full = Now() < Mine.CrowdedUntil ? Mine.Crowded.Get() : nullptr;
+	const bool bAvoid = Full && !InReach(Body, *Full);
+	int32 Most = Best && !(bAvoid && Best == Full) ? Score(Body, Self, *Best) : MIN_int32;
 	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
 	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
 	const FVector Here = Body.Place();
@@ -1161,6 +1168,7 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	Spots(At, Radius, [&](const FSpot& Spot)
 	{
 		UWarBody& Each = *Spot.Body;
+		if (bAvoid && &Each == Full && Best) { return; }
 		if (Spot.Side == Side || &Each == Best || !Body.IsEnemyOf(Each) || !IsOut(Each) || Spot.DistanceTo(At) > Radius)
 		{
 			return;
@@ -1169,7 +1177,7 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own);
 		if (Points > Most && Fits(Each))
 		{
-			Most = Points;
+			Most = bAvoid && &Each == Full ? MIN_int32 : Points;
 			Best = &Each;
 		}
 	});

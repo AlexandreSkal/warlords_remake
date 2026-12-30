@@ -61,6 +61,24 @@ namespace
 	};
 }
 
+WAR_TEST(FWarCombatSurroundedTest, "Combat.Surrounded")
+bool FWarCombatSurroundedTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Surrounded = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	for (int32 I = 0; I < 8; ++I)
+	{
+		const float Angle = I * UE_PI / 4.f;
+		Test.Dummy(TEXT("dwarf-infantry"), 1, 144.f * FMath::Cos(Angle), 144.f * FMath::Sin(Angle));
+	}
+	UWarUnit* Rear = Test.Unit(TEXT("dwarf-infantry"), 1, -360.f, 0.f);
+	Test.Run(0.6f);
+	TestTrue(TEXT("initially only the surrounded enemy is visible"), Test.Combat.Victim(*Rear) == Surrounded);
+	UWarUnit* Open = Test.Dummy(TEXT("dwarf-infantry"), 2, -360.f, 440.f);
+	TestTrue(TEXT("an autonomous fighter attacks the exposed enemy instead of waiting"), Test.Until([&] { return Open->Hits < Open->MaxHits; }, 8.f) >= 0.f);
+	return true;
+}
+
 WAR_TEST(FWarCombatRearRankTest, "Combat.RearRank")
 bool FWarCombatRearRankTest::RunTest(const FString&)
 {

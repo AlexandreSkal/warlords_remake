@@ -100,6 +100,8 @@ private:
 		TWeakObjectPtr<UWarBody> SeatTarget;
 		FVector SeatOffset = FVector::ZeroVector;
 		double SeatUntil = 0.0;
+		TWeakObjectPtr<UWarBody> Crowded;
+		double CrowdedUntil = 0.0;
 
 		// The blow in hand
 		TWeakObjectPtr<UWarBody> Struck;
