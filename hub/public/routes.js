@@ -50,6 +50,7 @@ export const routes = [
   ['hero-class', /^\/heroes\/classes\/(?<class>[a-z0-9-]+)\/?$/],
   ['ability', /^\/heroes\/abilities\/(?<ability>[a-z0-9-]+)\/?$/],
   ['skill', /^\/heroes\/skills\/(?<skill>[a-z0-9-]+)\/?$/],
+  ['items', /^\/heroes\/items\/?$/],
   ['item', /^\/heroes\/items\/(?<item>[a-z0-9-]+)\/?$/],
   ['magic', /^\/magic\/?$/],
   ['school', /^\/magic\/(?<school>[a-z0-9-]+)\/?$/],

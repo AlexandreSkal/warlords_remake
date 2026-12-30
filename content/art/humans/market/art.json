@@ -893,5 +893,47 @@
       "by": "owner",
       "concept": "v001"
     }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "construction": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "tripo": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "light": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "animation": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "game": {
+      "done": "2026-12-30T01:05:53.869Z",
+      "by": "owner",
+      "concept": "v001"
+    }
   }
 }
