@@ -45,7 +45,7 @@ que pode ser reutilizado entre personagens verification isso no jogo inteiro".
 - Likewise Knight and Knight Lord got two bodies for one man in plate. Nothing was changed in any model here.
 - The groups of races without art yet (Elves, Orcs, Undead, Daemons, Dark Dwarves) come from the WBC2 pictures only: a proposal
   to check when their concepts are drawn.
-- Tests: `hub/test/shared-parts.test.js` failed first (no module), then 7 pass; `node --test` 391 pass; Playwright: see Review.
+- Tests: `hub/test/shared-parts.test.js` failed first (no module), then 7 pass; `node --test` 391 pass; Playwright 238 pass (the menu test of art-compare now lists the new link).
 - No independent reviewer ran.
 
 ## Review
