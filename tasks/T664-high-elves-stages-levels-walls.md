@@ -1,7 +1,7 @@
 ---
 id: T664
 title: High Elves, building sites, levels 2 to 5 of the White Tower, walls, corrected pictures
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T664-high-elves-stages-levels-walls
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: look at /production/art/high-elves in the Hub, approve or say what to change; say if the 3D may start (Tripo credits)
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -57,3 +57,6 @@ Drawn with the free pictures of the Tripo Studio page, no credits. Every picture
 
 Known: the side views of White Tower stage 2 and level 5 have no steps, of level 3 hardly (stage 1 and the finished building show them).
 Not done: 3D, building sites of the levels (made in Blender from the light models). No independent reviewer ran.
+
+Approved by the owner on 2026-12-30 (chat): "todos aprovados pode dar sequencia". Only the Wisp and the Ancient Wisp are drawn again,
+without the metal bands round them, in the task of the 3D models.

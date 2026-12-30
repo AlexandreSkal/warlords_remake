@@ -7,8 +7,8 @@
   "unitId": "mystic",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Manto Claro e Gola Azul"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -130,8 +130,8 @@
       ]
     },
     "concept/bag": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -156,13 +156,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/bag": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -202,8 +205,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -228,13 +231,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -288,8 +294,8 @@
       ]
     },
     "concept/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -314,13 +320,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/satchel": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -358,6 +367,28 @@
           ]
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:26:22.627Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "concept": {
+      "done": "2026-12-30T19:26:23.125Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-30T19:27:15.912Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T19:27:16.103Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }

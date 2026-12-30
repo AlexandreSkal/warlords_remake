@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from kit import UP, Building, rnd, unit, vec
+from kit import UP, Building, Face, rnd, tube, unit, vec
 
 LIFT, OUT = 2.3, .95
 GOODS = "hides"                         # what lies beside stones and logs: rolled hides, or horns (`b.goods` of the design)
@@ -73,6 +73,51 @@ def scaffold(runs, plan, when=None, leave=(.86, .93)):
     return hours
 
 
+def sheaf(b, p, d, long=1.5):
+    """A bundle of straw tied twice: loose stalks that stand out ragged at both ends, no cut face, which would read as a log (T689)."""
+    d, g = unit(d), rnd(*p)
+    x = unit(np.cross(d, vec(.13, .21, 1)))
+    y, n, faces, k = np.cross(d, x), 9, [], g.uniform(.94, 1.08)
+    at = lambda t, a, r: p + d * long * t + (x * math.cos(a) + y * math.sin(a)) * r * k  # noqa: E731
+    band = lambda t: .20 + .95 * t  # noqa: E731  one tier of the picture, without its frayed line
+
+    def both(q, uv, no, tint):
+        f = Face(q, uv, [no] * 3, "straw", tint)
+        if f.normal() @ no < 0:
+            f = Face(q[::-1], f.uv[::-1], [no] * 3, "straw", tint)
+        faces.extend((f, Face(f.co[::-1], f.uv[::-1], [-no] * 3, "straw", tint * .7)))
+    rows = [(.12, .30), (.26, .235), (.5, .31), (.74, .235), (.88, .30)]
+    for i in range(n):
+        a0, a1 = i * math.tau / n, (i + 1) * math.tau / n
+        way = [x * math.cos(a) + y * math.sin(a) for a in (a0, a1)]
+        tint = g.uniform(1.1, 1.45)
+        for (t0, r0), (t1, r1) in zip(rows, rows[1:]):
+            f = Face([at(t0, a0, r0), at(t0, a1, r0), at(t1, a1, r1), at(t1, a0, r1)], [(i * .2, band(t0)), (i * .2 + .2, band(t0)), (i * .2 + .2, band(t1)), (i * .2, band(t1))],
+                     [way[0], way[1], way[1], way[0]], "straw", tint)
+            faces.append(f if f.normal() @ way[0] > 0 else Face(f.co[::-1], f.uv[::-1], f.no[::-1], "straw", tint))
+        for t, r, e in ((.12, .30, .2), (.88, .30, .8)):         # hollow and dark between the stalks
+            f = Face([at(t, a0, r), at(t, a1, r), at(e, 0, 0)], [(0, .3), (.2, .3), (.1, .6)], None, "straw", .5)
+            faces.append(f if f.normal() @ d * (t - .5) > 0 else Face(f.co[::-1], f.uv[::-1], None, "straw", .5))
+    for end, s in ((.12, -1), (.88, 1)):
+        for i in range(30):
+            a, r = i * 2.4 + g.uniform(-.2, .2), .30 * math.sqrt((i + .6) / 30)
+            w, u = g.uniform(.03, .065), g.uniform(0, 5)
+            tip = at(end + s * g.uniform(.10, .24), a + g.uniform(-.2, .2), r * g.uniform(1.15, 1.75) + .02)
+            side = y * math.cos(a) - x * math.sin(a)
+            root = at(end - s * .06, a, r * .96)
+            both([root - side * w, root + side * w, tip], [(u, .9), (u + w * 2, .9), (u + w, .3)], unit(x * math.cos(a) + y * math.sin(a) + UP * .3), g.uniform(.9, 1.6))
+    for i in range(16):                          # stalks that came loose on the bundle
+        a, t, l = g.uniform(0, math.tau), g.uniform(.28, .72), g.uniform(.18, .34) * (1 if i % 2 else -1)
+        o = x * math.cos(a) + y * math.sin(a)
+        side = y * math.cos(a) - x * math.sin(a)
+        r = np.interp([t, t + l], *zip(*rows))
+        root, u = at(t, a, r[0] + .01), g.uniform(0, 5)
+        both([root - side * .035, root + side * .035, at(t + l, a + g.uniform(-.2, .2), r[1] + .07)], [(u, .9), (u + .07, .9), (u + .03, .3)], o, g.uniform(1.0, 1.7))
+    for t in (.26, .74):
+        faces += b.rope(p + d * long * t, d, .245 * k, 2, .07, 7)
+    return b.put("straw", faces)
+
+
 def crane_pieces(C, up=.045, down=.845):
     """(piece, start, end, kind, path, leaves) of the crane: a mast of one trunk, a jib tied to it, a wheel to walk in."""
     from work import KINDS
@@ -139,6 +184,13 @@ def crane_pieces(C, up=.045, down=.845):
                 g = rnd(i, 5)
                 b.log(h + vec(-1.0 + g.uniform(-.1, .1), y, L + z), h + vec(1.0 + g.uniform(-.1, .1), y, L + z), .18, 0, ((.45, 1), (1.55, 1)), n=6)
             return
+        if cargo == "straw":                    # three sheaves in two slings (T689)
+            for e in (-.42, .42):
+                for y in (-.45, .45):
+                    b.beam("hay", h + vec(e, y, L + .3), h + UP * (L + 1.4), .055)
+            for y, z in ((-.33, .32), (.33, .32), (0, .84)):
+                sheaf(b, h + vec(-.75, y, L + z), vec(1, 0, 0))
+            return
         for i in range(4):                      # boulders, or bricks, in a sling of ropes, on two poles
             a = i * math.pi / 2 + .5
             b.beam("hay", h + vec(math.cos(a) * .62, math.sin(a) * .5, L + .12), h + UP * (L + 1.4), .055)
@@ -146,7 +198,7 @@ def crane_pieces(C, up=.045, down=.845):
             pole(b, h + vec(-.85, y, L + .06), h + vec(.85, y, L + .06), .10, n=5)
         for i in range(5 if cargo == "bricks" else 0):     # (T687)
             x, z = (-.44 if i % 2 else .44) if i < 4 else .05, .16 + .34 * (i // 2)
-            b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .32), solid=False)
+            b.box("mud", (h[0] + x - .40, h[0] + x + .40), (h[1] - .30, h[1] + .30), (L + z, L + z + .345), solid=False)
         for x, y, s in () if cargo == "bricks" else ((-.34, -.05, .36), (.36, .08, .34), (.02, .02, .30)):
             if GOODS == "horns" and s < .31:
                 b.horn(h + vec(-.75, .1, L + .62), h + vec(1.0, -.15, L + .78), .24, (0, 0, -.12), 7, 4, full=.6, root=True)

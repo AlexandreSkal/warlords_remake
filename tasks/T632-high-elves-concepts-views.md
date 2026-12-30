@@ -1,7 +1,7 @@
 ---
 id: T632
 title: High Elves, concepts, T-poses, views and buildings
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T632-high-elves-concepts-views
@@ -13,8 +13,8 @@ critics: []
 max_attempts: 2
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Look at the concepts, T-poses, views and buildings of the High Elves in the Hub
+waiting_on: none
+owner_action: none
 ---
 
 ## Goal
@@ -51,3 +51,6 @@ models start. No 3D in this task.
   Hero was mended with the one of the front. Several scenes of battle are darker than asked.
 - Not done: construction stages, levels 2 to 5 of the White Tower, walls and rampart, all 3D.
 - Tests: art tests of the Hub and `art-cli.js validate`. No independent reviewer ran.
+
+Approved by the owner on 2026-12-30 (chat): "todos aprovados pode dar sequencia". Only the Wisp and the Ancient Wisp are drawn again,
+without the metal bands round them, in the task of the 3D models.

@@ -7,8 +7,8 @@
   "unitId": "unicorn",
   "slots": {
     "concept/option-a": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -47,8 +47,8 @@
       "title": "Fiel: Chifre Torcido e Guizo"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -130,8 +130,8 @@
       ]
     },
     "concept/beard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -156,13 +156,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/beard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -195,8 +198,8 @@
       ]
     },
     "concept/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -221,13 +224,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -274,8 +280,8 @@
       ]
     },
     "concept/collar": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -300,13 +306,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/collar": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -346,8 +355,8 @@
       ]
     },
     "concept/horn": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -372,13 +381,16 @@
           "verdict": {
             "result": "pass",
             "reason": "Looked at against the sheet of the concept"
-          }
+          },
+          "sources": [
+            "concept/character@v002"
+          ]
         }
       ]
     },
     "views/horn": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -409,6 +421,28 @@
           ]
         }
       ]
+    }
+  },
+  "steps": {
+    "options": {
+      "done": "2026-12-30T19:26:42.255Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "concept": {
+      "done": "2026-12-30T19:26:42.619Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "gear": {
+      "done": "2026-12-30T19:27:19.213Z",
+      "by": "owner",
+      "concept": "v002"
+    },
+    "views": {
+      "done": "2026-12-30T19:27:19.387Z",
+      "by": "owner",
+      "concept": "v002"
     }
   }
 }

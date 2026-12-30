@@ -484,7 +484,7 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   looks for the ground under each and draws the machine leaning with it, also its wreck (`URTSUnitRenderer::Lean`, T452). It
   is stiff, so over a hump the middle wheels may be some centimetres in the ground. Only the look leans: capsule, ring and
   rules stay upright. After a change run `gpu_units.py`. Units without wheels stand upright on any slope.
-  A body that falls flat is level too, so on a rise the arms of a large one end inside the ground: `lies` in the unit's file (the Ogre, T678) says where
+  A body that falls flat is level too, so on a rise the arms of a large one end inside the ground: `lies` in the unit's file (the Ogre, T678; the Troll) says where
   it touches the ground when dead, cm of the game to its front and its right, and it goes down leaning with it. Take the points from the last frame of `Death`.
 - `play_match.sh --steps <dir>` with `HUD_STEPS=<file>` plays a match by true clicks and keys and
   films it (`film <name>`, `film off`); `there X Y Z [right]` clicks on a place of the land; `at Type Side X Y` and `over X Y` put a unit or building, and the view, at a place of
@@ -706,7 +706,8 @@ keeps the old ones, and the import stops at the limit of 35 (Mercenary, Knight a
 Solids by script like those of the Humans, with the same `work.py`, `export.py` and `import_building.py`: `art/models/orcs/buildings/`, how in
 `kit/README.md` there. One set of pictures, `OrcBuildings`. Every level is a building of its own: `Orchold`, `Orchold2` to `Orchold5`.
 `kit/run.py export unreal orchold <level> <work> <pictures> <SourceArt>`, `make_rubble.py`, then `import_building.py Orchold2` and `Orchold2 --rubble`.
-A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard): `kit/run.py ruin` in place of `make_rubble.py`.
+A building that makes its own ruin (Beast Pit, Prison, Goblin Tower, Battleyard, Hovel): `kit/run.py ruin` in place of `make_rubble.py`.
+A model asks for its shaders when it is loaded (`AskForShaders`, `WarBuildingLook.cpp`, T687); before, a building was flat grey for the frame in which it was finished.
 `GoblinTower` (T686) shoots plain arrows from its top, only at fliers; nothing in C++ is its own.
 
 ## Mines: the Ore Mine (T381)
@@ -1274,7 +1275,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `gobshooter`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `troll`, `gobshooter`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1314,6 +1315,9 @@ timed by itself.
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
   `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- Boulder of the Troll (T679): `UWarBoulders` (`Effects/WarBoulders.h`), one pool of `SM_FxBoulder` (`scripts/blender/make_boulder.py`,
+  `content/effects/boulder.fbx` and `.png`, light material `M_FxBoulder`), moved by the processor: it flies with the shot, drops, rolls, lies and sinks.
+  Who throws one, and how big: `boulders` in `content/effects/settings.json`, without a build. The tower of the Orcs throws the same missile `rock` and keeps the plain one. Scene `troll`.
 - The goblin of the Gobshooter (T675): `UWarThrown` (`Effects/WarThrown.h`), one pool of goblins (`M_FxThrown`, `fx_thrown_place.ush`; shape and picture
   from `scripts/blender/make_goblin.py` out of the rigged model, `content/effects/goblin.fbx`, `goblin-color.png`). One instance for the whole way,
   written as he leaves and as it ends: he leaves upright, flies head over heels, drops back from whom he hits, and

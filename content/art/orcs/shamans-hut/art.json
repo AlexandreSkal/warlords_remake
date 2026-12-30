@@ -280,6 +280,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T19:21:00.576Z",
+          "author": "claude",
+          "note": "Answers v004: the straw closes round the horn, thin golden loose straw in place of the shingles; worn blue on the horn seen from the front, no loose slivers at the flag",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4813179,
+              "sha256": "7a913f36fe8e4513148f469fae930f58b30ee691b77a61aacd32091835272af1"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4168825,
+              "sha256": "4be0dc51a9db401247a8f375103174956bd2e856a010351920be57ea6e3c84a1"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4628330,
+              "sha256": "cdee2b3683c57286d71e8e40a7b405e3bac3c4122a186346f541ce0b6d2232d8"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4203097,
+              "sha256": "0a6056af7a0a797c246bbc5f045f6d043231ae5ea85378c136103c1c0a7db532"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Shaman's Hut: quatro lados"

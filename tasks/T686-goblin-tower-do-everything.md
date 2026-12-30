@@ -1,7 +1,7 @@
 ---
 id: T686
 title: Goblin Tower of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T686-goblin-tower-do-everything
@@ -63,3 +63,4 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Goblin Tower, all that is left: st
   `EyrieUpgrade`, `PalaceUpgrade` and `Level`, which are of other buildings.
 - For the owner: mark "Check in the game"; the blue of the shields; a tall crane beside a narrow tower.
 - Kept remarks: `check_backs.py` of the stages 0.12 % (limit 0.05 %) from crane and scaffold of `kit/site_orcs.py`, for a task of the kit.
+- Owner, 2026-12-30, in the chat: approved for now, so that the models are in place; the owner looks at everything again when all is ready. Step "game" marked on that word.
