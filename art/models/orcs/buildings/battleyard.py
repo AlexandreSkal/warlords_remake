@@ -271,7 +271,8 @@ def make(level):
     ring = [(C[0] + 4.0 * math.cos(a), 4.0 * math.sin(a)) for a in np.arange(8) * math.tau / 8 + math.pi / 8]
     b.hulls.append([(x, y, 0) for x, y in ring] + [(C[0] + (x - C[0]) * .95, y * .95, 7.6) for x, y in ring])
     b.hulls.append([(C[0] + (x - C[0]) * .85, y * .85, 7.6) for x, y in ring] + [(C[0] + (x - C[0]) * .15, y * .15, 10.7) for x, y in ring])
-    b.hull((X0, X1 + .5), (Y0 - .35, Y1 + .35), (0, YARD + .9))
+    for x in ((X0, 2.6), (2.5, X1 + .5)):                        # the import asks for four shapes
+        b.hull(x, (Y0 - .35, Y1 + .35), (0, YARD + .9))
     return rd.turned_about(b, TURN)
 
 
