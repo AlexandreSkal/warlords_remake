@@ -281,8 +281,11 @@ def make(level):
     for k in range(5):
         cargo += [(load_of(k), down_at(k)), (bare, gone_at(k))]
     b.crane = dict(at=(5.9, .9), hook=(0, 0), head=17.2, cargo=cargo, sling=HOOK_AT, down=.640, put=put, over=[1.0, 3.8, 6.6, 8.9, 10.9, 11, 11, 11])
-    b.hull((-.95, .95), (-.95, .95), (0, 12.0))
+    b.hull((-.95, .95), (-.95, .95), (0, 9.4))
     b.hull((-2.3, 2.3), (-1.9, 1.9), (0, 2.4), .4)
+    b.hull((-1.2, 1.2), (-1.65, 1.0), (9.0, 12.0), .35)      # the skull, its chin, and the spikes, for the mouse
+    b.hull((-.7, .7), (-1.6, -.8), (8.05, 9.4))
+    b.hull((-1.7, 1.7), (-1.5, 1.7), (7.3, 9.7), .2)
     return b
 
 
