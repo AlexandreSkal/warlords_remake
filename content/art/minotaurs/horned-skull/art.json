@@ -1,0 +1,50 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "horned-skull",
+  "name": "Horned Skull",
+  "unitId": "horned-skull",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:42:04.392Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3748792,
+              "sha256": "260931a243de0ce7f082afe4057b1650dfbd0f12b692dbd0d066865b4fe8260f"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2562466,
+              "sha256": "6c50d92f17e9e9feb729277a36dc6e8c6ec7c90439a3d70cbcad69793f4d0a55"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Second drawing: head of an old minotaur, no longer of a deer. In the battle two common Minotaurs, not three"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Galhadas e Cajado de Crânio"
+    }
+  }
+}

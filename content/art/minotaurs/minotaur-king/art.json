@@ -1,0 +1,50 @@
+{
+  "format": "warlords-art",
+  "version": 1,
+  "race": "minotaurs",
+  "unit": "minotaur-king",
+  "name": "Minotaur King",
+  "unitId": "minotaur-king",
+  "slots": {
+    "concept/option-a": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T00:42:03.411Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3939491,
+              "sha256": "52f94c3efdff8ae287f5efa37541ed158f9202a414e847fe5b81d6303e7ba735"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2605054,
+              "sha256": "8732952e9cfb6319a062ae454fbf2b851d6ee4d0193d188f91b93e0cf386521b"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Fourth drawing: fierce head, axe of a king, two whole legs. From above the axe hides one hoof"
+          },
+          "code": "VA01"
+        }
+      ],
+      "title": "Fiel: Machado Duplo e Faixa Azul"
+    }
+  }
+}

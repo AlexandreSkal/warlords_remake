@@ -8,7 +8,7 @@
   "slots": {
     "concept/option-a": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -48,9 +48,41 @@
             "reason": "Sheet: pass, three views agree, big blue back. In-game: the minotaur who hits holds a straight club instead of the flail; the fix waits for the image limit of Codex"
           },
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T00:38:12.954Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3895455,
+              "sha256": "20ab2c1ec198b6b27ab8c4d9aa75e6cd97fefa941de9ddaa0f6a21bcd7957bf1"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2491571,
+              "sha256": "170a2af80e9e19d1417cd7b4b21d2e51a1b58ded72a8916a855df5cab8ce6e77"
+            }
+          ],
+          "tool": {
+            "provider": "tripo-studio",
+            "model": "GPT Image 2.5"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "After the myth (T629): human body, head of a fighting bull. Leather kilt in place of the WBC2 breeches"
+          },
+          "code": "VA03"
         }
       ],
-      "title": "Corrente e Lã"
+      "title": "Fiel: Colete Azul e Mangual"
     },
     "concept/option-b": {
       "approved": null,
