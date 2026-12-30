@@ -5,6 +5,31 @@
   "unit": "troll",
   "name": "Troll",
   "unitId": "troll",
+  "steps": {
+    "options": {
+      "done": "2026-12-30T11:49:51.017Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "concept": {
+      "done": "2026-12-30T11:49:51.308Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "gear": {
+      "done": "2026-12-30T11:49:51.449Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "views": {
+      "done": "2026-12-30T11:49:51.575Z",
+      "by": "owner",
+      "concept": "v001"
+    }
+  },
+  "auto": {
+    "started": "2026-12-30T14:41:33.536Z"
+  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -264,28 +289,6 @@
         }
       ],
       "title": "Boulder"
-    }
-  },
-  "steps": {
-    "options": {
-      "done": "2026-12-30T11:49:51.017Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "concept": {
-      "done": "2026-12-30T11:49:51.308Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "gear": {
-      "done": "2026-12-30T11:49:51.449Z",
-      "by": "owner",
-      "concept": "v001"
-    },
-    "views": {
-      "done": "2026-12-30T11:49:51.575Z",
-      "by": "owner",
-      "concept": "v001"
     }
   }
 }

@@ -1,0 +1,14 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "missile-survivor",
+  "name": "Rides the missile",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "The missile is a creature: when it comes down on free ground it may live and fight on.",
+  "parameters": [
+    {"id": "unit", "type": "id", "default": "goblin", "description": "Balance sheet id of what lands."},
+    {"id": "one-in", "type": "integer", "default": 8, "description": "One in so many landings."}
+  ],
+  "notes": "WBC2 program: 0x533820. Gobshooter."
+}

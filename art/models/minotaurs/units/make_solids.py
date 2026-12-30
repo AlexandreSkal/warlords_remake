@@ -1,6 +1,6 @@
-"""The flail of the Minotaur and the wheel of the Titan as solids, high detail and light, painted by their approved views (T655).
+"""The flail of the Minotaur, the wheel of the Titan and the mace of the Giant of the Orcs (T674) as solids, high detail and light, painted by their approved views (T655).
 
-    blender -b --factory-startup --python-exit-code 1 -P make_solids.py -- <flail|wheel> <views dir of the piece> <out dir>
+    blender -b --factory-startup --python-exit-code 1 -P make_solids.py -- <flail|wheel|mace> <views dir of the piece> <out dir>
 
 Measures are read on the views. Chain and wheel are simple shapes that Tripo spends 45 credits on and fuses. Front +X, up +Z, longest side 1,
 origin at the middle, like the pieces of Tripo. The wheel turns on X, both faces alike. Writes <piece>-high.glb, <piece>-light.glb and .blend.
@@ -103,6 +103,39 @@ if piece == 'flail':
         s.lathe([(.033, .5 - .915), (.037, .5 - .919), (.037, .5 - .938), (.030, .5 - .945), (0, .5 - .947)] if grip > 8 else [(.036, .5 - .915), (.036, .5 - .940), (0, .5 - .947)], grip, 2, wrap)
         return s.done(M, 40 if grip > 8 else 60)
     high = build('flail_high', (96, 48), 16, 48, 12, 48); low = build('flail_light', (10, 6), 4, 6, 3, 6); cage, reach, size = .003, .012, 1024
+elif piece == 'mace':
+    a = np.rot90(view('front')); L, top, mid = 1886, 81, 1033                     # the ball up; the axis lies on this column
+    strip = lambda t0, t1, half: a[int(top + t0 * L):int(top + t1 * L), int(mid - half * L):int(mid + half * L)]
+    d, spots, g = noise(1024, 1.6, 1), noise(1024, 1.3, 7), noise(1024, .6, 3)
+    iron = np.array([.255, .222, .203]) * (1 + .22 * d + .07 * g)[..., None]; w = np.clip(spots - .8, 0, 1)[..., None] * .8; iron = iron * (1 - w) + np.array([.36, .22, .135]) * (1 + .1 * g)[..., None] * w
+    tip = np.array([.215, .175, .155]) * (1 + .15 * d + .06 * g)[..., None] * np.linspace(1.35, .8, 1024)[:, None, None]
+    gold = np.array([.57, .385, .125]) * (1 + .13 * d + .05 * g)[..., None]; w = np.clip(spots - 1.0, 0, 1)[..., None] * .8; gold = gold * (1 - w) + np.array([.20, .13, .06]) * w
+    turns = 10; y, x = np.mgrid[0:1024, 0:1024] / 1024; wind = (2 * x + y * turns) % 1        # two bands of leather wound round the wood
+    blue = np.array([.150, .212, .37]) * (1 + .16 * d + .08 * g)[..., None]; w = np.clip(spots - .2, 0, 1)[..., None] * .8; blue = blue * (1 - w) + np.array([.30, .20, .13]) * w
+    wood = np.array([.27, .175, .11]) * (1 + .18 * noise(1024, .8, 5) + .1 * g)[..., None]; gap = ((wind > .80) & (noise(1024, 2.2, 9) > -.2))[..., None]; edge = np.exp(-((wind - .80) / .035) ** 2)[..., None] + np.exp(-(wind / .03) ** 2)[..., None]
+    grip_ = np.where(gap, wood, blue) * (1 - .55 * np.clip(edge, 0, 1))
+    M = material([(grip_, .72, 0), (iron, .50, .6), (gold, .42, .75), (tip, .45, .6)])
+    lift = lambda u, v: .0016 * (0 if (2 * u + (1 - v) * turns) % 1 > .80 else 1 - .5 * ((2 * u + (1 - v) * turns) % 1))
+    spikes = [(math.asin(1 - 2 * (i + .75) / 25.5), i * pi * (3 - math.sqrt(5))) for i in range(24)]   # even over the ball, none where the shaft goes in
+    def build(name, fine):
+        s = Solid(name); R = .0985; c = Vector((0, 0, .5 - .030 - R)); wrap = lambda u, v, p: (tri(u), v); n, k = (96, 48) if fine else (12, 8)
+        Q = R if fine else R * 1.03; s.lathe([(0 if j in (0, k) else Q * sin(pi * j / k), Q * cos(pi * j / k)) for j in range(k + 1)], n, 1, wrap, Matrix.Translation(c))
+        for e, z in spikes:
+            v = Vector((cos(e) * cos(z), cos(e) * sin(z), sin(e))); q = Matrix.Translation(c + v * R) @ Vector((0, 0, 1)).rotation_difference(v).to_matrix().to_4x4()
+            s.lathe([(.0205, -.005), (.0205, .002), (.0178, .0045), (.0165, .006), (.0095, .021), (.0036, .033), (0, .0345)] if fine else [(.0200, -.006), (0, .0345)], 20 if fine else 5, 3, lambda u, v, p: (tri(u) * .5, v), q)
+        ring = lambda z0, z1, r: [(r - .007 * (1 - sin(pi * t)) , z0 + (z1 - z0) * t) for t in np.linspace(0, 1, 9)]
+        at = lambda t: t - .5
+        if fine:
+            s.lathe([(.030, at(.708))] + ring(at(.709), at(.728), .0405) + ring(at(.728), at(.748), .0395) + ring(at(.748), at(.768), .0405) + [(.028, at(.770)), (.028, at(.79))], 64, 2, wrap)
+            s.lathe([(0, at(0))] + [(.0445 * sin(t), at(.0445) - .0445 * cos(t)) for t in np.linspace(.12, pi - .55, 24)] + [(.0255, at(.080))] + ring(at(.080), at(.093), .0345) + [(.028, at(.094))], 64, 2, wrap)
+            rows = [[Vector(((.0268 + lift(i / 72, j / 260)) * cos(2 * pi * i / 72), (.0268 + lift(i / 72, j / 260)) * sin(2 * pi * i / 72), at(.093 + .616 * j / 260))) for i in range(72)] for j in range(261)]
+            s.grid([[Vector((0, 0, at(.093)))]] + rows + [[Vector((0, 0, at(.709)))]], 0, lambda u, v, p: (u, v))
+        else:
+            s.lathe([(.034, at(.709)), (.0405, at(.719)), (.0405, at(.759)), (.030, at(.785))], 8, 2, wrap)
+            s.lathe([(0, at(0)), (.034, at(.013)), (.0445, at(.044)), (.030, at(.079)), (.0345, at(.083)), (.0335, at(.094))], 8, 2, wrap)
+            s.lathe([(0, at(.0931)), (.0285, at(.093)), (.0285, at(.710)), (0, at(.7099))], 8, 0, wrap)
+        return s.done(M, 40 if fine else 60)
+    high = build('mace_high', True); low = build('mace_light', False); cage, reach, size = .006, .020, 1024
 else:
     f, side = view('front'), view('left'); R = 878; r = .5
     face = f[1024 - R:1024 + R, 1024 - R:1024 + R]

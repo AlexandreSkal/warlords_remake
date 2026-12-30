@@ -1,0 +1,20 @@
+STYLE: Image 7 (kobold.png): an approved creature of this horde; it gives only realism and the worn blue, never shapes.
+PARTS:
+1. Muzzle - ADAPT: short blunt wedge with the folded leaf nose of a real bat.
+2. Mouth - ADAPT: wide gape with a row of fine sharp teeth, dark lips.
+3. Skull - KEEP: wedge, wider than the body, tan into dark brown.
+4. Eyes - ADAPT: small, black, moist, with a dark red shine.
+5. Ears - KEEP: two large pointed ears spread like horns; ADAPT: longer, with the ribbed inner side of a real bat's ear.
+6. Neck - ADAPT: short, a collar of dense dark fur that runs into the shoulders.
+7. Body - KEEP: slim spindle narrowing to the rear, dark brown; ADAPT: a deep muscled chest of a strong flier and a thin waist.
+8. Back stripe - KEEP, in blue: one spindle along the middle of the back; ADAPT: crisp, half as wide as the body, a low ridge of short dense blue fur.
+9. Flanks - KEEP: plain dark brown, no stripes; ADAPT: soft sleek fur, faint ribs.
+10. Belly - KEEP: black brown.
+11. Rear end - KEEP: narrow, tiny stub, no tail.
+12. Wing arm - KEEP: one strong black-brown bone along the front edge; ADAPT: slimmer, with real joints at elbow and wrist.
+13. Wing skin - KEEP: ochre golden brown; ADAPT: thin and slightly translucent, fine branching veins, rust brown near the body to smoky dark at tip and rear edge.
+14. Finger bone - KEEP: exactly ONE bone in each wing, from the wrist to the longest point of the rear edge; ADAPT: slightly curved.
+15. Rear edge - KEEP: scallops between three points, the longest at the finger bone; ADAPT: deeper, sharper.
+16. Wrist claw - ADAPT: long curved black hook, same place.
+17. Wing tip - KEEP: bare black point; ADAPT: swept back.
+OPTION: THIS OPTION is "Modern": what this very giant bat would be if it were designed today for a realistic strategy game: same role, outline, ochre wings and slim brown body with one stripe, but a lean, fast night hunter with the anatomy of a real bat. No harness, no armour, no emblem.

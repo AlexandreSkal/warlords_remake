@@ -84,6 +84,12 @@ bool FWarClashWhoseTest::RunTest(const FString&)
 		TestTrue(Type.ToString() + TEXT(" is heard on anything"), Unit && !Test.Clash.StrikeOf(*Unit, Armoured).IsNone() && !Test.Clash.StrikeOf(*Unit, House).IsNone());
 		if (Unit) { Unit->GetOwner()->Destroy(); }
 	}
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		UWarBuilding* Tower = Test.Building(Each.Key, 1, 0.f, 6000.f);
+		TestTrue(Each.Key.ToString() + TEXT(" is heard if it shoots"), Test.World->GetSubsystem<UWarCombat>()->Fighter(*Tower).Range <= 0 || !Test.Clash.StrikeOf(*Tower, Bare).IsNone());
+		Tower->GetOwner()->Destroy();
+	}
 	const FWarTable* Kinds = FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("kinds"));
 	for (const TArray<FString>& Row : Kinds->Rows)
 	{

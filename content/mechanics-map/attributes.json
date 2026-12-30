@@ -211,8 +211,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "partial",
-        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268). There is no poison to slow yet."
+        "state": "done",
+        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268), and against poison and disease (T666)."
       }
     },
     {

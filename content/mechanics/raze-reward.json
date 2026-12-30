@@ -1,0 +1,23 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "raze-reward",
+  "name": "Reward for a razed building",
+  "status": "implemented",
+  "category": "economy",
+  "summary": "Some races earn from every building they bring down, also their own. Walls give nothing.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "rewards",
+      "name": "Who earns what",
+      "columns": ["Race", "Resource", "Amount"],
+      "rows": [
+        ["barbarians", "gold", 100],
+        ["minotaurs", "metal", 100],
+        ["orcs", "stone", 100]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: 0x520b10; Tips.txt. A site that is not finished gives nothing: ours, or one could be placed and razed for profit."
+}

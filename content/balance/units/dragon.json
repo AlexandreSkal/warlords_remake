@@ -37,7 +37,9 @@
     {
       "mechanic": "fear-effect",
       "params": {
-        "effect": "terror"
+        "effect": "terror",
+        "power": 5,
+        "radius": 5
       },
       "note": "Manual: Causes Terror."
     },

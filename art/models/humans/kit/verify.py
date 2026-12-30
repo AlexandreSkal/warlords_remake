@@ -142,7 +142,7 @@ B, V, cuts = data['Attack']; event = info['Attack']['events']
 if not HAS and 'release' in event:                                                # bare hands: farthest ahead when the magic leaves them
     reach = -np.minimum(at(B, 'hand_l')[:, 1], at(B, 'hand_r')[:, 1]); i = event['release'] - 1; check(reach[i] > reach.max() - .03, f'Attack: the hands are farthest ahead when he lets go ({reach[i]:.2f} of {reach.max():.2f} m)')
 for c, (a, b) in C.get('BOTH', {}).items(): n = data[c][2][a - 1:b, 4]; check(n.max() < .018, f'{c}: the other hand stays on the piece, frames {a}-{b} ({n.max() * 100:.1f} cm)')
-B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < .7 * U.get('flat', .50) and high < U.get('flat', .50), f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
+B, V, _ = data['Death']; high = np.percentile(V[-1][skin][:, 2], 99); check(at(B, 'head')[-1, 2] < U.get('neck', .7 * U.get('flat', .50)) and high < U.get('flat', .50), f'Death: ends flat on the ground (head {at(B, "head")[-1, 2]:.2f}, highest {high:.2f} m)')
 
 if HAS: top_ = V[:, wood][:, :, 2].max(1); ball = U.get('ball', 0); check(top_[-1] < max(.24, 2 * ball + .02), f'Death: the piece lies flat ({top_[-1] * 100:.0f} cm high)'); ends = V[-1][head][:, 2].min(), V[-1][butt][:, 2].min(); check(ends[0] < .03 and ends[1] < .03 + ball and np.abs(V[-1] - V[-8]).max() < .005, f'Death: both ends of the piece lie on the ground ({ends[0] * 100:.1f} and {ends[1] * 100:.1f} cm) and nothing moves at the end')
 bones = {b.name for b in rig.data.bones}

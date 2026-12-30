@@ -120,6 +120,10 @@ bool AWarPlainBuilding::ShowWall(const FWarBuildingPlan& Plan, const FLinearColo
 			Parts.Add(Part);
 		}
 	}
+	if (!bModel)
+	{
+		return false; // it is put together from plain shapes, which Show() raises
+	}
 	for (UStaticMeshComponent* Each : Parts)
 	{
 		Each->SetCustomPrimitiveDataFloat(0, FMath::Clamp(Built, 0.f, 1.f)); // as RTSBuilding.cpp gives them
