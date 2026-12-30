@@ -49,3 +49,12 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Beast Pit, all that is left: stage
 The first list called arches and chain new; the reviewer refused that, both lines are as it said.
 
 ## Done and next
+
+- Stages (sheets and sides): v002 refused (holes at the foot of the dens, upper logs on air), v003 approved. Card v001 approved at once.
+- Models: v001 passed, but the solid changed after it; v002 refused (the straw was grey discs); v003, loose blades, approved, all four slots.
+- After the first look in the match: broader flat cobbles on the ramp, and `b.dye` lifts the colour of the side on the dark arches (Unreal only). Models and film v004, approved.
+- Film: v001 refused (dark panels through the wall, stakes out of the finished wall), v002 passed, v003 (new straw) approved.
+- Checks of the solid: scaffold 0 touch, movement 0.02 mm, `check_backs.py` 19 of 82,376 rays, 10,261 triangles, at most 14,219 in the work.
+- VFX: the Beast Pit has no attack and no spell (`content/balance/buildings/orcs.json`), so `vfx/attack` stays empty.
+- Remarks kept, none blocks: a dark sliver of the floor strip before the left den, red-brown blades in the straw, the ramp of sharp stones where
+  the concept has flat ones, at 0.07 of the work grass shows in the rising floor, the load of the crane brushes a stake at about 0.16 and 0.25.

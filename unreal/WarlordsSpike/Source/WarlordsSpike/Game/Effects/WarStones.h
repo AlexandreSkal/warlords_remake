@@ -28,6 +28,8 @@ public:
 	static bool TurnsToStone(const UWarBody* By, const UWarBody& Fallen);
 	/** Small chips that fly off where stone is struck. */
 	void Chip(const FVector& At, const FVector& Way, float Size) { Break(At, Way, Size); }
+	/** Clods of earth thrown up from there; they lie about for a while. */
+	void Clods(const FVector& Ground);
 	/** Rocks and splinters that are to be seen now. */
 	int32 Seen() const;
 	/** Rocks that hang before somebody who winds up. */

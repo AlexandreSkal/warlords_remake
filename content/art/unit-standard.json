@@ -45,6 +45,7 @@
     "/Game/Warlords/Eagle/BP_EagleUnit": "dwarves/aaeg",
     "/Game/Warlords/Dragon/BP_DragonUnit": "dwarves/aadr",
     "/Game/Warlords/Ballista/BP_BallistaUnit": "dwarves/ballista",
+    "/Game/Warlords/Gobshooter/BP_GobshooterUnit": "orcs/gobshooter",
     "/Game/Warlords/BatteringRam/BP_BatteringRamUnit": "dwarves/asba",
     "/Game/Warlords/Catapult/BP_CatapultUnit": "dwarves/asca",
     "/Game/Warlords/Griffon/BP_GriffonUnit": "dwarves/aari",

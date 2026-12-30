@@ -9,6 +9,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/Effects/WarShafts.h"
 #include "Game/Effects/WarStones.h"
+#include "Game/Effects/WarThrown.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarBody.h"
 #include "Game/WarCatalog.h"
@@ -161,6 +162,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 	{
 		return;
 	}
+	Shot.bLanded = true;
 	UWarBody* Hit = nullptr;
 	float Best = StrayLanding;
 	Combat->Near(Shot.To, StrayLanding, [&](UWarBody& Body)
@@ -181,6 +183,7 @@ void UWarMissiles::Land(FWarShot& Shot)
 		Combat->Near(Shot.To, StrayLanding, [&](UWarBody&) { bFree = false; });
 		if (bFree)
 		{
+			Shot.bRiderLives = true;
 			Match->SpawnUnit(Shot.By.Arms->Rider, Shot.Side, Shot.To, (Shot.To - Shot.From).Rotation().Yaw);
 		}
 	}
@@ -257,6 +260,7 @@ void UWarMissiles::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	// The rules jump from step to step; between two of them it is drawn on its way.
 	TMap<FName, TArray<FTransform>> Places;
+	const UWarThrown* Thrown = GetWorld()->GetSubsystem<UWarThrown>();
 	for (FWarShot& Shot : Shots)
 	{
 		if (Shot.Wait > 0.f)
@@ -265,9 +269,9 @@ void UWarMissiles::Tick(float DeltaTime)
 		}
 		Shot.Seen = FMath::Clamp(Shot.Seen + DeltaTime, Shot.Flown, Shot.Flown + War::StepSeconds);
 		static const TSet<FName> Drawn = {TEXT("fire"), TEXT("magic"), TEXT("breath"), TEXT("lightning"), TEXT("lightning-ball"), TEXT("ice")};
-		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id))
+		if (Drawn.Contains(Shot.Kind->Id) || UWarShafts::IsShaft(Shot.Kind->Id) || UWarStones::IsStone(Shot.Kind->Id) || (Thrown && Thrown->IsThrown(Shot.Kind->Id)))
 		{
-			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts, UWarStones and UWarSpells
+			continue; // by UWarEffects, as flames, magic and lightning, and by UWarShafts, UWarStones, UWarThrown and UWarSpells
 		}
 		const FVector At = Shot.At(Shot.Seen);
 		if (UWarSight::Hides(GetWorld(), At))

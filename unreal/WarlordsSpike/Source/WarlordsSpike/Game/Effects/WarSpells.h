@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Algo/Count.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarSpells.generated.h"
 
@@ -12,7 +13,7 @@ class UWarMissiles;
 struct FWarShot;
 
 /**
- * The spells of the mages to look at (T662). Each begins at the mage and goes from him to whom it works on: light that flies
+ * The spells of the mages (T662) and of the Goblin Shaman (T680) to look at. Each begins at the mage and goes from him to whom it works on: light that flies
  * to the wounded, fire that rolls outwards, shards of ice that form round him and fly. It only listens to the match and
  * changes nothing. Light, fire and mist are puffs of UWarEffects; a shard is an instance of one mesh moved by M_FxIce.
  */
@@ -32,7 +33,9 @@ public:
 	/** Rings of fire that still roll. */
 	int32 Rings() const { return Fronts.Num(); }
 	/** Those with the embers of Resist Fire on them. */
-	int32 Warded() const { return Wards.Num(); }
+	int32 Warded() const { return Kept(false); }
+	/** Those who burn with the rage of Berserker. */
+	int32 Raging() const { return Kept(true); }
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void OnWorldBeginPlay(UWorld& World) override;
@@ -65,9 +68,10 @@ private:
 	};
 	/** Fire that rolls outwards over the ground. */
 	struct FFront { FVector At = FVector::ZeroVector; float Reach = 0.f, Speed = 0.f, Was = 0.f, Owed = 0.f; double Born = 0.0; TArray<float> Floors; };
-	struct FWard { TWeakObjectPtr<const UWarBody> Body; float Owed = 0.f; };
+	struct FWard { TWeakObjectPtr<const UWarBody> Body; float Owed = 0.f; bool bRage = false; };
 
 	double Now() const;
+	int32 Kept(bool bRage) const { return Algo::CountIf(Wards, [bRage](const FWard& Each) { return Each.bRage == bRage; }); }
 	int32 Add(const FPiece& New);
 	void Write(int32 Index);
 	void Shatter(const FVector& At, const FVector& Way, int32 Count);
@@ -90,6 +94,11 @@ private:
 	void Mend(const UWarBody& Body);
 	void Clean(const UWarBody& Body);
 	void Warm(const UWarBody& Body);
+	void Enrage(const UWarBody& Body);
+	/** Lightning out of the sky on him. */
+	void Smite(const UWarBody& Body);
+	/** From now on, until it is over; once however often it is cast. */
+	void Keep(const UWarBody& Body, bool bRage);
 	bool Roll(FFront& Each);
 
 	UPROPERTY(Transient) TObjectPtr<UWarCombat> Combat;

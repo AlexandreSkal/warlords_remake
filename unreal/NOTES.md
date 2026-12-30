@@ -454,6 +454,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 
 - The clips blend of the Runner comes from
   `art/models/dwarves/dwarf-runner/animation/make_clips.py`.
+- Unreal finds no valid bind pose in the file with the clips and takes the first frame of Idle for it ("rebind using the time zero
+  pose" in its log). A body stooped in Idle then carries that fold in every clip: the Thrall had a black hole in his chest (T681).
+  `"rest": true` in the unit's file sends his T-pose in a file of its own and imports the mesh from it. Only he has it so far; a unit
+  that shows a tear in the game which Blender does not is the next to try.
 - No Manny clips, no Anim Blueprint, no physics asset: `RTSUnitRenderer`
   plays the unit's own clips. With `warlords.GpuUnits 0` such a unit stands
   in its T-pose, because nothing animates it on the CPU.
@@ -488,6 +492,8 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   `guests Type Side Yaw Right Up [Right Up ...]` makes new units, each so many metres from the building of the last `house` as seen on the screen (T607); `house Palace` takes the one closest to the last `at`.
   `around DwarfBerserker`, then `beside Type Side Right Up`, puts others next to a unit; each type and side
   is one unit, moved again at the next call. `-WarSeed=N` after the folder keeps the map the same (T388).
+- A bone may turn, move and grow, but only evenly: the crowds of Unreal keep one size of it, not three. What should only get
+  longer (the string of the Gobshooter, T675) must grow in all directions, or it keeps its old length in the game.
 - A machine or beast whose missile starts far from its body (the Catapult, T511; the mouth of the Dragon, T515) has a row in the table `leaves` of
   `content/mechanics/missile-flight.json`: metres in front of its middle and over the ground. Others shoot from 0.7 of their
   height. `top` in its file covers the arm when it swings, or the shadow is dropped.
@@ -1268,7 +1274,7 @@ timed by itself.
 - Materials: `scripts/headless.sh scripts/ue/make_effects.py`, once in each checkout
   (`Content/` is not in git). Without them the game runs, with a warning and no effects.
 - Films: `scripts/film_effects.sh <folder> <scene> [frames] [cm across]`; scenes `blood`,
-  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
+  `colours`, `death`, `arrows`, `bolts`, `fireball`, `mages`, `stone`, `gobshooter`, `runelord`, `doomstones`, `stonecall`, `level`, `breath`, `dragon` (a real one), `titan` and `titan-death` (3400 cm across). `FX_AT="x y"` is the place,
   `LOOK_CVARS="warlords.Blood 2"` the setting.
 - Two pools of instances, no Niagara: a puff is started by the processor and flies in the
   vertex shader (`fx_puff_place.ush`); a stain is a box that reads the scene depth and
@@ -1308,10 +1314,19 @@ timed by itself.
   `scripts/blender/make_rocks.py`, `content/effects/rock.fbx`). The processor writes a piece at its birth, `fx_stone_place.ush` moves it.
   `UWarCombat::OnWindUp` raises the rock of his shot, `OnLift` each of those of Doomstones, `OnCast` stages Stonecall. The missile
   `runestone` carries off the one that hangs where it starts. A rock nobody throws falls back. Who throws stones sets nobody alight (`ByFire`).
+- The goblin of the Gobshooter (T675): `UWarThrown` (`Effects/WarThrown.h`), one pool of goblins (`M_FxThrown`, `fx_thrown_place.ush`; shape and picture
+  from `scripts/blender/make_goblin.py` out of the rigged model, `content/effects/goblin.fbx`, `goblin-color.png`). One instance for the whole way,
+  written as he leaves and as it ends: he leaves upright, flies head over heels, drops back from whom he hits, and
+  0.24 s later (`FallSeconds` and `Falls` in the shader, the same number) `Plunge` throws up jets of dark earth round him (puff `Dust` with `Strength` above 3; 2.5 to 3 is torn dust) and `UWarStones::Clods` lit clods; he lies there and sinks. One in eight lives (`bRiderLives`): then no body
+  lies there. `Kick` raises dust under both wheels (`wheels`: cm in front of where he leaves, and to the side), and he carries a little off. Which missiles look so, how many stay and how long: `thrown` in `content/effects/settings.json`. Scene `gobshooter`.
 - Spells of the mages (T662): rules in `UWarCombat::Cast` from `content/mechanics/spellcaster.json`; looks in `UWarSpells` (`Effects/WarSpells.h`), which hears
   `OnCast` (who, where), `OnTouch` (each body a spell works on), `OnLift` and the missile `ice`. Shards are one pool of `SM_FxIce` (`scripts/blender/make_ice.py`)
   moved by `M_FxIce`. New puffs: `Ribbon` (a thread of light, one piece a frame), `Veil` (light that rises round a body), `Frost`. Use the first two for the next
   spells: rows of `Magic` wisps look like beads. Scenes `heal-group`, `cure`, `ring-of-fire`, `resist-fire`, `hand-of-ice`, `drain-mana`.
+- Magic of the Goblin Shaman (T680): his shot is the blue `magic`, drawn out of the head of his staff (`UWarEffects::SeenAt`; cm ahead of him and over the ground
+  under `magic`, `staffs` in `content/effects/settings.json`); the rules still fly it from his hands. In `UWarSpells`: Lightning (`Smite`, a bent bolt from the sky on
+  each enemy), Berserker (`Enrage`, a column of embers, then a few on him while `Berserk` holds), Light/Darkness (a column, gold or violet as the sky turned).
+  Scenes `shaman`, `lightning`, `berserker`, `light-darkness`.
 - The gaze that turns to stone (T676): `UWarGaze` (`Effects/WarGaze.h`), for the units in `gaze` of `content/effects/settings.json` (size, how far each eye is
   from the middle, where the eyes are while the head is drawn back). For the rules it is plain `magic`; `UWarEffects` leaves out its wisps for them. Red eyes
   from `OnWindUp`, a streak of `Ribbon` from the eyes to the shot. `UWarStones::Petrify` hides who dies of the rule `petrify` and drops his stones. Scene `gaze`.

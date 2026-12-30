@@ -1,0 +1,5 @@
+subject-1.png is a finished picture of our game. Draw exactly the same picture again: same camera, ground, figures, poses, places, light and effects, nothing moved. Change only these:
+- The FOUR dwarf warriors on the right: every breastplate is plain worn steel, without any ring, circle, disc, emblem or blue light on the breast. The three struck by lightning keep the bolt from the sky, the burst where it strikes the helmet and the sparks at the feet; on the ground round the feet of each a small dark scorched mark, no wider than he is.
+- The fourth dwarf, lower right, is untouched: no light on him at all.
+- The embers round the two orcs stay close to their bodies.
+No text, no logo. Save the picture as out.png in this folder, 1672 x 941 or larger.

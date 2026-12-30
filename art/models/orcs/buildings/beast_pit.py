@@ -238,7 +238,7 @@ def dens(b):
         f = Face(end, .1 + .2 * np.array(ring), None, "void")
         f = f if f.normal() @ n > 0 else Face(end[::-1], f.uv[::-1], None, "void")
         b.put("void", [f], "wall", HOURS[2] + .084 + .002 * i).way = (0, 0, 0)       # the dark behind, once the wall over it is closed
-        way = np.array([p + s * x + n * y + UP * z for y, z in ((.45, .06), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
+        way = np.array([p + s * x + n * y + UP * z for y, z in ((.12, .05), (-1.0, .02)) for x in (-HALF - .1, HALF + .1)])[[0, 1, 3, 2]]
         way = Face(way, way[:, :2], None, "earth", .8)            # the floor runs on into it
         b.put("earth", [way if way.normal()[2] > 0 else Face(way.co[::-1], way.uv[::-1], None, "earth", .8)], "base", .07)
         # the thick round arch: the door frame of the kit in worn blue wood, its blocks pulled apart and uneven
@@ -288,7 +288,7 @@ def ramp(b):
     long, run, g = np.linalg.norm(C - A), 3.3, rnd(9, 9)
     high = lambda x, y: (1.98 + .10 * math.sin(x * 2.2)) * (1 - y / run) + (FLOOR + .02) * y / run  # noqa: E731
     nx, ny = 6, 4
-    grid = np.array([[A + along * long * i / nx + down * max(.30, run * j / ny) + UP * (high(long * i / nx, run * j / ny) - .10) for i in range(nx + 1)] for j in range(ny + 1)])
+    grid = np.array([[A + along * long * i / nx + down * max(.30, run * j / ny) + UP * (high(long * i / nx, run * j / ny) - .05) for i in range(nx + 1)] for j in range(ny + 1)])
     faces = sheet(grid, "stone")
     if faces[0].normal()[2] < 0:
         faces = sheet(grid[:, ::-1], "stone")
@@ -303,7 +303,7 @@ def ramp(b):
             q = np.array([grid[j][e] * (1, 1, 0), grid[j + 1][e] * (1, 1, 0), grid[j + 1][e], grid[j][e]])
             f = Face(q, np.stack([(q - A) @ down, q[:, 2]], 1), None, "stone")
             faces.append(f if f.normal() @ along * sign > 0 else Face(q[::-1], f.uv[::-1], None, "stone"))
-    tinted(b.put("stone", faces, "wall", .17), .58)
+    tinted(b.put("stone", faces, "wall", .17), .72)
     for r, (z, n) in enumerate(((0, 8), (.42, 9), (.84, 8), (1.26, 9), (1.62, 8))):    # the dry wall, row by row
         for i in range(n):
             x = long * (i + .5 + g.uniform(-.12, .12) + .25 * (r % 2)) / n
@@ -313,12 +313,13 @@ def ramp(b):
             s = long / n * .56
             b.stone((q[0], q[1], z + g.uniform(-.05, .05)), (s * g.uniform(.95, 1.2), s * g.uniform(.85, 1.1), .50), "stone", "base", .06 + .028 * r + .002 * i, n=5)
             tinted(b.pieces[-1], g.uniform(.46, .74))
-    for i in range(8):                                             # the cobbles of the slope
-        for j in range(5):
-            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.1, .1)) / 8, run * (j + .72 + g.uniform(-.1, .1)) / 5.3
+    for i in range(8):                                             # the cobbles of the slope, broad and flat, one against the other
+        for j in range(6):
+            x, y = long * (i + .5 + .3 * (j % 2) - .15 + g.uniform(-.08, .08)) / 8, run * (j + .66 + g.uniform(-.08, .08)) / 6.2
             q = A + along * x + down * y
-            b.stone((q[0], q[1], high(x, y) - .22), (.36 * g.uniform(.85, 1.15), .34 * g.uniform(.85, 1.1), .25 * g.uniform(.9, 1.2)), "stone", "ware", .20 + .002 * (i + 8 * j), n=5)
-            tinted(b.pieces[-1], g.uniform(.46, .74))
+            tall = .23 * g.uniform(.9, 1.15)
+            b.stone((q[0], q[1], high(x, y) - .20), (.44 * g.uniform(.92, 1.12), .42 * g.uniform(.92, 1.1), tall), "stone", "ware", .20 + .0017 * (i + 8 * j), n=6)
+            tinted(b.pieces[-1], g.uniform(.5, .74))
 
 
 def post(b, deg, i):
@@ -463,6 +464,7 @@ def make(level):
     ring = [spot(a, 1.55) for a in (24, 52, 84, 116, 148, 178)]
     b.scaffolds = [(*p[:2], *q[:2], 0, (1.9,) if i in (0, 4) else (1.7, 3.6), i == 1) for i, (p, q) in enumerate(zip(ring, ring[1:]))]
     b.goods, b.decks = "horns", (.10, .33)
+    b.dye = {"share": 1.2, "pure": .78}                       # the arches are tinted dark and lie in the shade of the pit: the colour of the side is lifted in the game
     b.leave = (.60, .64)                                     # the horns stand where the scaffold stood
     b.hull((-RX, RX), (-3.0, 3.2), (0, 2.6), .3)
     b.hull((-3.6, 3.6), (-RY + .1, RY + .35), (0, 2.4), .3)
