@@ -13,7 +13,7 @@ The heavy files are in `~/Projects/warlords-media/`, one folder for each version
    - `seat.py`: seats the rider out of the T-pose, lets the skirt fall, closes what Tripo never saw (shoulders under the plates, flanks, breeches), and writes
      `seated.npz`: how much each point follows each bone of the rider.
    - `put.py`: where each part goes. The light model reads the same table.
-2. `light/make_light.py -- <high> <out> 2048`: one mesh under 6000 triangles, baked from the high parts. 3.7 GB.
+2. `light/make_light.py -- <high> <out> 2048`: one mesh under 6000 triangles, baked from the high parts. 4.1 GB.
 3. `rig/rig.py`, then `rig/verify.py`: bones and weights; the lizard has the skeleton of the Basilisk.
 4. `animation/make_clips.py`, then `animation/verify.py`: the clips of the lizard are those of the Basilisk, the rider and the standard answer to them.
    `film.py` of the Basilisk films them.

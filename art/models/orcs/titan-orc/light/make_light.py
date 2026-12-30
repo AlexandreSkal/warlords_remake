@@ -124,7 +124,7 @@ def one(name, objects): only(objects[0]); [o.select_set(True) for o in objects];
 low = [lizard, rider, one('poles', poles), banner, *skulls, grip]; names = [o.name for o in low]; print('PARTS', {o.name: tris(o) for o in low}, sum(map(tris, low)))
 
 # --- pictures: one layout, then every part gets its paint from its own high models
-HIGH = [high['mount-metres'] + high['harness-high'], high['seated-high'], named('pole') + named('cord') + named('belt'), named('banner'), named('skull1'), named('skull-1'), high['grip-high']]; RAY = [(.030, .075), (.022, .055), (.02, .05), (.008, .016), (.012, .03), (.012, .03), (.012, .03)]
+HIGH = [high['mount-metres'] + high['harness-high'], high['seated-high'], named('pole') + named('cord') + named('belt'), named('banner'), named('skull1'), named('skull-1'), high['grip-high']]; RAY = [(.034, .100), (.022, .055), (.02, .05), (.008, .016), (.012, .03), (.012, .03), (.012, .03)]
 for o in low:
     while o.data.uv_layers: o.data.uv_layers.remove(o.data.uv_layers[0])
     o.data.materials.clear()
