@@ -345,6 +345,10 @@
     "orc": {
       "art": "orcs/orc",
       "painted": true
+    },
+    "wolfrider": {
+      "art": "orcs/wolfrider",
+      "painted": true
     }
   }
 }

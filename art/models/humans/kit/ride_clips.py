@@ -6,7 +6,7 @@ order of the four hooves; the ground they push back in a stance gives the speed.
 `lie` of Death: where the fallen weapon points and where its edge looks, for a head that is not flat as a sword is (T651). Every unit has the same movements (CLIPS); ../<unit>/animation/keys.py may change values: SPEED of the gaits in cm/s, CLIPS by name, KEYS single values of the keys of a clip: {clip: {frame: {...}}}.
 
 Space of a key: (forward, left, up) in metres, degrees; yaw + turns left, pitch + front down, roll + leans to its left.
-  body      pelvis of the horse: forward, left, up from rest; turn: yaw, pitch, roll of all; back, chest: more pitch, yaw of the spine; neck, head: pitch, yaw; tail: pitch, swing
+  body      pelvis of the horse: forward, left, up from rest; turn: yaw, pitch, roll of all; back, chest: more pitch, yaw of the spine; neck, head: pitch, yaw; tail: pitch, swing; jaw: + opens it, from the model (T677)
   fl fr hl hr   hoof: ahead, out, up of where it stands at rest, pitch (+ heel up)
   own       1 = the hooves go with the body instead of the ground
   seat      pitch, yaw, roll of the rider from the hips up; look: pitch, yaw of his head
@@ -30,7 +30,7 @@ unit, src, out = sys.argv[sys.argv.index('--') + 1:][:3]; A = os.path.join(os.en
 FPS, tau = 24, 2 * math.pi; sin, cos, rad = math.sin, math.cos, math.radians; SHIELD = bool(U.get('other')); V = lambda f, l, u: Vector((l, -f, u)); I = Matrix.Identity(3)
 rx, ry, rz = (lambda a: Matrix.Rotation(rad(a), 3, 'X')), (lambda a: Matrix.Rotation(rad(a), 3, 'Y')), (lambda a: Matrix.Rotation(rad(a), 3, 'Z'))
 LEGS = dict(fl=('l', horse.FRONT), fr=('r', horse.FRONT), hl=('l', horse.HIND), hr=('r', horse.HIND))
-REST = dict(body=(0, 0, -.012), turn=(0, 0, 0), own=(0,), back=(0, 0), chest=(0, 0), neck=(0, 0), head=(0, 0), tail=(0, 0), fl=(0, 0, 0, 0), fr=(0, 0, 0, 0), hl=(0, 0, 0, 0), hr=(0, 0, 0, 0), seat=(0, 0, 0), look=(0, 0), free=(0,), rp=(0, 0, 0), rt=(0, 0, 0), ll=(0, 0), lr=(0, 0), cape=(0,),
+REST = dict(body=(0, 0, -.012), turn=(0, 0, 0), own=(0,), back=(0, 0), chest=(0, 0), neck=(0, 0), head=(0, 0), tail=(0, 0), jaw=(0,), fl=(0, 0, 0, 0), fr=(0, 0, 0, 0), hl=(0, 0, 0, 0), hr=(0, 0, 0, 0), seat=(0, 0, 0), look=(0, 0), free=(0,), rp=(0, 0, 0), rt=(0, 0, 0), ll=(0, 0), lr=(0, 0), cape=(0,),
             wing=(0, 0, 0, 0), hold=(.30, -.30, -.18), up=(.10, -.10, .98), edge=(1, .1, -.1), er=(-.5, -.8, -.3), left=(.36, .07, -.30) if not SHIELD else (.25, .28, -.30), lp=(.2, -.3, .9) if not SHIELD else (.22, -.1, 1), le=(-.4, .7, -.6))
 
 
@@ -122,6 +122,7 @@ def main():
         R, P = {'root': I.copy()}, {}; put = lambda b: P.__setitem__(b, P[par[b]] + R[par[b]] @ (H[b] - H[par[b]])); y, p, r = k['turn']; P['root'] = Vector()
         R['pelvis'] = rz(y) @ ry(r) @ rx(p); P['pelvis'] = H['pelvis'] + V(*k['body']) + Vector((0, 0, lift)); miss = {}
         for b, q in (('spine_01', (k['back'][0] * .5, k['back'][1] * .5)), ('spine_02', (k['back'][0] * .5 + k['chest'][0], k['back'][1] * .5 + k['chest'][1])), ('neck_01', k['neck']), ('head', k['head'])): put(b); R[b] = R[par[b]] @ rz(q[1]) @ rx(q[0])
+        if 'jaw' in H: put('jaw'); R['jaw'] = R['head'] @ rx(k['jaw'][0])
         for i, b in enumerate(('tail_01', 'tail_02')): put(b); R[b] = R[par[b]] @ rx(k['tail'][0] * (.6, .1)[i]) @ rz(k['tail'][1] * (1, .8)[i])
         for s, q in (('l', 1), ('r', -1)) if 'wing_l_01' in H else ():                     # wings: lift of shoulder, elbow, wrist (+ up) and sweep back, both sides alike
             for i, t in enumerate(k['wing'][:3]): b = f'wing_{s}_0{i + 1}'; put(b); R[b] = R[par[b]] @ (rz(q * k['wing'][3]) if not i else I) @ ry(-q * t)
@@ -129,7 +130,7 @@ def main():
             q = 1 if s == 'l' else -1; f, o, u, pi = k[n]; a, b, c = (f'{x}_{s}' for x in leg[:3]); put(a); own_ = min(max(k['own'][0], 0), 1); W_ = I.to_quaternion().slerp(R['pelvis'].to_quaternion(), own_).to_matrix(); foot = W_ @ rx(pi); hoof = f'{leg[-1]}_{s}'
             T = (toe[n] + V(f, o * q, u)).lerp(P['pelvis'] + R['pelvis'] @ (toe[n] + V(f, o * q, u) - H['pelvis']), own_); F = T + foot @ (H[hoof] - toe[n]); up_ = R['pelvis']
             if n[0] == 'f':
-                kn, e, d = limb(P[a], F, (H[b] - H[a]).length, (H[c] - H[b]).length, up_ @ V(1, 0, 0)); P[b], P[c] = kn, e; R[a] = (H[b] - H[a]).rotation_difference(kn - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - kn).to_matrix(); R[c] = foot
+                kn, e, d = limb(P[a], F, (H[b] - H[a]).length, (H[c] - H[b]).length, up_ @ V(-1 if D.get('elbow') else 1, 0, 0)); P[b], P[c] = kn, e; R[a] = (H[b] - H[a]).rotation_difference(kn - P[a]).to_matrix(); R[b] = (H[c] - H[b]).rotation_difference(e - kn).to_matrix(); R[c] = foot
             else:
                 canon = H[c] - H[hoof]; near, far = (H[b] - H[a]).length, (H[c] - H[b]).length; rest = (H[c] - H[a]).length; v_ = W_.transposed() @ (F - P[a]); lean = math.degrees(math.atan2(v_.y - (H[hoof] - H[a]).y, H[a].z - H[hoof].z)); bend = min(max((H[hoof] - H[a]).length - (F - P[a]).length, 0), .5)
                 goal = lean * .75 + bend * 70; ways = [(((P[a] - (F + up2 @ canon)).length - (rest - bend * .45)) ** 2 * 60 + (rad(t - goal)) ** 2 * 4 + (1e3 * max((P[a] - (F + up2 @ canon)).length - near - far + .004, 0) ** 2), t) for t in np.arange(-80, 100, .5) for up2 in [W_ @ rx(t)]]

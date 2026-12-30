@@ -88,7 +88,7 @@ for k in STRAPS:
     s = np.linspace(0, 1, 121); q = [ring(k, x) for x in s]; d = np.array([max(reach(c + Vector(((j if k == 'girth' else 0), 0, (0 if k == 'girth' else j))), w) for j in (-.012, 0, .012)) for c, w in q]); d = np.maximum(smooth(d, 13), smooth(np.maximum(d, smooth(d, 21)), 9)); d = (d + d[::-1]) / 2; WAY[k] = np.array([c + w.normalized() * r for (c, w), r in zip(q, d)])
 def strap(bm, uvs, kind, n, fine):
     P = WAY[kind]; at = lambda s: Vector([np.interp(s, np.linspace(0, 1, len(P)), P[:, j]) for j in range(3)]); a, b = STRAPS[kind]; H = .0145; rows = []
-    cut = [(-1, -.006), (-1, .006), (-.8, .0078), (0, .0072), (.8, .0078), (1, .006), (1, -.006)] if fine else [(-1, -.004), (-.94, .0085), (.94, .0085), (1, -.004)]
+    cut = [(-1, -.006), (-1, .006), (-.8, .0078), (0, .0072), (.8, .0078), (1, .006), (1, -.006)] if fine else [(-1, -.004), (-.94, .0125), (.94, .0125), (1, -.004)]
     for i in range(n + 1):
         s = i / n; p, along = at(s), (at(min(s + .012, 1)) - at(max(s - .012, 0))).normalized(); c, w = ring(kind, s); nrm = (w - along * w.dot(along)).normalized(); side = nrm.cross(along); row = []
         for x, h in cut: v = bm.verts.new(p + side * x * H + nrm * h); uvs[v] = ((a + b) / 2 + x * (b - a) / 2 * (.99 if h > 0 else 1.04), .02 + .96 * s); row.append(v)
@@ -116,7 +116,7 @@ def build(name, fine):
         A, B = 5, 11; grid = {}
         for i in range(A):
             for j in range(B):
-                u, v = i / (A - 1) * 2 - 1, j / (B - 1) * 2 - 1; q = (.93 if (i + j) % 2 else 1.03) if abs(u) == 1 or abs(v) == 1 else 1; q *= .95 if abs(u) == 1 and abs(v) == 1 else 1
+                u, v = i / (A - 1) * 2 - 1, j / (B - 1) * 2 - 1; q = (.93 if (i + j) % 2 else 1.03) if abs(u) == 1 or abs(v) == 1 else 1; q *= .84 if abs(u) == 1 and abs(v) == 1 else 1
                 p = grid[i, j] = bm.verts.new(lay(u * (q if abs(u) == 1 else 1), v * (q if abs(v) == 1 else 1), .0145)); uvs[p] = (.25 + u * min(q, 1) * .235, .5 + v * min(q, 1) * .48)
         for i in range(A - 1):
             for j in range(B - 1): bm.faces.new((grid[i, j], grid[i + 1, j], grid[i + 1, j + 1], grid[i, j + 1]))
