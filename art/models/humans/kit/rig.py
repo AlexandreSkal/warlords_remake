@@ -27,7 +27,7 @@ def middle(axis, at, keep, width=.03):
     k = skin & keep & (abs(co[:, axis] - at) < width); assert k.sum() > 5, (axis, at); return (co[k].min(0) + co[k].max(0)) / 2
 
 
-leg, arm = (lambda z: middle(2, z, (X > .02) & (X < .3))), (lambda x: middle(0, x, Z > 1.2))
+leg, arm = (lambda z: middle(2, z, (X > U.get('leg_x', (.02, .3))[0]) & (X < U.get('leg_x', (.02, .3))[1]))), (lambda x: middle(0, x, Z > 1.2))
 knee, ankle, el, wr = leg(Q['knee']), leg(Q['ankle']), arm(Q['elbow']), arm(Q['wrist'])
 T = U['trunk']; J = {**T, 'lowerarm_l': (Q['el'], el[1] + .004, el[2]), 'hand_l': (Q['wr'], wr[1] - .004, wr[2]), 'calf_l': (knee[0], knee[1] - .006, Q['knee']), 'foot_l': (ankle[0], ankle[1] + .006, .100), 'ball_l': (ankle[0] + .012, -.090, .030)}
 Z0 = {k: v[2] for k, v in T.items()}
@@ -68,11 +68,12 @@ no = np.array([v.normal for v in me.vertices])
 # --- arms: skin and top of the sleeve with the bone; low cloth stays partly with the chest ------------------------------
 ARM_LOW, SLACK, END = U['low_sleeve'], U['slack'], U['sleeve_end']; A, B = J['lowerarm_l'][0], J['hand_l'][0]                                       # the cloth below this height is loose; how much of it stays with the chest
 sleeve = skin & (Z > 1.10) & (abs(X) > .15) & (abs(X) < END)
+BROAD, TOP = U.get('broad', 1), U.get('arm_top', 1.45)              # wide shoulders; how high the plates on them reach
 for s, q in ((1, 'l'), (-1, 'r')):
-    d = X * s; w = chain(d, [('spine_03', None, (.085, .165)), ('clavicle_' + q, (.085, .165), (.150, .235)), ('upperarm_' + q, (.150, .235), (A - .030, A + .035)), ('lowerarm_' + q, (A - .030, A + .035), (B - .025, B + .010)), ('hand_' + q, (B - .025, B + .010), None)])
-    cloth = sleeve & (d > 0) & (d < END)
+    d = X * s / BROAD; A, B = J['lowerarm_l'][0] / BROAD, J['hand_l'][0] / BROAD; w = chain(d, [('spine_03', None, (.085, .165)), ('clavicle_' + q, (.085, .165), (.150, .235)), ('upperarm_' + q, (.150, .235), (A - .030, A + .035)), ('lowerarm_' + q, (A - .030, A + .035), (B - .025, B + .010)), ('hand_' + q, (B - .025, B + .010), None)])
+    cloth = sleeve & (d > 0) & (d < END / BROAD)
     slack = np.where(cloth, SLACK * ramp(-Z, -ARM_LOW, -(ARM_LOW - .13)), 0)[:, None]; w = w * (1 - slack) + only(spine_03=1.) * slack
-    low = ramp(Z, 1.08, 1.22); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, .17, .22)))[:, None]; free = (skin & (Z > 1.0) & (Z < 1.45))[:, None]
+    low = ramp(Z, 1.08, 1.22); on = (ramp(d, .085, .17) * (low + (1 - low) * ramp(d, .17, .22)))[:, None]; free = (skin & (Z > 1.0) & (Z < TOP))[:, None]
     W = np.where(free, W * (1 - on) + w * on, W)
 
 # --- legs and the skirt of tunic and jerkin -------------------------------------------------------------------------------
@@ -118,12 +119,12 @@ if U.get('robe'):                                                               
 if 'fork' in U:                                                                  # wide trousers that hang between the legs: softer from one thigh to the other
     fork = legs & (Z > U['fork'][0]) & (abs(X) < U['fork'][1])
     for _ in range(4): W = np.where(fork[:, None], .4 * W + .6 * np.stack([around(W[:, i]) for i in range(len(names))], 1), W)
-for s, q in ((1, 'l'), (-1, 'r')): W[X * s > B + .010] = only(**{'hand_' + q: 1.})[0]
+for s, q in ((1, 'l'), (-1, 'r')): W[X * s > J['hand_l'][0] + .010] = only(**{'hand_' + q: 1.})[0]
 for mask, bone in U.get('rigid', []):
     k = skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))
     if callable(bone): W[k] = only(**bone(X, Y, Z))[k]; continue                 # weights that change over the part
     W[skin & mask(*((X, Y, Z, rgb) if U.get('robe') else (X, Y, Z)))] = only(**(bone if isinstance(bone, dict) else {bone: 1.}))[0]
-W[part == 1] = 0; W[part == 1, 0] = 1
+W[part > 0] = 0; W[part > 0, 0] = 1
 low = np.argsort(-W, axis=1)[:, 4:]; np.put_along_axis(W, low, 0, axis=1); W[W < .01] = 0; W /= W.sum(1, keepdims=True)
 o.vertex_groups.clear()
 for i, k in enumerate(names):
@@ -146,13 +147,14 @@ if 'bow' in U:                                                   # 1 string, 2 i
     q = own[kind == 3] - (-brace, 0, shelf); co[kind == 3] = a + q @ np.array([d, np.cross(side, d), side])
     for i in np.flatnonzero(kind == 3): me.vertices[i].co = co[i]
     nock = np.array(g['at']) + np.array([-brace, 0, shelf]) @ frame
-for name, k in (('weapon_' + MAIN, part * (kind != 2) * (kind != 3)), ('string', kind == 2), ('arrow', kind == 3)):
+for name, k in (('weapon_' + MAIN, (part == 1) * (kind != 2) * (kind != 3)), ('weapon_' + ('r' if MAIN == 'l' else 'l'), part == 2), ('string', kind == 2), ('arrow', kind == 3)):
     if k.any(): o.vertex_groups.new(name=name).add([int(v) for v in np.flatnonzero(k)], 1., 'REPLACE')
 at = me.attributes.new('cloth', 'INT', 'POINT')                  # 1 sleeves, 2 trousers and boots, 3 skirt: for verify.py
 for i in range(n): at.data[i].value = 1 if sleeve[i] else 2 if legs[i] else 3 if cloth[i] else 0
 bpy.ops.object.mode_set(mode='EDIT')
 def extra(name, at, up, front, parent): e = rig.data.edit_bones.new(name); e.head = Vector(at); e.tail = e.head + Vector(up) * .08; e.align_roll(Vector(front)); e.parent = rig.data.edit_bones[parent]; e.use_connect = False
 if U.get('piece'): extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_' + MAIN)
+if U.get('other'): q = 'r' if MAIN == 'l' else 'l'; h = json.load(open(os.path.join(src, 'grip.json')))['second']; extra('weapon_' + q, h['at'], h['up'], h['front'], 'hand_' + q)
 if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))

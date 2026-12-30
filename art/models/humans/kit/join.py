@@ -3,7 +3,7 @@
 blender -b --python-exit-code 1 -P join.py -- <unit> <dir with the *-light.glb> <out dir> [--draft] [--shape]
 The measures are in ../<unit>/rig/unit.py. Metres, facing -Y, T-pose, no finger bones: the right hand (`hand`) is closed round
 the piece, the other one can take it too. Writes <unit>-joined.blend/.glb and grip.json (the line of the piece in both hands);
-the vertex attribute `part` marks 0 body, 1 piece. --draft bakes small pictures, --shape stops before the texture.
+the vertex attribute `part` marks 0 body, 1 piece, 2 the piece in the other hand. --draft bakes small pictures, --shape stops before the texture.
 """
 import json, os, runpy, sys
 import bpy, bmesh
@@ -26,10 +26,10 @@ def load(name):
     ju.weld(o); return o
 
 
-body = load('body'); piece = load(U['piece']) if U.get('piece') else None      # no piece: bare hands
+body = load('body'); piece = load(U['piece']) if U.get('piece') else None; T = U.get('other'); second = load(T['piece']) if T else None      # no piece: bare hands; `other`: what the other hand holds
 p = ju.points(body); lo, H = p[:, 2].min(), np.ptp(p[:, 2])
 body.data.transform(Matrix.Scale(U['height'] / H, 4) @ ju.rot(-90, 'Z') @ Matrix.Translation((0, 0, -lo)))
-print('triangles', {o.name: ju.count(o) for o in (body, piece) if o})
+print('triangles', {o.name: ju.count(o) for o in (body, piece, second) if o})
 thumbs = {q: [v.index for v in body.data.vertices if v.co.x * s > U['hands'][q]['start'][0] and v.co.z > 1.1 and U['thumb'](Vector((abs(v.co.x), v.co.y, 0)))] for q, s in (('r', -1), ('l', 1))}
 GRIP = {q: ju.bend_hand(body, q, U['thumb'], **U['hands'][q]) for q in 'rl'}
 
@@ -48,18 +48,34 @@ def thumb_over(side, stretch):
 
 for q, k in U['over'].items(): thumb_over(q, k)
 g = GRIP[U.get('hand', 'r')]; up = Vector(g['along']); front = Vector(g['away'])               # own axes: +Z head, +X flat side, where the fingers point
-if piece: piece.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ Matrix.Translation((0, 0, -U['hold'])))
+def held(o, g, by, twist):                                                      # twist: 90 turns the edge of a blade, not its flat side, to where the fingers point
+    up, front = Vector(g['along']), Vector(g['away']); o.data.transform(Matrix.Translation(g['at']) @ Matrix((front, up.cross(front), up)).transposed().to_4x4() @ ju.rot(twist, 'Z') @ Matrix.Translation((0, 0, -by)))
+
+
+if piece: held(piece, g, U['hold'], U.get('twist', 0))
+if second: h = GRIP['l' if U.get('hand', 'r') == 'r' else 'r']; held(second, h, T['hold'], T.get('twist', 0)); GRIP['second'] = {'up': h['along'], 'front': h['away'], 'at': h['at']}
 GRIP['staff'] = {'up': list(up), 'front': list(front), 'at': g['at'], 'top': U.get('tall', 0) - U.get('hold', 0), 'foot': -U.get('hold', 0)}
 
 if U.get('hollow'): ju.drop_hidden([body], lambda c: U['hollow'][0] < c.z < U['hollow'][1] and abs(c.x) < .3, lowest=-.3)        # high between legs and cloth no game camera can see
 if U.get('fold'):                                                               # folds too small to see pay for the hands
     top, tiny = U['fold']; bm = bmesh.new(); bm.from_mesh(body.data); n = ju.count(body)
     bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < top], dist=tiny); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5); bm.to_mesh(body.data); bm.free(); print('tiny folds merged', n - ju.count(body))
-o = ju.join([body, piece] if piece else [body], U['name'])
+o = ju.join([x for x in (body, piece, second) if x], U['name'])
 if '--shape' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'shape.blend')); sys.exit()
-z, x = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: part == 0 and c.z > z and abs(c.x) < x and c.y < -.01, layout=ju.charts)
+def layout(o):
+    """The pieces of the body as always; a standard, long and flat, lies there as it is seen from its front and from its back."""
+    ju.charts(o)
+    if not second: return
+    uv = o.data.uv_layers.active.data; part = o.data.attributes['part'].data; f = Vector(GRIP['second']['front']); u = Vector(GRIP['second']['up']); s = u.cross(f)
+    for p in o.data.polygons:
+        if part[p.vertices[0]].value != 2: continue
+        n = p.normal; a, b, at = (s, u, 3 if n.dot(f) > 0 else 6) if abs(n.dot(f)) > .4 else (f, u, 9 if n.dot(s) > 0 else 10) if abs(n.dot(s)) > abs(n.dot(u)) else (s, f, 12 if n.dot(u) > 0 else 15)
+        for l, v in zip(p.loop_indices, p.vertices): c = o.data.vertices[v].co; uv[l].uv = (c.dot(a) + at, c.dot(b))        # what lies over something else there is an island of its own: packing parts them
+
+
+z, x = U['face']; ju.one_texture(o, unit.replace('-', '_'), SIZE, SMALL, lambda c, part: .62 if part == 2 else part == 0 and c.z > z and abs(c.x) < x and c.y < -.01, layout=layout)
 d, area = ju.density(o), np.array([q.area for q in o.data.polygons]); thin = area[d < np.median(d) / 3].sum() / area.sum()
-print(f'surface with too little texture {thin:.2%}'); assert thin < .01, 'part of the texture is squeezed'
+print(f'surface with too little texture {thin:.2%}', {tuple(round(v, 2) for v in o.data.polygons[i].center) for i in np.argsort(-area * (d < np.median(d) / 3))[:5]}); assert thin < .01, 'part of the texture is squeezed'
 json.dump(GRIP, open(os.path.join(out, 'grip.json'), 'w'), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-joined.blend'), compress=True)
 bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '-joined.glb'), export_format='GLB', export_tangents=True)

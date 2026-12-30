@@ -1,0 +1,7 @@
+Walk: Marches with the standard leaning back over his shoulder, after sheet w; 126 cm/s, for when he is slowed
+Run: The way to move in the match, about 410 cm/s played at 1.2; WBC2 has only the walk
+Idle: The standard upright beside him, the sword low before him, as WBC2 holds him; the breathing is ours
+Attack: Lifts the sword over his shoulder, steps in and cuts across; hits on frame 15 of 34
+IdleStandard: Lifts the standard high and shows the lion to both sides, after sheet a
+Convert: On one knee, sways the standard from side to side, after sheet c
+Death: Drops the sword, sinks to his knees and falls on his face, the standard ahead of him
