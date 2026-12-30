@@ -1,7 +1,7 @@
 # Kit of the Orc buildings (T667)
 
 Every building of the Orcs is a solid written by script from these pieces, so that its sides, stages, levels, light model and
-work come from one place. No Tripo. First used by the Orchold, `../orchold.py`: copy how it does things.
+work come from one place. No Tripo. First used by the Orchold, `../orchold.py`; an open building of logs: `../goblin_tower.py`.
 
 | File | What it is |
 |---|---|
@@ -30,6 +30,9 @@ Among the views, `frame=x,y,metres` gives all sides one scale and one ground lin
 building to measure by. `sheet-front`, `sheet-corner` and `sheet-back` are for the sheets of the stages.
 
 `b.scaffolds` (level 1) and `b.climb` (the climb to a higher level) are runs of scaffold: only where something changes, clear of posts and roof.
+
+A design may also set `b.crane` (place, hook, height, where its eight loads are set down, `cargo` "logs"), `b.stock` (its own stock in front) and
+`b.while_working` (pieces that are there only during the work): `../goblin_tower.py` does (T686). `oldshield1`, `oldshield2`: worn shields without the sign.
 
 Phase `frame` is seen only during the work: what has to stay (poles under a roof) is `wall`.
 
