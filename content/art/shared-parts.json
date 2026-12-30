@@ -353,7 +353,7 @@
         {
           "unit": "moonguard",
           "how": "motion",
-          "own": "a general in full armour with a bow"
+          "own": "a general in full armour, own body and bow; the quiver of the Longbow (T694)"
         }
       ]
     },
@@ -737,8 +737,8 @@
         },
         {
           "unit": "titan-high-elf",
-          "how": "base",
-          "own": "much larger, golden, with an elf on its back"
+          "how": "part",
+          "own": "own golden body with straps and crest; the wing of the Dragon in gold and blue (T694)"
         },
         {
           "unit": "wyvern",

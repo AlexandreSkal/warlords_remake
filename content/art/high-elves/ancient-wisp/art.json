@@ -373,6 +373,90 @@
           "code": "VA01"
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:58.725Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "body-high-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 107285,
+              "sha256": "61cbb766d8528c04a36b90dc2c378e39fb618e36b9f94e806e5d3b422750d096"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7051632,
+              "sha256": "66da98e560d5225a9fe7e2cafb3d5ae942d674c64d6398b625dd47c882016cda"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_wisp.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Glass, core and crystal of the new drawing, no metal"
+          },
+          "sources": [
+            "views/body@v002"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T21:50:59.026Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-sheet.jpg",
+              "kind": "image",
+              "store": "content",
+              "size": 128161,
+              "sha256": "b78d1da0793931ce2ef84c7dffecb2542ec0c048a4b4cbb5b4d4b9c5803f5d8e"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6641084,
+              "sha256": "742f383f51752a5967edffa94fb9f61d6b3018046594b385271d81e6b149ad78"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_light.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "2,184 of 6,000 triangles"
+          },
+          "sources": [
+            "model/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
     }
   }
 }
