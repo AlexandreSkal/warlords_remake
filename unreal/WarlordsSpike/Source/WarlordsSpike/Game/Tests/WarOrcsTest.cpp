@@ -3,6 +3,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
+#include "Game/Effects/WarBoulders.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreen.h"
@@ -479,6 +480,31 @@ bool FWarOrcsTowersTest::RunTest(const FString&)
 	UWarUnit* Bird = Test.Dummy(TEXT("pegasus"), 2, 600.f, 9000.f);
 	Test.Run(10.f);
 	TestTrue(TEXT("and a Pegasus is struck"), Bird->Hits < Bird->MaxHits);
+	return true;
+}
+
+/** The rock of the Orc Tower is the boulder of the Troll to look at, a little larger, and leaves from the top of the tower (T690). */
+WAR_TEST(FWarOrcsTowerBoulderTest, "Orcs.TowerBoulder")
+bool FWarOrcsTowerBoulderTest::RunTest(const FString&)
+{
+	FOrcFight Test;
+	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
+	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+	UWarBuilding* Tower = Test.Building(TEXT("orc-tower"), 1, 0.f, 9000.f);
+	UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 900.f, 9000.f);
+	Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 12.f);
+	if (!TestFalse(TEXT("the tower throws"), Missiles.InTheAir().IsEmpty()))
+	{
+		return false;
+	}
+	const FWarShot Shot = Missiles.InTheAir()[0];
+	TestTrue(TEXT("a boulder is drawn"), Boulders.Draws(Shot));
+	TestTrue(TEXT("from over its walls"), Shot.From.Z - Tower->Place().Z > 300.f);
+	Test.Run(0.1f);
+	TestEqual(TEXT("one for one throw"), Boulders.Seen(), 1);
+	const float Before = Foe->Hits;
+	Test.Until([&] { return Foe->Hits < Before; }, 6.f);
+	TestTrue(TEXT("and it strikes as before"), Foe->Hits < Before);
 	return true;
 }
 
