@@ -204,7 +204,7 @@ def main():
         n = {'stand': 1, 'own': 0, **U['sheets']}[clip['source']]
         info[name] = dict(frames=[1, last], fps=FPS, loop=clip['loop'], wbc2=clip['source'], wbc2Frames=[1 + round(i * (last - 1) / (n if clip['loop'] else n - 1)) for i in range(n)])
         if source: info[name]['motion'] = [d['credit'] for d in source.d]
-        if source and clip['loop']: info[name]['strideMetres'] = round(source.stride, 3)
+        if source and clip['loop']: info[name].update(strideMetres=round(source.stride, 3), walkSpeed=round(100 * source.stride * FPS / (last - 1)))
         info[name].update({'events': {e: clip[e] for e in ('hit', 'release', 'burst') if e in clip}} if {'hit', 'release', 'burst'} & set(clip) else {})
     first = 'Idle' if 'Idle' in info else name; rig.animation_data.action = bpy.data.actions[first]; sc.frame_start, sc.frame_end = 1, info[first]['frames'][1] - 1; sc.frame_set(1)
     json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1)

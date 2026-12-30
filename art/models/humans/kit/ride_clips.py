@@ -156,7 +156,7 @@ def main():
             if 'settle' in clip and turn_ < 3:
                 for f in states: low = body(f)[~under, 2].min(); w = min(max((f - clip['settle'] + 9) / 9, 0), 1); lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
         n = {'stand': 1, **U['sheets']}[clip.get('source', 'w')] if name != 'Run' else 0
-        info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3)} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'land') if e in clip}} if {'hit', 'land'} & set(clip) else {}))
+        info[name] = dict(frames=[1, last], fps=FPS, loop=loop, wbc2=clip.get('source', 'w' if name == 'Walk' else 'own'), wbc2Frames=[1 + round(i * (last - 1) / (n if loop else n - 1)) for i in range(n)], **({'strideMetres': round(clip['speed'] / 100 * clip['frames'] / FPS, 3), 'walkSpeed': clip['speed']} if name in GAITS else {}), **({'events': {e: clip[e] for e in ('hit', 'land') if e in clip}} if {'hit', 'land'} & set(clip) else {}))
         if name in GAITS: info[name]['hooves'] = dict(order=clip['order'], duty=clip['duty'])
         print('CLIP', name, last, {k: v for k, v in worst.items() if v[0] > .004})
     rig.animation_data.action = bpy.data.actions['Idle']; sc.frame_start, sc.frame_end = 1, info['Idle']['frames'][1] - 1; sc.frame_set(1); json.dump(info, open(os.path.join(out, 'clips.json'), 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, unit + '-clips.blend'), compress=True)
