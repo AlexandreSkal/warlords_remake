@@ -33,5 +33,14 @@
     "crystal": 0,
     "stone": 0
   },
+  "rules": [
+    {
+      "mechanic": "poison",
+      "params": {
+        "power": 6
+      },
+      "note": "Manual: Causes Poison. Power: game record."
+    }
+  ],
   "notes": "WBC2 baseline from AOBX (game record; manual for view, build time and army points). Manual: Can be put into mines. Causes Poison."
 }

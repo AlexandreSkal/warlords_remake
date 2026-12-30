@@ -45,6 +45,11 @@
       "done": "2026-12-30T14:23:25.372Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T14:48:26.952Z",
+      "by": "reviewer",
+      "concept": "v001"
     }
   },
   "auto": {
@@ -806,8 +811,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -898,6 +903,74 @@
             "model/light@v003"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:46:34.790Z",
+          "author": "claude",
+          "note": "In a real match beside Dwarf Runner, Infantry, Pikeman and Dwarf Lord, 1.35 m tall; the model is that of v001. Film: runs, strikes, dies on the slope, then dies on another meadow; the club stays in sight",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4042620,
+              "sha256": "962916eb018d76d15ed4285d5442b6d89379912ddaff5a0459800a874508a23c"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3852797,
+              "sha256": "9a7d71b61e84591641398e853a864aa22e065a52f144eff18af7fb8b98071749"
+            },
+            {
+              "name": "in-match-death-slope.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1879749,
+              "sha256": "700515ea136cb8eea7703d45f3b6621f7d36e4df321c5457805ae36c1bb31d3f"
+            },
+            {
+              "name": "in-match-death-meadow.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3685058,
+              "sha256": "229d4a964095a65f5d7124e5fc5e5b93261a2d632ac99e62b2f4ef946dc5e32c"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3217244,
+              "sha256": "515baced1d1729b69356455a6ca1bd85214dae69ef1dd2cb412a657c865f0a45"
+            },
+            {
+              "name": "goblin-joined.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9764212,
+              "sha256": "8fb98a19a4082b79a5d627db6cc9154ba3ff3b70805ad6efb800a86dba4054e7"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps, L_Match, -WarSeed=1"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the dropped club lies in sight beside him in both places; audit without warnings"
+          },
+          "sources": [
+            "model/light@v003"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The dropped club stays in sight to the last picture in both places filmed; the same being as the concept, all audit numbers inside the limits. Remarks: the run at 1.45 is near the limit of 1.5; skin and leather come close to the dry grass.",
+            "date": "2026-12-30T14:47:59.639Z"
+          }
         }
       ]
     },
@@ -1438,7 +1511,7 @@
       ]
     },
     "animation/death": {
-      "approved": "v002",
+      "approved": "v003",
       "status": "approved",
       "requests": [],
       "versions": [
@@ -1557,6 +1630,67 @@
             "by": "reviewer",
             "reason": "Arms and club fly up, he reels back, falls on his face and lies flat, the club ahead of his hand. Remark: the right upper arm cuts slightly into the head, hidden from the game camera.",
             "date": "2026-12-30T14:12:51.353Z"
+          }
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-30T14:46:34.006Z",
+          "author": "claude",
+          "note": "Arms and club fly up, he reels back two steps and falls on his face, the club drops beside his hip, after sheet d; captured fall-on-face (CMU 90_16)",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 362445,
+              "sha256": "3480c10c216412e2f3d2a571aad89037abc2558bee614c2d078f8e2ccd340269"
+            },
+            {
+              "name": "Death.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 636445,
+              "sha256": "051d0397fa007fdc63f992fd3bf827d42088aec553d2b34d7fefbe8827d93dba"
+            },
+            {
+              "name": "Death-vs-wbc2.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1117613,
+              "sha256": "d2fa9880a74cb786ef212ecf3dcde5ff0fa208e8ed6e726b03aa7f6765b042ec"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 845920,
+              "sha256": "00f7466cf8ca208522d0fbf5e8e404a6f7b690cd96885b33cf82b1ca786ca67e"
+            },
+            {
+              "name": "A_Goblin_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 249980,
+              "sha256": "54101e1a083c3daa5c10106628da0521aabb4232af931dfa1a1239b1c9195e48"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "the club stays in sight on sloping ground; kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA03",
+          "approval": {
+            "by": "reviewer",
+            "reason": "The body moves as in v002, only the way of the club changed: it falls beside his right side, crosses nothing and lies on the ground. Remarks: WBC2 shows the club ahead of his hand; from his left the shoulder hides part of it.",
+            "date": "2026-12-30T14:48:26.734Z"
           }
         }
       ]

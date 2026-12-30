@@ -47,6 +47,15 @@ struct FWarArms
 	bool bDwarfOnFoot = false;
 	TSharedPtr<const FWarDeathBurst> Death; // null: it just dies
 	FName Dread;             // terror, fear, awe or chaos it spreads
+	float DreadPower = 0.f;  // against Resistance
+	float DreadRadius = 0.f; // cm
+	int32 Poison = 0;        // power of the poison in its blows; 0 for none
+	int32 Disease = 0;       // and of a disease
+	int32 Stone = 0;         // its side gets for each enemy unit it kills
+	float RestTimes = 1.f;   // recovers hits so many times as fast
+	bool bShoots = false;    // what the Cowards! of the Orcs is for: those with the mark M in Army.cfg
+	FName Rider;             // its missile is a creature that may live where it lands,
+	int32 RiderOneIn = 0;    // one in so many
 	float KillMana = 0.f;    // for each enemy unit it kills
 	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
 
@@ -69,6 +78,9 @@ struct FWarFighter
 	float Height = 0.f;                // cm of the ground it stands on
 	float DamageShare = 1.f;
 	float HitLoss = 0.f;               // points off the chance of its shots
+	float MoreAgainstShooters = 0.f;   // so many times its damage on top against units that shoot
+	int32 Disease = 0;                 // power of the disease its blows pass on
+	bool bResistsMissiles = false;
 	bool bBuilding = false;
 	bool bCannotShoot = false;
 	bool bUp = false;                  // on a wall, where only missiles and fliers reach it

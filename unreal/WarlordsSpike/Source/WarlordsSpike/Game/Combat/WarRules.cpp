@@ -127,6 +127,8 @@ namespace
 				Arms.Leaves = FVector2f(Leaves->At(Id, 1), Leaves->At(Id, 2)) * 100.f;
 			}
 		}
+		static const FName Titan(TEXT("titan"));
+		Arms.bShoots = Unit && ((Sheet.Range > 0 && !Unit->Tags.Contains(Titan)) || !Word(TEXT("research"), TEXT("also-missile-units"), Id).IsEmpty());
 		Arms.bAir = Arms.bFlies || (Arms.Missile && !Arms.Missile->bBursts);
 		Arms.Delay = FCString::Atof(*Word(TEXT("attack-rate"), TEXT("reload-delay"), Id));
 		if (const FWarTable* Contact = FWarCatalog::Get().Table(TEXT("attack-rate"), TEXT("contact")))
@@ -147,6 +149,12 @@ namespace
 			const FString Mechanic = Rule->GetStringField(TEXT("mechanic"));
 			const TSharedPtr<FJsonObject>* Given = nullptr;
 			const TSharedPtr<FJsonObject> Params = Rule->TryGetObjectField(TEXT("params"), Given) ? *Given : MakeShared<FJsonObject>();
+			/** The parameter as the sheet has it, or else as the mechanic has it. */
+			const auto Param = [&](const TCHAR* Name)
+			{
+				double Found = 0.0;
+				return Params->TryGetNumberField(Name, Found) ? Found : FWarCatalog::Get().Number(FName(*Mechanic), Name);
+			};
 			if (Mechanic == TEXT("damage-multiplier"))
 			{
 				FString Against;
@@ -168,12 +176,25 @@ namespace
 				FString Effect = TEXT("terror");
 				Params->TryGetStringField(TEXT("effect"), Effect);
 				Arms.Dread = FName(*Effect);
+				Arms.DreadPower = Param(TEXT("power"));
+				Arms.DreadRadius = Param(TEXT("radius")) * War::Cell;
 			}
 			else if (Mechanic == TEXT("mana-on-kill"))
 			{
 				double Mana = FWarCatalog::Get().Number(TEXT("mana-on-kill"), TEXT("mana"));
 				Params->TryGetNumberField(TEXT("mana"), Mana);
 				Arms.KillMana = Mana;
+			}
+			else if (Mechanic == TEXT("poison")) { Arms.Poison = Param(TEXT("power")); }
+			else if (Mechanic == TEXT("disease")) { Arms.Disease = Param(TEXT("power")); }
+			else if (Mechanic == TEXT("petrify")) { Arms.Stone = Param(TEXT("stone")); }
+			else if (Mechanic == TEXT("regeneration")) { Arms.RestTimes = Param(TEXT("times")); }
+			else if (Mechanic == TEXT("missile-survivor"))
+			{
+				FString Lives = TEXT("goblin");
+				Params->TryGetStringField(TEXT("unit"), Lives);
+				Arms.Rider = FName(*Lives);
+				Arms.RiderOneIn = Param(TEXT("one-in"));
 			}
 			else if (Mechanic == TEXT("death-explosion"))
 			{
@@ -199,6 +220,7 @@ namespace
 				break;
 			}
 		}
+		Times *= Unit && Against.Arms && Against.Arms->bShoots ? 1.f + By.MoreAgainstShooters : 1.f;
 		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
 	}
 
@@ -231,6 +253,8 @@ FWarFighter WarRules::OnPaper(const FWarSheet& Sheet, bool bBuilding)
 	Made.Range = Sheet.Range;
 	Made.DamageType = Sheet.DamageType;
 	Made.Missile = Made.Arms->Missile;
+	Made.Disease = Made.Arms->Disease;
+	Made.bResistsMissiles = Made.Arms->bResistsMissiles;
 	Made.bBuilding = bBuilding;
 	FMemory::Memcpy(Made.Armor, Sheet.Armor);
 	const TSharedPtr<FJsonObject>* Stats = nullptr;
@@ -301,7 +325,7 @@ int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
 	}
 	Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
 	const bool bWeapon = By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
-	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.Arms && Against.Arms->bResistsMissiles ? Tables.Resist : 1.f);
+	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.bResistsMissiles ? Tables.Resist : 1.f);
 	return Damage > 0 ? FMath::Max(FMath::FloorToInt32(Damage * Share), 1) : 0;
 }
 

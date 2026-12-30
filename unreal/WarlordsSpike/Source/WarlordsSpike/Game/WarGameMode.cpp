@@ -104,21 +104,18 @@ void AWarGameMode::PlaceTowers(UWarMatch& Match, int32 Number, const FVector& At
 		return;
 	}
 	UWarBuildings& Buildings = *Match.GetWorld()->GetSubsystem<UWarBuildings>();
-	const FWarCost Stock = Side->Stock;
-	Side->Stock = Tower->Cost; // they are free, but a place is refused to who cannot pay
 	int32 Left = FMath::RoundToInt32(Catalog.Number(File, TEXT("towers")));
 	for (int32 Try = 0; Try < 200 && Left > 0; ++Try)
 	{
 		const float Cells = Match.Dice.FRandRange(Catalog.Number(File, TEXT("nearest")), Catalog.Number(File, TEXT("farthest")));
 		const FVector Out = FVector(Cells * War::Cell, 0.f, 0.f).RotateAngleAxis(Match.Dice.FRandRange(0.f, 360.f), FVector::UpVector);
 		const FVector Place = Buildings.Snap(Tower->Id, At + Out, 0);
-		if (Buildings.WhyNotPlace(Number, Tower->Id, Place, 0).IsEmpty())
+		if (Buildings.WhyNotPlace(Number, Tower->Id, Place, 0, false).IsEmpty())
 		{
 			Buildings.SpawnBuilding(Tower->Id, Number, Place, 0, true);
 			--Left;
 		}
 	}
-	Side->Stock = Stock;
 	UE_CLOG(Left > 0, LogWar, Warning, TEXT("No room for %d starting towers of side %d"), Left, Number);
 }
 

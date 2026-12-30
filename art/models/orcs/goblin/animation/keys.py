@@ -32,8 +32,8 @@ CLIPS = {
     'Attack': dict(loop=False, source='f', hit=18, mocap=SMASH, steps={'_l': [(1, 1), (14, 27), (34, 39)], '_r': [(1, 39)]},  keys={
         1: {}, 4: dict(spread=(30, 0), trace=(.7,), up=(.88, .10, .30), rune=(.25, -.55, -.75)), 6: dict(trace=(1,), up=(.45, .30, .85), rune=(0, -.93, .35)), 8: dict(trace=(1,), up=(-.10, .90, .20), rune=(-.45, -.20, .85)), 11: CUT,
         18: CUT, 21: CUT, 26: dict(trace=(1,), up=(.92, .30, .10), rune=(-.25, .85, -.45)), 29: dict(trace=(.6,), hold=(.480, -.120, .900), up=(.95, -.05, .30), rune=(.30, .30, -.90)), 32: dict(hold=(.440, -.200, .940), up=(.95, .15, .10), rune=(.10, .10, -.98)), 39: {}}),
-    # Sheet d: arm and club fly up, he falls on his face, the club drops ahead of him.
+    # Sheet d: arm and club fly up, he falls on his face, the club drops beside him: farther off, sloping ground hid it (T669).
     'Death': dict(loop=False, source='d', settle=33, splay=(22, 34, .50), mocap=FALL, steps={'_l': [(1, 1), (6, 26)], '_r': [(1, 6), (12, 27)]}, lift=.16, nod=[(1, 0), (6, 0), (12, 0), (20, 0), (28, 25), (34, 35), (48, 35)], keys={
-        1: {}, 7: CUT, 9: CUT, 11: dict(CUT, loose=(1,), ride=(0,), hold=(.050, -.600, 1.900)), 15: dict(loose=(1,), ride=(0,), hold=(.250, -.700, 1.800), up=(.20, -.30, .95), rune=(.95, 0, -.20)), 19: dict(loose=(1,), ride=(0,), hold=(.550, -.780, 1.300), up=(.95, -.25, .20), rune=(.20, 0, -.98)),
-        24: dict(loose=(1,), ride=(0,), hold=(.860, -.850, .300), up=(.93, -.30, -.25), rune=(-.25, 0, -.95)), **{f: dict(DOWN, hold=(1.000, -.870, .050), up=(.95, -.32, 0), rune=(0, 0, -1), floor=(1,)) for f in (28, 48)}}),
+        1: {}, 7: CUT, 9: CUT, 11: dict(CUT, loose=(1,), ride=(0,), hold=(.050, -.600, 1.900)), 15: dict(loose=(1,), ride=(0,), hold=(.040, -.700, 1.640), up=(.35, -.25, .90), rune=(.93, 0, -.36)), 19: dict(loose=(1,), ride=(0,), hold=(.060, -.740, 1.060), up=(.80, -.20, .55), rune=(.55, 0, -.83)),
+        24: dict(loose=(1,), ride=(0,), hold=(.090, -.720, .300), up=(.98, -.12, -.15), rune=(-.15, 0, -.98)), **{f: dict(DOWN, hold=(.120, -.660, .064), up=(1, -.02, 0), rune=(0, 0, -1), floor=(1,)) for f in (28, 48)}}),
 }
