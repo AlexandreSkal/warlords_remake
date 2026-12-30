@@ -1,7 +1,7 @@
 ---
 id: T688
 title: Shaman's Hut of the Orcs, from the four sides to the Unreal game
-status: in_progress
+status: blocked
 implementer: claude
 reviewer: owner
 branch: claude/T688-shamans-hut-do-everything
