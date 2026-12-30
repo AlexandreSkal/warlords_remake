@@ -1180,6 +1180,62 @@
             "model/light@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:40:42.585Z",
+          "author": "claude",
+          "note": "In the Unreal game: standing, walking, fighting in a real match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3876753,
+              "sha256": "82d1195bd4b4969b29d5ba4fbfabcae464a0543df00502bc4bca0079f13c9bc2"
+            },
+            {
+              "name": "match-1.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2804684,
+              "sha256": "9ac8c40ca0b7a1b5f67fe0b00d4f9905b8e596e1558100830fd2507fe461aef1"
+            },
+            {
+              "name": "match-2.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2804529,
+              "sha256": "d20208c147ba7af50395a7b65a9f1d97a979770fd9eabdf28cd27d4383d78c2e"
+            },
+            {
+              "name": "dead.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2895854,
+              "sha256": "de0d06f77375289f1e086619621638133b6818dbc55115e6bc99393bbc97f898"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 3979721,
+              "sha256": "6de93888b9dd58eee6b538e946ae53c4186d4631e1ea64efc5b709e3d78a4628"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "unreal/units/titan-orc.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Imported, inside the unit standard and filmed in a match"
+          },
+          "sources": [
+            "rig/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },

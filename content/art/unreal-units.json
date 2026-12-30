@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-30T22:02:53Z",
+  "audited": "2026-12-30T22:34:40Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/Ballista/BP_BallistaUnit",
@@ -463,6 +463,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/GiantBat/BP_GiantBatUnit",
+      "name": "BP_GiantBatUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 18,
+      "topBone": "root",
+      "triangles": 5026,
+      "vertices": 3518,
+      "farVertices": 281,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 571,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 400
+        },
+        {
+          "clip": "Run",
+          "speed": 580
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Goblin/BP_GoblinUnit",
       "name": "BP_GoblinUnit",
       "meshes": 1,
@@ -814,6 +841,33 @@
       "movingClips": []
     },
     {
+      "blueprint": "/Game/Warlords/OrcHero/BP_OrcHeroUnit",
+      "name": "BP_OrcHeroUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 25,
+      "topBone": "root",
+      "triangles": 5989,
+      "vertices": 5618,
+      "farVertices": 498,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 381,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 104
+        },
+        {
+          "clip": "Run",
+          "speed": 468
+        }
+      ],
+      "movingClips": []
+    },
+    {
       "blueprint": "/Game/Warlords/Peasant/BP_PeasantUnit",
       "name": "BP_PeasantUnit",
       "meshes": 1,
@@ -1079,6 +1133,33 @@
         {
           "clip": "Run",
           "speed": 441
+        }
+      ],
+      "movingClips": []
+    },
+    {
+      "blueprint": "/Game/Warlords/TitanOrc/BP_TitanOrcUnit",
+      "name": "BP_TitanOrcUnit",
+      "meshes": 1,
+      "materials": 1,
+      "bones": 34,
+      "topBone": "root",
+      "triangles": 5706,
+      "vertices": 5601,
+      "farVertices": 428,
+      "versions": 4,
+      "colorTexture": 2048,
+      "otherTexture": 1024,
+      "instanced": true,
+      "walkSpeed": 513,
+      "gaits": [
+        {
+          "clip": "Walk",
+          "speed": 144
+        },
+        {
+          "clip": "Run",
+          "speed": 512
         }
       ],
       "movingClips": []

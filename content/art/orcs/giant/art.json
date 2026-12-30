@@ -1858,6 +1858,44 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "vfx/attack": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v002",
+          "created": "2026-12-30T22:36:45.971Z",
+          "author": "claude",
+          "note": "The mace raises dust where it lands: who stands beside the victim is hit too. v001 had a film of half a second",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1467801,
+              "sha256": "36573752135967da1d538df510ab9beaa4262f9a4ff09831eff9bac816776256"
+            },
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1786315,
+              "sha256": "79f2c68a3481018f26075cb9000f587b8afdb1145c7d5aafcf4c38092b9a2069"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "content/effects/settings.json"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Filmed in the game with the real model"
+          }
+        }
+      ]
     }
   }
 }
