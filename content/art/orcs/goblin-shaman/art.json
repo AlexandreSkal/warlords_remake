@@ -334,6 +334,46 @@
             "views/body@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:12.440Z",
+          "author": "claude",
+          "note": "After the first review: one buckle, hair as locks on nape and beside the neck, feathers and apron closed, bones, crystal and feathers sit on what carries them",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "body-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2159037,
+              "sha256": "5cdde3fb3741ab2d2a791af06310c643e6b99013e115df49d5c13f8d0d2930cc"
+            },
+            {
+              "name": "body-high-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5211428,
+              "sha256": "9ff3c6313aa07150dd46e0a912394f8746f4d559234257a6f544c4214aeecc93"
+            },
+            {
+              "name": "body-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 27918068,
+              "sha256": "dce24bac4aae3915ed99a89958dff13d504a9143f4ea466d9174106f1abf000d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "views/body@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -373,6 +413,38 @@
             "views/staff@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:13.522Z",
+          "author": "claude",
+          "note": "After the first review: no grey blocks on the head, pictures straightened, blunt foot",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "staff-high-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1690868,
+              "sha256": "c8826d55fd49b49139129500bcffc752ac5d90e5cba0ed616e775075f2e66a8b"
+            },
+            {
+              "name": "staff-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6936772,
+              "sha256": "89c437d5fe137eefcfdd5c1a24dee5fea76f88b08e0b8f24d0e4aefaceb1b32e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "make_staff.py"
+          },
+          "verdict": null,
+          "sources": [
+            "views/staff@v001"
+          ],
+          "code": "VA02"
         }
       ]
     },
@@ -435,6 +507,61 @@
             "model/staff@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T16:58:14.143Z",
+          "author": "claude",
+          "note": "5,984 triangles: body with crown and apron 5,718, staff 266",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "light-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2133726,
+              "sha256": "afc8ec014c201237c34103a06a9240385fb95d63f20e29b2f3eacfe2f6219c63"
+            },
+            {
+              "name": "light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5060220,
+              "sha256": "ac3b16e6cf1547b9233cad3d4a1630e1b350be0298995e70372d1336823d6c7f"
+            },
+            {
+              "name": "staff-light-closeups.png",
+              "kind": "image",
+              "store": "content",
+              "size": 987633,
+              "sha256": "9dcac042a6794c8ecc74006de06af5dc4045dafa838a763fcf984b8ee66d52d7"
+            },
+            {
+              "name": "body-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 18968312,
+              "sha256": "193cb99b894d35a11d736c1e6abb4dc9b98fe6bfb22b406bcda78305ef0efe72"
+            },
+            {
+              "name": "staff-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1810200,
+              "sha256": "2928de1e4264f2056f9dcfacdae3e34ae1d9c13a638363da2e3c54c581c330fd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "script": "bare.py, adorn.py, make_staff.py, merge.py",
+            "reused": "orcs/goblin model/body@v003"
+          },
+          "verdict": null,
+          "sources": [
+            "model/body@v002",
+            "model/staff@v002"
+          ],
+          "code": "VA02"
         }
       ]
     },

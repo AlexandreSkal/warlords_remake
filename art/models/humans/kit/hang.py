@@ -28,8 +28,8 @@ def bones(U, rig):
     for n, a, b in zip(names(U), J, J[1:]): x = e.new(n); x.head, x.tail = a, b; x.align_roll(Vector((0, -1, 0))); x.parent = e[parents(U)[n]]; x.use_connect = False
 
 
-def _legs(U, mesh):
-    who = {g.index for g in mesh.vertex_groups if g.name.startswith(('thigh', 'calf', 'foot', 'ball', 'pelvis'))}; own = {g.index for g in mesh.vertex_groups if g.name.startswith('apron')}
+def _legs(U, mesh, of=('thigh', 'calf', 'foot', 'ball', 'pelvis')):
+    who = {g.index for g in mesh.vertex_groups if g.name.startswith(of)}; own = {g.index for g in mesh.vertex_groups if g.name.startswith('apron')}
     return np.array([sum(g.weight for g in v.groups if g.group in who) > .5 and not any(g.group in own for g in v.groups) for v in mesh.data.vertices])
 
 
@@ -58,10 +58,11 @@ def swing(U, rig, mesh, last, loop, body, clear=.014, first=None):
 
 
 def through(U, mesh, co, faces):
-    """How far a leg comes out before the strip, in metres, in this frame. faces: triangles of the strip that look ahead in the rest pose."""
+    """How far a leg comes out before the strip, in metres, in this frame. faces: triangles of the strip that look ahead in the rest pose. The buckle, which is of
+    the pelvis, stands ahead of the strip as it should and does not count."""
     from mathutils.bvhtree import BVHTree
     t = BVHTree.FromPolygons([Vector(c) for c in co], faces); far = 0.
-    for i in np.flatnonzero(_legs(U, mesh)):
+    for i in np.flatnonzero(_legs(U, mesh, ('thigh', 'calf', 'foot', 'ball'))):
         h, n, _, d = t.find_nearest(Vector(co[i]), .12)
         if h is not None and abs((Vector(co[i]) - h).normalized().dot(n)) > .9: far = max(far, (Vector(co[i]) - h).dot(n))
     return far

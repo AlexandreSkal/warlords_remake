@@ -190,17 +190,17 @@ def crown(fine):
 # --- apron ---------------------------------------------------------------------------------------------------------------------
 BONES = [1180, 1236, 1292, 1349, 1406, 1458, 1504, 1557]; LEATHER = .046
 def apron(fine):
-    n, k = (48, 24) if fine else (4, 1); r0, r1, h = 1140, 1604, 104
+    k = 24 if fine else 1; r1, h = 1604, 104; rows = [1116, *np.linspace(1141, r1, 48 if fine else 5)]; n = len(rows) - 1; row = lambda i, j: rows[i] + ragged(j) * i / n   # it begins behind the buckle
     sides_ = {}; ragged = lambda j: (4 * math.sin(j * 2.1) + 3 * math.sin(j * 5.3)) if fine else 0
     for side in (1, -1):
-        def at(i, j): r = r0 + (r1 + ragged(j) - r0) * i / n; y, z = yz(701 + (j / k * 2 - 1) * h, r); return LEATHER + side * .0025 - .004 * (j / k * 2 - 1) ** 2 * fine - .002 * (not fine), y, z
-        def uv(i, j): return on_apron(701 + (j / k * 2 - 1) * h * .97, r0 + (r1 - r0) * i / n) if side > 0 else on_leather(706 + 218 * j / k, 888 + 170 * abs((4 * i / n) % 2 - 1))
+        def at(i, j): r = row(i, j); y, z = yz(701 + (j / k * 2 - 1) * h, r); return LEATHER + side * .0025 - .004 * (j / k * 2 - 1) ** 2 * fine - .002 * (not fine), y, z
+        def uv(i, j): return on_apron(701 + (j / k * 2 - 1) * h * .97, max(rows[i], 1141 + 2 * i)) if side > 0 else on_leather(706 + 218 * j / k, 888 + 170 * abs((4 * i / n) % 2 - 1))
         grid(fine, at, uv, n, k, turn=side < 0); sides_[side] = [at(i, 0) for i in range(n + 1)] + [at(n, j) for j in range(1, k + 1)] + [at(i, k) for i in range(n - 1, -1, -1)] + [at(0, j) for j in range(k - 1, 0, -1)]
     a_, b_ = sides_[1], sides_[-1]; t_ = len(a_); add(fine, a_ + b_, [(i, i + t_, (i + 1) % t_ + t_, (i + 1) % t_) for i in range(t_)], [[on_leather(712 + 20 * (i % 9 + d) / 9, 900 + 9 * e) for d, e in ((0, 0), (0, 1), (1, 1), (1, 0))] for i in range(t_)])      # its edge
     for r in BONES:
         half = 100 - max(0, (r - 1400) / 157 * 7); S = np.linspace(-1, 1, 61) if fine else np.array([-1, -.80, -.45, .45, .80, 1]); m = 24 if fine else 5
         thick = lambda s: np.interp(abs(s), [0, .45, .72, .86, .95, 1], [13, 13.5, 18, 22, 20, 12 if fine else 17])
-        def spot(i, j): s = S[i]; g = 2 * math.pi * j / m; t = thick(s); up = math.sin(g); lobe = 1 - (.16 * max(0, abs(s) - .75) / .25 * (1 - abs(up)) if fine else 0); return 701 + s * half * lobe, r - up * t, LEATHER + .0105 + math.cos(g) * t * .92 / UNIT
+        def spot(i, j): s = S[i]; g = 2 * math.pi * j / m; t = thick(s); up = math.sin(g); lobe = 1 - (.16 * max(0, abs(s) - .75) / .25 * (1 - abs(up)) if fine else 0); return 701 + s * half * lobe, r - up * t, LEATHER + (.0098 if fine else .0062) + math.cos(g) * t * .92 / UNIT
         def at(i, j): c, q, x = spot(i, j); return (x, *yz(c, q))
         def uv(i, j): c, q, x = spot(i, j); return on_apron(701 + np.clip(c - 701, -.86 * half, .86 * half), r + (q - r) * .62)
         grid(fine, at, uv, len(S) - 1, m, ring=True)
@@ -209,8 +209,8 @@ def apron(fine):
 
 def touch(y, z, way): h = TREE.ray_cast(Vector((way, y, z)), Vector((-way, 0, 0)))[0]; return h.x if h else 0.
 def crystal(fine):
-    y, z0 = yz(701, 852); _, z1 = yz(701, 938); zm = z0 + (z1 - z0) * .36; x = max(touch(0, z, 1) for z in np.linspace(z1 + .02, z0 - .01, 5)) + .003; w = 22 / UNIT; m = 6
-    ring = [(x + math.cos(g) * .010, math.sin(g) * w, zm) for g in np.arange(m) * 2 * math.pi / m]; P = [(x, 0, z0), *ring, (x, 0, z1)]; c = lambda p: on_gem(701 + p[1] * UNIT * .85, 548 - (p[2] - .38) * UNIT * 1)
+    y, z0 = yz(701, 852); _, z1 = yz(701, 938); zm = z0 + (z1 - z0) * .36; x = max(touch(0, z, 1) for z in np.linspace(z1 + .02, z0 - .01, 5)) - .001; w = 22 / UNIT; m = 6
+    ring = [(x + math.cos(g) * .010, math.sin(g) * w, zm) for g in np.arange(m) * 2 * math.pi / m]; P = [(min(x, touch(0, z0, 1) + .003), 0, z0), *ring, (min(x, touch(0, z1, 1) + .004), 0, z1)]; c = lambda p: on_gem(701 + p[1] * UNIT * .85, 548 - (p[2] - .38) * UNIT * 1)
     c = lambda p: on_gem(701 + p[1] * UNIT * .85, min(max(548 + (.38 - p[2]) * UNIT, 856), 934)); Q = [(0, 1 + i, 1 + (i + 1) % m) for i in range(m)] + [(m + 1, 1 + (i + 1) % m, 1 + i) for i in range(m)]; add(fine, P, Q, [[c(P[i]) for i in f] for f in Q])
 
 

@@ -5,8 +5,8 @@ What is his own: the staff, the apron of bones with two bones of its own, the cr
 import os, runpy
 
 U = dict(runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../goblin/rig/unit.py'))['U'])
-APRON = lambda x, y, z: (y < -.0777) & (z > .39) & (z < .955) & (abs(x) < .122)
-GEM = lambda x, y, z: (y < -.099) & (z > 1.23) & (z < 1.395) & (abs(x) < .024)
+APRON = lambda x, y, z: (y < -.0777) & (z > .39) & ((z < .955) | (z < .99) & (abs(x) > .112)) & (abs(x) < .124)   # its upper corners stand beside the buckle
+GEM = lambda x, y, z: (y < -.069) & (z > 1.16) & (z < 1.285) & (abs(x) < .024)
 U.update(
     wbc2='AONX', name='GoblinShaman', slug='goblin-shaman', height=2.2563, piece='staff', view=4.6,
     fit={'staff': (2.20, (0, 0, -.4985))}, hold=.86, tall=2.19,                   # metres and origin of the light staff: its foot
