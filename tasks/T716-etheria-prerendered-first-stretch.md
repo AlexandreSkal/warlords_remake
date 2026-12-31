@@ -1,7 +1,7 @@
 ---
 id: T716
 title: Campaign map of Etheria as a pre-rendered 3D world, first stretch
-status: in-progress
+status: review
 implementer: claude      # session opened by the owner, 2026-12-31
 reviewer: claude
 branch: claude/T716-etheria-prerendered-first-stretch
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 3
 attempts: 1
 needs_owner_approval: true
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: Play it in the game (start menu, Campaign of Etheria (C), then New map (M)) and say whether the whole continent is made like this
 ---
 
 ## Goal
@@ -44,12 +44,25 @@ whole continent, the switch to it, and the picture of the Hub, in tasks of their
 
 ## Acceptance checks
 
-- [ ] The stretch can be played in the game, beside the present map.
-- [ ] 60 frames a second at 1080p on the card of the owner, measured.
-- [ ] Size on disk and time to render measured, with the estimate for the whole continent.
-- [ ] Every new action works by button and by key, with tests.
+- [x] The stretch can be played in the game, beside the present map (M).
+- [x] 60 frames a second at 1080p on the card of the owner, measured.
+- [x] Size on disk and time to render measured, with the estimate for the whole continent.
+- [x] Every new action works by button and by key, with tests (H the capital, M the other map).
 - [ ] The owner approves.
 
 ## Implementer report
+
+- Pipeline in `art/models/world/etheria/atlas/`, see its `README.md`. The whole continent is there at 40 pixels a unit, the stretch at 160. Outside
+  the stretch the map is therefore blurred from near; that is the next task, not a fault.
+- Game: `Hud/WarAtlas` (tiles in the background, a coarser one stands in), `Hud/SWarCampaignAtlas.cpp`, `etheria/atlas/` for shapes, places, figures.
+- Measured without a window, 300 frames each: 1.7 ms a frame near and 3.0 ms on the whole map at 1080p; 1.7 and 4.5 ms at 3840x2160. Before the match
+  under the map was left out it was 11.6 and 18.2 ms. The first map gains the same.
+- Tiles: 47 MB now. Estimate for the whole continent at 160: about 350 MB, about two hours of Blender on the processor in parts, 9 to 11 GB of memory.
+- Repaired on the way: `ReadShrinking` sent a texture to the render thread while its smaller versions were still added. It was there before, and
+  crashed the game once when the reading became faster.
+- `check_atlas.steps` looks at the map, `play_match.sh --campaign` still passes with both battles.
+- All tests of `Warlords.Game` passed in the worktree. No independent critic has looked at it.
+- Not made: falling snow in the north, smoke and lava at the Daemons (outside the stretch); the sea has glints but no waves. Eight races show their old
+  castle figure, as agreed.
 
 ## Review
