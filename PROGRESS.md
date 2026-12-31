@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T707 done: visual critique of the T706 battle and suggested next test in `tasks/T707-battle-critique.md`.
 
 - T693 in review (2026-12-30), waits for the owner: the panels of the match have the backgrounds of the Orcs (black sun painted on hide, VA02 of `orcs/hud-panels`), "Do everything" finished; the reviewer approved `model/assembled` v002. Left: the owner's check in a match, and the test `Hud.Screen.Upgrade` (22 GB, no room that evening).
 - T697 done (2026-12-30): choose any of 12 races for a base layout. Esc in a test adds units at either base (1 and 2) and toggles fog (G). Six targeted Unreal tests and independent review passed. Primary build and the same six tests passed. Full Warlords.Game queued for a RAM retry. See `tasks/T697-test-menu.md`.
