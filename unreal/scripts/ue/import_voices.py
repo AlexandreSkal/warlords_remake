@@ -3,8 +3,9 @@
   UE_ARGS=-nullrhi scripts/headless.sh scripts/ue/import_voices.py
 
 The approved version of each unit, else its newest, becomes
-/Game/Warlords/Voices/<unit>/<line>. Safe to run again: only what changed is
-imported, and a line that is gone from the Hub leaves the game."""
+/Game/Warlords/Voices/<unit>/<line>, where <unit> is its id in content/balance:
+art filed under a code of WBC2, as dwarves/aaha, is the Harpy there (T709). Safe to run
+again: only what changed is imported, and a line that is gone from the Hub leaves the game."""
 import glob
 import hashlib
 import json
@@ -20,6 +21,13 @@ TAG = "WarlordsSource"  # what the asset was made from, to skip it the next time
 eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 
+def ids():
+    """The unit of the balance by its code in WBC2."""
+    sheets = (json.load(open(path)) for path in glob.glob(os.path.join(REPO, "content", "balance", "units", "*.json")))
+    return {sheet["reference"].lower(): sheet["id"] for sheet in sheets if sheet.get("reference")}
+
+
+KNOWN = ids()
 new, same, gone, missing = 0, 0, 0, []
 for path in sorted(glob.glob(os.path.join(REPO, "content", "art", "*", "*", "art.json"))):
     race, unit = path.split(os.sep)[-3:-1]
@@ -27,7 +35,14 @@ for path in sorted(glob.glob(os.path.join(REPO, "content", "art", "*", "*", "art
     if not slot or not slot["versions"]:
         continue
     version = next((v for v in slot["versions"] if v["id"] == slot.get("approved")), slot["versions"][-1])
-    folder, wanted = f"{ROOT}/{unit}", set()
+    folder, wanted = f"{ROOT}/{KNOWN.get(unit, unit)}", set()
+    if unit in KNOWN:  # as it was until T709: nobody looked there
+        for old in eal.list_assets(f"{ROOT}/{unit}", recursive=False):
+            eal.delete_asset(old)
+            gone += 1
+        left = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()), "Warlords", "Voices", unit)
+        for file in glob.glob(os.path.join(left, "*.uasset")):  # the engine leaves the file of the last one
+            os.remove(file)
     for item in version["files"]:
         line, kind = os.path.splitext(item["name"])
         if kind != ".wav" or line.endswith("-original"):
@@ -58,7 +73,7 @@ for path in sorted(glob.glob(os.path.join(REPO, "content", "art", "*", "*", "art
             if old.split("/")[-1].split(".")[0] not in wanted:
                 eal.delete_asset(old)
                 gone += 1
-    print(f"VOICES {unit}: {version['id']}, {len(wanted)} lines")
+    print(f"VOICES {KNOWN.get(unit, unit)}: {version['id']}, {len(wanted)} lines")
 print(f"VOICES {new} imported, {same} unchanged, {gone} removed")
 if missing:
     raise RuntimeError("missing in warlords-media: " + ", ".join(missing))
