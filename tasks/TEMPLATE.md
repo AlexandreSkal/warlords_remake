@@ -6,7 +6,7 @@ implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T000-slug
 depends_on: []
-area: [hub]             # hub | simulation | gameplay | data | art | infra | docs
+area: [hub]             # hub | simulation | gameplay | data | art | infra | docs | map (shown on /world)
 scope: [hub/server/**]  # globs this task may edit; used for the overlap check
 validation: [unit]      # unit | e2e | manual
 critics: [critic-architecture]

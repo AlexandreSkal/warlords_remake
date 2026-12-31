@@ -20,6 +20,13 @@ function tile(name, href, details, symbol) {
 
 export default async function renderHome() {
   heading('Warlords Hub', 'content/');
+  main.append(asyncPanel('Game at a glance', null, async () => {
+    const [data, navigation] = await Promise.all([api('/api/content'), api('/api/navigation')]);
+    return el('div', { class: 'cards' },
+      tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units', 'models'),
+      tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements', 'ui'),
+      tile('Maps', '/world', data.maps.filter(map => !map.draft).length + ' maps of the game · the campaign of Etheria', 'world'));
+  }, 'Could not load game counts.'));
   const [board, comments, warning] = await Promise.all([
     api('/api/home').catch(() => null), api('/api/feedback').catch(() => null), standardWarning(),
   ]);
@@ -56,13 +63,6 @@ export default async function renderHome() {
     section('Recently done', board.recent.map(row => row.id ? taskLink(row) : row.title), 'No milestones yet.'),
     section('Next up', board.next.map(task => [taskLink(task), ' ', el('span', { class: 'badge-open' }, task.status)]),
       'No tasks ready.'));
-  main.append(asyncPanel('Game at a glance', null, async () => {
-    const [data, navigation] = await Promise.all([api('/api/content'), api('/api/navigation')]);
-    return el('div', { class: 'cards' },
-      tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units', 'models'),
-      tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements', 'ui'),
-      tile('World', '/world', data.worlds.length + ' worlds · ' + data.maps.length + ' maps', 'world'));
-  }, 'Could not load game counts.'));
   const report = await api('/api/validate').catch(() => null);
   if (!report) main.append(empty('Could not check content.'));
   else if (report.errors.length) main.append(el('p', {}, link(report.errors.length +

@@ -214,6 +214,7 @@ and hyphens for entity IDs. Edits appear on the next page load.
 | `races/<race>/buildings/<building>/building.json` | Race building with a `levels` array |
 | `buildings/shared/<building>/building.json` | Shared building with a `levels` array |
 | `world/world.json` | `name`, `description`, `regions` (home race, adjacency, benefit, and map for each region), `victory.rule` set to `control-all` |
+| `world/maps/<id>/map.json` | a map of the game (T715): `level` in Unreal, `about`, `size` in metres, `starts`, `mines`, `grounds`, `pictures` beside it. One for each map of `test-layouts.json`; `/world` shows them with the open tasks that have `map` in `area` |
 | `world/etheria.json` | the provinces of the campaign map (T628), page `/world/provinces`: owner, race that defends it, `land` and `sea` neighbours (both ways), bonus, tribute, `stage` (goal, idea); checked by `server/schema/campaign.js` |
 | `world/maps/<map>/map.json` | Named battle map for a region |
 

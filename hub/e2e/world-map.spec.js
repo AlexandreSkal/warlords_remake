@@ -67,7 +67,7 @@ test('the neutral catalogue links to creature stats on a phone', async ({ page }
 test('the conquest map links regions, their neighbors and their battle maps on a phone', async ({ page }) => {
   await page.goto('/world');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'World', level: 1 })).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'Maps', level: 1 })).toBeVisible();
   await expectNoOverflow(page);
   await main.getByRole('link', { name: 'World map', exact: true }).click();
   await expect(main.getByText('Control every region.', { exact: true })).toBeVisible();

@@ -6,7 +6,7 @@ implementer: claude      # session opened by the owner, 2026-12-29
 reviewer: claude
 branch: claude/T631-etheria-realism
 depends_on: [T618, T628]
-area: [art]
+area: [art, map]
 scope: [art/models/world/etheria/**, content/art/ui/etheria-map/**, tasks/T631-*, PROGRESS.md]
 validation: [manual]
 critics: [critic-ui]

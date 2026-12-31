@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { button, el, empty, main } from '../dom.js';
+import { button, el, empty, link, main } from '../dom.js';
 import { commentButton } from '../components/comments.js';
 import { emptyPage } from '../components/empty-page.js';
 import { heading } from '../components/page.js';
@@ -24,6 +24,12 @@ export default async function render() {
   heading('Provinces of Etheria', path, data.status === 'proposal');
   const { provinces, goals } = data;
   const byId = new Map(provinces.map(item => [item.id, item]));
+  const { maps } = await api('/api/content').catch(() => ({ maps: [] }));
+  const battlefield = item => {
+    const level = item.battlefield ?? data.battlefield;
+    const map = level && maps.find(entry => entry.level === level);
+    return map ? link(map.name, '/world/maps/' + map.id) : level;
+  };
   let selected = null;
   let marked = null;
   let map = null;
@@ -120,7 +126,7 @@ export default async function render() {
     const holder = table.holder(item);
     const attack = open.has(item) ? button('Attack with the ' + side.value, () => { changed(table.attack(own(), item)); select.focus(); }) : null;
     const ways = [...item.land.map(id => [id, '']), ...item.sea.map(id => [id, ' (by sea)'])];
-    details.replaceChildren(
+    details.replaceChildren(...[
       el('div', { class: 'section-heading' }, el('h2', {}, item.name), commentButton(path, 'provinces.' + provinces.indexOf(item), item.name)),
       item.description ? el('p', {}, item.description) : null,
       attack,
@@ -133,9 +139,10 @@ export default async function render() {
         field('Victory in WBC2', stage.victory.join('; ')),
         field('Bonus', item.bonus?.text ?? 'None'),
         field('Tribute', crowns(item.tribute)),
+        field('Battlefield', battlefield(item)),
         field('Climate', item.climate),
         field('Neighbours', el('ul', { class: 'etheria-neighbours' }, ways.map(([id, how]) =>
-          el('li', {}, button(byId.get(id).name + how, () => choose(byId.get(id)))))))));
+          el('li', {}, button(byId.get(id).name + how, () => choose(byId.get(id))))))))].filter(Boolean));
   }
 
   function choose(item) {

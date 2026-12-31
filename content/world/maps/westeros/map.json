@@ -1,0 +1,48 @@
+{
+  "name": "Westeros",
+  "level": "L_Westeros",
+  "about": "North, snow, dry south, sand and coast on one map. Side 1 starts in the north, side 2 in the south; three ways join them.",
+  "size": {
+    "width": 252,
+    "height": 252
+  },
+  "playerSlots": 2,
+  "starts": [
+    {
+      "x": -64,
+      "y": -4
+    },
+    {
+      "x": 64,
+      "y": -4
+    }
+  ],
+  "mode": "Match",
+  "grounds": [
+    "northern grass",
+    "snow",
+    "dry grass",
+    "sand",
+    "coast"
+  ],
+  "mines": {
+    "gold": 5,
+    "metal": 4,
+    "stone": 4,
+    "crystal": 4
+  },
+  "pictures": [
+    {
+      "file": "whole.jpg",
+      "text": "The whole map"
+    },
+    {
+      "file": "start.jpg",
+      "text": "The start in the north"
+    },
+    {
+      "file": "middle.jpg",
+      "text": "The middle"
+    }
+  ]
+}

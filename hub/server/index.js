@@ -335,12 +335,12 @@ async function navigationCounts() {
   const [classes, schools, playtests] = await Promise.all([
     contentEntries('heroes/classes'), contentEntries('magic'), contentEntries('playtests'),
   ]);
-  const [{ races, worlds, units }, board, guide, comments] = await Promise.all([
+  const [{ races, maps, units }, board, guide, comments] = await Promise.all([
     loadContent(content), loadTasks(tasks).catch(() => null), loadKnowledgeIndex(knowledge).catch(() => null), readFeedback(feedback).catch(() => null),
   ]);
   return {
     // The menu shows these; one request instead of the full lists (T174).
-    counts: { worlds: worlds.length, models: units.filter(unit => unit.model).length,
+    counts: { maps: maps.filter(map => !map.draft).length, models: units.filter(unit => unit.model).length,
       ...(board ? { tasks: board.length } : {}), ...(guide ? { guide: guide.length } : {}), ...(comments ? { feedback: comments.length } : {}) },
     races: await navigationRaces(reference, races),
     heroClasses: classes.filter(entry => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name)).length,

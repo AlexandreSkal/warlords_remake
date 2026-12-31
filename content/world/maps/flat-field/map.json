@@ -1,0 +1,16 @@
+{
+  "name": "Flat field",
+  "level": "L_Field",
+  "about": "Flat open ground without bases or mines, for tests: army against army and big battles.",
+  "size": {
+    "width": 240,
+    "height": 240
+  },
+  "mode": "Test",
+  "pictures": [
+    {
+      "file": "whole.jpg",
+      "text": "The field"
+    }
+  ]
+}

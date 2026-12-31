@@ -1,0 +1,47 @@
+{
+  "name": "All terrains",
+  "level": "L_Terrains",
+  "about": "Every ground of the game on one map, to judge them before the campaign gets battlefields by climate. Lava and closed woods let nobody through.",
+  "size": {
+    "width": 378,
+    "height": 378
+  },
+  "playerSlots": 2,
+  "starts": [
+    {
+      "x": -90,
+      "y": 20
+    },
+    {
+      "x": 90,
+      "y": 20
+    }
+  ],
+  "mode": "Match",
+  "grounds": [
+    "grass",
+    "forest",
+    "snow",
+    "golden forest",
+    "desert",
+    "burning ground",
+    "swamp",
+    "dead forest"
+  ],
+  "mines": {
+    "gold": 5,
+    "metal": 4,
+    "stone": 6,
+    "crystal": 4
+  },
+  "pictures": [
+    {
+      "file": "whole.jpg",
+      "text": "The whole map"
+    },
+    {
+      "file": "lands.jpg",
+      "text": "Each ground as the game camera sees it"
+    }
+  ]
+}

@@ -184,7 +184,7 @@ export async function loadTasks(root) {
     const task = await readTask(root, name, id);
     if (!task) return null;
     const { frontMatter, error } = task;
-    const { title, status, implementer, depends_on, owner_action, needs_owner_approval } = frontMatter;
+    const { title, status, implementer, depends_on, owner_action, needs_owner_approval, area } = frontMatter;
     const action = typeof owner_action === 'string' ? owner_action.trim() : '';
     return {
       id,
@@ -193,6 +193,7 @@ export async function loadTasks(root) {
       category: taskCategory(frontMatter),
       implementer: typeof implementer === 'string' ? implementer : '',
       depends_on: Array.isArray(depends_on) ? depends_on : [],
+      area: Array.isArray(area) ? area : [],
       owner_action: action || (status === 'review' && needs_owner_approval === true ? 'Review and approve' : ''),
       ...(error && { error }),
     };

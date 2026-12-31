@@ -6,7 +6,7 @@ implementer: claude      # session opened by the owner, 2026-12-30
 reviewer: claude
 branch: claude/T659-etheria-campaign-unreal
 depends_on: [T644]
-area: [gameplay, hub, art]
+area: [gameplay, hub, art, map]
 scope: [unreal/WarlordsSpike/Source/WarlordsSpike/Game/**, unreal/scripts/**, content/world/etheria/**, art/models/world/etheria/**, hub/**, tasks/T659-*, tasks/T644-*, PROGRESS.md, AGENTS.md]
 validation: [unit, e2e, manual]
 critics: [critic-gameplay, critic-ui]

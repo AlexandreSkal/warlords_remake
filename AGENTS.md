@@ -93,6 +93,8 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   Beside it in `etheria/`: the picture, `borders.json` (shapes and borders as lines, T636) and `regions.png`.
   `etheria/war/`: the war map, castles, banners and sword shown there (T644), made by `art/models/world/etheria/war.py`.
   The game shows the same map as its campaign (T659): `Game/Campaign/` in Unreal, values in `etheria/campaign.json`.
+- `content/world/maps/<id>/map.json`: one page for each map of the game (T715), with its pictures, at `/world` in the Hub. Every map of
+  `content/test-layouts.json` needs one. A task with `map` in its `area` is listed there while it is open.
 - `content/art/shared-parts.json`: what units and buildings share across civilizations (one horse, one skeleton, one Eyrie), page
   `/production/shared-parts` (T645). `art-cli.js step` prints it as `REUSE`: read it before any concept, model or rig.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
