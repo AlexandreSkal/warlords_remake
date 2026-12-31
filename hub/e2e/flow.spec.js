@@ -7,7 +7,15 @@ test.describe.configure({ mode: 'serial' });
 
 const add = (request, slot, name = 'sheet.png') => request.post('/api/art/minotaurs/fern/' + slot + '/files?name=' + name,
   { headers: { 'Content-Type': 'application/octet-stream' }, data: Buffer.from('x') });
-const launches = async hub => (await readFile(join(hub.orca, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line)).filter(args => args[1] === 'launch');
+async function launches(hub) {
+  try {
+    const log = await readFile(join(hub.orca, 'calls.jsonl'), 'utf8');
+    return log.split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(args => args[1] === 'launch');
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
 const launched = (hub, count) => expect.poll(async () => (await launches(hub)).length, { timeout: 15_000 }).toBe(count);
 const setAgents = async (hub, state) => {
   const { agents } = JSON.parse(await readFile(join(hub.orca, 'state.json'), 'utf8'));
@@ -21,6 +29,8 @@ async function pair(page, request) {
 
 test('from the phone: pair, start, choose, approve and answer', async ({ page, request, hub }) => {
   test.setTimeout(120_000);
+  // Other files on this worker may have launched agents in the same fake Hub.
+  const initial = (await launches(hub)).length;
   await request.post('/api/art', { data: { race: 'minotaurs', unit: 'fern', name: 'Fern' } });
   await page.goto('/production/flow');
   const card = page.getByRole('article', { name: 'Fern' });
@@ -32,7 +42,7 @@ test('from the phone: pair, start, choose, approve and answer', async ({ page, r
   await pair(page, request);
   await expect(flow.getByText('Working on it')).toBeVisible();
   await expect(flow.getByRole('button', { name: 'Create three concepts' })).toHaveCount(0);
-  expect(await launches(hub)).toHaveLength(1);
+  expect(await launches(hub)).toHaveLength(initial + 1);
 
   // Claude asks something; the owner answers from the Hub.
   await setAgents(hub, 'waiting');
@@ -50,17 +60,17 @@ test('from the phone: pair, start, choose, approve and answer', async ({ page, r
   await flow.getByText('Not good? Three other concepts').tap();
   await flow.getByLabel('What should change?').fill('Too clean');
   await flow.getByRole('button', { name: 'Three other concepts' }).tap();
-  await launched(hub, 2);
+  await launched(hub, initial + 2);
   expect((await launches(hub)).at(-1).join(' ')).toContain('Too clean');
 
   await setAgents(hub, 'done');
   await expect(flow.getByRole('button', { name: 'Choose Option B' })).toBeVisible({ timeout: 15_000 });
   await flow.getByRole('button', { name: 'Choose Option B' }).tap();
-  await launched(hub, 3);
+  await launched(hub, initial + 3);
   await add(request, 'concept/character');
   await setAgents(hub, 'done');
   await flow.getByRole('button', { name: 'Approve and make the views' }).tap({ timeout: 15_000 });
-  await launched(hub, 4);
+  await launched(hub, initial + 4);
   const art = await (await request.get('/api/art/minotaurs/fern')).json();
   expect(art.slots['concept/option-b'].approved).toBe('v001');
   expect(art.slots['concept/character'].approved).toBe('v001');
