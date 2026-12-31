@@ -126,7 +126,7 @@ export default async function render() {
     const holder = table.holder(item);
     const attack = open.has(item) ? button('Attack with the ' + side.value, () => { changed(table.attack(own(), item)); select.focus(); }) : null;
     const ways = [...item.land.map(id => [id, '']), ...item.sea.map(id => [id, ' (by sea)'])];
-    details.replaceChildren(
+    details.replaceChildren(...[
       el('div', { class: 'section-heading' }, el('h2', {}, item.name), commentButton(path, 'provinces.' + provinces.indexOf(item), item.name)),
       item.description ? el('p', {}, item.description) : null,
       attack,
@@ -142,7 +142,7 @@ export default async function render() {
         field('Battlefield', battlefield(item)),
         field('Climate', item.climate),
         field('Neighbours', el('ul', { class: 'etheria-neighbours' }, ways.map(([id, how]) =>
-          el('li', {}, button(byId.get(id).name + how, () => choose(byId.get(id)))))))));
+          el('li', {}, button(byId.get(id).name + how, () => choose(byId.get(id))))))))].filter(Boolean));
   }
 
   function choose(item) {
