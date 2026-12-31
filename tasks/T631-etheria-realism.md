@@ -1,7 +1,7 @@
 ---
 id: T631
 title: A more realistic picture of the map of Etheria
-status: review
+status: done
 implementer: claude      # session opened by the owner, 2026-12-29
 reviewer: claude
 branch: claude/T631-etheria-realism
@@ -13,8 +13,8 @@ critics: [critic-ui]
 max_attempts: 3
 attempts: 1
 needs_owner_approval: true
-waiting_on: owner
-owner_action: Choose between v004 (sober) and v005 (vivid) of option D at /game/ui, Map of Etheria, or keep v003
+waiting_on:
+owner_action:
 ---
 
 ## Goal
@@ -30,7 +30,7 @@ Owner, 2026-12-29: "I would like to try to make this map a bit more realistic."
 
 - [x] The regions of the provinces lie on the new pictures: sampled land and sea agree in 96 to 98 % of the points (`regions.png`).
 - [x] `paint.py` without `--far` gives the same ground, water and foam as before, pixel for pixel.
-- [ ] The owner chooses.
+- [x] The owner chooses: v005, as the guide of the colours of the new map (T716), 2026-12-31.
 
 ## Implementer report
 

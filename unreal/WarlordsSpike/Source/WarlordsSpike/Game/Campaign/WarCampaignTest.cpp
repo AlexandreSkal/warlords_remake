@@ -2,6 +2,7 @@
 
 #include "Dom/JsonObject.h"
 #include "Game/Computer/WarVictory.h"
+#include "Game/Hud/WarAtlas.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
@@ -119,12 +120,118 @@ bool FWarEtheriaEyeTest::RunTest(const FString&)
 	const FVector2D At = Eye.ToRoom(FVector2D(1400.0, 1000.0));
 	TestTrue(TEXT("a far province comes into view"), At.GetMin() > 0.0 && At.X < Eye.Room.X && At.Y < Eye.Room.Y);
 	Eye.Zoom(1000.0);
-	TestEqual(TEXT("not nearer than this"), Eye.Near, FWarMapEye::Most);
+	TestEqual(TEXT("not nearer than this"), Eye.Near, Eye.Most);
 	Eye.Zoom(0.0001);
 	TestTrue(TEXT("nor farther than the whole"), Eye.Near == 1.0 && Eye.Middle.Equals(Eye.Size * 0.5, 0.01));
+	Eye.Look(FVector2D(700.0, 500.0), 4.0);
+	TestTrue(TEXT("it can look straight at a place"), Eye.Near == 4.0 && Eye.ToRoom(FVector2D(700.0, 500.0)).Equals(Eye.Room * 0.5, 0.01));
+	FWarMapEye Goal = Eye;
+	Goal.Zoom(2.0, Place);
+	const FVector2D Held = Eye.ToMap(Place);
+	const FWarMapEye Way = Eye.Toward(Goal, 0.4);
+	TestTrue(TEXT("on the way to another view what is under the mouse stays there too"), Way.Near > 4.0 && Way.Near < 8.0 && Way.ToRoom(Held).Equals(Place, 0.01));
+	TestTrue(TEXT("and it arrives"), Eye.Toward(Goal, 1.0).Middle.Equals(Goal.Middle, 0.001) && FMath::IsNearlyEqual(Eye.Toward(Goal, 1.0).Near, Goal.Near, 0.001));
 	Eye.Room = FVector2D(2960.0, 1080.0);
 	Eye.Whole();
 	TestTrue(TEXT("on a wide screen the map is in the middle"), FMath::IsNearlyEqual(Eye.ToRoom(Eye.Size * 0.5).X, 1480.0, 0.01));
+	return true;
+}
+
+WAR_TEST(FWarAtlasTest, "Campaign.Atlas")
+bool FWarAtlasTest::RunTest(const FString&)
+{
+	FWarEtheria First, Lands;
+	const FString World = FWarCatalog::ContentFolder() / TEXT("world");
+	if (!TestTrue(TEXT("both maps can be read"), First.Read(World) && Lands.Read(World, TEXT("etheria/atlas"))))
+	{
+		return false;
+	}
+	TestTrue(TEXT("the same provinces and neighbours"), Lands.Provinces().Num() == First.Provinces().Num() && Lands.Provinces()[5].Id == First.Provinces()[5].Id && Lands.Provinces()[5].Near == First.Provinces()[5].Near);
+	int32 Lost = 0;
+	for (int32 Index = 0; Index < Lands.Provinces().Num(); ++Index)
+	{
+		const FWarProvince& Each = Lands.Provinces()[Index];
+		Lost += Lands.Under(Each.At) != Index;
+		TestEqual(Each.Name + TEXT(": only a capital has a figure"), Each.Figure, Each.bCapital ? TEXT("castle") : TEXT(""));
+	}
+	TestEqual(TEXT("each is found where its figure stands"), Lost, 0);
+
+	const FString Folder = FPaths::ProjectIntermediateDir() / TEXT("AtlasOfTheTest");
+	IFileManager::Get().DeleteDirectory(*Folder, false, true);
+	FWarAtlas Tiles;
+	TestFalse(TEXT("no tiles, no map"), Tiles.Read(Folder));
+	// Two levels of 512 pixels: 2 and 1 pixels for a point. Of the finer one only a tile is there.
+	FFileHelper::SaveStringToFile(TEXT("{\"format\":\"warlords-atlas\",\"version\":1,\"tile\":512,\"levels\":[2,1]}"), *(Folder / TEXT("atlas.json")));
+	for (const TCHAR* File : {TEXT("level-0/1_1.jpg"), TEXT("level-1/0_0.jpg"), TEXT("level-1/1_0.jpg")})
+	{
+		FFileHelper::SaveStringToFile(TEXT("x"), *(Folder / File));
+	}
+	TestTrue(TEXT("now it can be read"), Tiles.Read(Folder));
+	TestTrue(TEXT("the level for a scale"), Tiles.LevelFor(0.3) == 1 && Tiles.LevelFor(1.0) == 1 && Tiles.LevelFor(1.9) == 0 && Tiles.LevelFor(9.0) == 0);
+	TestTrue(TEXT("where a tile lies"), Tiles.Box(FIntVector(1, 1, 0)).Min.Equals(FVector2D(256.0, 256.0)) && Tiles.Box(FIntVector(1, 0, 1)).Max.Equals(FVector2D(1024.0, 512.0)));
+	const TArray<FIntVector> Seen = Tiles.Seen(FBox2D(FVector2D(10.0, 10.0), FVector2D(500.0, 500.0)), 0);
+	TestTrue(TEXT("the finest that is there, and one coarser for the rest"), Seen.Num() == 2 && Seen.Contains(FIntVector(1, 1, 0)) && Seen.Contains(FIntVector(0, 0, 1)));
+	TestTrue(TEXT("nothing outside"), Tiles.Seen(FBox2D(FVector2D(-500.0, -500.0), FVector2D(-10.0, -10.0)), 0).IsEmpty());
+	const TArray<FIntVector> Early = Tiles.Shown(Seen, [](const FIntVector& Tile) { return Tile.Z == 1; });
+	TestTrue(TEXT("until a tile is there a coarser one stands in"), Early.Num() == 1 && Early[0] == FIntVector(0, 0, 1));
+	const TArray<FIntVector> Late = Tiles.Shown(Seen, [](const FIntVector&) { return true; });
+	TestTrue(TEXT("the finer lies over the coarser"), Late.Num() == 2 && Late[0].Z == 1 && Late[1].Z == 0);
+
+	FCampaignWorld Test(true);
+	UWarCampaign& Now = Test.Campaign;
+	Now.AtlasFolder = Folder / TEXT("nowhere");
+	Test.Open();
+	TestFalse(TEXT("without tiles there is no other map"), Now.HasAtlas());
+	Now.SwitchMap();
+	TestFalse(TEXT("and nothing changes"), Now.ShowsAtlas());
+	Now.AtlasFolder = Folder;
+	Now.NextTarget();
+	const FString Id = Now.Table().Provinces()[Now.Chosen()].Id;
+	Now.SwitchMap();
+	TestTrue(TEXT("the other map"), Now.ShowsAtlas() && Now.Eye.Size.Equals(Now.Table().Size()) && Now.Table().Size().X == 2000.0);
+	TestTrue(TEXT("with the same choice"), Now.Table().Provinces()[Now.Chosen()].Id == Id && Now.WhyNot().IsEmpty());
+	const FVector2D Home = Now.Table().Provinces()[Now.Table().Realm(Now.Race())->Capital].At;
+	const auto SeesHome = [&] { return FBox2D(FVector2D::ZeroVector, Now.Eye.Room).IsInside(Now.Eye.ToRoom(Home)); };
+	TestTrue(TEXT("it opens near the capital, not whole"), Now.Eye.Near > 5.0 && SeesHome());
+	Now.Eye.Move(Now.Eye.Room * 3.0);
+	TestFalse(TEXT("one can go far away"), SeesHome());
+	Now.LookHome();
+	TestTrue(TEXT("and back"), SeesHome());
+	const auto Held = [](const UWarCampaign& Of) { int32 All = 0; for (const FWarRealm& Realm : Of.Table().Realms()) { All += Realm.Lands.Num(); } return All; };
+	const int32 Before = Held(Now);
+	Now.SwitchExample();
+	TestTrue(TEXT("an example with many lands taken, also of the player"), Now.ShowsExample() && Held(Now) > 50 && Now.Table().Realm(Now.Race())->Lands.Num() > 3);
+	Now.Switch(EWarMapView::Names);
+	{
+		FCampaignWorld Other(false);
+		Other.Campaign.AtlasFolder = Folder;
+		Other.Open();
+		TestTrue(TEXT("it is never saved"), Held(Other.Campaign) == Before && !Other.Campaign.ShowsExample());
+	}
+	Now.Choose(Now.Targets()[0]);
+	Now.Attack();
+	TestTrue(TEXT("nor is there a battle in it"), Now.IsOpen() && Test.Options.IsEmpty() && !Now.WhyNot().IsEmpty());
+	Now.SwitchMap();
+	Now.SwitchMap();
+	TestTrue(TEXT("the other map shows it too"), Held(Now) > 50);
+	Now.SwitchExample();
+	TestTrue(TEXT("and then the campaign is as it was"), !Now.ShowsExample() && Held(Now) == Before);
+	Now.SwitchExample();
+	Now.StartAnew();
+	Now.StartAnew();
+	TestTrue(TEXT("a new campaign ends it"), !Now.ShowsExample() && Held(Now) == Before);
+	FCampaignWorld Again(false);
+	Again.Campaign.AtlasFolder = Folder;
+	Again.Open();
+	TestTrue(TEXT("the next time it is this map again"), Again.Campaign.ShowsAtlas() && Again.Campaign.Eye.Near > 5.0);
+	Again.Campaign.SwitchMap();
+	TestTrue(TEXT("and the first one is still there"), !Again.Campaign.ShowsAtlas() && Again.Campaign.Table().Size().X == 1536.0 && Again.Campaign.Eye.Near == 1.0);
+	Again.Campaign.SwitchMap();
+	FCampaignWorld Moved(false);
+	Moved.Campaign.AtlasFolder = Folder / TEXT("nowhere");
+	TestTrue(TEXT("when its tiles are gone the first map opens"), Moved.Open() && !Moved.Campaign.ShowsAtlas());
+	IFileManager::Get().Delete(*Now.File);
+	IFileManager::Get().DeleteDirectory(*Folder, false, true);
 	return true;
 }
 

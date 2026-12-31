@@ -1,0 +1,37 @@
+{
+ "about": "Size in points of borders.json; foot is where in the picture the figure stands.",
+ "figures": {
+  "castle-high-elves": {
+   "wide": 120.73,
+   "high": 115.75,
+   "foot": [
+    0.1908,
+    0.6029
+   ]
+  },
+  "castle-humans": {
+   "wide": 90.6,
+   "high": 84.6,
+   "foot": [
+    0.2702,
+    0.5785
+   ]
+  },
+  "castle-orcs": {
+   "wide": 82.71,
+   "high": 76.56,
+   "foot": [
+    0.296,
+    0.5703
+   ]
+  },
+  "castle-dwarves": {
+   "wide": 79.98,
+   "high": 73.77,
+   "foot": [
+    0.3061,
+    0.5671
+   ]
+  }
+ }
+}

@@ -5,6 +5,7 @@
 #include "Styling/SlateTypes.h"
 
 class UTexture2D;
+struct FImage;
 class UWorld;
 struct FWarMapView;
 
@@ -19,6 +20,9 @@ struct FWarScreenArt
 	static TSharedRef<FWarScreenArt> Load(TArray<TObjectPtr<UTexture2D>>& Pictures);
 	/** A picture with its smaller versions, so that it does not break up in a small place; null when it cannot be read. CutOut: told whether its first corner is empty. */
 	static UTexture2D* ReadShrinking(const FString& File, bool* CutOut = nullptr);
+	/** The two halves of it: the picture and its smaller versions, down to Least pixels, on any thread; and the texture of them, on that of the game. Clamp: its edge takes no colour from the other side. */
+	static TArray<FImage> ReadSizes(const FString& File, int32 Least = 8);
+	static UTexture2D* MakeTexture(const TArray<FImage>& Sizes, bool bClamp = false);
 	/** The places of the layout at 1920 x 1080, by region. */
 	static TMap<FName, FBox2D> ReadLayout(const FString& File);
 	/** Where a region holds on when the screen is wider: 0 left, 0.5 the middle, 1 right. */

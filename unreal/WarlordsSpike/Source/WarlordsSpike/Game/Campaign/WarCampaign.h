@@ -61,6 +61,17 @@ public:
 	void StartAnew();
 	bool AsksAnew() const { return bAnew; }
 
+	/** The map of tiles rendered beforehand (T716) in place of the first one, when its tiles are on this machine. */
+	bool HasAtlas() const;
+	bool ShowsAtlas() const { return bAtlas; }
+	void SwitchMap();
+	/** Back to the capital of the player. */
+	void LookHome();
+
+	/** Lands as they may be held late in a campaign, only to look at: nothing of it is saved and no battle begins (T716). */
+	void SwitchExample();
+	bool ShowsExample() const { return Real.IsValid(); }
+
 	/** What happened after the last battle. */
 	const FString& News() const { return Told; }
 	/** What changed hands then, for the banners that are planted. */
@@ -79,17 +90,25 @@ public:
 	FRandomStream Dice;
 	/** Where the campaign is kept. */
 	FString File;
+	/** Where the tiles are; they are not in git. */
+	FString AtlasFolder;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
 
 private:
 	bool Read();
+	/** Reads the provinces for one of the two maps; nothing changes when that fails. */
+	bool ReadMap(bool bTiles);
+	/** The view with which a map opens. */
+	void Look();
 	void Write() const;
 	void Changed();
 	void Decided(bool bWon);
 
 	FWarEtheria Lands;
+	/** What the player really holds, while the example is shown. */
+	TSharedPtr<FJsonObject> Real;
 	FString Own, Point, Told;
 	TArray<int32> Border, Planted;
 	FGo Go;
@@ -99,6 +118,7 @@ private:
 	int32 Changes = 0;
 	uint8 Views = 0;
 	bool bOpen = false;
+	bool bAtlas = false;
 	bool bAnew = false;
 	bool bDecided = false;
 	bool bVictory = false;

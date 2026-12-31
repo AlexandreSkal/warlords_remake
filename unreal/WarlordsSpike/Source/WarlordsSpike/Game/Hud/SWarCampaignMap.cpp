@@ -67,35 +67,27 @@ const FSlateBrush* SWarCampaignMap::Picture(const FString& Name) const
 
 const FSlateBrush* SWarCampaignMap::Banner(const FString& Race) const { return Picture(TEXT("banner-") + War::Slug(Race)); }
 
-void SWarCampaignMap::Load()
+void SWarCampaignMap::ReadPicture(const FString& Name, const FString& File)
 {
-	bLoaded = true;
-	const FString Folder = FWarCatalog::ContentFolder() / TEXT("world/etheria");
-	const auto Read = [&](const FString& Name, const FString& File)
+	if (UTexture2D* Texture = FWarScreenArt::ReadShrinking(File))
 	{
-		if (UTexture2D* Texture = FWarScreenArt::ReadShrinking(File))
-		{
-			Kept.Emplace(Texture);
-			const TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
-			Brush->SetResourceObject(Texture);
-			Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
-			Pictures.Add(Name, Brush);
-		}
-		else
-		{
-			UE_LOG(LogWar, Error, TEXT("The campaign has no picture %s"), *File);
-		}
-	};
-	Read(TEXT("war"), Folder / TEXT("war/map.jpg"));
-	Read(TEXT("land"), Folder / TEXT("map.jpg"));
-	TArray<FString> Files;
-	IFileManager::Get().FindFiles(Files, *(Folder / TEXT("war/*.png")), true, false);
-	for (const FString& File : Files)
-	{
-		Read(FPaths::GetBaseFilename(File), Folder / TEXT("war") / File);
+		Kept.Emplace(Texture);
+		const TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
+		Brush->SetResourceObject(Texture);
+		Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
+		Pictures.Add(Name, Brush);
 	}
+	else
+	{
+		UE_LOG(LogWar, Error, TEXT("The campaign has no picture %s"), *File);
+	}
+}
+
+void SWarCampaignMap::ReadRegions(const FString& File)
+{
+	Regions.Reset();
 	FImage Image;
-	if (FImageUtils::LoadImage(*(Folder / TEXT("regions.png")), Image))
+	if (FImageUtils::LoadImage(*File, Image))
 	{
 		Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
 		RegionsSize = FIntPoint(Image.SizeX, Image.SizeY);
@@ -106,11 +98,30 @@ void SWarCampaignMap::Load()
 	}
 }
 
+void SWarCampaignMap::Load()
+{
+	bLoaded = true;
+	const FString Folder = FWarCatalog::ContentFolder() / TEXT("world/etheria");
+	ReadPicture(TEXT("war"), Folder / TEXT("war/map.jpg"));
+	ReadPicture(TEXT("land"), Folder / TEXT("map.jpg"));
+	TArray<FString> Files;
+	IFileManager::Get().FindFiles(Files, *(Folder / TEXT("war/*.png")), true, false);
+	for (const FString& File : Files)
+	{
+		ReadPicture(FPaths::GetBaseFilename(File), Folder / TEXT("war") / File);
+	}
+	ReadRegions(Folder / TEXT("regions.png"));
+}
+
+const FWarMapEye& SWarCampaignMap::Sight() const { return bAtlas ? Glide : Campaign->Eye; }
+
 void SWarCampaignMap::Tint()
 {
 	const FWarEtheria& Lands = Campaign->Table();
 	const FString& Point = Campaign->Pointed();
-	if (Regions.IsEmpty() || (Point.IsEmpty() && !Campaign->Shows(EWarMapView::Colours)))
+	// From afar the map of tiles tells by colour who holds what, also without this view (owner, 2026-12-31).
+	const bool bPlain = !Campaign->Shows(EWarMapView::Colours);
+	if (Regions.IsEmpty() || (Point.IsEmpty() && bPlain && !bAtlas))
 	{
 		Colours.Reset();
 		return;
@@ -121,7 +132,7 @@ void SWarCampaignMap::Tint()
 		const FWarRealm* Holder = Lands.Holder(Index);
 		if (Holder && (Point.IsEmpty() || Holder->Race == Point))
 		{
-			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(0.4f).ToFColorSRGB() : FColor(255, 176, 20, 165);
+			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(bAtlas && bPlain ? 0.34f : 0.5f).ToFColorSRGB() : FColor(255, 176, 20, 165);
 		}
 	}
 	TArray<FColor> Pixels;
@@ -139,7 +150,7 @@ void SWarCampaignMap::Tint()
 	Colours->SetImageSize(FVector2D(RegionsSize));
 }
 
-void SWarCampaignMap::Tick(const FGeometry& Room, const double, const float)
+void SWarCampaignMap::Tick(const FGeometry& Room, const double, const float Delta)
 {
 	if (!Campaign->IsOpen())
 	{
@@ -153,6 +164,22 @@ void SWarCampaignMap::Tick(const FGeometry& Room, const double, const float)
 	{
 		Campaign->Eye.Room = Now;
 		Campaign->Eye.Zoom(1.0); // holds it inside the map
+	}
+	if (bAtlas != Campaign->ShowsAtlas())
+	{
+		bAtlas = Campaign->ShowsAtlas();
+		Over = INDEX_NONE;
+		Seen = -1;
+		Glide = Campaign->Eye;
+		if (bAtlas && !bAtlasLoaded)
+		{
+			LoadAtlas();
+		}
+		ReadRegions(FWarCatalog::ContentFolder() / TEXT("world/etheria") / (bAtlas ? TEXT("atlas/regions.png") : TEXT("regions.png")));
+	}
+	if (bAtlas)
+	{
+		FollowAtlas(Room, Delta);
 	}
 	if (Seen != Campaign->Version())
 	{
@@ -196,10 +223,11 @@ FReply SWarCampaignMap::OnMouseMove(const FGeometry& Room, const FPointerEvent& 
 		if (Dragged > DragFrom)
 		{
 			Campaign->Eye.Move(Last - Now);
+			Glide = Campaign->Eye; // the land stays under the hand
 		}
 		Last = Now;
 	}
-	Over = Campaign->Table().Under(Campaign->Eye.ToMap(Now));
+	Over = Campaign->Table().Under(Sight().ToMap(Now));
 	return FReply::Handled();
 }
 
@@ -209,7 +237,7 @@ FReply SWarCampaignMap::OnMouseButtonUp(const FGeometry& Room, const FPointerEve
 	{
 		if (Dragged <= DragFrom)
 		{
-			Campaign->Choose(Campaign->Table().Under(Campaign->Eye.ToMap(FVector2D(Room.AbsoluteToLocal(Event.GetScreenSpacePosition())))));
+			Campaign->Choose(Campaign->Table().Under(Sight().ToMap(FVector2D(Room.AbsoluteToLocal(Event.GetScreenSpacePosition())))));
 		}
 		return FReply::Handled().ReleaseMouseCapture();
 	}
@@ -235,6 +263,10 @@ int32 SWarCampaignMap::OnPaint(const FPaintArgs&, const FGeometry& Room, const F
 	if (!bLoaded)
 	{
 		return Layer;
+	}
+	if (bAtlas)
+	{
+		return PaintAtlas(Room, Out, Layer);
 	}
 	const FWarEtheria& Lands = Campaign->Table();
 	const TArray<FWarProvince>& All = Lands.Provinces();
@@ -336,8 +368,8 @@ int32 SWarCampaignMap::OnPaint(const FPaintArgs&, const FGeometry& Room, const F
 		Order.Add(Index);
 	}
 	Order.Sort([&](int32 A, int32 B) { return All[A].At.Y < All[B].At.Y; });
-	struct FFigure { FVector2D Foot; double High; };
-	TArray<FFigure> Figures;
+	struct FStanding { FVector2D Foot; double High; };
+	TArray<FStanding> Standing;
 	TSet<int32> Busy;
 	for (const int32 Index : Order)
 	{
@@ -345,7 +377,7 @@ int32 SWarCampaignMap::OnPaint(const FPaintArgs&, const FGeometry& Room, const F
 		{
 			const FVector2D Foot = Eye.ToRoom(All[Index].At);
 			Stand(++Layer, Picture(TEXT("castle-") + War::Slug(All[Index].Race)), Foot, Grown * CastleHigh);
-			Figures.Add({Foot, Grown * CastleHigh});
+			Standing.Add({Foot, Grown * CastleHigh});
 			Busy.Add(Index);
 		}
 	}
@@ -364,7 +396,7 @@ int32 SWarCampaignMap::OnPaint(const FPaintArgs&, const FGeometry& Room, const F
 				Foot += FVector2D(0.52, 0.04) * Grown * CastleHigh;
 			}
 			const double High = Grown * BannerHigh;
-			Figures.Add({Foot, High});
+			Standing.Add({Foot, High});
 			Busy.Add(Index);
 			// Those of the last turn are planted one after the other.
 			const int32 Turn = Campaign->Fresh().IndexOfByKey(Index);
@@ -390,7 +422,7 @@ int32 SWarCampaignMap::OnPaint(const FPaintArgs&, const FGeometry& Room, const F
 		const FBox2D Place(Middle - Size * 0.5, Middle + Size * 0.5);
 		if (!bAlways && (Taken.ContainsByPredicate([&](const FBox2D& Other) { return Other.Intersect(Place); })
 			|| (!Each.bCapital && (Each.Box.GetSize().X * Eye.Scale() < Size.X * 0.85
-				|| Figures.ContainsByPredicate([&](const FFigure& Other) { return FBox2D(Other.Foot - FVector2D(Other.High * 0.35, Other.High), Other.Foot + FVector2D(Other.High * 0.35, 0.0)).Intersect(Place); })))))
+				|| Standing.ContainsByPredicate([&](const FStanding& Other) { return FBox2D(Other.Foot - FVector2D(Other.High * 0.35, Other.High), Other.Foot + FVector2D(Other.High * 0.35, 0.0)).Intersect(Place); })))))
 		{
 			return;
 		}

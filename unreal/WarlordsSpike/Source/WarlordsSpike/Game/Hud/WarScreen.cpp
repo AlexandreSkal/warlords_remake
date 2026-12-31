@@ -189,6 +189,11 @@ void AWarScreen::Tick(float DeltaTime)
 	{
 		return;
 	}
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
+	{
+		// The map of the campaign covers all of it. The viewport outlives this world, so it is said in every frame.
+		Viewport->bDisableWorldRendering = Campaign().IsOpen();
+	}
 	ReadKeys();
 	ReadRally();
 	const double Now = GetWorld()->GetRealTimeSeconds();
@@ -1570,6 +1575,9 @@ bool AWarScreen::PressCampaignKey(const FKey& Key)
 	if (Key == EKeys::Equals || Key == EKeys::Add) { Now.Eye.Zoom(1.5); return true; }
 	if (Key == EKeys::Hyphen || Key == EKeys::Subtract) { Now.Eye.Zoom(1.0 / 1.5); return true; }
 	if (Key == EKeys::Zero) { Now.Eye.Whole(); return true; }
+	if (Key == EKeys::H) { Now.LookHome(); return true; }
+	if (Key == EKeys::E) { Now.SwitchExample(); return true; }
+	if (Key == EKeys::M && (Now.HasAtlas() || Now.ShowsAtlas())) { Now.SwitchMap(); return true; }
 	if (Key == EKeys::Left) { Now.Eye.Move(FVector2D(-Step.X, 0.0)); return true; }
 	if (Key == EKeys::Right) { Now.Eye.Move(FVector2D(Step.X, 0.0)); return true; }
 	if (Key == EKeys::Up) { Now.Eye.Move(FVector2D(0.0, -Step.Y)); return true; }
