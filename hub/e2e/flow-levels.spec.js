@@ -28,6 +28,7 @@ const levelOne = ['views/body', 'concept/stage-1', 'concept/stage-2', 'views/sta
 
 test('a building with a finished level 1 goes on with the others, together or alone (T372)', async ({ page, request, hub }) => {
   test.setTimeout(90_000);
+  const initial = (await launches(hub)).length;
   const add = await prepare(page, request, 'eyrie', 'bae0', 'Eyrie', []);
   await add('concept/option-a', 'concept/option-b', 'concept/option-c', 'concept/character');
   await request.post('/api/art/dwarves/eyrie/concept/character/approve', { data: { version: 'v001' } });
@@ -51,8 +52,8 @@ test('a building with a finished level 1 goes on with the others, together or al
   await expect(tabs.getByRole('button', { name: 'Level 2' })).toBeFocused();
   await expect(flow.getByLabel('Levels in this run')).toHaveValue('3');
   await flow.getByRole('button', { name: 'Make the concept' }).tap();
-  await expect.poll(async () => (await launches(hub)).length).toBe(1);
-  expect((await launches(hub))[0]).toMatch(/^Eyrie \(dwarves\), levels 2 and 3: make the concept/);
+  await expect.poll(async () => (await launches(hub)).length).toBe(initial + 1);
+  expect((await launches(hub))[initial]).toMatch(/^Eyrie \(dwarves\), levels 2 and 3: make the concept/);
 
   await add('concept/level-2', 'concept/level-3');
   await finish(hub);
@@ -60,7 +61,7 @@ test('a building with a finished level 1 goes on with the others, together or al
   await flow.getByLabel('Levels in this run').selectOption({ label: 'Only level 2' });
   await expect(flow.getByRole('article', { name: 'Level 3' })).toHaveCount(0);
   await flow.getByRole('button', { name: 'Approve and make the four sides' }).tap();
-  await expect.poll(async () => (await launches(hub)).length).toBe(2);
+  await expect.poll(async () => (await launches(hub)).length).toBe(initial + 2);
   const { slots } = await (await request.get('/api/art/dwarves/eyrie')).json();
   expect([slots['concept/level-2'].approved, slots['concept/level-3'].approved]).toEqual(['v001', null]);
 });
