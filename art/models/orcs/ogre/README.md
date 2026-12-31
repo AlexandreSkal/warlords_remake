@@ -20,6 +20,9 @@ blender -b --factory-startup --python-exit-code 1 -P ../../dwarves/hero-bodies/m
 `mend_body.py`: amber eyes, the blue of the cloth, a crack and false wounds in the tunic, the lining of the shoulder flaps, the marks under his arms, and the creases of
 the hide out of the approved views. It needs 3.8 GB and one to five minutes.
 
+Last, `light/skin.py` on `ogre.blend` of `rig/body` v003 (T709): the game dyes what is clearly blue, and his slate skin was. It makes the skin a darker violet
+slate below what is dyed, and the club brown: `rig/body` v004, whose `T_Ogre_color.png` goes to `SourceArt/Ogre` before `import_light_unit.py`.
+
 Rig and clips, with the kit of the Humans (`KIT_UNITS=<repository>/art/models/orcs`): `join.py`, `rig.py`, `make_clips.py`, `export.py`,
 `verify.py -- ogre ...`, from `art/models/humans/kit`. His measures are in `rig/unit.py`, his keys in `animation/keys.py`, both started from the Giant (T674):
 he holds the club in the left hand, so the captured blow is mirrored. In the game he is 1.45 times as large, 2.6 m (`unreal/units/ogre.json`).
