@@ -74,12 +74,12 @@ bool FWarHudGridTest::RunTest(const FString&)
 	TestEqual(TEXT("a fighter fights"), Keys(WarHud::Grid(*Test.Match, 1, {Fighter})), FString(TEXT("A G P Z X V D J")));
 	TestEqual(TEXT("a hero converts too"), Keys(WarHud::Grid(*Test.Match, 1, {Hero})), FString(TEXT("A G P Z X ^C V D J")));
 	TestEqual(TEXT("a builder builds and repairs"), Keys(WarHud::Grid(*Test.Match, 1, {Smith})), FString(TEXT("A G P Z X B W E V D J")));
-	TestEqual(TEXT("together all fit"), WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter}).Num(), 12);
+	TestEqual(TEXT("a group has a formation; what does not fit keeps its key"), Keys(WarHud::Grid(*Test.Match, 1, {Hero, Smith, Fighter})), FString(TEXT("A G P Z X B W E ^C F J")));
 	TestEqual(TEXT("the enemy obeys nobody"), WarHud::Grid(*Test.Match, 1, {Enemy}).Num(), 0);
 	TestEqual(TEXT("nothing selected"), WarHud::Grid(*Test.Match, 1, {}).Num(), 0);
 	UWarBody* Lord = Test.Unit(TEXT("runelord"), 1, 1200.f, 0.f);
 	TestEqual(TEXT("a caster has spells"), Keys(WarHud::Grid(*Test.Match, 1, {Lord})), FString(TEXT("A G P Z X S V D J")));
-	TestEqual(TEXT("with little room the attitudes have one button"), Keys(WarHud::Grid(*Test.Match, 1, {Hero, Smith, Lord})), FString(TEXT("A G P Z X B W E ^C S J")));
+	TestEqual(TEXT("with little room the attitudes have one button"), Keys(WarHud::Grid(*Test.Match, 1, {Hero, Smith, Lord})), FString(TEXT("A G P Z X B W E ^C S F J")));
 
 	UWarBuilding* Citadel = Test.Building(TEXT("citadel"), 1, 3000.f, 0.f);
 	Test.Match->Side(1)->Stock = {250, 0, 0, 100};

@@ -272,6 +272,7 @@ void AWarScreen::Refresh()
 		}
 		break;
 	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen))); break;
+	case EWarDialog::Formations: NowCards = WarHud::Formations(Side(), Chosen); break;
 	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
 	}
@@ -491,7 +492,11 @@ namespace
 		const TCHAR* Name; // null for that of the building
 	};
 	constexpr FPage Pages[] = {{EWarDialog::Buildings, TEXT("build"), TEXT("Build")}, {EWarDialog::Walls, TEXT("walls"), TEXT("Walls")}, {EWarDialog::Spells, TEXT("spells"), TEXT("Magic")},
-		{EWarDialog::Produce, TEXT("produce"), nullptr}, {EWarDialog::Trade, TEXT("trade"), TEXT("Trade")}, {EWarDialog::Stances, TEXT("attitudes"), TEXT("Attitude")}};
+		{EWarDialog::Produce, TEXT("produce"), nullptr}, {EWarDialog::Trade, TEXT("trade"), TEXT("Trade")}, {EWarDialog::Stances, TEXT("attitudes"), TEXT("Attitude")},
+		{EWarDialog::Formations, TEXT("formation"), TEXT("Formation")}};
+
+	/** No page among the others: it has one alone. */
+	bool StandsAlone(EWarDialog Dialog) { return Dialog == EWarDialog::Stances || Dialog == EWarDialog::Formations; }
 }
 
 TArray<FWarTab> AWarScreen::Tabs() const
@@ -500,8 +505,7 @@ TArray<FWarTab> AWarScreen::Tabs() const
 	for (const FPage& Page : Pages)
 	{
 		const FWarButton* Button = NowButtons.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Page.Button; });
-		// The attitudes are no page among the others: they have one alone.
-		if (NowDialog != EWarDialog::None && Button && (Page.Dialog == EWarDialog::Stances) == (NowDialog == EWarDialog::Stances))
+		if (NowDialog != EWarDialog::None && Button && (Page.Dialog == NowDialog || (!StandsAlone(Page.Dialog) && !StandsAlone(NowDialog))))
 		{
 			const TPair<FString, FString>* Level = NowPanel.Lines.FindByPredicate([](const auto& Each) { return Each.Key == TEXT("Level"); });
 			const int32 Number = Level ? FCString::Atoi(*Level->Value) : 0;
@@ -529,6 +533,19 @@ void AWarScreen::SetStance(EWarStance Stance)
 	Command.Verb = TEXT("stance");
 	Command.What = FName(StaticEnum<EWarStance>()->GetNameStringByValue(int64(Stance)));
 	Command.Units.Append(WarHud::WithStance(Side(), Selection()));
+	if (!Command.Units.IsEmpty())
+	{
+		Player()->Command(Command);
+		Refresh();
+	}
+}
+
+void AWarScreen::SetFormation(FName Formation)
+{
+	FWarCommand Command;
+	Command.Verb = TEXT("formation");
+	Command.What = Formation;
+	Command.Units.Append(WarHud::Units(Side(), Selection()));
 	if (!Command.Units.IsEmpty())
 	{
 		Player()->Command(Command);
@@ -792,6 +809,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
+	else if (Id == TEXT("formation")) { Open(EWarDialog::Formations); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
 	else if (Building && Id == UWarBuildings::CallOf(Building->Type)) { Ask(TEXT("power"), Building, Id); }
@@ -863,6 +881,12 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 	if (NowDialog == EWarDialog::Trade)
 	{
 		PickTrade(Id);
+		return;
+	}
+	if (NowDialog == EWarDialog::Formations)
+	{
+		SetFormation(Id);
+		CloseDialog();
 		return;
 	}
 	if (NowDialog == EWarDialog::Stances)

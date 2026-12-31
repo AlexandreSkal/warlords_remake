@@ -6,6 +6,7 @@
 
 class UWarMatch;
 class UWarUnit;
+enum class EWarFormation : uint8;
 
 /** What a whole side of the bench is told to do. */
 enum class EWarBenchOrder : uint8 { Attack, Stop, Back };
@@ -38,7 +39,8 @@ namespace WarBench
 /**
  * The test bench (T710): two armies put together by hand, face to face on any map,
  * that wait until they are told to fight. `?Bench=1`, with `?Army1=dwarves_dwarf-infantry.10`
- * and `?Army2=orcs_ogre.10_goblin.10` when a script chooses them. No bases, no
+ * and `?Army2=orcs_ogre.10_goblin.10` when a script chooses them; `?Shape1=TwoFlanks`
+ * gives a side a formation. No bases, no
  * computer and no victory, so that the same fight can be placed again and again.
  * AWarScreen turns keys and buttons into calls, SWarScreen::BenchPanel draws.
  */
@@ -113,6 +115,8 @@ private:
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	FWarArmy Armies[2];
+	/** As the units of each side stood last, so that they are placed in it again. */
+	EWarFormation Shapes[2] = {};
 	TArray<FName> Rosters[2];
 	TSet<FName> Modelled;
 	/** The middle of each block, where Back leads. */

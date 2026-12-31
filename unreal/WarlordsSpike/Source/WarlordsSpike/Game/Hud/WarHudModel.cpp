@@ -51,6 +51,19 @@ namespace
 		return FString::Join(Parts, TEXT(", "));
 	}
 
+	/** What each formation is good for, in the order of EWarFormation. */
+	const TCHAR* const FormationTexts[] = {
+		TEXT("Fighters in front, shooters behind them, riders at the sides"),
+		TEXT("Two rows: more of them strike at once"),
+		TEXT("One row of fighters, as wide as it gets, the others behind"),
+		TEXT("Narrow and deep, for the march and for gates"),
+		TEXT("One behind the other"),
+		TEXT("The strongest at the point, to break through"),
+		TEXT("Wide apart: stones and spells hit fewer of them"),
+		TEXT("Fighters all round, shooters and casters inside"),
+		TEXT("Fighters in two groups at the sides, shooters between them"),
+	};
+
 	/** What each attitude does, in the order of EWarStance. */
 	const TCHAR* const StanceTexts[] = {
 		TEXT("Attacks enemies near, follows them, and walks back"),
@@ -578,6 +591,10 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 	{
 		AddDestroy();
 	}
+	if (Units(Side, Selection).Num() > 1 && Buttons.Num() + 2 <= GridButtons)
+	{
+		Add(TEXT("formation"), TEXT("Formation"), EKeys::F, TEXT("formation"), TEXT("Choose how they stand and march"));
+	}
 	if (const TArray<UWarBody*> Willing = WithStance(Side, Selection); !Willing.IsEmpty())
 	{
 		// Aggressive and Defensive keep their keys when there is no room for their buttons.
@@ -760,6 +777,25 @@ TArray<UWarBody*> WarHud::WithStance(int32 Side, FBodies Selection)
 		Found.Add(Own);
 	}
 	return Found;
+}
+
+TArray<FWarButton> WarHud::Formations(int32 Side, FBodies Selection)
+{
+	TArray<FWarButton> Cards;
+	const TArray<UWarUnit*> Group = Units(Side, Selection);
+	const UEnum& Names = *StaticEnum<EWarFormation>();
+	for (int32 Index = 0; Group.Num() > 1 && Index < UE_ARRAY_COUNT(FormationTexts); ++Index)
+	{
+		FWarButton& Card = Cards.AddDefaulted_GetRef();
+		Card.Id = FName(Names.GetNameStringByValue(Index));
+		Card.Name = EWarFormation(Index) == EWarFormation::DefensiveCircle ? FString(TEXT("Circle")) : FName::NameToDisplayString(Card.Id.ToString(), false); // two lines would lie on the picture
+		Card.Text = FormationTexts[Index];
+		Card.Look = FName(TEXT("form-") + Card.Id.ToString());
+		Card.OtherPrice.Reset();
+		Card.bOn = !Group.ContainsByPredicate([&](const UWarUnit* Each) { return Each->Formation != EWarFormation(Index); });
+	}
+	GiveKeys(Cards);
+	return Cards;
 }
 
 TArray<FWarButton> WarHud::Stances(FBodies Selection)

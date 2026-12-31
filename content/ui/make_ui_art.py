@@ -213,6 +213,31 @@ def formation(d, S):
             d.ellipse(((x - 4) * S, (y - 4) * S, (x + 4) * S, (y + 4) * S), fill=PALE)
 
 
+# What each formation looks like from above, its front at the top: fighters gold, those behind them pale.
+FORMS = {
+    "Block": ([(x, y) for y in (30, 46) for x in (24, 40, 56, 72)], [(x, 62) for x in (24, 40, 56, 72)]),
+    "Line": ([(x, 40) for x in range(13, 90, 14)], [(x, 56) for x in range(13, 90, 14)]),
+    "WideLine": ([(x, 42) for x in range(6, 95, 12)], [(x, 58) for x in (36, 48, 60)]),
+    "Column": ([(x, y) for y in (12, 27, 42) for x in (40, 56)], [(x, y) for y in (57, 72, 87) for x in (40, 56)]),
+    "SingleFile": ([(48, y) for y in (10, 25, 40)], [(48, y) for y in (55, 70, 85)]),
+    "Wedge": ([(48, 20), (34, 36), (48, 36), (62, 36)], [(x, 52) for x in (20, 34, 48, 62, 76)]),
+    "Skirmish": ([(x, 26) for x in (14, 40, 66)] + [(x, 48) for x in (28, 54, 80)], [(x, 70) for x in (14, 40, 66)]),
+    "DefensiveCircle": ([(48 + 34 * math.sin(i * math.pi / 5), 48 - 34 * math.cos(i * math.pi / 5)) for i in range(10)],
+                        [(41, 48), (55, 48)]),
+    "TwoFlanks": ([(x, y) for y in (30, 45, 60) for x in (10, 24, 72, 86)], [(41, 56), (55, 56)]),
+}
+
+
+def forms():
+    for name, (front, behind) in FORMS.items():
+        image = canvas(96, 96)
+        d = ImageDraw.Draw(image)
+        for spots, colour in ((front, GOLD_LIGHT), (behind, PALE)):
+            for x, y in spots:
+                d.ellipse(((x - 5) * SS, (y - 5) * SS, (x + 5) * SS, (y + 5) * SS), fill=colour)
+        save(image, "icon_form-" + name + ".png")
+
+
 def castle(d, S):
     d.rectangle((10 * S, 20 * S, 38 * S, 40 * S), fill=PALE)
     for x in (10, 18, 26, 34):
@@ -364,6 +389,7 @@ def main():
                           ("cancel", cross), ("pair", coins_cycle), ("aggressive", aggressive), ("defensive", defensive),
                           ("attitudes", attitudes), ("sheet", person), ("radius", ring), ("day", sun), ("night", moon)]:
         icon(name, painter)
+    forms()
 
 
 if __name__ == "__main__":

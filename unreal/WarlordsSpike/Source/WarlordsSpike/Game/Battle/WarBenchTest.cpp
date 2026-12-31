@@ -56,6 +56,12 @@ bool FWarBenchArmiesTest::RunTest(const FString&)
 	Test.Run(1.f);
 	TestTrue(TEXT("60 m now"), Bench.Alive(1).Num() == 10 && FMath::Abs(Between(Bench) - 6000.0) < 200.0);
 
+	for (UWarUnit* Each : Bench.Alive(1)) { Each->Formation = EWarFormation::SingleFile; }
+	Bench.Place();
+	FBox File(ForceInit);
+	for (const UWarUnit* Each : Bench.Alive(1)) { File += Each->Place(); }
+	TestTrue(TEXT("placed again in the formation they had"), File.GetSize().Size2D() > 1000.0 && Bench.Alive(1)[0]->Formation == EWarFormation::SingleFile && Bench.Alive(2)[0]->Formation == EWarFormation::Block);
+
 	Bench.PlaceAt(FVector(5000.f, 3000.f, 0.f));
 	FVector Middle = FVector::ZeroVector;
 	for (int32 Side : {1, 2})

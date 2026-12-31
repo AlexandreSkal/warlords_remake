@@ -340,17 +340,19 @@ FString UWarMatch::SetFormation(AWarSide& Asking, const FWarCommand& Wanted)
 		return FString();
 	}
 	const UWarCombat* Combat = GetWorld()->GetSubsystem<UWarCombat>();
-	const FWarOrder* First = Group[0]->Now();
-	const bool bMarch = First && (First->Kind == EWarOrder::Move || First->Kind == EWarOrder::AttackMove);
 	FWarOrder Again;
-	Again.Kind = bMarch ? First->Kind : EWarOrder::Move;
+	Again.Kind = EWarOrder::Move;
+	const FWarOrder* First = nullptr; // of those on their way; others may have arrived
 	for (const UWarUnit* Unit : Group)
 	{
 		const FWarOrder* Now = Unit->Now();
-		if (!Unit->IsOnMap() || Unit->Upon() || Combat->Victim(*Unit) || Unit->Queue().Num() > 1 || (Now != nullptr) != bMarch || (Now && Now->Kind != First->Kind))
+		First = First ? First : Now;
+		const bool bMarch = !Now || ((Now->Kind == EWarOrder::Move || Now->Kind == EWarOrder::AttackMove) && Now->Kind == First->Kind);
+		if (!Unit->IsOnMap() || Unit->Upon() || Combat->Victim(*Unit) || Unit->Queue().Num() > 1 || !bMarch)
 		{
 			return FString();
 		}
+		Again.Kind = Now ? Now->Kind : Again.Kind;
 		Again.Place += (Now ? Now->Place : Unit->Place()) / Group.Num();
 	}
 	Order(Asking.Number, Group, Again, false);

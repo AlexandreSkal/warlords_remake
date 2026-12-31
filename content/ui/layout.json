@@ -335,6 +335,7 @@
         "S: magic",
         "T: trade",
         "J: attitudes",
+        "F: formation, for two units or more",
         "Letter: pick that card",
         "Ctrl+letter: repeat that unit type",
         "Esc: close"
@@ -735,6 +736,11 @@
       "where": "Orders"
     },
     {
+      "key": "F",
+      "action": "Formation of the selected units, two or more: page with nine",
+      "where": "Orders"
+    },
+    {
       "key": "J",
       "action": "All attitudes",
       "where": "Orders"
@@ -846,8 +852,8 @@
       "recommendation": "Leave their places out until each comes to the game with its rules."
     },
     {
-      "question": "The design shows Formation and Attack mine as buttons.",
-      "recommendation": "Leave them out: the game has no formations, and Attack on a mine already works."
+      "question": "The design shows Attack mine as a button.",
+      "recommendation": "Leave it out: Attack on a mine already works. Formation came with T713."
     }
   ]
 }
