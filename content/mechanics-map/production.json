@@ -328,7 +328,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Three levels, one flier each. The Eagle (T378) and the Griffon (T514) have their models and are seen flying; as a rule flying is not built: it goes round what a walker does."
+        "note": "Three levels, one flier each. The Eagle (T378) and the Griffon (T514) have their models and are seen flying; they fly over all units on the ground (T718), but still go round buildings, water and cliffs like a walker."
       }
     },
     {

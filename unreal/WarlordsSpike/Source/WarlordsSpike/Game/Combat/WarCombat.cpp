@@ -43,7 +43,7 @@ namespace
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	const FName Poisoned(TEXT("poison")), Diseased(TEXT("disease"));
 	// Names asked of every unit in every step: made once, not from text each time.
-	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), RaceUndead(TEXT("undead"));
+	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), TagFlier(TEXT("flier")), RaceUndead(TEXT("undead"));
 
 	double Number(const TCHAR* Mechanic, const TCHAR* Name) { return FWarCatalog::Get().Number(Mechanic, Name); }
 	double Cell(const TCHAR* Mechanic, const TCHAR* Table, const FString& Row, int32 Column)
@@ -669,7 +669,7 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
 	}
-	const bool bByHand = Self.Range <= 0 && !Self.Arms->bFlies && Target.IsA<UWarUnit>();
+	const bool bByHand = Self.Range <= 0 && Target.IsA<UWarUnit>();
 	const bool bNear = bByHand && FVector::Dist2D(Unit->Place(), Target.Place()) < SeatFrom + Target.Radius();
 	if (!bNear && Mine.SeatTarget != &Target)
 	{
@@ -745,9 +745,11 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 	const bool bOnlyHim = Order && Order->Kind == EWarOrder::Attack; // the player chose him
 	const FVector From = Unit.Place();
 	const float Radius = Unit.Radius();
+	const bool bFlies = Unit.Has(TagFlier);
 	URTSUnitMovement& Army = *GetWorld()->GetSubsystem<URTSUnitMovement>();
 
 	// Who stands is in the way. So is the place an ally walks to, unless this one is nearer to it: then the ally looks for another.
+	// Who flies is in the way of fliers only.
 	// Thus the first rank gets the front, and those behind it already turn to the sides while the armies come on.
 	RTSUnitWay::FAsk Ask;
 	TArray<UWarBody*, TInlineAllocator<32>> Enemies, Foes;
@@ -755,15 +757,16 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 	{
 		const UWarUnit* Them = Cast<UWarUnit>(&Other);
 		if (!Them || Them == &Unit) { return; }
+		const bool bMeets = Them->Has(TagFlier) == bFlies;
 		const double Touch = Radius + Other.Radius();
 		const FVector2D At(Other.Place());
 		if (Unit.IsEnemyOf(Other))
 		{
 			Enemies.Add(&Other);
-			if (!Them->Upon()) { Ask.Closed.Add({At, Touch}); }
+			if (!Them->Upon() && bMeets) { Ask.Closed.Add({At, Touch}); }
 			return;
 		}
-		if (Them->Upon()) { return; } // on a wall: the ground below is free
+		if (Them->Upon() || !bMeets) { return; } // on a wall: the ground below is free
 		const FState* Theirs = Known(Other);
 		const UWarBody* Foe = Theirs ? Seat(*Them, *Theirs) : nullptr;
 		if (!Foe)

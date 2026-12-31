@@ -23,6 +23,8 @@ namespace
 	constexpr float ArrivedNear = 1500.f; // cm from where a group was sent: who stands idle there belongs to it still
 	constexpr float LongMove = 5.f * War::Cell; // from here on a group turns to face its way
 
+	const FName TagFlier(TEXT("flier"));
+
 	/** A value of content/mechanics/formation.json. */
 	float Forming(const TCHAR* Name) { return float(FWarCatalog::Get().Number(TEXT("formation"), Name)); }
 }
@@ -75,7 +77,7 @@ void UWarMatch::TeachWay(URTSUnitMovement& Army) const
 		}
 		const UWarCombat* Combat = Character.GetWorld()->GetSubsystem<UWarCombat>();
 		// An order of any kind, a fight or the order to stand its ground keeps it where it is.
-		return {Unit->GetSide(), !Unit->Now() && !Unit->Upon() && Unit->Stance != EWarStance::StandGround && !(Combat && Combat->Victim(*Unit))};
+		return {Unit->GetSide(), !Unit->Now() && !Unit->Upon() && Unit->Stance != EWarStance::StandGround && !(Combat && Combat->Victim(*Unit)), Unit->Has(TagFlier)};
 	});
 }
 
@@ -236,6 +238,10 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 			const FVector Way = (Order.Place - Middle).GetSafeNormal2D(), Front = Middle + Way * MusterLead;
 			const float Spread = Forming(TEXT("spread-cells")) * War::Cell, Back = Forming(TEXT("back-cells")) * War::Cell, Quiet = Forming(TEXT("quiet-cells")) * War::Cell;
 			Forms = WarFormation::Shape(Formation, Members, Facing, Front, Spacing);
+			// The middle of a shape is not that of its units, with engines or fliers behind: those who stand in it already would move.
+			FVector Off = Front;
+			for (const FVector& Form : Forms) { Off -= Form / Forms.Num(); }
+			for (FVector& Form : Forms) { Form += FVector(Off.X, Off.Y, 0.0); }
 			bool bFit = true, bStand = true;
 			for (int32 Index = 0; Index < Group.Num(); ++Index)
 			{
@@ -299,7 +305,7 @@ bool UWarMatch::FormsUp(UWarUnit& Unit, FWarOrder& Order)
 		Order.Muster = 0;
 		return false;
 	}
-	if (Unit.Walk(Order.Form) != EWarWalk::Walking)
+	if (Unit.Walk(Order.Form) != EWarWalk::Walking || FVector::Dist2D(Unit.Place(), Order.Form) < MusterOut)
 	{
 		Mine->Missing.Remove(&Unit);
 	}
