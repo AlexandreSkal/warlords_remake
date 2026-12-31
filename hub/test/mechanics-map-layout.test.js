@@ -73,3 +73,13 @@ test('arrow keys go to the nearest card in that direction', () => {
   assert.equal(neighbour(places, 'b', 'ArrowRight'), 'd');
   assert.equal(neighbour(places, 'a', 'ArrowLeft'), 'a');
 });
+
+test('large boards fit without a hundred milliseconds of layout work', () => {
+  const segments = Array.from({ length: 8 }, (_, i) => ({
+    id: 's' + i, mechanics: Array.from({ length: 60 }, (_, n) => mechanic('m' + n)),
+  }));
+  const start = performance.now();
+  const result = layoutMap(segments, { width: 1200, height: 720 });
+  assert.equal(result.places.size, 480);
+  assert.ok(performance.now() - start < 100);
+});

@@ -60,7 +60,7 @@ const widthOf = across => 2 * box.padding + across * step.x - card.gap;
 
 // Segments side by side, each at most `across` cards wide and `rows` high,
 // going on in a new row of segments where the next would pass `limit`.
-function pack(segments, { across = Infinity, rows = Infinity, limit }) {
+function pack(segments, { across = Infinity, rows = Infinity, limit }, measureOnly = false) {
   const boxes = [];
   const places = new Map();
   const size = { width: 0, height: 0 };
@@ -70,8 +70,8 @@ function pack(segments, { across = Infinity, rows = Infinity, limit }) {
     const wide = Number.isFinite(rows) ? Math.ceil(count / rows) : across;
     const [width, height] = [widthOf(wide), box.title + Math.ceil(count / wide) * step.y - card.gap + box.padding];
     if (left && left + width > limit) [left, top] = [0, size.height + box.gap];
-    boxes.push({ id: segment.id, x: left, y: top, width, height });
-    inGroups(segment.mechanics).forEach((mechanic, index) => places.set(refOf(segment, mechanic), {
+    if (!measureOnly) boxes.push({ id: segment.id, x: left, y: top, width, height });
+    if (!measureOnly) inGroups(segment.mechanics).forEach((mechanic, index) => places.set(refOf(segment, mechanic), {
       x: left + box.padding + index % wide * step.x, y: top + box.title + Math.floor(index / wide) * step.y }));
     size.width = Math.max(size.width, left + width);
     size.height = Math.max(size.height, top + height);
@@ -88,12 +88,13 @@ export function layoutMap(segments, view) {
   const most = Math.max(...segments.map(segment => segment.mechanics.length));
   for (let rows = 1; rows <= most; rows += 1) {
     for (let wide = 1; wide <= 40; wide += 1) {
-      const layout = pack(segments, { rows, limit: widthOf(wide) });
+      const candidate = { rows, limit: widthOf(wide) };
+      const layout = pack(segments, candidate, true);
       const scale = Math.min(1, view.width / layout.size.width, view.height / layout.size.height);
-      if (scale > bestScale) [best, bestScale] = [layout, scale];
+      if (scale > bestScale) [best, bestScale] = [candidate, scale];
     }
   }
-  return best;
+  return best ? pack(segments, best) : undefined;
 }
 
 // The nearest card in the direction of an arrow key, or the same one.
