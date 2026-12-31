@@ -184,7 +184,7 @@ def level_1(b):
         b.shield((p[0] + .52, p[1], 2.1), (1, 0, -.05), 1.0, at=.96)
         b.stone((p[0] + .2, p[1] - .75, 0), (.6, .5, .7)); b.stone((p[0] + .1, p[1] + .8, 0), (.5, .55, .6))
     b.scaffolds = around(-9.5, 6.5, -2.5, 8.55, (4.3, 6.4))     # open in front, between the posts of the roof and those of the shields
-    b.hull((-9.6, 6.6), (-5.8, 8.3), (0, 2.8)); b.hull((-8.0, 5.0), (-2.0, 7.4), (2.8, 9.6), (3.6, .6)); b.hull((CX - 3.4, CX + 3.4), (-8.3, -5.6), (0, 2.3))
+    b.hull((-9.6, 6.6), (-5.8, 8.3), (0, 2.8)); b.hull((-8.0, 5.0), (-2.0, 7.4), (2.8, 9.6), (3.6, .6)); b.hull((CX - 3.4, CX + 3.4), (-8.3, -5.6), (0, 2.3)); b.hull((6.6, 8.1), (-5.6, 7.1), (0, 3.2))
 
 
 SHIELDS = (-4.3, -2.2, -.1, 2.0)     # on the front of the terrace, in every level from 2 on
@@ -403,7 +403,7 @@ def level_4(b, level=4):
     for p in (vec(-5.0, -5.0, 2.8), vec(-8.4, -3.4, 2.8)):
         b.horn(p, p + vec(.35, 0, 2.6), .33, (-.45, 0, .1), 7, 5)
     b.shield((TERRACE[0] - .16, -3.0, 1.75), (-1, 0, 0), .92)
-    b.hull((3.3, 9.3), (FRONT - .4, 7.9), (0, 8.8), (0, 0))
+    b.hull((3.3, 9.3), (FRONT - .4, 7.9), (0, 8.8), (0, 0)); b.hull((CX - .6, CX + .6), (-3.7, -2.4), (3.1, 12.6))
     b.climb = [(11.55, FRONT - 1.2, 11.55, 8.9, 0, (2.4, 4.7), True), (11.55, 8.9, 1.0, 8.9, 0, (2.4, 4.7, 7.0), False)]   # only the side that changes
     return left, right, wing
 
@@ -425,6 +425,7 @@ def level_5(b):
     roofs = level_4(b, 5)
     turret(b, CX + .5, 3.0, 2.2, 10.0, 15.7, 18.2, 1.8)
     turret(b, 3.3, -.3, 1.7, 8.0, 12.5, 14.6, 1.7)
+    b.hull((CX - 2.3, CX + 3.3), (.2, 5.8), (10.5, 18.5), .9); b.hull((1.0, 5.6), (-2.6, 2.0), (7.5, 14.8), .8)
     on = under(*roofs, gap=-.12)                                 # scaffold only round the towers, its poles stand on the hides
     b.climb = [(2.4, 1.9, 2.4, 6.05, on, (14.1,), False), (2.4, 6.05, -4.4, 6.05, on, (14.1,), False), (-4.4, 6.05, -4.4, -.4, on, (14.1,), False),
                (6.1, -2.4, 6.1, 2.5, on, (11.3,), False), (6.1, 2.5, 2.8, 2.5, on, (11.3,), False)]

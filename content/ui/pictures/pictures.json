@@ -419,7 +419,12 @@
       "clip": "idle",
       "at": 0,
       "turn": 285,
-      "up": 10
+      "up": 10,
+      "painted": true
+    },
+    "orchold": {
+      "art": "orcs/orchold",
+      "painted": true
     }
   }
 }

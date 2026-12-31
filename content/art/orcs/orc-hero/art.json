@@ -1299,7 +1299,7 @@
     },
     "picture/card": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1326,6 +1326,41 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:05.858Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 171768,
+              "sha256": "b31f1d71a154fd26f22cea9c8cd836a300d46b88eb0c6b2d61fd63799bbde068"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 342100,
+              "sha256": "4cbec90394132532eb28d63b36b613080db600cc1a9a24e261c1580760994e46"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "art": "orcs/orc-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "orc-hero",
+              "painted": true
             }
           },
           "verdict": null
