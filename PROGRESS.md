@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T721 in review (2026-12-31), waits for the owner: a group marches at the speed of its slowest, but a unit with an enemy within 16 cells goes at its own (`charge-cells` in `content/mechanics/formation.json`). Who strikes by hand now runs ahead of an enemy on the run and catches him; before, it stopped just short of him. Balance values unchanged. See `tasks/T721-charge-at-own-speed.md`.
 - T720 in review (2026-12-31), waits for the owner: "Army against army" keeps armies under a name (F5), puts any of them on either side (F6) and clears both (Ctrl+Delete). The start menu lost its layouts 6 to 10. See `tasks/T720-bench-saved-armies.md`.
 - T719 in review (2026-12-31), waits for the owner: fliers hang 110 to 130 cm higher (`lift` in `unreal/units/*.json`) and swoop down for each blow. They never touch who walks, also when they hang still, no longer turn aside for each other, and fly straight over the first line to an enemy no other flier is after. Open: they still go round buildings, water and cliffs.
 - T718 in review (2026-12-31), waits for the owner: Griffons no longer stand behind their own line: who flies passes over units on the ground, and an army that stands in formation sets out at once. The owner's fight is the test `Battle.Ranks.Fliers`. Open: `Computer.Match` sometimes reaches its time limit. See `tasks/T718-standing-in-attack.md`.

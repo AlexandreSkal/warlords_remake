@@ -143,6 +143,7 @@ private:
 		float Rest = 0.f;             // part of the next hit recovered
 		float Mana = 0.f;
 		float Pace = 0.f, Slope = 1.f, Group = 1.f; // set on the unit
+		double FreeUntil = 0.0, FreeAt = 0.0; // walks at its own speed, not that of its group; looks again for an enemy near
 		FVector Walked = FVector::ZeroVector;
 	};
 	/** What the hero of a side gives, found once a second. */
@@ -178,6 +179,8 @@ private:
 	void Suffer(UWarUnit& Unit, FState& Mine);
 	void BackToPost(UWarUnit& Unit, FState& Mine);
 	void Condition(UWarUnit& Unit, FState& Mine, float Seconds);
+	/** An enemy is near, or was a moment ago: it no longer keeps the speed of its group (T721). */
+	bool IsFree(const UWarUnit& Unit, FState& Mine);
 
 	EWarStep DoAttack(UWarUnit& Unit, FWarOrder& Order);
 	EWarStep DoAttackMove(UWarUnit& Unit, FWarOrder& Order);
@@ -212,6 +215,8 @@ private:
 	UWarBody* Seat(const UWarUnit& Unit, const FState& Mine) const;
 	/** Walks to the nearest free place from where it can strike by hand: at Target, or at any other enemy unless it was sent against him. */
 	EWarWalk TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach);
+	/** How far ahead of an enemy who walks away it goes, so that it catches him (T721). */
+	FVector Lead(const UWarUnit& Unit, const UWarBody& Foe) const;
 	/** The same for one who flies: over all below, straight to a place no other flier has. False: there is none near. */
 	bool TakeAir(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach, EWarWalk& Went);
 	/** The way to To ended: when walls of an enemy close it, the piece next to it is to fall. */

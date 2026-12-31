@@ -230,7 +230,7 @@
       "name": "Moving as a group",
       "group": "Orders",
       "origin": "wbc2",
-      "decision": "same",
+      "decision": "changed",
       "wbc2": {
         "rule": "A group walks at the Speed of its slowest member. Holding Ctrl while giving the order lets every unit walk at its own Speed.",
         "source": "0x525c60, 0x526850; manual p. 20",
@@ -242,7 +242,11 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "The slowest member sets it; Ctrl for each at its own speed is missing."
+        "note": "The slowest member sets it, until an enemy unit is within 16 cells: from there each goes at its own speed, and back to that of the group 3 s after the last one (T721, content/mechanics/formation.json). Ctrl for each at its own speed is missing."
+      },
+      "ours": {
+        "rule": "The group marches at the Speed of its slowest until an enemy unit is within 16 cells of a unit; that unit then goes at its own Speed, and falls back into the march 3 s after the last enemy near.",
+        "decided": "owner, 2026-12-31 (T721)"
       }
     },
     {

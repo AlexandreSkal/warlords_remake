@@ -35,6 +35,7 @@ namespace
 	constexpr float SeatFrom = 900.f;      // cm to the enemy from where it looks for one
 	constexpr float SeatFar = 1000.f;      // cm around it where it looks
 	constexpr float SeatReach = 0.8f;      // of its reach, so that a small step of the enemy does not take him out of it
+	constexpr float SeatAhead = 0.5f;      // seconds it goes ahead of an enemy who walks away; longer than between two paths, or it would stop behind him
 	constexpr double SeatSeconds = 0.4;    // a place is kept for him so long after he last asked
 	constexpr double SeatAgain = 0.5;      // seconds between two looks for a way
 	constexpr double SeatPause = 0.3;      // and between two searches in any case, whatever the first one found
@@ -741,6 +742,14 @@ UWarBody* UWarCombat::Seat(const UWarUnit& Unit, const FState& Mine) const
 	return Foe && IsOut(*Foe) && Unit.IsEnemyOf(*Foe) ? Foe : nullptr;
 }
 
+FVector UWarCombat::Lead(const UWarUnit& Unit, const UWarBody& Foe) const
+{
+	const FVector Way = Foe.GetOwner()->GetVelocity() * FVector(SeatAhead, SeatAhead, 0.f), From = Unit.Place();
+	const bool bAway = !Way.IsNearlyZero() && (Way | (Foe.Place() - From)) > 0.0;
+	const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+	return bAway && Unit.Character() && Army->IsOpen(*Unit.Character(), From, Foe.Place() + Way) ? Way : FVector::ZeroVector;
+}
+
 bool UWarCombat::TakeAir(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach, EWarWalk& Went)
 {
 	const FWarOrder* Order = Unit.Now();
@@ -772,7 +781,7 @@ bool UWarCombat::TakeAir(UWarUnit& Unit, FState& Mine, UWarBody& Target, float R
 		Mine.Victim = Mine.SeatTarget = &Foe;
 		Mine.SeatOffset = FVector(Place, Foe.Place().Z) - Foe.Place();
 		Mine.SeatUntil = Now() + SeatSeconds;
-		Went = Unit.Walk(FVector(Place, From.Z), Reach * 0.2f);
+		Went = Unit.Walk(FVector(Place, From.Z) + Lead(Unit, Foe), Reach * 0.2f);
 		return true;
 	};
 	const auto IsFree = [&](const FVector2D& Place) { return RTSUnitWay::IsClear(Taken, Place, Place, 2.0); };
@@ -864,7 +873,7 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 		if (Straight(*Old, Place))
 		{
 			Take(*Old, Place);
-			return Unit.Walk(FVector(Place, From.Z), Reach * 0.2f);
+			return Unit.Walk(FVector(Place, From.Z) + Lead(Unit, *Old), Reach * 0.2f);
 		}
 		if (Now() < Mine.SeatLook && RTSUnitWay::IsClear(Ask.Closed, Place, Place, 2.0) && Army.IsWalking(*Unit.Character()))
 		{
@@ -877,7 +886,7 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 	if (Straight(Target, FVector2D(Ahead)))
 	{
 		Take(Target, FVector2D(Ahead));
-		return Unit.Walk(FVector(Ahead.X, Ahead.Y, From.Z), Reach * 0.2f);
+		return Unit.Walk(FVector(Ahead.X, Ahead.Y, From.Z) + Lead(Unit, Target), Reach * 0.2f);
 	}
 	Mine.SeatUntil = 0.0;
 	if (!Unit.Character())
@@ -2163,6 +2172,27 @@ void UWarCombat::EverySecond()
 	}
 }
 
+bool UWarCombat::IsFree(const UWarUnit& Unit, FState& Mine)
+{
+	if (Now() >= Mine.FreeAt)
+	{
+		static const float Within = Number(TEXT("formation"), TEXT("charge-cells")) * War::Cell, Goes = Number(TEXT("formation"), TEXT("charge-seconds"));
+		Mine.FreeAt = Now() + Choice.LookSeconds;
+		bool bNear = Mine.Victim.IsValid(); // a building it attacks counts, one it passes does not
+		const FVector From = Unit.Place();
+		const int32 Side = Unit.GetSide();
+		if (!bNear)
+		{
+			Spots(From, Within, [&](const FSpot& Spot)
+			{
+				bNear = bNear || (Spot.bUnit && Spot.Side != Side && Spot.Side != War::Neutral && Spot.DistanceTo(From) <= Within && Unit.IsEnemyOf(*Spot.Body) && IsOut(*Spot.Body));
+			});
+		}
+		Mine.FreeUntil = bNear ? Now() + Goes : Mine.FreeUntil;
+	}
+	return Now() < Mine.FreeUntil;
+}
+
 void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 {
 	WAR_TIME(Condition);
@@ -2223,7 +2253,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 	}
 
 	const float Most = Unit.Now() && !Unit.Now()->Muster ? Unit.Now()->MostSpeed : 0.f; // to its place in the formation it hurries
-	const float Group = Most > 0.f ? FMath::Min(Most / WarPace(Unit.SpeedPoints()), 1.f) : 1.f;
+	const float Group = Most > 0.f && !IsFree(Unit, Mine) ? FMath::Min(Most / WarPace(Unit.SpeedPoints()), 1.f) : 1.f;
 	if (Group != Mine.Group)
 	{
 		Mine.Group = Group;
