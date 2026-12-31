@@ -96,6 +96,13 @@ private:
 		TWeakObjectPtr<UWarBody> Victim;
 		double LookAt = 0.0;          // next choice of a target
 
+		// Short approach to a free position relative to a moving enemy.
+		TWeakObjectPtr<UWarBody> SeatTarget;
+		FVector SeatOffset = FVector::ZeroVector;
+		double SeatUntil = 0.0;
+		TWeakObjectPtr<UWarBody> Crowded;
+		double CrowdedUntil = 0.0;
+
 		// The blow in hand
 		TWeakObjectPtr<UWarBody> Struck;
 		FVector StruckAt = FVector::ZeroVector;
