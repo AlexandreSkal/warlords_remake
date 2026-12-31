@@ -16,7 +16,7 @@ test('the Effects page shows our film beside what the other games do', async ({ 
   await expect(blood).toContainText('Almost none.');
   const film = blood.locator('video').first();
   await expect(film).toHaveAttribute('src', '/effects-media/blood.mp4');
-  await expect(film).toHaveAttribute('poster', '/effects-media/blood.jpg');
+  await expect(film).toHaveAttribute('poster', '/effects-media/blood.jpg?w=480');
   await expect.poll(() => film.evaluate(node => node.readyState)).toBeGreaterThan(0);
 
   const arrow = page.getByRole('region', { name: 'Arrow trail' });

@@ -57,7 +57,7 @@ const failed = new Set();
 export async function preview(file, variant) {
   const kind = kindOf(file);
   const width = Number(variant);
-  if (!kind || (kind === 'model' ? variant !== 'light' : !widths.includes(width))) return null;
+  if (!kind || (kind === 'model' ? variant !== 'light' : !(kind === 'image' && width === 160) && !widths.includes(width))) return null;
   const { size, mtimeMs } = await stat(file);
   const key = createHash('sha1').update([recipe, file, size, mtimeMs, variant].join('\n')).digest('hex');
   if (failed.has(key)) return null;
