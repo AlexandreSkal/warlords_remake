@@ -470,6 +470,97 @@ bool FRTSUnitRestTest::RunTest(const FString&)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitLiftTest, "Warlords.RTSUnits.Lift",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRTSUnitLiftTest::RunTest(const FString&)
+{
+	USkeletalMesh* Body = LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Warlords/DwarfRunner/SK_DwarfRunner.SK_DwarfRunner"));
+	UAnimSequence* Idle = Clip(TEXT("Idle"));
+	UAnimSequence* Attack = Clip(TEXT("Attack"));
+	UAnimSequence* Death = Clip(TEXT("Death"));
+	if (!TestTrue(TEXT("Runner content"), Body && Idle && Attack && Death))
+	{
+		return false;
+	}
+	UWorld* World = UWorld::CreateWorld(EWorldType::Game, false);
+	GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);
+	World->InitializeActorsForPlay(FURL());
+	World->BeginPlay();
+	World->GetWorldSettings()->NotifyBeginPlay();
+	URTSUnitRenderer* Renderer = World->GetSubsystem<URTSUnitRenderer>();
+	const FTransform At(FVector(0, 0, 88));
+	ACharacter* Unit = World->SpawnActorDeferred<ACharacter>(ACharacter::StaticClass(), At);
+	Unit->GetCharacterMovement()->GravityScale = 0.f;
+	Unit->GetMesh()->SetSkeletalMeshAsset(Body);
+	Unit->GetMesh()->SetRelativeLocation(FVector(0, 0, -88));
+	URTSUnitClips* Clips = NewObject<URTSUnitClips>(Unit, TEXT("Clips"));
+	Clips->Idle = Idle;
+	Clips->Attack = Attack;
+	Clips->Death = Death;
+	Clips->Lift = 70.f;
+	Clips->RegisterComponent();
+	Unit->AddInstanceComponent(Clips);
+	Unit->FinishSpawning(At);
+	const auto High = [&]
+	{
+		const UInstancedSkinnedMeshComponent* All = Renderer->Drawn(Body);
+		FTransform Each = FTransform::Identity;
+		return All && All->GetInstanceTransform(All->GetInstanceId(0), Each, true) ? Each.GetLocation().Z : -1.0;
+	};
+	double Step = 0.0, Low = 0.0, Last = 0.0;
+	const auto For = [&](float Seconds)
+	{
+		Low = Last = High();
+		Step = 0.0;
+		for (float Time = 0.f; Time < Seconds; Time += 0.02f)
+		{
+			World->Tick(LEVELTICK_All, 0.02f); // the renderer too
+			Step = FMath::Max(Step, FMath::Abs(High() - Last));
+			Last = High();
+			Low = FMath::Min(Low, Last);
+		}
+	};
+	For(0.1f);
+	TestTrue(FString::Printf(TEXT("hangs higher than its clips: %.0f cm"), High()), FMath::IsNearlyEqual(High(), 70.0, 0.5));
+	FVector Chest;
+	TestTrue(TEXT("its chest is known"), Renderer->Chest(*Unit, Chest));
+	Clips->Lift = 0.f;
+	For(1.f);
+	FVector Lower;
+	Renderer->Chest(*Unit, Lower);
+	TestTrue(FString::Printf(TEXT("its chest is as much higher: %.0f"), Chest.Z - Lower.Z), FMath::IsNearlyEqual(Chest.Z - Lower.Z, 70.0, 12.0)); // it breathes
+	Clips->Lift = 70.f;
+	For(1.f);
+	Clips->Action = Attack;
+	For(Attack->GetPlayLength() * 0.99f);
+	TestTrue(FString::Printf(TEXT("comes down to strike: %.0f cm"), Low), Low < 8.0);
+	TestTrue(FString::Printf(TEXT("and is up again after the blow: %.0f cm"), High()), High() > 60.0);
+	TestTrue(FString::Printf(TEXT("softly: %.1f cm in a frame"), Step), Step < 7.0);
+	Clips->Action = Death;
+	For(Death->GetPlayLength());
+	TestTrue(FString::Printf(TEXT("dead it lies on the ground: %.1f cm"), High()), FMath::IsNearlyZero(High(), 0.1));
+	TestTrue(FString::Printf(TEXT("and fell there: %.1f cm in a frame"), Step), Step < 7.0);
+
+	// Those of the game, as gpu_units.py made them.
+	for (const TCHAR* Name : {TEXT("Griffon"), TEXT("Eagle"), TEXT("Harpy"), TEXT("GiantBat"), TEXT("Firebat")})
+	{
+		UClass* Kind = LoadObject<UClass>(nullptr, *FString::Printf(TEXT("/Game/Warlords/%s/BP_%sUnit.BP_%sUnit_C"), Name, Name, Name));
+		const ACharacter* Flier = Kind ? World->SpawnActor<ACharacter>(Kind, FVector(3000, 0, 500), FRotator::ZeroRotator) : nullptr;
+		const URTSUnitClips* Its = Flier ? Flier->FindComponentByClass<URTSUnitClips>() : nullptr;
+		if (TestTrue(FString::Printf(TEXT("%s"), Name), Its != nullptr))
+		{
+			TestTrue(FString::Printf(TEXT("%s is lifted: %.0f"), Name, Its->Lift), Its->Lift > 0.f);
+			TestEqual(FString::Printf(TEXT("%s stands on the foot of its capsule"), Name), float(Flier->GetMesh()->GetRelativeLocation().Z), -Flier->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight());
+		}
+	}
+
+	World->EndPlay(EEndPlayReason::Quit);
+	GEngine->DestroyWorldContext(World);
+	World->DestroyWorld(false);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRTSUnitTestKeysTest, "Warlords.RTSUnits.TestKeys",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
