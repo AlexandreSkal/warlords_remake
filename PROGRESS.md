@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T714 done (2026-12-31). Game at a glance is first on Home. All five shell tests passed.
 - T712 done (2026-12-31). Home pages owner tasks five at a time. Smaller art and effects previews, map revalidation and faster mechanics layout. 419 unit and 245 browser tests passed. Measurements in tasks/T712-hub-speed.md.
 - T711 done (2026-12-31). Measured six Hub routes in local Chromium. See tasks/T711-hub-performance.md for the baseline and T712 for improvements.
 
