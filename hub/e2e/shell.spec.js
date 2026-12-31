@@ -46,6 +46,7 @@ test('Home shows the four dashboard sections on a phone', async ({ page }) => {
   const main = page.getByRole('main');
   const region = name => main.getByRole('region', { name });
   await expect(region('Needs you').getByRole('link', { name: /Approve the map/ })).toBeVisible();
+  expect(await main.locator('section').first().getAttribute('aria-label')).toBe('Game at a glance');
   await expect(region('Recently done').getByRole('link', { name: /Completed patrols/ })).toHaveAttribute('href', '/production/tasks/T104');
   await expect(region('Next up')).toContainText('Tune patrol speed');
   await expect(region('Game at a glance').getByRole('link')).toHaveCount(3);
