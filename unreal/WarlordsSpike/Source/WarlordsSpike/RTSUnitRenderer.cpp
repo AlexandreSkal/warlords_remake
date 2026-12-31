@@ -37,6 +37,7 @@ namespace
 	constexpr float SeenEvery = 0.1f;
 	// Of machines: how far over and under a wheel its ground is looked for, the steepest it leans and how fast.
 	constexpr double WheelReach = 150.0, Steepest = 0.7, LeanRate = 9.0, FallRate = 3.0;
+	constexpr float LiftRate = 4.f; // of its whole Lift a flier goes up or down in a second
 }
 
 bool FRTSUnitRest::On(TConstArrayView<FVector> Ground, FRTSUnitRest& Rest)
@@ -232,6 +233,7 @@ void URTSUnitRenderer::Show(FUnit& Unit)
 		Piece.Own->SetVisibility(false);
 		Piece.Own->SetComponentTickEnabled(false);
 	}
+	Unit.Lifted = Unit.Clips->Lift;
 	Unit.Clip = nullptr;
 	Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
 	Dye(Unit);
@@ -359,6 +361,24 @@ bool URTSUnitRenderer::Lean(FUnit& Unit, const FVector& At, const FQuat& Turned)
 	return true;
 }
 
+float URTSUnitRenderer::LiftOf(const FUnit& Unit) const
+{
+	const URTSUnitClips& Clips = *Unit.Clips;
+	const UAnimSequence* Clip = Unit.Clip.Get();
+	if (Clips.Lift <= 0.f || !Clip || Clip == Clips.Death)
+	{
+		return 0.f;
+	}
+	if (Clip != Clips.Attack)
+	{
+		return Clips.Lift;
+	}
+	// Down where the blow lands, about the middle of the clip, and up again.
+	const float Played = Unit.RateFrom + float(GetWorld()->GetTimeSeconds() - Unit.RateSince) * Unit.Rate, Long = FMath::Max(Clip->GetPlayLength(), 0.001f);
+	const float Part = Unit.bLoops ? FMath::Fmod(Played / Long, 1.f) : FMath::Clamp(Played / Long, 0.f, 1.f);
+	return Clips.Lift * (1.f - FMath::Sin(Part * PI));
+}
+
 void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll)
 {
 	const ACharacter* Walker = !Unit.Place && Army ? Cast<ACharacter>(Unit.Owner) : nullptr;
@@ -373,8 +393,11 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll
 	const FVector At = bOurs ? Place->Of(*Unit.Owner) : Stands.GetLocation();
 	const FQuat Turned = bOurs ? Place->FacingOf(*Unit.Owner).Quaternion() : Stands.GetRotation();
 	const bool bGone = Unit.Owner->IsHidden() || Unit.Clips->bUnseen;
+	const float Lift = FMath::FInterpConstantTo(Unit.Lifted, LiftOf(Unit), Frame, LiftRate * FMath::Max(Unit.Clips->Lift, Unit.Lifted));
+	const bool bLifts = Lift != Unit.Lifted;
+	Unit.Lifted = Lift;
 	// Most of an army stands: nothing of such a unit changed, and its meshes are where they were.
-	if (!bAll && !Unit.bMoved && !Unit.bSettles && bGone == Unit.bWasGone && At == Unit.WasAt && Turned == Unit.WasTurned && Stands.GetScale3D() == Unit.WasSized)
+	if (!bAll && !bLifts && !Unit.bMoved && !Unit.bSettles && bGone == Unit.bWasGone && At == Unit.WasAt && Turned == Unit.WasTurned && Stands.GetScale3D() == Unit.WasSized)
 	{
 		return;
 	}
@@ -400,6 +423,7 @@ void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll
 			Now.SetLocation(FVector(Unit.RestAt.X, Unit.RestAt.Y, Unit.Rest.Height) + Tilt.RotateVector(Now.GetLocation() - Unit.RestAt));
 			Now.SetRotation(Tilt * Now.GetRotation());
 		}
+		Now.AddToTranslation(FVector(0.0, 0.0, Unit.Lifted * Unit.WasSized.Z));
 		if (bGone)
 		{
 			Now.SetScale3D(FVector::ZeroVector); // inside a building, or in the fog of war
@@ -524,7 +548,8 @@ bool URTSUnitRenderer::Chest(const AActor& Owner, FVector& Place) const
 		Clip->GetBoneTransform(Each, FSkeletonPoseBoneIndex(Bone), When, false);
 		Pose = Pose * Each;
 	}
-	Place = PlaceOf(*Unit) + Own->GetComponentTransform().TransformPosition(Pose.GetLocation()) - Unit->Root->GetComponentLocation();
+	Place = PlaceOf(*Unit) + Own->GetComponentTransform().TransformPosition(Pose.GetLocation()) - Unit->Root->GetComponentLocation()
+		+ FVector(0.0, 0.0, Unit->Lifted * Unit->Root->GetComponentScale().Z);
 	return true;
 }
 

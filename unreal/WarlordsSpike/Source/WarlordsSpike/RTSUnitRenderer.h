@@ -127,6 +127,8 @@ private:
 		FVector RestAt = FVector::ZeroVector;    // the middle of its foot then
 		bool bRests = false;                     // both are known
 		bool bSettles = false;                   // it is not there yet
+
+		float Lifted = 0.f; // cm, of its Lift, now
 	};
 
 	void Show(FUnit& Unit);
@@ -136,6 +138,8 @@ private:
 	void Move(FUnit& Unit, const class URTSUnitMovement* Army, bool bAll);
 	/** A machine leans with the ground under its wheels, a fallen body with that it lies on: At, its middle, and how it is turned. False when it stands upright. */
 	bool Lean(FUnit& Unit, const FVector& At, const FQuat& Turned);
+	/** How far it should be over the height of its clips now, cm. */
+	float LiftOf(const FUnit& Unit) const;
 	/** Whether its own meshes draw it, which the movement has to know. */
 	void Tell(const FUnit& Unit) const;
 	void Dye(const FUnit& Unit);

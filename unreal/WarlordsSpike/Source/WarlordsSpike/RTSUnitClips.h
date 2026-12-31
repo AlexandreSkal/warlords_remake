@@ -38,6 +38,12 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TArray<FVector2D> Lies;
 
+	/**
+	 * Of one that flies: cm its body is drawn over the height its clips give it (T719). It comes down to that height at the middle of
+	 * each Attack, where the blow lands, and for good in Death, whose clip ends on the ground.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "0")) float Lift = 0.f;
+
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;
