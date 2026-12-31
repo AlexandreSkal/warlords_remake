@@ -328,7 +328,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Three levels, one flier each. The Eagle (T378) and the Griffon (T514) have their models and are seen flying; they fly over all units on the ground (T718), but still go round buildings, water and cliffs like a walker."
+        "note": "Three levels, one flier each. The Eagle (T378) and the Griffon (T514) have their models and are seen flying; they fly over all units on the ground, also while they hang still, and straight to an enemy (T718, T719), but still go round buildings, water and cliffs like a walker."
       }
     },
     {

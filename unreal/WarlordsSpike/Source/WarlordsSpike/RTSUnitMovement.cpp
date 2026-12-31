@@ -123,7 +123,7 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 			}
 			const FVector2D Closing = A.Velocity - B.Velocity;
 			const double Speed = Closing.Size();
-			if (Speed > 1.0 && (Closing | Toward) > 0.0)
+			if (!A.bAir && Speed > 1.0 && (Closing | Toward) > 0.0) // two in the air pass over and under each other
 			{
 				// How far to the side of A's way B will be when they meet.
 				const FVector2D Way = Closing / Speed;
@@ -581,11 +581,6 @@ static double RadiusOf(const ACharacter& Character)
 	return Character.GetCapsuleComponent()->GetScaledCapsuleRadius();
 }
 
-bool URTSUnitMovement::InAir(const FUnit& Unit)
-{
-	return Unit.Is.bFlies && (Unit.bWalks || !Unit.Is.bIdle);
-}
-
 bool URTSUnitMovement::Stands(const FUnit& Unit)
 {
 	return !Unit.bWalks && (Unit.bAsleep || IsAtRest(*Unit.Character));
@@ -698,7 +693,7 @@ void URTSUnitMovement::GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing)
 	const double Own = RadiusOf(*Walker.Character), See = Making.Look + Own;
 	const auto Solid = [&](const FUnit& Other)
 	{
-		return Other.Aside == EAside::No && InAir(Other) == InAir(Walker) && Other.Is.Side >= 0 && (Other.Is.Side != Walker.Is.Side || !Other.Is.bIdle);
+		return Other.Aside == EAside::No && !InAir(Other) && Other.Is.Side >= 0 && (Other.Is.Side != Walker.Is.Side || !Other.Is.bIdle);
 	};
 	const TArray<FVector2D> Near = WayAhead(At, Walker.Path, Walker.Next, See);
 	const bool bShut = Standing.ContainsByPredicate([&](const FUnit* Other)
@@ -782,7 +777,7 @@ void URTSUnitMovement::LookForWalkers()
 			continue;
 		}
 		const bool bGoesBack = Unit.Aside == EAside::Returning;
-		if (Unit.bWalks && Unit.bNavMesh && !bGoesBack)
+		if (Unit.bWalks && Unit.bNavMesh && !bGoesBack && !InAir(Unit)) // who flies goes over all of them
 		{
 			Walkers.Add(&Unit);
 		}
@@ -826,7 +821,7 @@ void URTSUnitMovement::LookForWalkers()
 				continue;
 			}
 			Unit->Is = Who(*Unit->Character);
-			if (InAir(*Unit) != InAir(*Walker))
+			if (InAir(*Unit))
 			{
 				continue;
 			}
@@ -854,7 +849,7 @@ void URTSUnitMovement::LookForWalkers()
 			Unit->Aside = EAside::Leaving;
 			SetOut(*Unit, MoveTemp(Path), HomeNear, true);
 		}
-		if (bRound && Walker->Shut <= 0.f && Near.ContainsByPredicate([&](const FUnit* Unit) { return Unit != Walker && InAir(*Unit) == InAir(*Walker) && (Unit->Is.Side != Walker->Is.Side || !Unit->Is.bIdle); }))
+		if (bRound && Walker->Shut <= 0.f && Near.ContainsByPredicate([&](const FUnit* Unit) { return Unit != Walker && !InAir(*Unit) && (Unit->Is.Side != Walker->Is.Side || !Unit->Is.bIdle); }))
 		{
 			Around(At, RoundFar + Own + Widest, Crowd);
 			GoRound(*Walker, Crowd);
@@ -885,10 +880,6 @@ void URTSUnitMovement::LookForWalkers()
 		const bool bComes = Walkers.ContainsByPredicate([&](const FUnit* Walker)
 		{
 			const FVector At = Walker->Place->Of(*Walker->Character);
-			if (InAir(*Walker))
-			{
-				return false;
-			}
 			const double Touch = RadiusOf(Character) + RadiusOf(*Walker->Character), See = Making.Look + Touch + Back;
 			return FVector2D::DistSquared(FVector2D(At), Home) < FMath::Square(See + Touch) && DistanceTo(WayAhead(At, Walker->Path, Walker->Next, See), Home) < Touch;
 		});
@@ -1272,13 +1263,15 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			}
 			continue;
 		}
-		if (bSolid && Unit.Is.bFlies)
+		if (bKnown && !Unit.bKnown)
 		{
-			Unit.Is = Who(Character); // whether it is still in the air
+			Unit.bKnown = true;
+			Unit.Is.bFlies = Who(Character).bFlies; // before its first order too
 		}
+		const bool bAir = InAir(Unit);
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(), Unit.SwingRoom,
-			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle, bSolid && InAir(Unit)});
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius() * (bAir ? RTSUnitSpacing::AirShare : 1.f), bAir ? 0.f : Unit.SwingRoom,
+			bSolid && !bAir ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle, bAir});
 	}
 	TArray<FVector2D> Steps;
 	TBitArray<> Stopped;

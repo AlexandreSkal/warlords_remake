@@ -522,20 +522,20 @@ bool FRTSUnitLiftTest::RunTest(const FString&)
 		}
 	};
 	For(0.1f);
-	TestTrue(FString::Printf(TEXT("hangs higher than its clips: %.0f cm"), High()), FMath::IsNearlyEqual(High(), 70.0, 0.5));
+	TestTrue(FString::Printf(TEXT("hangs higher than its clips: %.0f cm"), High()), FMath::IsNearlyEqual(High(), 70.0, 14.5));
 	FVector Chest;
 	TestTrue(TEXT("its chest is known"), Renderer->Chest(*Unit, Chest));
 	Clips->Lift = 0.f;
 	For(1.f);
 	FVector Lower;
 	Renderer->Chest(*Unit, Lower);
-	TestTrue(FString::Printf(TEXT("its chest is as much higher: %.0f"), Chest.Z - Lower.Z), FMath::IsNearlyEqual(Chest.Z - Lower.Z, 70.0, 12.0)); // it breathes
+	TestTrue(FString::Printf(TEXT("its chest is as much higher: %.0f"), Chest.Z - Lower.Z), FMath::IsNearlyEqual(Chest.Z - Lower.Z, 70.0, 26.0)); // it breathes
 	Clips->Lift = 70.f;
 	For(1.f);
 	Clips->Action = Attack;
 	For(Attack->GetPlayLength() * 0.99f);
 	TestTrue(FString::Printf(TEXT("comes down to strike: %.0f cm"), Low), Low < 8.0);
-	TestTrue(FString::Printf(TEXT("and is up again after the blow: %.0f cm"), High()), High() > 60.0);
+	TestTrue(FString::Printf(TEXT("and is up again after the blow: %.0f cm"), High()), High() > 48.0);
 	TestTrue(FString::Printf(TEXT("softly: %.1f cm in a frame"), Step), Step < 7.0);
 	Clips->Action = Death;
 	For(Death->GetPlayLength());

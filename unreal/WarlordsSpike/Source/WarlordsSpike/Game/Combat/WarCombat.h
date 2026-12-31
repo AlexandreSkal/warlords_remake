@@ -212,6 +212,8 @@ private:
 	UWarBody* Seat(const UWarUnit& Unit, const FState& Mine) const;
 	/** Walks to the nearest free place from where it can strike by hand: at Target, or at any other enemy unless it was sent against him. */
 	EWarWalk TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach);
+	/** The same for one who flies: over all below, straight to a place no other flier has. False: there is none near. */
+	bool TakeAir(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach, EWarWalk& Went);
 	/** The way to To ended: when walls of an enemy close it, the piece next to it is to fall. */
 	void LookForBreach(UWarUnit& Unit, FState& Mine, const FVector& To);
 	/** Fights that piece, while it stands and no way is open; false when there is none. */

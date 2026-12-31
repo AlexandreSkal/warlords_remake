@@ -183,4 +183,94 @@ bool FWarRanksFliersTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarRanksOverTest, "Battle.Ranks.Over")
+bool FWarRanksOverTest::RunTest(const FString&)
+{
+	// Who flies and who walks never touch: a Griffon goes over three ranks and stops over the last; one of them walks off below it (T719).
+	for (const int32 Side : {1, 2})
+	{
+		FWarTestWorld Test;
+		UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+		Nav->OnNavigationBoundsUpdated(Test.World->SpawnActor<AWarTestNavBounds>());
+		Test.Run(0.1f);
+		Test.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+		TArray<UWarUnit*> Ranks;
+		TArray<FVector> Stood;
+		for (int32 Index = 0; Index < 21; ++Index)
+		{
+			Ranks.Add(Test.Unit(Axe, Side, 600.f + 120.f * (Index / 7), 95.f * (Index % 7 - 3)));
+		}
+		UWarUnit* Flier = Test.Unit(TEXT("griffon"), 1, -400.f, 20.f);
+		if (Side == 2) { Flier->Stance = EWarStance::StandGround; } // it is to fly, not to fight
+		Test.Run(1.f);
+		for (const UWarUnit* Each : Ranks) { Stood.Add(Each->Place()); }
+		const double Lane = Flier->Place().Y;
+		double Off = 0.0, Moved = 0.0;
+		FWarOrder Go;
+		Go.Kind = EWarOrder::Move;
+		Go.Place = FVector(840.f, Lane, 0.f);
+		Flier->Give(Go);
+		for (int32 Step = 0; Step < 120; ++Step)
+		{
+			Test.Run(0.05f);
+			Off = FMath::Max(Off, FMath::Abs(Flier->Place().Y - Lane));
+			for (int32 Index = 0; Index < Ranks.Num(); ++Index) { Moved = FMath::Max(Moved, FVector::Dist2D(Ranks[Index]->Place(), Stood[Index])); }
+		}
+		TestTrue(FString::Printf(TEXT("side %d: it gets there: %.0f"), Side, Flier->Place().X), FMath::Abs(Flier->Place().X - 840.0) < 60.0);
+		TestTrue(FString::Printf(TEXT("side %d: in a straight line: %.1f cm off"), Side, Off), Off < 1.0);
+		TestTrue(FString::Printf(TEXT("side %d: and moves nobody below, flying or hanging there: %.1f cm"), Side, Moved), Moved < 1.0);
+		const FVector Hangs = Flier->Place();
+		Go.Place = FVector(1500.f, 0.f, 0.f);
+		Ranks[17]->Give(Go);
+		Test.Run(3.f);
+		TestTrue(FString::Printf(TEXT("side %d: nor is it moved by who walks below: %.1f cm"), Side, FVector::Dist2D(Hangs, Flier->Place())), FVector::Dist2D(Hangs, Flier->Place()) < 1.0);
+	}
+	return true;
+}
+
+WAR_TEST(FWarRanksFlightTest, "Battle.Ranks.Flight")
+bool FWarRanksFlightTest::RunTest(const FString&)
+{
+	// Whether they fly straight at whom they are after, or wind round others as men on foot do (T719).
+	FWarTestWorld Test;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+	Nav->OnNavigationBoundsUpdated(Test.World->SpawnActor<AWarTestNavBounds>());
+	Test.Run(0.1f);
+	Test.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+	UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	UWarBench& Bench = *Test.World->GetSubsystem<UWarBench>();
+	Bench.Open(TEXT("?Bench=1?Army1=dwarves_dwarf-berserker.10_ballista.10_dwarf-crossbow.20_dwarf-runner.20_dwarf-lord.20_runelord.20_griffon.20?Army2=orcs_goblin.10_orc.10_giant.10_gobshooter.10_ogre.20"), false);
+	Test.Run(1.f);
+	Bench.Order(0, EWarBenchOrder::Attack);
+	TMap<const UWarUnit*, FVector> Were;
+	FString Lives;
+	int32 Ways = 0, Aside = 0, Waits = 0, Blows = 0, All = 0;
+	for (float Time = 0.f; Time < 20.f; Time += 0.2f)
+	{
+		Test.Run(0.2f);
+		const int32 Living = Algo::CountIf(Bench.Alive(1), [](const UWarUnit* Each) { return Each->Type == TEXT("griffon"); });
+		Lives += FMath::IsNearlyZero(FMath::Fmod(Time + 0.1f, 2.f), 0.15f) ? FString::Printf(TEXT(" %d"), Living) : FString();
+		for (const UWarUnit* Each : Bench.Alive(1))
+		{
+			if (Each->Type != TEXT("griffon")) { continue; }
+			const UWarBody* Foe = Combat.Victim(*Each);
+			const FVector* Was = Were.Find(Each);
+			if (Foe && Was)
+			{
+				const FVector Went = Each->Place() - *Was, To = Foe->Place() - *Was;
+				++All;
+				if (Combat.InReach(*Each, *Foe)) { ++Blows; }
+				else if (Went.Size2D() < 15.0) { ++Waits; }
+				else { ++Ways; Aside += (Went.GetSafeNormal2D() | To.GetSafeNormal2D()) < 0.82; } // 35 degrees
+			}
+			Were.Add(Each, Each->Place());
+		}
+	}
+	const float Off = 100.f * Aside / FMath::Max(Ways, 1), Wait = 100.f * Waits / FMath::Max(All, 1);
+	UE_LOG(LogWar, Display, TEXT("MEETING flight: of %d looks %d in reach, %d waiting, %d on the way, %d of these aside; left %d and %d; Griffons each 2 s:%s"), All, Blows, Waits, Ways, Aside, Bench.Alive(1).Num(), Bench.Alive(2).Num(), *Lives);
+	TestTrue(FString::Printf(TEXT("they fly straight at their enemy: %.0f %% of their way goes aside"), Off), Off < 10.f);
+	TestTrue(FString::Printf(TEXT("and hardly wait: %.0f %%"), Wait), Wait < 15.f);
+	return true;
+}
+
 #endif
