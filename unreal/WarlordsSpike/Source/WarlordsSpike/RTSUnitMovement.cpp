@@ -28,6 +28,9 @@ static TAutoConsoleVariable<bool> CVarStepAside(TEXT("warlords.StepAside"), true
 static TAutoConsoleVariable<bool> CVarSolidUnits(TEXT("warlords.SolidUnits"), true,
 	TEXT("Nobody walks through or pushes a standing unit that has something to do or is of another side; 0: all squeeze past each other."));
 
+static TAutoConsoleVariable<bool> CVarWayRound(TEXT("warlords.WayRound"), true,
+	TEXT("Who walks finds a way round solid units that stand on his; 0: he is only pushed past them."));
+
 CSV_DEFINE_CATEGORY_MODULE(WARLORDSSPIKE_API, WarUnits, true);
 
 namespace
@@ -52,6 +55,12 @@ namespace
 	constexpr float OnMesh = 10.f;       // cm from the nav mesh that still count as on it
 	constexpr float HomeNear = 10.f;     // cm from its place at which a unit is back
 	constexpr int32 MostWays = 4;        // asked for one unit in one look
+
+	// Round others
+	constexpr double RoundFar = 1100.0;  // cm around it in which it looks for a way round others
+	constexpr double RoundGap = 4.0;     // cm left between it and them
+	constexpr double RoundStep = 40.0;   // cm between two places of its way it may come back to
+	constexpr float RoundAgain = 0.5f;   // seconds before it looks again when there was none
 	const FVector GroundReach(60.f, 60.f, 250.f); // around its feet, where the nav mesh is looked for
 }
 
@@ -77,7 +86,7 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 	for (int32 Index = 0; Index < Bodies.Num(); ++Index)
 	{
 		Order.Add(Index);
-		Widest = FMath::Max(Widest, Bodies[Index].Radius);
+		Widest = FMath::Max(Widest, Bodies[Index].Radius + Bodies[Index].Swing);
 	}
 	Order.Sort([&](int32 A, int32 B) { return Bodies[A].At.X < Bodies[B].At.X; });
 
@@ -88,11 +97,13 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 		{
 			const FBody& B = Bodies[Order[Second]];
 			const FVector2D Between = B.At - A.At;
-			if (Between.X > A.Radius + Widest + LookAhead)
+			if (Between.X > A.Radius + A.Swing + Widest + LookAhead)
 			{
 				break;
 			}
-			const double Touch = A.Radius + B.Radius;
+			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
+			// Two who strike leave each other room for it. Past one of them only his body counts, or no lane would be wide enough.
+			const double Touch = A.Radius + B.Radius + (bFirstStays || bSecondStays ? 0.f : 2.f * FMath::Min(A.Swing, B.Swing));
 			const double Distance = Between.Size();
 			if (Distance >= Touch + LookAhead)
 			{
@@ -101,7 +112,6 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 			// Two on the same spot part along X.
 			const FVector2D Toward = Distance > UE_KINDA_SMALL_NUMBER ? Between / Distance : FVector2D(1, 0);
 			FVector2D Step = FVector2D::ZeroVector; // of B; A takes the opposite one
-			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
 			if (Distance < Touch && !bFirstStays && !bSecondStays)
 			{
 				Step += Toward * ((Touch - Distance) * PartRate / 2);
@@ -349,6 +359,52 @@ ERTSWalk URTSUnitMovement::Walk(ACharacter& Character, const FVector& To, float 
 	Unit->Aside = EAside::No; // it has somewhere to go: its old place is no longer its own
 	SetOut(*Unit, MoveTemp(Path), Within, bPaths);
 	return ERTSWalk::Walking;
+}
+
+bool URTSUnitMovement::WalkAlong(ACharacter& Character, TConstArrayView<FVector2D> Points, float Within)
+{
+	FUnit* Unit = Find(Character);
+	const AController* Mind = Character.GetController();
+	if (!Unit || !bOwnWalking || Points.Num() < 2 || !Character.GetCharacterMovement()->IsMovingOnGround() || (Mind && !Mind->IsA<AAIController>()))
+	{
+		return false;
+	}
+	const double Feet = Unit->Place->Of(Character).Z - Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	TArray<FVector> Path;
+	for (const FVector2D& Point : Points)
+	{
+		Path.Add(FVector(Point, Feet));
+	}
+	if (Who)
+	{
+		Unit->Is = Who(Character);
+	}
+	Unit->Aside = EAside::No;
+	FVector Floor;
+	SetOut(*Unit, MoveTemp(Path), Within, Project(*Unit, FVector(Points[0], Feet), GroundReach, Floor));
+	return true;
+}
+
+RTSUnitWay::EFound URTSUnitMovement::FindRound(const ACharacter& Character, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const ANavigationData* Data = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
+	FNavLocation On;
+	const FVector At = Where(Character);
+	const double Feet = At.Z - Character.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const FSharedConstNavQueryFilter Mine = Data && Open && Who ? Open(*Data, Who(Character).Side) : nullptr;
+	if (Data && Nav->ProjectPointToNavigation(FVector(Ask.From, Feet), On, GroundReach, Data, Mine))
+	{
+		// Each from the height of the ground found before it, near enough for the slopes of the maps.
+		Ask.Ground = [this, Nav, Data, Mine, Feet](const FVector2D& From, const FVector2D& To)
+		{
+			FNavLocation Begins;
+			FVector Hit;
+			return Nav->ProjectPointToNavigation(FVector(From, Feet), Begins, FVector(OnMesh, OnMesh, 400.0), Data, Mine)
+				&& !Data->Raycast(Begins.Location, FVector(To, Begins.Location.Z), Hit, Mine);
+		};
+	}
+	return RTSUnitWay::Find(Ask, Points, End);
 }
 
 bool URTSUnitMovement::IsShut(const ACharacter& Unit, const FVector& To) const
@@ -610,6 +666,79 @@ bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstAr
 	return false;
 }
 
+void URTSUnitMovement::GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing)
+{
+	const FVector At = Walker.Place->Of(*Walker.Character);
+	const FVector2D Here(At), Goal(Walker.Path.Last());
+	const double Own = RadiusOf(*Walker.Character), See = Making.Look + Own;
+	const auto Solid = [&](const FUnit& Other)
+	{
+		return Other.Aside == EAside::No && Other.Is.Side >= 0 && (Other.Is.Side != Walker.Is.Side || !Other.Is.bIdle);
+	};
+	const TArray<FVector2D> Near = WayAhead(At, Walker.Path, Walker.Next, See);
+	const bool bShut = Standing.ContainsByPredicate([&](const FUnit* Other)
+	{
+		const FVector2D Place(Other->Place->Of(*Other->Character));
+		const double Touch = Own + RadiusOf(*Other->Character);
+		return Other != &Walker && Solid(*Other) && DistanceTo(Near, Place) < Touch - 1.0 && FVector2D::Distance(Goal, Place) > Touch + 1.0
+			&& ((Place - Here) | (Near.Last() - Here)) > 0.0;
+	});
+	if (!bShut)
+	{
+		return;
+	}
+	RTSUnitWay::FAsk Ask;
+	Ask.From = Here;
+	Ask.Far = RoundFar;
+	Ask.Cell = FMath::Clamp(Own * 0.6, 20.0, 45.0);
+	for (FUnit* Other : Standing)
+	{
+		if (Other != &Walker)
+		{
+			Other->Is = Who(*Other->Character);
+			if (Solid(*Other)) { Ask.Closed.Add({FVector2D(Other->Place->Of(*Other->Character)), Own + RadiusOf(*Other->Character) + RoundGap}); }
+		}
+	}
+	// Any free place of its way behind the first one that closes it.
+	const TArray<FVector2D> Way = WayAhead(At, Walker.Path, Walker.Next, RoundFar);
+	TArray<int32> Parts; // of Way, where each end lies
+	bool bMet = false;
+	for (int32 Part = 1; Part < Way.Num(); ++Part)
+	{
+		const double Long = FVector2D::Distance(Way[Part - 1], Way[Part]);
+		for (double Gone = 0.0; Gone < Long + RoundStep; Gone += RoundStep)
+		{
+			const FVector2D Spot = FMath::Lerp(Way[Part - 1], Way[Part], FMath::Min(Gone / FMath::Max(Long, 1.0), 1.0));
+			const bool bFree = RTSUnitWay::IsClear(Ask.Closed, Spot, Spot, RoundGap);
+			bMet |= !bFree;
+			if (bMet && bFree)
+			{
+				Ask.Ends.Add({Spot, 0.0, Ask.Cell});
+				Parts.Add(Part);
+			}
+		}
+	}
+	TArray<FVector2D> Points;
+	int32 End = INDEX_NONE;
+	if (Ask.Ends.IsEmpty() || FindRound(*Walker.Character, Ask, Points, End) != RTSUnitWay::EFound::Way)
+	{
+		Walker.Shut = RoundAgain;
+		return;
+	}
+	TArray<FVector> Path;
+	for (const FVector2D& Point : Points)
+	{
+		Path.Add(FVector(Point, Walker.Feet));
+	}
+	// Way begins where it stands, so its first part leads to the next point of the path.
+	for (int32 Index = Walker.Next + Parts[End] - 1; Index < Walker.Path.Num(); ++Index)
+	{
+		Path.Add(Walker.Path[Index]);
+	}
+	Walker.Path = MoveTemp(Path);
+	Walker.Next = 1;
+}
+
 void URTSUnitMovement::LookForWalkers()
 {
 	// An army at rest costs no more than this.
@@ -649,6 +778,7 @@ void URTSUnitMovement::LookForWalkers()
 			}
 		}
 	};
+	const bool bRound = CVarWayRound.GetValueOnGameThread();
 	TArray<FUnit*> Near, Crowd;
 	for (FUnit* Walker : Walkers)
 	{
@@ -692,6 +822,11 @@ void URTSUnitMovement::LookForWalkers()
 			}
 			Unit->Aside = EAside::Leaving;
 			SetOut(*Unit, MoveTemp(Path), HomeNear, true);
+		}
+		if (bRound && Walker->Shut <= 0.f && Near.ContainsByPredicate([&](const FUnit* Unit) { return Unit != Walker && (Unit->Is.Side != Walker->Is.Side || !Unit->Is.bIdle); }))
+		{
+			Around(At, RoundFar + Own + Widest, Crowd);
+			GoRound(*Walker, Crowd);
 		}
 	}
 	for (FUnit* Unit : Others)
@@ -1053,6 +1188,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			EndWalk(Unit);
 			SetAsleep(Unit, false);
 		}
+		Unit.Shut = FMath::Max(Unit.Shut - DeltaTime, 0.f);
 		if (Unit.bWalks && !bOwnWalking)
 		{
 			EndWalk(Unit);
@@ -1101,7 +1237,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			continue;
 		}
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius() + Unit.SwingRoom,
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(), Unit.SwingRoom,
 			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle});
 	}
 	TArray<FVector2D> Steps;

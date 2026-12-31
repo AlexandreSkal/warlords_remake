@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Engine/EngineTypes.h"
 #include "GameFramework/Actor.h"
+#include "RTSUnitWay.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "RTSUnitMovement.generated.h"
 
@@ -51,6 +52,7 @@ namespace RTSUnitSpacing
 		FVector2D At = FVector2D::ZeroVector;
 		FVector2D Velocity = FVector2D::ZeroVector;
 		float Radius = 0.f;
+		float Swing = 0.f; // room it wants besides, from another who strikes
 
 		// Who it is to the others; a side below 0 is not known, and such a body gives way like any other.
 		int32 Side = -1;
@@ -109,7 +111,8 @@ struct FRTSStanding
  * On a nav mesh an idle unit makes way for one of its own side that wants to
  * pass (T325): it walks to free ground beside the way, waits until nobody
  * comes, and walks back. In a lane too narrow for two that ground is past its
- * end. Other standing units are solid. Both need MakeWay, which UWarMatch
+ * end. Other standing units are solid, and who sees one on its way goes round
+ * it and those beside it (T713, RTSUnitWay). Both need MakeWay, which UWarMatch
  * calls. warlords.StepAside 0 and warlords.SolidUnits 0 switch them off.
  *
  * While it walks here its place is kept in FRTSUnitPlace and its actor follows
@@ -133,6 +136,10 @@ public:
 	 * short of To is walked to its end.
 	 */
 	ERTSWalk Walk(ACharacter& Unit, const FVector& To, float Within, bool bPaths);
+	/** Sends it from point to point as they are, such as a way round others (T713); false when it is not moved here. */
+	bool WalkAlong(ACharacter& Unit, TConstArrayView<FVector2D> Points, float Within);
+	/** The nearest end of Ask round the bodies in it and what the nav mesh leaves out. Ask.Ground is set here. */
+	RTSUnitWay::EFound FindRound(const ACharacter& Unit, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const;
 	void Stop(ACharacter& Unit);
 	/** Extra space for a melee swing. This does not change collision or weapon reach. */
 	void SetSwingRoom(const ACharacter& Character, float Extra);
@@ -201,6 +208,9 @@ private:
 		FVector Home = FVector::ZeroVector;        // its place, at the height of its middle
 		float HomeYaw = 0.f;
 		float Rest = 0.f;                          // seconds before it goes back, or looks for ground again
+
+		// Round others
+		float Shut = 0.f;                          // seconds before it looks again, when there was no way
 	};
 
 	void SetLight(FUnit& Unit, bool bOn);
@@ -221,6 +231,8 @@ private:
 	void LookForWalkers();
 	/** A way to ground where Unit is out of the way of Walker. */
 	bool FindRoom(const FUnit& Unit, const FUnit& Walker, TConstArrayView<const FUnit*> Near, TArray<FVector>& Path) const;
+	/** Solid ones stand on its way: it takes one round them, and goes on as before from there. */
+	void GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing);
 	/** One frame of a unit that made way. */
 	void GoOnAside(FUnit& Unit, float DeltaTime);
 	/** One frame of a unit's way: where it goes, written to the actor once, after the others pushed it. */
