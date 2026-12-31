@@ -83,6 +83,15 @@ public:
 	void TeachClick(int32 Priority, FChooseOrder Choose);
 	/** To units of one side; those of others and the dead are left out. A place is spread over the group. */
 	void Order(int32 Side, TConstArrayView<UWarUnit*> Units, const FWarOrder& Order, bool bQueue);
+	/**
+	 * A group sent to attack a place far off first takes its formation, a few metres ahead, and marches in it (T713).
+	 * Called by the order while nobody is in sight: true while Unit still has to go to its place or to wait for the others.
+	 */
+	bool FormsUp(UWarUnit& Unit, FWarOrder& Order);
+	/** An enemy has come: the group of this order waits no longer. */
+	void SetOut(FWarOrder& Order);
+	/** The formation of most of them. */
+	static EWarFormation FormationOf(TConstArrayView<UWarUnit*> Units);
 	/** The order each unit reads in a right click. */
 	/** What Unit would do on a right click there; false when nothing. */
 	bool Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const;
@@ -138,6 +147,11 @@ private:
 		FDoCommand Do;
 	};
 	TArray<FSomeCommand> SomeCommands;
+	/** Groups that form up, by FWarOrder::Muster. */
+	struct FMuster { TSet<TWeakObjectPtr<UWarUnit>> Missing; int32 All = 0; double Until = 0.0; };
+	TMap<int32, FMuster> Musters;
+	int32 LastMuster = 0;
+	FString SetFormation(AWarSide& Asking, const FWarCommand& Wanted);
 	double Played = 0.0;
 	float Left = 0.f;
 	bool bRunning = false;

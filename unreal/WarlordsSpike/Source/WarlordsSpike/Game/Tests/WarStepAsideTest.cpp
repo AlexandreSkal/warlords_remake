@@ -1,5 +1,6 @@
 #include "Components/CapsuleComponent.h"
 #include "Game/Buildings/WarBuildingsTest.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "GameFramework/Character.h"
 #include "NavMesh/RecastNavMesh.h"
@@ -186,6 +187,96 @@ bool FWarStepAsideSolidTest::RunTest(const FString&)
 		Tell(TEXT("hold in the open"), Seen, *Walks, *Stands);
 		TestTrue(TEXT("in the open the walker goes round him"), Walks->Place().X > 1400.f && Seen.Moved < 5.0 && Seen.Closest > 0.8 * (Stands->Radius() + Walks->Radius()));
 	}
+	return true;
+}
+
+WAR_TEST(FWarWayRoundTest, "Base.StepAside.WayRound")
+bool FWarWayRoundTest::RunTest(const FString&)
+{
+	// Five of his own side hold a row, shoulder to shoulder, with its ends bent toward him: there is no gap, only the way round (T713).
+	FLane Test(false);
+	TArray<UWarUnit*> Row;
+	for (int32 Index = -2; Index <= 2; ++Index)
+	{
+		UWarUnit* Stands = Test.Runner(FMath::Abs(Index) == 2 ? -90.f : 0.f, Index * 90.f);
+		Test.Send(*Stands, Stands->Place().X, Stands->Place().Y, EWarOrder::Hold);
+		Row.Add(Stands);
+	}
+	UWarUnit* Walks = Test.Runner(-900.f);
+	Test.Run(1.f);
+	TArray<FVector> Homes;
+	for (const UWarUnit* Each : Row) { Homes.Add(Each->Place()); }
+	Test.Send(*Walks, 900.f);
+	double Closest = MAX_dbl;
+	const float Took = Test.Until([&]
+	{
+		for (const UWarUnit* Each : Row) { Closest = FMath::Min(Closest, FLane::Between(*Walks, *Each)); }
+		return Walks->Place().X > 850.f;
+	}, 12.f);
+	const float Straight = 1750.f / Walks->Speed();
+	TestTrue(FString::Printf(TEXT("he gets round the row, %.1f s, %.1f straight; now at %.0f %.0f"), Took, Straight, Walks->Place().X, Walks->Place().Y), Took > 0.f && Took < 1.6f * Straight);
+	TestTrue(FString::Printf(TEXT("and through nobody: %.0f cm"), Closest), Closest > 0.8 * 2.0 * Walks->Radius());
+	for (int32 Index = 0; Index < Row.Num(); ++Index)
+	{
+		TestTrue(TEXT("the row stands"), FVector::Dist2D(Homes[Index], Row[Index]->Place()) < 5.0);
+	}
+	return true;
+}
+
+WAR_TEST(FWarRoundsAFrameTest, "Base.StepAside.RoundsAFrame")
+bool FWarRoundsAFrameTest::RunTest(const FString&)
+{
+	// Two armies that meet all look for a way at once; the frame must not wait for all of them (T713).
+	FLane Test(false);
+	UWarUnit* Unit = Test.Runner(0.f);
+	Test.Run(1.f);
+	const auto Looks = [&](int32 Times)
+	{
+		int32 Looked = 0;
+		for (int32 Time = 0; Time < Times; ++Time)
+		{
+			RTSUnitWay::FAsk Ask;
+			Ask.From = FVector2D(Unit->Place());
+			Ask.Ends.Add({Ask.From + FVector2D(300.0, 0.0), 0.0, 40.0});
+			TArray<FVector2D> Points;
+			int32 End = INDEX_NONE;
+			Looked += Test.Army->FindRound(*Unit->Character(), Ask, Points, End) == RTSUnitWay::EFound::Way;
+		}
+		return Looked;
+	};
+	const int32 First = Looks(200);
+	TestTrue(FString::Printf(TEXT("some look in one frame, not all: %d of 200"), First), First > 0 && First <= 20);
+	Test.Run(0.1f);
+	TestTrue(TEXT("and others in the next"), Looks(1) == 1);
+	return true;
+}
+
+WAR_TEST(FWarBehindEnginesTest, "Base.StepAside.BehindEngines")
+bool FWarBehindEnginesTest::RunTest(const FString&)
+{
+	// The fight of the owner (T713): Ballistas shoot, a Runelord behind them has to come nearer to his own target.
+	FLane Test(false);
+	UWarUnit* Foe = Test.Unit(TEXT("ogre"), 2, 2600.f, 0.f);
+	Foe->MaxHits = Foe->Hits = 1000000.f;
+	Foe->Stance = EWarStance::StandGround;
+	const float Wide = Test.Unit(TEXT("ballista"), 1, 200.f, 0.f)->Radius();
+	for (const float Side : {-1.f, 1.f})
+	{
+		Test.Unit(TEXT("ballista"), 1, 200.f, Side * (2.f * Wide + 15.f));
+	}
+	UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 200.f - 2.f * Wide - 100.f, 0.f);
+	Test.Run(1.f);
+	FWarOrder Attack;
+	Attack.Kind = EWarOrder::Attack;
+	Attack.Target = Foe;
+	TArray<UWarUnit*> All;
+	for (UWarBody* Body : Test.Match->Bodies())
+	{
+		if (Body->GetSide() == 1) { All.Add(CastChecked<UWarUnit>(Body)); }
+	}
+	Test.Match->Order(1, All, Attack, false);
+	const float Took = Test.Until([&] { return Test.World->GetSubsystem<UWarCombat>()->InReach(*Lord, *Foe); }, 15.f);
+	TestTrue(FString::Printf(TEXT("the Runelord gets into range, %.1f s; now at %.0f %.0f, engines %.0f cm wide"), Took, Lord->Place().X, Lord->Place().Y, 2.f * Wide), Took >= 0.f);
 	return true;
 }
 

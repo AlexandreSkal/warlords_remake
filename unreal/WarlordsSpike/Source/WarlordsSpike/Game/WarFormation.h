@@ -3,12 +3,14 @@
 #include "CoreMinimal.h"
 
 struct FWarUnitType;
+enum class EWarFormation : uint8;
 
 /**
  * Where the units of a group stand when they are sent to one place
- * (content/mechanics-map, control/formations). Only the Block for now: those
- * who fight by hand in front, the strongest first, shooters behind them, those
- * who do not fight last, riders on the two wings, fliers in a block of their own.
+ * (content/mechanics-map, control/formations). In all of them those who fight
+ * by hand stand in front, the strongest first, shooters behind them and those
+ * who do not fight last. In shapes of rows riders have the two wings. Fliers
+ * have a block of their own.
  */
 namespace WarFormation
 {
@@ -34,6 +36,9 @@ namespace WarFormation
 	 * In a row, who stands more to the left goes more to the left, so that no two ways cross.
 	 */
 	WARLORDSSPIKE_API TArray<FVector> Block(TConstArrayView<FMember> Members, const FVector& Ahead, const FVector& Centre, float Spacing);
+
+	/** The same in any shape. */
+	WARLORDSSPIKE_API TArray<FVector> Shape(EWarFormation Formation, TConstArrayView<FMember> Members, const FVector& Ahead, const FVector& Centre, float Spacing);
 
 	/**
 	 * The way a group faces after a move: the way of the move, in 8 directions,

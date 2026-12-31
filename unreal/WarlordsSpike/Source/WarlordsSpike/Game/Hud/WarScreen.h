@@ -20,7 +20,7 @@ class UWarStartMenu;
 struct FWarScreenArt;
 
 /** The dialog with cards that is open. */
-enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances, Trade };
+enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances, Formations, Trade };
 
 /** The building in the player's hand. */
 struct FWarPlacing
@@ -128,6 +128,8 @@ public:
 	void CloseDialog();
 	/** The attitude of the selection. */
 	void SetStance(EWarStance Stance);
+	/** How the selected units stand and march. */
+	void SetFormation(FName Formation);
 	void Order(EWarOrder Kind, UWarBody* Target, const FVector& Place, bool bQueue);
 	/** A click in the world while something is chosen; true ends the choice. */
 	bool Click(UWarBody* Target, const FVector& Place, bool bQueue);

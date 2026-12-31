@@ -391,7 +391,7 @@ TSharedRef<SWidget> SWarScreen::Face(TFunction<FName()> Type, FWords Name, float
 	const auto Now = [this, Type]() -> const FSlateBrush*
 	{
 		const FString Id = Type().ToString();
-		return Id.StartsWith(TEXT("mine-")) ? Art->Picture(FName(TEXT("icon_") + Id.RightChop(5))) : FaceOf(FName(Id));
+		return Id.StartsWith(TEXT("mine-")) ? Art->Picture(FName(TEXT("icon_") + Id.RightChop(5))) : Id.StartsWith(TEXT("form-")) ? Art->Picture(FName(TEXT("icon_") + Id)) : FaceOf(FName(Id));
 	};
 	return SNew(SOverlay).Visibility(EVisibility::HitTestInvisible)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)

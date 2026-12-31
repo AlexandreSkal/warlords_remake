@@ -289,6 +289,134 @@ bool FWarFormationTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarFormationsTest, "Base.Formations")
+bool FWarFormationsTest::RunTest(const FString&)
+{
+	// Twelve who fight by hand, the first the strongest, six who shoot and two who do neither, facing +X.
+	using namespace WarFormation;
+	constexpr float Gap = 130.f;
+	TArray<FMember> Army;
+	for (int32 Index = 0; Index < 20; ++Index)
+	{
+		Army.Add({FVector(0.f, Index * 10.f, 0.f), Index < 12 ? ERank::Front : Index < 18 ? ERank::Shooter : ERank::Rear, Index == 0 ? 20 : 5, 40.f});
+	}
+	const auto Places = [&](EWarFormation Formation) { return Shape(Formation, Army, FVector::ForwardVector, FVector::ZeroVector, Gap); };
+	const auto Box = [](const TArray<FVector>& At) { return FBox(At).GetSize(); };
+	const UEnum& Names = *StaticEnum<EWarFormation>();
+	for (int32 Index = 0; Index <= int32(EWarFormation::TwoFlanks); ++Index)
+	{
+		const TArray<FVector> At = Places(EWarFormation(Index));
+		double Nearest = MAX_dbl;
+		for (int32 A = 0; A < At.Num(); ++A)
+		{
+			for (int32 B = A + 1; B < At.Num(); ++B) { Nearest = FMath::Min(Nearest, FVector::Dist2D(At[A], At[B])); }
+		}
+		TestTrue(FString::Printf(TEXT("%s: a place with room for each, %.0f cm"), *Names.GetNameStringByIndex(Index), Nearest), At.Num() == 20 && Nearest > 125.0);
+		TestTrue(FString::Printf(TEXT("%s: around the place"), *Names.GetNameStringByIndex(Index)), FBox(At).GetCenter().Size2D() < 150.0);
+	}
+	const TArray<FVector> Block = Places(EWarFormation::Block), Line = Places(EWarFormation::Line), Wide = Places(EWarFormation::WideLine), Column = Places(EWarFormation::Column),
+		File = Places(EWarFormation::SingleFile), Wedge = Places(EWarFormation::Wedge), Loose = Places(EWarFormation::Skirmish), Ring = Places(EWarFormation::DefensiveCircle), Flanks = Places(EWarFormation::TwoFlanks);
+	TestTrue(TEXT("a line is wider than the block, the wide line wider still"), Box(Line).Y > 1.3 * Box(Block).Y && Box(Wide).Y > 1.15 * Box(Line).Y);
+	TestTrue(TEXT("the wide line has all fighters in its first row"), FMath::IsNearlyEqual(Wide[0].X, Wide[11].X, 1.0) && Wide[0].X > Wide[12].X + 100.0);
+	TestTrue(TEXT("a column is deeper than wide"), Box(Column).X > 1.5 * Box(Column).Y);
+	TestTrue(TEXT("a file is one behind the other, shooters behind fighters"), Box(File).Y < 1.0 && File[11].X > File[12].X && File[17].X > File[18].X);
+	int32 First = 0, Level = 0;
+	for (int32 Index = 1; Index < Wedge.Num(); ++Index)
+	{
+		First = Wedge[Index].X > Wedge[First].X ? Index : First;
+	}
+	for (const FVector& Each : Wedge) { Level += Each.X > Wedge[First].X - 50.0; }
+	TestTrue(TEXT("the strongest alone is the point of the wedge"), First == 0 && Level == 1 && FMath::Abs(Wedge[0].Y) < 1.0);
+	TestTrue(TEXT("skirmishers stand wide apart"), Box(Loose).Y > 1.6 * Box(Block).Y);
+	double Inner = MAX_dbl, Outer = 0.0;
+	for (int32 Index = 0; Index < Ring.Num(); ++Index)
+	{
+		const double Off = Ring[Index].Size2D();
+		Index < 12 ? Inner = FMath::Min(Inner, Off) : Outer = FMath::Max(Outer, Off);
+	}
+	TestTrue(FString::Printf(TEXT("the circle keeps the others inside its fighters: %.0f and %.0f cm"), Outer, Inner), Outer + 100.0 < Inner);
+	int32 OnLeft = 0;
+	double Closest = MAX_dbl, Middle = 0.0;
+	for (int32 Index = 0; Index < Flanks.Num(); ++Index)
+	{
+		OnLeft += Index < 12 && Flanks[Index].Y < 0.0;
+		Index < 12 ? Closest = FMath::Min(Closest, FMath::Abs(Flanks[Index].Y)) : Middle = FMath::Max(Middle, FMath::Abs(Flanks[Index].Y));
+	}
+	TestTrue(FString::Printf(TEXT("two flanks of six with the shooters between them: %d, %.0f and %.0f cm"), OnLeft, Middle, Closest), OnLeft == 6 && Middle + 100.0 < Closest);
+	return true;
+}
+
+WAR_TEST(FWarMusterTest, "Base.FormUp")
+bool FWarMusterTest::RunTest(const FString&)
+{
+	// Twelve as they came out of their buildings are told to form a line, and then to attack a place 40 m away.
+	FWarTestWorld Test;
+	TArray<UWarUnit*> Group;
+	for (int32 Index = 0; Index < 12; ++Index)
+	{
+		Group.Add(Test.Unit(Index % 3 ? TEXT("dwarf-infantry") : TEXT("dwarf-runner"), 1, (Index % 4) * 150.f, (Index / 4) * 150.f));
+	}
+	Test.Run(0.2f);
+	const auto Box = [&]
+	{
+		FBox All(ForceInit);
+		for (const UWarUnit* Each : Group) { All += Each->Place(); }
+		return All;
+	};
+	FWarCommand Form;
+	Form.Verb = TEXT("formation");
+	Form.What = TEXT("WideLine");
+	Form.Units.Append(Group);
+	TestTrue(TEXT("a side may choose a formation"), Test.Match->Command(1, Form).IsEmpty());
+	TestTrue(TEXT("each knows it"), Group[0]->Formation == EWarFormation::WideLine && Group[11]->Formation == EWarFormation::WideLine);
+	Test.Run(8.f);
+	const FVector Stood = Box().GetSize();
+	TestTrue(FString::Printf(TEXT("they form where they stand: %.0f deep, %.0f wide"), Stood.X, Stood.Y), FMath::Max(Stood.X, Stood.Y) > 1300.0 && FMath::Min(Stood.X, Stood.Y) < 150.0);
+	Form.What = TEXT("Phalanx");
+	TestFalse(TEXT("there is no such one"), Test.Match->Command(1, Form).IsEmpty());
+
+	FWarOrder Go;
+	Go.Kind = EWarOrder::AttackMove;
+	Go.Place = FVector(5000.f, 200.f, 0.f);
+	for (UWarUnit* Each : Group) { Each->Formation = EWarFormation::Line; }
+	Test.Match->Order(1, Group, Go, false);
+	TestTrue(TEXT("on the way"), Test.Until([&] { return Box().GetCenter().X > 2800.0; }, 30.f) > 0.f);
+	const FVector March = Box().GetSize();
+	TestTrue(FString::Printf(TEXT("they march in their line, not only at its end: %.0f deep, %.0f wide"), March.X, March.Y), March.X < 400.0 && March.Y > 450.0);
+	TestTrue(TEXT("and all arrive"), Test.Until([&] { return !Group.ContainsByPredicate([](const UWarUnit* Each) { return Each->Now() != nullptr; }); }, 30.f) > 0.f && Box().GetCenter().X > 4800.0);
+
+	// An enemy in sight is no time to form up.
+	UWarUnit* Foe = Test.Unit(TEXT("orc"), 2, 6500.f, 200.f);
+	Go.Place = FVector(9000.f, 200.f, 0.f);
+	Test.Match->Order(1, Group, Go, false);
+	TestTrue(TEXT("they go for him at once"), Group[0]->Now() && !Group[0]->Now()->Muster && Foe->IsAlive());
+
+	// Two squads on their way to two places keep them; so does one who is far ahead.
+	FWarTestWorld Other;
+	TArray<UWarUnit*> Two;
+	for (int32 Index = 0; Index < 8; ++Index) { Two.Add(Other.Unit(TEXT("dwarf-infantry"), 1, Index * 150.f, 0.f)); }
+	const TConstArrayView<UWarUnit*> West(Two.GetData(), 4), East(Two.GetData() + 4, 4);
+	FWarOrder Walk;
+	Walk.Place = FVector(-6000.f, 0.f, 0.f);
+	Other.Match->Order(1, West, Walk, false);
+	Walk.Place = FVector(6000.f, 0.f, 0.f);
+	Other.Match->Order(1, East, Walk, false);
+	Other.Run(0.2f);
+	Form.What = TEXT("Wedge");
+	Form.Units.Reset();
+	Form.Units.Append(Two);
+	TestTrue(TEXT("both squads take the formation"), Other.Match->Command(1, Form).IsEmpty() && Two[0]->Formation == EWarFormation::Wedge && Two[7]->Formation == EWarFormation::Wedge);
+	TestTrue(TEXT("and still go where each was sent"), Two[0]->Now() && Two[7]->Now() && Two[0]->Now()->Place.X < -5000.0 && Two[7]->Now()->Place.X > 5000.0);
+
+	FWarTestWorld Far;
+	TArray<UWarUnit*> Strung;
+	for (int32 Index = 0; Index < 8; ++Index) { Strung.Add(Far.Unit(TEXT("dwarf-infantry"), 1, Index == 7 ? 3000.f : Index * 150.f, 0.f)); }
+	Go.Place = FVector(8000.f, 0.f, 0.f);
+	Far.Match->Order(1, Strung, Go, false);
+	TestTrue(TEXT("nobody turns back to form up"), Strung[7]->Now() && !Strung[7]->Now()->Muster);
+	return true;
+}
+
 WAR_TEST(FWarGroupTest, "Base.Group")
 bool FWarGroupTest::RunTest(const FString&)
 {

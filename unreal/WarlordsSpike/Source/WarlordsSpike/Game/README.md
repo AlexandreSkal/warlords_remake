@@ -11,6 +11,10 @@ The rules of a match. The server decides; clients see what is replicated.
 - `WarMatch`: the clock (steps of 0.05 s), orders, clicks, commands, news.
 - `WarFormation`: where each unit of a group stands at the place it is sent to
   (rows by kind of unit, T276). `UWarMatch::Order` asks it.
+  or in while it forms up: nine shapes (T713), chosen by the command `formation`. Values in `content/mechanics/formation.json`.
+- `RTSUnitWay` (beside `RTSUnitMovement`): a short way round bodies the nav mesh does not know (T713). Walkers use it to pass solid
+  units, `WarCombat::TakeSeat` to find a free place beside an enemy: who is behind goes to the flanks while the armies come on.
+  At most eight searches a frame. `warlords.WayRound 0` switches off that of the walkers.
 - `UWarMatch::TeachWay`: an idle unit makes way for its own side, all other
   standing units are solid (T325); `RTSUnitMovement` does it.
 - Each mechanic is a `UWorldSubsystem` in its folder: `Economy/`, `Buildings/`,
@@ -194,6 +198,8 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
 buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`.
+`?Shape1=TwoFlanks` and `?Shape2=` give each side its formation. `Battle.Ranks` (`Battle/WarRanksTest.cpp`) plays three fights of Dwarves
+and Orcs and measures who fights and who is stuck; with `-RanksTrace`, `unreal/scripts/draw_ranks.py` draws them from above.
 
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.

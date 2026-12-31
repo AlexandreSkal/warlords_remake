@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T713 in review (2026-12-31), waits for the owner in "Army against army": units go round solid ones, rear ranks go to the flanks before the clash, nine formations (F) taken before a march to an attack. Stuck in test fights: 7 to 13 %, before 23 to 52 %. One critic; its changes are made. See `tasks/T713-battle-formations.md`. Next: the owner wants Dwarves and Orcs reworked and new standards for the next races.
 - T715 in review (2026-12-31), waits for the owner: the Hub section "World" is now "Maps" (`/world`): the campaign of Etheria, the four maps of the game with pictures taken today, and the open map tasks (T628, T631, T636, T659, T663), found by `map` in their `area`. A province says on which battlefield it is fought: today all on Green Valley. Next: the improvements the owner wants on the map. No independent reviewer. See `tasks/T715-hub-maps-section.md`.
 - T714 done (2026-12-31). Game at a glance is first on Home. All five shell tests passed.
 - T712 done (2026-12-31). Home pages owner tasks five at a time. Smaller art and effects previews, map revalidation and faster mechanics layout. 419 unit and 245 browser tests passed. Measurements in tasks/T712-hub-speed.md.

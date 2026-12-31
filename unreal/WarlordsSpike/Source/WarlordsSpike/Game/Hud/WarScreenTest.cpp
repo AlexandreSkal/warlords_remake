@@ -82,6 +82,7 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 		FScreenWorld Test;
 		UWarUnit* Lord = Test.Unit(TEXT("runelord"), 1, 0.f, 0.f);
 		Fits(WarHud::Stances({Lord}), TEXT("attitudes"));
+		Fits(WarHud::Formations(1, {Lord, Test.Unit(TEXT("runelord"), 1, 300.f, 0.f)}), TEXT("formations"));
 		Fits(WarHud::Spells(*Test.Match, {Lord}), TEXT("spells"));
 		for (const TCHAR* Mage : {TEXT("white-mage"), TEXT("red-mage"), TEXT("black-mage")})
 		{
@@ -1287,6 +1288,46 @@ bool FWarScreenInHandTest::RunTest(const FString&)
 		TestTrue(TEXT("and follows the mouse"), Screen.PlacingModel() == Model && FVector2D(Model->GetActorLocation()).Equals(FVector2D(5000.0, 1000.0), 0.1));
 		Test.Player->EndMode();
 		TestNull(TEXT("put away, it is gone"), Screen.PlacingModel());
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenFormationTest, "Hud.Screen.Formation")
+bool FWarScreenFormationTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		TArray<UWarUnit*> Group;
+		for (int32 Index = 0; Index < 9; ++Index)
+		{
+			Group.Add(Test.Unit(TEXT("dwarf-infantry"), 1, (Index % 3) * 150.f, (Index / 3) * 150.f));
+		}
+		Test.Player->Select({Group[0]});
+		Screen.PressKey(EKeys::F);
+		TestTrue(TEXT("one alone has no formation"), Screen.Dialog() == EWarDialog::None);
+		const UEnum& Names = *StaticEnum<EWarFormation>();
+		for (int32 Index = int32(EWarFormation::TwoFlanks); Index >= 0; --Index) // the block, which they have, last
+		{
+			const FName Id(Names.GetNameStringByValue(Index));
+			Test.Player->Select(TArray<UWarBody*>(Group));
+			bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Press(TEXT("formation"));
+			TestTrue(TEXT("F shows them all"), Screen.Dialog() == EWarDialog::Formations && Screen.Cards().Num() == 9);
+			const FWarButton* Card = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; });
+			if (!TestNotNull(*Id.ToString(), Card)) { return false; }
+			const FKey Letter = Card->Key;
+			bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(Id);
+			TestTrue(Id.ToString() + TEXT(" is taken by all and closes the page"), Screen.Dialog() == EWarDialog::None
+				&& !Group.ContainsByPredicate([&](const UWarUnit* Each) { return Each->Formation != EWarFormation(Index); }));
+			Test.Run(0.3f);
+			TestTrue(Id.ToString() + TEXT(": they go to their places"), Group.ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::Move); }));
+			bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Press(TEXT("formation"));
+			TestTrue(TEXT("the present one is marked"), Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; })->bOn);
+			bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Press(TEXT("formation"));
+			TestTrue(TEXT("a second time closes the page and changes nothing"), Screen.Dialog() == EWarDialog::None && Group[0]->Formation == EWarFormation(Index));
+			Screen.CloseDialog();
+		}
 	}
 	return true;
 }

@@ -17,7 +17,14 @@ namespace
 		TEXT("Work of a step of the rules for every unit is spread over the frames of the step; 0 plays it in one."));
 	constexpr int32 MostSteps = 5;       // in one frame; after a long stall the match goes on from there
 	constexpr float Spacing = 130.f;     // cm between units sent to one place
+	constexpr float MusterLead = 400.f;  // cm ahead of their middle where they form up, so that few have to turn back
+	constexpr float MusterOut = 120.f;   // cm; who stands no farther than this from his place is in formation already
+	constexpr float MusterFew = 0.1f;    // share of them nobody waits for
+	constexpr float ArrivedNear = 1500.f; // cm from where a group was sent: who stands idle there belongs to it still
 	constexpr float LongMove = 5.f * War::Cell; // from here on a group turns to face its way
+
+	/** A value of content/mechanics/formation.json. */
+	float Forming(const TCHAR* Name) { return float(FWarCatalog::Get().Number(TEXT("formation"), Name)); }
 }
 
 void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
@@ -39,6 +46,7 @@ void UWarMatch::Initialize(FSubsystemCollectionBase& Collection)
 		Out.Place = Place;
 		return true;
 	});
+	TeachCommand(TEXT("formation"), [this](AWarSide& Asking, const FWarCommand& Wanted) { return SetFormation(Asking, Wanted); });
 	TeachCommand(TEXT("stop"), [](AWarSide& Asking, const FWarCommand& Wanted)
 	{
 		for (UWarBody* Body : Wanted.Units)
@@ -204,7 +212,8 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 	OnGiven.Broadcast(Number, Group, Order);
 	Middle /= Group.Num();
 	const bool bPlace = !Order.Target && Group.Num() > 1;
-	TArray<FVector> Places;
+	TArray<FVector> Places, Forms;
+	int32 Muster = 0;
 	if (bPlace)
 	{
 		// The shape turns to face a long move; after a short one it faces as it did.
@@ -216,7 +225,48 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 			Members.Add({Unit->Place(), WarFormation::RankOf(Type), Type.Combat, Unit->Radius()});
 			Faced += Unit->Facing().Vector();
 		}
-		Places = WarFormation::Block(Members, WarFormation::Facing(Middle, Order.Place, Faced, LongMove), Order.Place, Spacing);
+		const EWarFormation Formation = FormationOf(Group);
+		const FVector Facing = WarFormation::Facing(Middle, Order.Place, Faced, LongMove);
+		Places = WarFormation::Shape(Formation, Members, Facing, Order.Place, Spacing);
+
+		// To an attack from afar they march in formation: they take it first, unless they stand in it, an enemy is near or they are
+		// too far from each other. Computer players do the same.
+		if (Order.Kind == EWarOrder::AttackMove && !bQueue && Group.Num() >= Forming(TEXT("units")) && FVector::Dist2D(Middle, Order.Place) > Forming(TEXT("way-cells")) * War::Cell)
+		{
+			const FVector Way = (Order.Place - Middle).GetSafeNormal2D(), Front = Middle + Way * MusterLead;
+			const float Spread = Forming(TEXT("spread-cells")) * War::Cell, Back = Forming(TEXT("back-cells")) * War::Cell, Quiet = Forming(TEXT("quiet-cells")) * War::Cell;
+			Forms = WarFormation::Shape(Formation, Members, Facing, Front, Spacing);
+			bool bFit = true, bStand = true;
+			for (int32 Index = 0; Index < Group.Num(); ++Index)
+			{
+				const FVector At = Group[Index]->Place();
+				bFit &= FVector::Dist2D(At, Middle) < Spread && ((Forms[Index] - At) | Way) > -Back;
+				bStand &= FVector::Dist2D(At, Forms[Index] - Way * MusterLead) < MusterOut;
+			}
+			if (bFit && !bStand)
+			{
+				GetWorld()->GetSubsystem<UWarCombat>()->Near(Middle, Quiet + Spread, [&](UWarBody& Body)
+				{
+					if (bFit && Body.IsA<UWarUnit>() && Group[0]->IsEnemyOf(Body))
+					{
+						bFit = !Group.ContainsByPredicate([&](const UWarUnit* Unit) { return Body.DistanceTo(Unit->Place()) < Quiet; });
+					}
+				});
+			}
+			const URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+			if (bFit && !bStand && Army && Group[0]->Character() && Army->IsOpen(*Group[0]->Character(), Middle, Front))
+			{
+				for (auto It = Musters.CreateIterator(); It; ++It) // of groups that fell or were sent elsewhere
+				{
+					if (It->Value.Until < Seconds()) { It.RemoveCurrent(); }
+				}
+				Muster = ++LastMuster;
+				FMuster& New = Musters.Add(Muster);
+				for (UWarUnit* Unit : Group) { New.Missing.Add(Unit); }
+				New.All = Group.Num();
+				New.Until = Seconds() + Forming(TEXT("most-seconds"));
+			}
+		}
 	}
 	for (int32 Index = 0; Index < Group.Num(); ++Index)
 	{
@@ -225,7 +275,13 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 		if (bPlace)
 		{
 			Own.Place = Places[Index];
+			Own.Aim = Order.Place;
 			Own.MostSpeed = Slowest;
+			if (Muster)
+			{
+				Own.Muster = Muster;
+				Own.Form = URTSUnitOrders::WalkableGoal(Unit->GetOwner(), Forms[Index]);
+			}
 		}
 		if (!Own.Target)
 		{
@@ -233,6 +289,96 @@ void UWarMatch::Order(int32 Number, TConstArrayView<UWarUnit*> Units, const FWar
 		}
 		Unit->Give(Own, bQueue);
 	}
+}
+
+bool UWarMatch::FormsUp(UWarUnit& Unit, FWarOrder& Order)
+{
+	FMuster* Mine = Order.Muster ? Musters.Find(Order.Muster) : nullptr;
+	if (!Mine)
+	{
+		Order.Muster = 0;
+		return false;
+	}
+	if (Unit.Walk(Order.Form) != EWarWalk::Walking)
+	{
+		Mine->Missing.Remove(&Unit);
+	}
+	// Who fell or was sent elsewhere is not waited for.
+	for (auto It = Mine->Missing.CreateIterator(); It; ++It)
+	{
+		const UWarUnit* Each = It->Get();
+		if (!Each || !Each->IsAlive() || !Each->Now() || Each->Now()->Muster != Order.Muster) { It.RemoveCurrent(); }
+	}
+	if (Mine->Missing.Num() > MusterFew * Mine->All && Seconds() < Mine->Until)
+	{
+		return true;
+	}
+	SetOut(Order);
+	return false;
+}
+
+void UWarMatch::SetOut(FWarOrder& Order)
+{
+	Musters.Remove(Order.Muster);
+	Order.Muster = 0;
+}
+
+EWarFormation UWarMatch::FormationOf(TConstArrayView<UWarUnit*> Units)
+{
+	int32 Counts[int32(EWarFormation::TwoFlanks) + 1] = {};
+	EWarFormation Most = EWarFormation::Block;
+	for (const UWarUnit* Unit : Units)
+	{
+		if (++Counts[int32(Unit->Formation)] > Counts[int32(Most)]) { Most = Unit->Formation; }
+	}
+	return Most;
+}
+
+FString UWarMatch::SetFormation(AWarSide& Asking, const FWarCommand& Wanted)
+{
+	const int64 Formation = StaticEnum<EWarFormation>()->GetValueByNameString(Wanted.What.ToString());
+	if (Formation == INDEX_NONE || Formation > int64(EWarFormation::TwoFlanks))
+	{
+		return FString::Printf(TEXT("There is no formation %s"), *Wanted.What.ToString());
+	}
+	TArray<UWarUnit*> Group;
+	for (UWarBody* Body : Wanted.Units)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (IsValid(Unit) && Unit->IsAlive() && Unit->GetSide() == Asking.Number)
+		{
+			Unit->Formation = EWarFormation(Formation);
+			Group.Add(Unit);
+		}
+	}
+	// They take it at once where they stand, or on the way they are all going; not in the middle of a fight or of other work.
+	if (Group.Num() < 2)
+	{
+		return FString();
+	}
+	const UWarCombat* Combat = GetWorld()->GetSubsystem<UWarCombat>();
+	FWarOrder Again;
+	Again.Kind = EWarOrder::Move;
+	const FWarOrder* First = nullptr; // of those on their way; others may have arrived
+	for (const UWarUnit* Unit : Group) { First = First ? First : Unit->Now(); }
+	for (const UWarUnit* Unit : Group)
+	{
+		const FWarOrder* Now = Unit->Now();
+		const bool bMarch = Now && (Now->Kind == EWarOrder::Move || Now->Kind == EWarOrder::AttackMove) && Now->Kind == First->Kind && !Now->Aim.IsZero() && Now->Aim.Equals(First->Aim, 1.0);
+		const bool bRests = !Now && (!First || FVector::Dist2D(Unit->Place(), First->Aim) < ArrivedNear);
+		if (!Unit->IsOnMap() || Unit->Upon() || Combat->Victim(*Unit) || Unit->Queue().Num() > 1 || !(bMarch || bRests))
+		{
+			return FString();
+		}
+		Again.Place += Unit->Place() / Group.Num();
+	}
+	if (First)
+	{
+		Again.Kind = First->Kind;
+		Again.Place = First->Aim;
+	}
+	Order(Asking.Number, Group, Again, false);
+	return FString();
 }
 
 bool UWarMatch::Reads(const UWarUnit& Unit, UWarBody* Target, const FVector& Place, FWarOrder& Out) const

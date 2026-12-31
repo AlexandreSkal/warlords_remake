@@ -74,6 +74,10 @@ enum class EWarOrder : uint8 { Move, Attack, AttackMove, Hold, Patrol, Guard, Co
 UENUM()
 enum class EWarStance : uint8 { Standard, Aggressive, Defensive, StandGround, Cowardly, Rampant, Scout, Magic };
 
+/** How a group stands and marches (content/mechanics-map, control/formations). TwoFlanks is ours, the others are of WBC2. */
+UENUM()
+enum class EWarFormation : uint8 { Block, Line, WideLine, Column, SingleFile, Wedge, Skirmish, DefensiveCircle, TwoFlanks };
+
 USTRUCT()
 struct FWarOrder
 {
@@ -86,6 +90,11 @@ struct FWarOrder
 	UPROPERTY() FName What;
 	/** A group walks at the speed of its slowest, in cm/s; 0: at its own. UWarMatch::Order sets it. */
 	UPROPERTY() float MostSpeed = 0.f;
+	/** Where the whole group was sent; Place is that of the unit in it. Zero: it was sent alone. */
+	UPROPERTY() FVector Aim = FVector::ZeroVector;
+	/** Where it takes its place in the formation before the group sets out, and which group; 0: it sets out at once. UWarMatch::Order sets both. */
+	UPROPERTY() FVector Form = FVector::ZeroVector;
+	UPROPERTY() int32 Muster = 0;
 	/** Turns of 45 degrees of a building to place. */
 	UPROPERTY() int32 Number = 0;
 	/** A piece of a line of walls: its builder waits for what it costs. */

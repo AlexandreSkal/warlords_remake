@@ -42,9 +42,14 @@ public:
 	EWarWalk Walk(const FVector& Goal, float Within = 30.f);
 	/** Walks until its edge is Within cm of the edge of Target. */
 	EWarWalk WalkTo(const UWarBody& Target, float Within);
+	/** From point to point, a way found round others; the first is where it stands. */
+	EWarWalk WalkAlong(TConstArrayView<FVector2D> Way, float Within);
 	/** Stands still, but keeps its orders. */
 	void Halt();
 	void Face(const FVector& At);
+
+	/** The shape it takes with others; a group takes that of most of its members. */
+	UPROPERTY(Replicated) EWarFormation Formation = EWarFormation::Block;
 
 	/** Points for what it killed, its level from 1, and what the levels gave it; UWarExperience moves them. */
 	UPROPERTY(Replicated) int32 Experience = 0;

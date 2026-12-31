@@ -8,6 +8,7 @@
 
 class UWarBody;
 class UWarMissiles;
+enum class EWarWalk : uint8;
 class UWarUnit;
 
 /** A blow arrives, well aimed or not, before it hurts. */
@@ -100,8 +101,8 @@ private:
 		TWeakObjectPtr<UWarBody> SeatTarget;
 		FVector SeatOffset = FVector::ZeroVector;
 		double SeatUntil = 0.0;
-		TWeakObjectPtr<UWarBody> Crowded;
-		double CrowdedUntil = 0.0;
+		double SeatNext = 0.0;        // no search before this
+		double SeatLook = 0.0;        // next search for a way round the others to it
 
 		// The blow in hand
 		TWeakObjectPtr<UWarBody> Struck;
@@ -201,6 +202,10 @@ private:
 
 	/** One step of the fight with Target: walks up, strikes. bWalk false stays where it is. */
 	void Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk);
+	/** The enemy beside whom it has a place and is on its way to; null without one. */
+	UWarBody* Seat(const UWarUnit& Unit, const FState& Mine) const;
+	/** Walks to the nearest free place from where it can strike by hand: at Target, or at any other enemy unless it was sent against him. */
+	EWarWalk TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach);
 	/** The way to To ended: when walls of an enemy close it, the piece next to it is to fall. */
 	void LookForBreach(UWarUnit& Unit, FState& Mine, const FVector& To);
 	/** Fights that piece, while it stands and no way is open; false when there is none. */

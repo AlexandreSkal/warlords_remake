@@ -184,6 +184,10 @@ void UWarBench::Open(const FString& Options, bool bRemember)
 		const bool bNamed = FWarArmy::Read(Named, Wanted);
 		UE_CLOG(!Named.IsEmpty() && !bNamed, LogWar, Error, TEXT("The bench cannot read ?Army%d=%s"), Number, *Named);
 		const bool bKept = !bNamed && bKeeps && GConfig->GetString(Section, ArmyKeys[Number - 1], Kept, GGameUserSettingsIni) && FWarArmy::Read(Kept, Wanted);
+		if (const int64 Shape = StaticEnum<EWarFormation>()->GetValueByNameString(UGameplayStatics::ParseOption(Options, FString::Printf(TEXT("Shape%d"), Number))); Shape != INDEX_NONE)
+		{
+			Shapes[Number - 1] = EWarFormation(Shape);
+		}
 		SetRace(Number, bNamed || bKept ? Wanted.Race : FirstRaces[Number - 1]);
 		if (bNamed || bKept)
 		{
@@ -332,7 +336,7 @@ TArray<UWarBench::FStand> UWarBench::Stands(const FVector& Around) const
 			}
 		}
 		const FVector Ahead = Side == 1 ? Right : -Right;
-		const TArray<FVector> Places = WarFormation::Block(Members, Ahead, FVector::ZeroVector, Spacing);
+		const TArray<FVector> Places = WarFormation::Shape(Shapes[Side - 1], Members, Ahead, FVector::ZeroVector, Spacing);
 		double Front = 0.0; // how far the first row stands before the middle of the block
 		for (int32 Index = 0; Index < Places.Num(); ++Index)
 		{
@@ -416,6 +420,13 @@ int32 UWarBench::PlaceAt(const FVector& NewMiddle)
 
 int32 UWarBench::Place()
 {
+	for (int32 Side = 1; Side <= 2; ++Side)
+	{
+		if (const TArray<UWarUnit*> Units = Alive(Side); !Units.IsEmpty())
+		{
+			Shapes[Side - 1] = UWarMatch::FormationOf(Units);
+		}
+	}
 	const TArray<TObjectPtr<UWarBody>> Before = Match->Bodies(); // the units leave the list as they vanish
 	for (UWarBody* Body : Before)
 	{
@@ -435,8 +446,9 @@ int32 UWarBench::Place()
 	{
 		FVector At = Each.At;
 		const FVector Ahead = Each.Side == 1 ? Right : -Right;
-		if (ToGround(At) && Match->SpawnUnit(Each.Type, Each.Side, At, Ahead.Rotation().Yaw))
+		if (UWarUnit* Made = ToGround(At) ? Match->SpawnUnit(Each.Type, Each.Side, At, Ahead.Rotation().Yaw) : nullptr)
 		{
+			Made->Formation = Shapes[Each.Side - 1];
 			++Stand[Each.Side - 1];
 			Sum[Each.Side - 1] += At;
 		}

@@ -179,6 +179,8 @@ namespace WarHud
 	TArray<FWarButton> Grid(const UWarMatch& Match, int32 Side, FBodies Selection);
 	/** Cards of what a builder can build: the working buildings, or walls and towers. */
 	TArray<FWarButton> Buildings(const UWarMatch& Match, int32 Side, bool bWalls);
+	/** Cards of all formations; none for fewer than two units. */
+	TArray<FWarButton> Formations(int32 Side, FBodies Selection);
 	/** Cards of all attitudes. */
 	TArray<FWarButton> Stances(FBodies Selection);
 	/** Cards of what the casters among them know, by the one with the most mana. */
