@@ -130,5 +130,5 @@ test('a model has a light copy with the same parts', async () => {
 
 test('the menu gets its counts in one request', async () => {
   const { counts } = JSON.parse((await get('/api/navigation')).body);
-  assert.deepEqual(counts, { worlds: 0, models: 0, tasks: 0, guide: 0, feedback: 0 });
+  assert.deepEqual(counts, { maps: 0, models: 0, tasks: 0, guide: 0, feedback: 0 });
 });

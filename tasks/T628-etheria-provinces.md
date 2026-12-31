@@ -6,7 +6,7 @@ implementer: claude      # session opened by the owner, 2026-12-29
 reviewer: claude
 branch: claude/T628-etheria-provinces
 depends_on: [T618]
-area: [data, hub]
+area: [data, hub, map]
 scope: [content/world/etheria*, art/models/world/etheria/**, hub/**, content/art/ui/etheria-map/**, tasks/T618-*, tasks/T628-*, PROGRESS.md, AGENTS.md]
 validation: [unit, e2e]
 critics: [critic-gameplay, critic-data]

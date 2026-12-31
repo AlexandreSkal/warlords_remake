@@ -5,6 +5,7 @@ import { section } from './panel.js';
 import { commentButton } from './comments.js';
 import { entitySection, recordFields } from './entity.js';
 import { emptyPage } from './empty-page.js';
+import { openTasks } from './map-tasks.js';
 
 function regionList(world, data) {
   if (!world.regions.length) return empty('No regions yet.');
@@ -62,14 +63,44 @@ export async function renderCampaign() {
   conquest({ ...world, regions: world.regions ?? [] }, data);
 }
 
+function mapCard(href, picture, name, ...lines) {
+  return el('a', { class: 'card', href }, picture ? el('img', { src: picture, alt: '', loading: 'lazy' }) : null,
+    el('strong', {}, name), lines.filter(Boolean).map(line => el('span', {}, line)));
+}
+
+// What there is today: the campaign, the maps of the game and the open tasks. Placeholders come last (T715).
+async function renderMaps(data) {
+  heading('Maps', 'content/world/');
+  const campaign = await api('/api/world/provinces').catch(() => null);
+  const maps = data.maps.filter(map => !map.draft)
+    .sort((a, b) => (a.mode === 'Test') - (b.mode === 'Test'));
+  const count = test => campaign.provinces.filter(test).length;
+  const usual = campaign && maps.find(map => map.level === campaign.battlefield);
+  const own = campaign && count(item => item.battlefield);
+  main.append(el('section', { 'aria-label': 'Campaign' }, el('h2', {}, 'Campaign'),
+    el('div', { class: 'cards map-list' },
+      campaign ? mapCard('/world/provinces', '/world-assets/world/etheria/war/map.jpg', 'Provinces of Etheria',
+        campaign.provinces.length + ' provinces · ' + count(item => item.capital) + ' capitals',
+        usual && (own ? own + ' with a battlefield of their own, the others on ' : 'Every battle is fought on ') + usual.name,
+        campaign.battlefield && 'In the game: start menu, key C') : null),
+    list([link('Etheria (WBC2 campaign map)', '/world/etheria'), link('Neutrals', '/world/neutral')])),
+  el('section', { 'aria-label': 'Maps of the game' }, el('h2', {}, 'Maps of the game'),
+    maps.length ? el('div', { class: 'cards map-list' }, maps.map(map => mapCard('/world/maps/' + map.id,
+      map.pictures?.length ? '/world-assets/world/maps/' + map.id + '/' + map.pictures[0].file : null, map.name,
+      map.size && [map.size.width + ' × ' + map.size.height + ' m', map.playerSlots && map.playerSlots + ' players', map.mode === 'Test' && 'for tests']
+        .filter(Boolean).join(' · '), map.grounds?.join(', ')))) : empty('No maps in content/world/maps/ yet.')),
+  openTasks());
+  const drafts = data.worlds.filter(world => world.path !== 'world/world.json');
+  const draft = data.worlds.find(world => world.path === 'world/world.json');
+  if (draft) main.append(el('section', { 'aria-label': 'Placeholders' }, el('h2', {}, 'Placeholders'),
+    el('p', {}, 'Made before Etheria to try the pages; not in the game.'), list([link('World map', '/world/campaign'), link(draft.name, '/world/' + draft.id)])));
+  if (drafts.length) main.append(cards(drafts, world => '/world/' + world.id));
+}
+
 export default async function renderWorld({ world: page }) {
   const data = await api('/api/content');
   if (!page) {
-    heading('World', 'content/world/');
-    main.append(list([link('World map', '/world/campaign'), link('Provinces of Etheria', '/world/provinces'),
-      link('Etheria (WBC2 campaign map)', '/world/etheria'), link('Neutrals', '/world/neutral')]),
-      data.worlds.length ? cards(data.worlds, world => '/world/' + world.id) : empty('No worlds in content/world/ yet.'));
-    return;
+    return renderMaps(data);
   }
   const world = data.worlds.find(item => item.id === page || item.regions?.some(region => region.id === page));
   if (!world) return missing('World', '/world');

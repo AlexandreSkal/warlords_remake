@@ -54,7 +54,7 @@ test('tasks are listed by category then id, with malformed files visible', async
   assert.equal(tasks[0].owner_action, 'Confirm #2 & continue');
   assert.deepEqual(tasks[2], {
     id: 'T010', title: 'Active work', status: 'in-progress', category: 'Working',
-    implementer: 'codex', depends_on: ['T002', 'T009'], owner_action: '',
+    implementer: 'codex', depends_on: ['T002', 'T009'], area: [], owner_action: '',
   });
   assert.equal(tasks[4].title, 'Plan next step');
   assert.ok(tasks.find(task => task.id === 'T014').error);
