@@ -1,3 +1,4 @@
+import { sendBody } from './send.js';
 import { readdir, readFile, realpath } from 'node:fs/promises';
 import { join } from 'node:path';
 import { campaignPath } from './schema/campaign.js';
@@ -72,6 +73,5 @@ export async function worldRoute(response, pathname, content, json) {
   }
   const bytes = await readLocal(root, path);
   if (!bytes) return json(response, 404, { error: 'World asset not found' });
-  response.writeHead(200, { 'Content-Type': assetTypes[path.split('/').at(-1)] ?? 'image/png', 'X-Content-Type-Options': 'nosniff' });
-  return response.end(bytes);
+  return sendBody(response, 200, assetTypes[path.split('/').at(-1)] ?? 'image/png', bytes);
 }
