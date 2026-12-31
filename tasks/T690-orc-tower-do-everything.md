@@ -1,7 +1,7 @@
 ---
 id: T690
 title: Orc Tower of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T690-orc-tower-do-everything
@@ -66,4 +66,6 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - `vfx/attack` v002 refused: at a target closer than 3 m the boulder went through the horns, which reach 2.1 m, and the test did not look there. The
   test now covers them (it failed first); `rims` has four values: past the horns, over them, below them, and how close it may come to the wall there.
 - Primary checkout: OrcTower imported with its rubble; all of `Warlords.Game` passed there but `Hud.Screen.Upgrade`, which asks for 22 GB.
-- Next: `vfx/attack` v003.
+- `vfx/attack` v003 passed. Left open: below the horns the edge of the boulder may sink up to 11 cm into the frame of the door at a target at its very
+  foot (`wall` 205 instead of 195 would clear it), and nobody is seen throwing.
+- Waits for the owner: the step `game`. The primary checkout has the art of the tower; the last C++ (v003 of the throw) needs a build there.

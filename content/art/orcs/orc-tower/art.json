@@ -1047,8 +1047,8 @@
       "title": "Construção"
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1127,7 +1127,12 @@
             }
           ],
           "tool": null,
-          "verdict": null
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Clear of wall and horns at every distance and direction, the Troll's stone and dust, rules unchanged",
+            "date": "2026-12-31T00:14:43.227Z"
+          }
         }
       ],
       "title": "Pedra atirada do topo"
