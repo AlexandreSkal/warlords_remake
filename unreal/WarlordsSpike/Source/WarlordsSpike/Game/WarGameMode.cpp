@@ -130,6 +130,16 @@ void AWarGameMode::StartPlay()
 		AskWhatToPlay();
 		return;
 	}
+#if !UE_BUILD_SHIPPING
+	if (UGameplayStatics::GetIntOption(OptionsString, TEXT("CombatLab"), 0) == 1)
+	{
+		Match->AddSide(1);
+		Match->AddSide(2);
+		Cover(false);
+		Match->Begin();
+		return;
+	}
+#endif
 	if (UWarBench::Wanted(OptionsString))
 	{
 		// Nobody wins or loses there and nothing is recorded: the same fight is placed again and again.

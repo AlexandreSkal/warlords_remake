@@ -56,6 +56,7 @@ become the standard for the next civilizations.
 - Copying `Intermediate/` into a worktree makes the build go to the primary checkout; leave it out.
 - No independent reviewer.
 
-## Open
+## Later
 
-The combat work of T701, T705, T706 and T708 is still on its branches, so the bench on `main` shows the older combat.
+T701, T705, T706 and T708 came to `main` on 2026-12-31 (owner, chat): the bench shows that combat. Open there: rear ranks that stand
+still, see `content/playtests/2026-12-30-combat-lab.md`.

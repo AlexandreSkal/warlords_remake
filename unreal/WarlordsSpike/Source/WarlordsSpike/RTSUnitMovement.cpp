@@ -101,7 +101,8 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 			// Two on the same spot part along X.
 			const FVector2D Toward = Distance > UE_KINDA_SMALL_NUMBER ? Between / Distance : FVector2D(1, 0);
 			FVector2D Step = FVector2D::ZeroVector; // of B; A takes the opposite one
-			if (Distance < Touch)
+			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
+			if (Distance < Touch && !bFirstStays && !bSecondStays)
 			{
 				Step += Toward * ((Touch - Distance) * PartRate / 2);
 			}
@@ -120,7 +121,6 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 					Step += Side * ((Miss < 0.0 ? -1.0 : 1.0) * Speed * SideShare * Near * Need / 2);
 				}
 			}
-			const bool bFirstStays = IsSolid(A, B), bSecondStays = IsSolid(B, A);
 			if (!bFirstStays && !bSecondStays)
 			{
 				Push[Order[Second]] += Step;
@@ -136,8 +136,11 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 				{
 					(*Stopped)[Walks] = true;
 				}
-				// Out again as fast as it can come in, also when a wall beside it holds it against the solid one.
-				Back[Walks] += Out * FMath::Min(Touch - Distance, 2.0 * Bodies[Walks].Velocity.Size() * DeltaTime);
+				// The walker already took its step. Undo penetration once, even if
+				// a wall cancels the sideways move. Deep overlaps recover gradually.
+				const double Depth = Touch - Distance;
+				const double Limit = FMath::Max(double(MostStep), 2.0 * Bodies[Walks].Velocity.Size()) * DeltaTime;
+				Back[Walks] += Out * FMath::Min(Depth, Limit);
 			}
 		}
 	}
@@ -434,6 +437,14 @@ void URTSUnitMovement::SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within,
 	Unit.bNavMesh = bNavMesh;
 	Unit.Feet = From.Z;
 	Unit.Ground = FMath::FRand() * GroundEvery; // not all in one frame
+}
+
+void URTSUnitMovement::SetSwingRoom(const ACharacter& Character, float Extra)
+{
+	if (FUnit* Unit = Find(Character))
+	{
+		Unit->SwingRoom = Extra;
+	}
 }
 
 void URTSUnitMovement::Stop(ACharacter& Character)
@@ -874,6 +885,7 @@ void URTSUnitMovement::Step(FUnit& Unit, float DeltaTime)
 	if (bEnd && Move.SizeSquared2D() > FMath::Square(Left))
 	{
 		Move = Way * Left;
+		Speed = Move / DeltaTime; // the animation and nearby walkers see the shortened stride
 	}
 	At += Move;
 	if ((Unit.Ground -= DeltaTime) <= 0.f)
@@ -1089,7 +1101,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			continue;
 		}
 		Moving.Add(&Unit);
-		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(),
+		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius() + Unit.SwingRoom,
 			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle});
 	}
 	TArray<FVector2D> Steps;

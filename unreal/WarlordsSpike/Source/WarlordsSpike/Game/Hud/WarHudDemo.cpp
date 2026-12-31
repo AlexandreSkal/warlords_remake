@@ -25,6 +25,7 @@
 // War.Hud drives the screen in a running game with true events of the mouse and
 // the keyboard, for unreal/scripts/check_hud.sh.
 
+namespace WarLab { void Sample(UWorld& World, const FString& File); }
 namespace WarHudDemo
 {
 	AWarScreen* Screen(UWorld* World)
@@ -287,7 +288,15 @@ namespace WarHudDemo
 			}
 			World->GetSubsystem<UWarMatch>()->End(); // a fight would cost more in one half of the measure than in the other
 		}
-		else if (Word == TEXT("shot") && Args.Num() > 1) { FScreenshotRequest::RequestScreenshot(Args[1], true, false); }
+		else if (Word == TEXT("lab") && Args.Num() == 2)
+		{
+			IConsoleManager::Get().ProcessUserConsoleInput(*FString::Printf(TEXT("War.Lab %s"), *Args[1]), *GLog, World);
+		}
+		else if (Word == TEXT("shot") && Args.Num() > 1)
+		{
+			if (FParse::Param(FCommandLine::Get(), TEXT("CombatLab"))) { WarLab::Sample(*World, Args[1]); }
+			FScreenshotRequest::RequestScreenshot(Args[1], true, false);
+		}
 		else if (Word == TEXT("hide")) // to measure what the screen costs
 		{
 			const double From = FPlatformTime::Seconds();
