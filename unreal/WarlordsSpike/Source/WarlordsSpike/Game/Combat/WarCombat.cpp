@@ -1175,7 +1175,8 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 		}
 		// The score is cheap, so the rest is asked only of a better one.
 		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own);
-		if (Points > Most && Fits(Each))
+		const bool bContactTie = Points == Most && Self.Range <= 0 && Best && !InReach(Body, *Best) && InReach(Body, Each);
+		if ((Points > Most || bContactTie) && Fits(Each))
 		{
 			Most = bAvoid && &Each == Full ? MIN_int32 : Points;
 			Best = &Each;

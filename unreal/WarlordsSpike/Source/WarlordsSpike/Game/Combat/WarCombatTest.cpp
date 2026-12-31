@@ -275,6 +275,25 @@ bool FWarCombatIdleTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatTieTest, "Combat.ContactTie")
+bool FWarCombatTieTest::RunTest(const FString&)
+{
+	FCombatWorld Test;
+	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	const float Width = 2.f * Axe->Radius();
+	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, Width + 175.f, 0.f);
+	Test.Run(War::StepSeconds);
+	TestTrue(TEXT("first chooses the only opponent"), Test.Combat.Victim(*Axe) == Far);
+	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, Width + 40.f);
+	for (int32 I = 0; I < 20; ++I)
+	{
+		Axe->GetOwner()->SetActorLocation(FVector(0, 0, Axe->Place().Z));
+		Test.Run(War::StepSeconds);
+	}
+	TestTrue(TEXT("a blocked melee fighter breaks a tie in favour of contact"), Test.Combat.Victim(*Axe) == Near);
+	return true;
+}
+
 WAR_TEST(FWarCombatChoiceTest, "Combat.Choice")
 bool FWarCombatChoiceTest::RunTest(const FString&)
 {
