@@ -17,7 +17,7 @@ function region(id, title, field, ...children) {
 }
 
 const clip = ({ file, label }) => el('figure', {},
-  el('video', { src: '/effects-media/' + file + '.mp4', poster: '/effects-media/' + file + '.jpg', controls: '', loop: '',
+  el('video', { src: '/effects-media/' + file + '.mp4', poster: '/effects-media/' + file + '.jpg?w=480', controls: '', loop: '',
     muted: '', playsinline: '', preload: 'metadata', 'aria-label': label }),
   el('figcaption', { class: 'muted' }, label));
 

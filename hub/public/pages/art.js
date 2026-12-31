@@ -61,7 +61,7 @@ export default async function render() {
     const styles = await allStyles().catch(() => ({}));
     const row = entry => el('tr', {},
       el('th', { scope: 'row' }, link(entry.name, artUrl(entry.race, entry.unit)), el('br'), el('small', {}, entry.race + (entry.styleName ? ' · ' + entry.styleName : ''))),
-      el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, ...lightPicture(entry.cover, entry.coverHash, '5rem'), alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
+      el('td', {}, entry.cover ? el('img', { class: 'art-cover', src: entry.cover, ...lightPicture(entry.cover, entry.coverHash, '4.5rem', [160, 480]), alt: entry.name + ' cover', loading: 'lazy' }) : '—'),
       el('td', {}, entry.steps ? [el('strong', {}, entry.steps.done + ' of ' + entry.steps.total), ' ', el('br'),
         el('small', {}, entry.steps.next ? 'Next: ' + entry.steps.next : 'All done')] : '—'),
       entry.error ? el('td', { colspan: String(stages.length), class: 'field-error' }, entry.error)

@@ -5,6 +5,7 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+- T712 done (2026-12-31). Home pages owner tasks five at a time. Smaller art and effects previews, map revalidation and faster mechanics layout. 419 unit and 245 browser tests passed. Measurements in tasks/T712-hub-speed.md.
 - T711 done (2026-12-31). Measured six Hub routes in local Chromium. See tasks/T711-hub-performance.md for the baseline and T712 for improvements.
 
 - T708 done (approved by the owner in chat, 2026-12-31) (2026-12-31). The combat lab is live in Hub Playtests at /production/playtests/2026-12-30-combat-lab with six encounters, diagnostic pairs and a slow-motion crop. The T708 branch adds unreal/scripts/combat_lab.sh and a melee targeting tie-break on T706. 47 Unreal tests passed. Next, check the 20 persistent rear-rank flags in ranks at 8–11 s and compare available flanks before mass animation work. On `main` with T701, T705 and T706 since 2026-12-31.

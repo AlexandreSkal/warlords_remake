@@ -9,6 +9,7 @@ test('the overview lists unit art with progress and links to the unit page', asy
   await expect(row.getByRole('cell', { name: 'concept 1/1' })).toBeVisible();
   await expect(row.getByRole('cell', { name: 'animation 1/1' })).toBeVisible();
   await expect(row.getByRole('img', { name: 'Scout cover' })).toHaveAttribute('src', '/art-media/rangers/scout/concept/body/v001/body.png');
+  await expect(row.getByRole('img', { name: 'Scout cover' })).toHaveAttribute('srcset', /w=160\b/);
   await row.getByRole('link', { name: 'Scout' }).click();
   await expect(page).toHaveURL(/\/production\/art\/rangers\/scout$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Scout · Art' })).toBeVisible();

@@ -23,8 +23,8 @@ export function mediaUrl(art, key, version, file) {
 // Light copies (T174). `srcset` lets the browser take a small WebP while `src`
 // stays the original; the hash in the address lets it keep the copy for good.
 const copyUrl = (url, sha, variant) => url + '?w=' + variant + (sha ? '&v=' + sha.slice(0, 8) : '');
-export const lightPicture = (url, sha, sizes = '(max-width: 800px) 90vw, 30rem') =>
-  ({ srcset: [480, 960].map(width => copyUrl(url, sha, width) + ' ' + width + 'w').join(', '), sizes });
+export const lightPicture = (url, sha, sizes = '(max-width: 800px) 90vw, 30rem', widths = [480, 960]) =>
+  ({ srcset: widths.map(width => copyUrl(url, sha, width) + ' ' + width + 'w').join(', '), sizes });
 
 const hashOf = (art, key, version, name) => art.slots[key]?.versions.find(entry => entry.id === version)
   ?.files.find(file => file.name === name)?.sha256;
