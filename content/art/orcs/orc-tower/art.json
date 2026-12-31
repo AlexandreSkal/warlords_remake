@@ -1103,6 +1103,31 @@
           ],
           "tool": null,
           "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-31T00:09:06.692Z",
+          "author": "claude",
+          "note": "Falls past the reach of the horns also at one who stands at its foot, and comes in again only below them. Two long throws, then three short ones. Scene warlords.Effect orc-tower",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1222467,
+              "sha256": "643288216335d9dc2f0757d07a6418000d5d56b5592a5569c69f86efe09c1adc"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1797405,
+              "sha256": "8161ac2b4ccb5e6e48fd243933860b060faddae18b85e8279e4f6d94a7b45c97"
+            }
+          ],
+          "tool": null,
+          "verdict": null
         }
       ],
       "title": "Pedra atirada do topo"
