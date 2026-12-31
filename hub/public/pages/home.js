@@ -25,7 +25,7 @@ export default async function renderHome() {
     return el('div', { class: 'cards' },
       tile('3D Models', '/races', navigation.races.length + ' races · ' + data.buildings.length + ' buildings · ' + data.units.length + ' units', 'models'),
       tile('UI', '/game/ui', (data.ui?.length ?? 0) + ' elements', 'ui'),
-      tile('World', '/world', data.worlds.length + ' worlds · ' + data.maps.length + ' maps', 'world'));
+      tile('Maps', '/world', data.maps.filter(map => !map.draft).length + ' maps of the game · the campaign of Etheria', 'world'));
   }, 'Could not load game counts.'));
   const [board, comments, warning] = await Promise.all([
     api('/api/home').catch(() => null), api('/api/feedback').catch(() => null), standardWarning(),

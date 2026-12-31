@@ -6,7 +6,7 @@ export function breadcrumb(pathname, title) {
   if (!parts.length) return;
   const parents = parts.slice(0, -1).flatMap((part, index) => {
     const href = '/' + parts.slice(0, index + 1).join('/');
-    if (matchRoute(href).id === 'missing') return [];
+    if (href === '/world/maps' || matchRoute(href).id === 'missing') return []; // the maps are listed at /world
     const label = part.replaceAll('-', ' ');
     return el('li', {}, link(label[0].toUpperCase() + label.slice(1), href));
   });

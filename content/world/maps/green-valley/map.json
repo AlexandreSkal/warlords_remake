@@ -1,0 +1,45 @@
+{
+  "name": "Green Valley",
+  "level": "L_Match",
+  "about": "The battlefield of the normal match, and today of every battle of the campaign: a hill with a gold mine in the middle, two outer ways through hollows, closed woods between them. Half a turn gives the same map.",
+  "size": {
+    "width": 252,
+    "height": 252
+  },
+  "playerSlots": 2,
+  "starts": [
+    {
+      "x": -70,
+      "y": -16
+    },
+    {
+      "x": 70,
+      "y": 16
+    }
+  ],
+  "mode": "Match",
+  "grounds": [
+    "grass",
+    "forest"
+  ],
+  "mines": {
+    "gold": 5,
+    "metal": 4,
+    "stone": 4,
+    "crystal": 4
+  },
+  "pictures": [
+    {
+      "file": "whole.jpg",
+      "text": "The whole map"
+    },
+    {
+      "file": "start.jpg",
+      "text": "A start"
+    },
+    {
+      "file": "middle.jpg",
+      "text": "The gold mine on the hill"
+    }
+  ]
+}

@@ -20,6 +20,27 @@ function placements(map, records, kind, label, field) {
   }, 'Could not load ' + label.toLowerCase() + '.');
 }
 
+const at = ({ x, y }) => x + ' m, ' + y + ' m';
+
+// A map of the Unreal game (T715).
+function gameMap(map, picture) {
+  const { size, starts, mines } = map;
+  const total = mines && Object.values(mines).reduce((sum, count) => sum + count, 0);
+  main.append(el('p', {}, map.about),
+    el('div', { class: 'map-pictures' }, (map.pictures ?? []).map(({ file, text }) => el('figure', {},
+      el('a', { href: '/world-assets/world/maps/' + map.id + '/' + file, target: '_blank' }, picture(file, map.name + ': ' + text)),
+      el('figcaption', {}, text)))),
+    el('dl', {}, [
+      ['In the game', 'Start menu, key M until "' + map.name + '" (' + map.level + ')'],
+      ['Size', size.width + ' × ' + size.height + ' m'],
+      ['Grounds', map.grounds?.join(', ')],
+      ['Players', map.playerSlots],
+      ['Starts, from the middle', starts?.map(at).join(' and ')],
+      ['Mines', mines && total + ': ' + Object.entries(mines).map(([kind, count]) => count + ' ' + kind).join(', ')],
+    ].filter(([, value]) => value).flatMap(([title, value]) => [el('dt', {}, title), el('dd', {}, String(value))])),
+    link('All maps', '/world'));
+}
+
 export default async function render({ world, map: id }) {
   const data = await api('/api/content');
   const owner = data.worlds.find(item => item.id === world && item.path === 'world/world.json');
@@ -28,9 +49,14 @@ export default async function render({ world, map: id }) {
     task: 'T021' });
 
   heading(map.name, map.path, map.draft);
-  const preview = el('img', { class: 'model-thumbnail', alt: map.name + ' preview',
-    src: '/world-assets/world/maps/' + id + '/preview.png' });
-  preview.addEventListener('error', () => preview.replaceWith(empty('No preview in content/world/maps/' + id + '/preview.png.')));
+  const folder = '/world-assets/world/maps/' + id + '/';
+  const picture = (file, alt) => {
+    const image = el('img', { class: 'model-thumbnail', alt, src: folder + file });
+    image.addEventListener('error', () => image.replaceWith(empty('No picture in content/world/maps/' + id + '/' + file + '.')));
+    return image;
+  };
+  if (map.level) return gameMap(map, picture);
+  const preview = picture('preview.png', map.name + ' preview');
   let catalog;
   const neutrals = () => catalog ??= api('/api/world/neutrals').catch(error => {
     catalog = undefined;

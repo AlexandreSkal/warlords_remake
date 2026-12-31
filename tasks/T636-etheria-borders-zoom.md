@@ -6,7 +6,7 @@ implementer: claude      # session opened by the owner, 2026-12-29
 reviewer: claude
 branch: claude/T636-etheria-borders-zoom
 depends_on: [T628, T631]
-area: [hub, data]
+area: [hub, data, map]
 scope: [hub/**, art/models/world/etheria/**, content/world/etheria*, tasks/T636-*, PROGRESS.md, AGENTS.md]
 validation: [unit, e2e]
 critics: [critic-ui]

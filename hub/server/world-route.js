@@ -57,6 +57,13 @@ export async function loadProvinces(content) {
   return bytes && JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
 }
 
+// The map of a battle, unless a province names its own (T659).
+async function battlefield(root) {
+  const bytes = await readLocal(root, 'world/etheria/campaign.json');
+  const level = bytes && JSON.parse(bytes.toString('utf8')).battlefield;
+  return level ? { battlefield: level } : {};
+}
+
 export async function worldRoute(response, pathname, content, json) {
   const root = await realpath(content);
   if (pathname === '/api/world/neutrals') {
@@ -65,13 +72,13 @@ export async function worldRoute(response, pathname, content, json) {
   }
   if (pathname === '/api/world/provinces') {
     const campaign = await loadProvinces(content);
-    return campaign ? json(response, 200, campaign) : json(response, 404, { error: 'No provinces yet.' });
+    return campaign ? json(response, 200, { ...campaign, ...await battlefield(root) }) : json(response, 404, { error: 'No provinces yet.' });
   }
   const path = pathname.slice(pathname.indexOf('/', 1) + 1);
-  if (!/^(?:world\/maps\/[a-z0-9-]+\/preview\.png|world\/etheria\/(?:map\.jpg|regions\.png|borders\.json|war\/(?:map\.jpg|sword\.png|(?:castle|banner)-[a-z-]+\.png))|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
+  if (!/^(?:world\/maps\/[a-z0-9-]+\/[a-z0-9-]+\.(?:png|jpg)|world\/etheria\/(?:map\.jpg|regions\.png|borders\.json|war\/(?:map\.jpg|sword\.png|(?:castle|banner)-[a-z-]+\.png))|neutral\/(?:units|objects)\/[a-z0-9-]+\/(?:model\.glb|thumbnail\.png))$/.test(path)) {
     return json(response, 404, { error: 'World asset not found' });
   }
   const bytes = await readLocal(root, path);
   if (!bytes) return json(response, 404, { error: 'World asset not found' });
-  return sendBody(response, 200, assetTypes[path.split('/').at(-1)] ?? 'image/png', bytes);
+  return sendBody(response, 200, assetTypes[path.split('/').at(-1)] ?? (path.endsWith('.jpg') ? 'image/jpeg' : 'image/png'), bytes);
 }

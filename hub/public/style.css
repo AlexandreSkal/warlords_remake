@@ -709,3 +709,11 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .race-group ul { margin: .2rem 0 .6rem; padding-inline-start: 1.2rem; }
 .race-group li { padding-block: .3rem; }
 .race-group summary { min-height: 44px; display: list-item; align-content: center; }
+
+/* Maps (T715) */
+.map-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.map-list .card { align-content: start; }
+.map-list img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .35rem; }
+.map-pictures { display: grid; gap: 1rem; }
+.map-pictures figure { margin: 0; }
+.map-pictures img { width: 100%; max-height: none; }

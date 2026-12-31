@@ -6,7 +6,7 @@ implementer: claude      # session opened by the owner, 2026-12-30
 reviewer: claude
 branch: claude/T663-all-terrains-map
 depends_on: [T146, T269, T659]
-area: [art, gameplay]
+area: [art, gameplay, map]
 scope: [unreal/scripts/**, unreal/NOTES.md, content/test-layouts.json, tasks/T663-*, PROGRESS.md, AGENTS.md]
 validation: [unit, manual]
 critics: [critic-gameplay]
