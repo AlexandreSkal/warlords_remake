@@ -385,6 +385,16 @@ bool URTSUnitMovement::WalkAlong(ACharacter& Character, TConstArrayView<FVector2
 	return true;
 }
 
+bool URTSUnitMovement::IsOpen(const ACharacter& Character, const FVector& From, const FVector& To) const
+{
+	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+	const ANavigationData* Data = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
+	const FSharedConstNavQueryFilter Mine = Data && Open && Who ? Open(*Data, Who(Character).Side) : nullptr;
+	FNavLocation Begins;
+	FVector Hit;
+	return !Data || !Nav->ProjectPointToNavigation(From, Begins, GroundReach, Data, Mine) || !Data->Raycast(Begins.Location, FVector(To.X, To.Y, Begins.Location.Z), Hit, Mine);
+}
+
 RTSUnitWay::EFound URTSUnitMovement::FindRound(const ACharacter& Character, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const
 {
 	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());

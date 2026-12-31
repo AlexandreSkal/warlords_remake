@@ -140,6 +140,8 @@ public:
 	bool WalkAlong(ACharacter& Unit, TConstArrayView<FVector2D> Points, float Within);
 	/** The nearest end of Ask round the bodies in it and what the nav mesh leaves out. Ask.Ground is set here. */
 	RTSUnitWay::EFound FindRound(const ACharacter& Unit, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const;
+	/** Whether the nav mesh lets the unit go straight from one place to the other; true without one. */
+	bool IsOpen(const ACharacter& Unit, const FVector& From, const FVector& To) const;
 	void Stop(ACharacter& Unit);
 	/** Extra space for a melee swing. This does not change collision or weapon reach. */
 	void SetSwingRoom(const ACharacter& Character, float Extra);

@@ -18,6 +18,7 @@
 #include "RTSUnitClips.h"
 #include "RTSUnitMovement.h"
 #include "RTSUnitOrders.h"
+#include "RTSUnitWay.h"
 
 namespace
 {
@@ -27,7 +28,16 @@ namespace
 	constexpr float TryAgain = 1.f;        // seconds after the way was closed
 	constexpr float BreachWithin = 600.f;  // cm to the wall that closes the way
 	constexpr int32 Immune = 9;            // the armor that lets nothing through
+	constexpr int32 TooNearLess = 1000;    // points less for who stands nearer than an engine can hit
 	constexpr float BreachLook = 2.f;      // seconds between two looks for a way beside it
+	// Places beside an enemy, for who fights by hand (T713)
+	constexpr float SeatFrom = 900.f;      // cm to the enemy from where it looks for one
+	constexpr float SeatFar = 1000.f;      // cm around it where it looks
+	constexpr float SeatReach = 0.8f;      // of its reach, so that a small step of the enemy does not take him out of it
+	constexpr double SeatSeconds = 0.4;    // a place is kept for him so long after he last asked
+	constexpr double SeatAgain = 0.5;      // seconds between two looks for a way
+	constexpr double SeatGoOn = 4.0;       // seconds it keeps to an enemy farther off, when the near ones have no place left
+	constexpr float SeatWait = 450.f;      // cm to the enemy at which it waits when all places are taken
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	const FName Poisoned(TEXT("poison")), Diseased(TEXT("disease"));
 	// Names asked of every unit in every step: made once, not from text each time.
@@ -229,7 +239,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 		Drop(Unit, Mine);
 		Mine.Post = Unit.Place();
 		Mine.bErrand = Mine.bTurn = false;
-		Mine.WaitUntil = Mine.CrowdedUntil = 0.0;
+		Mine.WaitUntil = Mine.SeatUntil = 0.0;
 		Mine.Breach = nullptr;
 		Mine.bRound = Mine.bRound && Unit.Doing(EWarOrder::Patrol);
 	});
@@ -657,90 +667,149 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
 	}
-	// Reserve the area of the body, not just a ray towards the target.
-	// Short-lived claims also cover the time between automatic combat updates.
-	const auto Approach = [&]()
+	const bool bByHand = Self.Range <= 0 && !Self.Arms->bFlies && Target.IsA<UWarUnit>();
+	const bool bNear = bByHand && FVector::Dist2D(Unit->Place(), Target.Place()) < SeatFrom + Target.Radius();
+	if (!bNear && Mine.SeatTarget != &Target)
 	{
-		const FVector Centre = Target.Place();
-		const FVector From = Unit->Place();
-		const float Radius = Unit->Radius();
-		const float Ring = Target.Radius() + Radius + Reach * 0.75f;
-		if (Self.Range > 0 || Self.Arms->bFlies || !Target.IsA<UWarUnit>() || FVector::Dist2D(From, Centre) >= Ring + 350.f)
-		{
-			Mine.SeatUntil = 0.0;
-			return Unit->WalkTo(Target, Reach);
-		}
-
-		struct FSpace { FVector At; float Radius; };
-		TArray<FSpace, TInlineAllocator<24>> Taken;
-		Near(Centre, Ring + Radius + 350.f, [&](UWarBody& Other)
-		{
-			if (&Other == &Target || &Other == Unit || !Other.IsA<UWarUnit>()) { return; }
-			// The swing margin is soft. A lane wide enough for the body remains usable.
-			const float Gap = Radius + Other.Radius();
-			Taken.Add({Other.Place(), Gap});
-			const FState* Them = Known(Other);
-			if (Other.GetSide() == Unit->GetSide() && Them && Them->SeatUntil > Now() && Them->SeatTarget.IsValid())
-			{
-				Taken.Add({Them->SeatTarget->Place() + Them->SeatOffset, Gap});
-			}
-		});
-		const auto Free = [&](const FVector& At)
-		{
-			return !Taken.ContainsByPredicate([&](const FSpace& Space)
-			{
-				return FVector::DistSquared2D(Space.At, At) < FMath::Square(Space.Radius);
-			});
-		};
-		const FVector Out = (From - Centre).GetSafeNormal2D();
-		if (Mine.SeatTarget != &Target || Mine.SeatUntil <= Now() || !Free(Centre + Mine.SeatOffset))
-		{
-			Mine.SeatUntil = 0.0;
-			const FVector Side(-Out.Y, Out.X, 0.f);
-			for (float Angle : {0.f, 60.f, -60.f, 90.f, -90.f, 35.f, -35.f, 120.f, -120.f, 145.f, -145.f, 170.f, -170.f})
-			{
-				const float Radians = FMath::DegreesToRadians(Angle);
-				const FVector Offset = Ring * (Out * FMath::Cos(Radians) + Side * FMath::Sin(Radians));
-				if (Free(Centre + Offset))
-				{
-					Mine.SeatTarget = &Target;
-					Mine.SeatOffset = Offset;
-					Mine.SeatUntil = Now() + 0.4;
-					break;
-				}
-			}
-			if (Mine.SeatUntil == 0.0)
-			{
-				// Give the next automatic choice time to close on a different enemy.
-				// An explicit attack bypasses Look and keeps its assigned target.
-				Mine.Crowded = &Target;
-				Mine.CrowdedUntil = Now() + TryAgain * 2.0;
-				Unit->Halt();
-				Mine.WaitUntil = Mine.LookAt = Now() + 0.25;
-				return EWarWalk::Walking;
-			}
-		}
-		Mine.SeatUntil = Now() + 0.4;
-		// Crossing the centre to get to the far side would drive the rear
-		// rank into its allies. Follow the outer arc until the inward lane opens.
-		const FVector Goal = Centre + Mine.SeatOffset;
-		const FVector Side(-Out.Y, Out.X, 0.f);
-		const double Across = Mine.SeatOffset | Side;
-		if ((Mine.SeatOffset | Out) < 0.5 * Ring && FMath::Abs(Across) > 1.0)
-		{
-			const float Outside = Ring + 2.f * Radius + 40.f;
-			const FVector Around = Centre + Outside * (0.8 * Out + FMath::Sign(Across) * 0.6 * Side);
-			return Unit->Walk(Around, 15.f);
-		}
-		return Unit->Walk(Goal, Reach * 0.2f);
-	};
-	if (Approach() == EWarWalk::Blocked)
+		Mine.SeatUntil = 0.0;
+	}
+	if ((bNear ? TakeSeat(*Unit, Mine, Target, Reach) : Unit->WalkTo(Target, Reach)) == EWarWalk::Blocked)
 	{
 		Mine.SeatUntil = 0.0;
 		// The places around the target are taken: it asks for a way again in a while.
 		Unit->Halt();
 		Mine.WaitUntil = Now() + TryAgain;
 		LookForBreach(*Unit, Mine, Target.Place());
+	}
+}
+
+UWarBody* UWarCombat::Seat(const UWarUnit& Unit, const FState& Mine) const
+{
+	UWarBody* Foe = Mine.SeatUntil > Now() ? Mine.SeatTarget.Get() : nullptr;
+	return Foe && IsOut(*Foe) && Unit.IsEnemyOf(*Foe) ? Foe : nullptr;
+}
+
+EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach)
+{
+	const FWarOrder* Order = Unit.Now();
+	const bool bOnlyHim = Order && Order->Kind == EWarOrder::Attack; // the player chose him
+	const FVector From = Unit.Place();
+	const float Radius = Unit.Radius();
+	URTSUnitMovement& Army = *GetWorld()->GetSubsystem<URTSUnitMovement>();
+
+	// Who stands is in the way. So is the place an ally walks to, unless this one is nearer to it: then the ally looks for another.
+	// Thus the first rank gets the front, and those behind it already turn to the sides while the armies come on.
+	RTSUnitWay::FAsk Ask;
+	TArray<UWarBody*, TInlineAllocator<32>> Foes;
+	const FWarFighter Self = Fighter(Unit);
+	Near(From, SeatFar + Radius, [&](UWarBody& Other)
+	{
+		const UWarUnit* Them = Cast<UWarUnit>(&Other);
+		if (!Them || Them == &Unit) { return; }
+		const double Touch = Radius + Other.Radius();
+		const FVector2D At(Other.Place());
+		if (Unit.IsEnemyOf(Other))
+		{
+			Ask.Closed.Add({At, Touch});
+			if (&Other == &Target || (!bOnlyHim && Worth(Unit, Self, Other)))
+			{
+				Ask.Ends.Add({At, Touch + 2.0, Touch + Reach * SeatReach});
+				Foes.Add(&Other);
+			}
+			return;
+		}
+		const FState* Theirs = Known(Other);
+		const UWarBody* Foe = Theirs ? Seat(*Them, *Theirs) : nullptr;
+		if (!Foe)
+		{
+			if (!Them->Character() || !Army.IsWalking(*Them->Character())) { Ask.Closed.Add({At, Touch}); }
+			return;
+		}
+		const FVector2D Place(Foe->Place() + Theirs->SeatOffset);
+		if (FVector2D::DistSquared(At, Place) < FVector2D::DistSquared(FVector2D(From), Place)) { Ask.Closed.Add({Place, Touch}); }
+	});
+
+	const auto Take = [&](UWarBody& Foe, const FVector2D& Place)
+	{
+		Mine.Victim = Mine.SeatTarget = &Foe;
+		Mine.SeatOffset = FVector(Place, Foe.Place().Z) - Foe.Place();
+		Mine.SeatUntil = Now() + SeatSeconds;
+	};
+	// The place it has already, and otherwise the one straight ahead: most of the time no more is needed.
+	const auto Straight = [&](UWarBody& Foe, const FVector2D& Place)
+	{
+		return RTSUnitWay::IsClear(Ask.Closed, FVector2D(From), Place, 2.0) && Army.IsOpen(*Unit.Character(), From, FVector(Place, From.Z));
+	};
+	UWarBody* Old = Seat(Unit, Mine);
+	if (Old && (!bOnlyHim || Old == &Target))
+	{
+		const FVector2D Place(Old->Place() + Mine.SeatOffset);
+		if (Straight(*Old, Place))
+		{
+			Take(*Old, Place);
+			return Unit.Walk(FVector(Place, From.Z), Reach * 0.2f);
+		}
+		if (Now() < Mine.SeatLook && RTSUnitWay::IsClear(Ask.Closed, Place, Place, 2.0) && Army.IsWalking(*Unit.Character()))
+		{
+			Mine.Victim = Old;
+			Mine.SeatUntil = Now() + SeatSeconds;
+			return EWarWalk::Walking; // on its way round the others
+		}
+	}
+	const FVector Ahead = Target.Place() + (From - Target.Place()).GetSafeNormal2D() * (Target.Radius() + Radius + Reach * SeatReach * 0.9f);
+	if (Straight(Target, FVector2D(Ahead)))
+	{
+		Take(Target, FVector2D(Ahead));
+		return Unit.Walk(FVector(Ahead.X, Ahead.Y, From.Z), Reach * 0.2f);
+	}
+	Mine.SeatUntil = 0.0;
+	if (!Unit.Character())
+	{
+		return EWarWalk::Blocked;
+	}
+	Ask.From = FVector2D(From);
+	Ask.Far = SeatFar;
+	Ask.Cell = FMath::Clamp(Radius * 0.6, 20.0, 45.0);
+	TArray<FVector2D> Points;
+	int32 End = INDEX_NONE;
+	switch (Army.FindRound(*Unit.Character(), Ask, Points, End))
+	{
+	case RTSUnitWay::EFound::Way:
+		Take(*Foes[End], Points.Last());
+		Mine.SeatLook = Now() + SeatAgain;
+		return Unit.WalkAlong(Points, FMath::Max(Reach * 0.1f, 5.f));
+	case RTSUnitWay::EFound::Ground:
+		return Unit.WalkTo(Target, Reach); // a wall between them: the nav mesh knows the way
+	default:
+		// Every place is taken: on to an enemy farther off, if it sees one that this search did not reach.
+		if (!bOnlyHim)
+		{
+			UWarBody* Next = nullptr;
+			float Least = NearCells(Self) * War::Cell;
+			Spots(From, Least, [&](const FSpot& Spot)
+			{
+				if (const float Apart = Spot.DistanceTo(From); Apart < Least && Spot.Body != &Target && Unit.IsEnemyOf(*Spot.Body) && !Foes.Contains(Spot.Body) && Worth(Unit, Self, *Spot.Body))
+				{
+					Least = Apart;
+					Next = Spot.Body;
+				}
+			});
+			if (Next && Unit.WalkTo(*Next, Reach) != EWarWalk::Blocked)
+			{
+				Take(*Next, FVector2D(Next->Place()));
+				Mine.SeatOffset = (From - Next->Place()).GetSafeNormal2D() * (Next->Radius() + Radius);
+				Mine.SeatUntil = Now() + SeatGoOn;
+				return EWarWalk::Walking;
+			}
+		}
+		// It waits for its turn, not too far behind.
+		if (FVector::Dist2D(From, Target.Place()) > SeatWait && Unit.WalkTo(Target, SeatWait - Target.Radius()) != EWarWalk::Blocked)
+		{
+			return EWarWalk::Walking;
+		}
+		Unit.Halt();
+		Mine.WaitUntil = Now() + SeatAgain;
+		return EWarWalk::Walking;
 	}
 }
 
@@ -1155,11 +1224,10 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	{
 		Best = nullptr;
 	}
-	// A surrounded enemy stays a fallback. If it moves into reach,
-	// strike immediately instead of waiting for its approach to open.
-	const UWarBody* Full = Now() < Mine.CrowdedUntil ? Mine.Crowded.Get() : nullptr;
-	const bool bAvoid = Full && !InReach(Body, *Full);
-	int32 Most = Best && !(bAvoid && Best == Full) ? Score(Body, Self, *Best) : MIN_int32;
+	// An engine cannot hit who stands right before it: any other comes first.
+	const float Least = WarRules::LeastReach(Self);
+	const auto TooNear = [Least](float Apart) { return Least > 0.f && Apart < Least ? TooNearLess : 0; };
+	int32 Most = Best ? Score(Body, Self, *Best) - TooNear(Best->DistanceTo(Body.Place()) - Body.Radius()) : MIN_int32;
 	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
 	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
 	const FVector Here = Body.Place();
@@ -1168,20 +1236,25 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	Spots(At, Radius, [&](const FSpot& Spot)
 	{
 		UWarBody& Each = *Spot.Body;
-		if (bAvoid && &Each == Full && Best) { return; }
 		if (Spot.Side == Side || &Each == Best || !Body.IsEnemyOf(Each) || !IsOut(Each) || Spot.DistanceTo(At) > Radius)
 		{
 			return;
 		}
 		// The score is cheap, so the rest is asked only of a better one.
-		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own);
+		const int32 Points = Score(Body, Self, Each, Spot.DistanceTo(Here) - Own) - TooNear(Spot.DistanceTo(Here) - Own);
 		const bool bContactTie = Points == Most && Self.Range <= 0 && Best && !InReach(Body, *Best) && InReach(Body, Each);
 		if ((Points > Most || bContactTie) && Fits(Each))
 		{
-			Most = bAvoid && &Each == Full ? MIN_int32 : Points;
+			Most = Points;
 			Best = &Each;
 		}
 	});
+	// He is on his way to a free place: only one he can strike at once makes him leave it.
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	if (UWarBody* Foe = Unit && Cells > 0.f && Best ? Seat(*Unit, Mine) : nullptr; Foe && Foe != Best && !InReach(Body, *Best) && Fits(*Foe))
+	{
+		Best = Foe;
+	}
 	Mine.Victim = Best;
 	return Best;
 }

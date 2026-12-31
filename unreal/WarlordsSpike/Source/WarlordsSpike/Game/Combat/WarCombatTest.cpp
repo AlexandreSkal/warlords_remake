@@ -79,6 +79,39 @@ bool FWarCombatSurroundedTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatNextFightTest, "Combat.NextFight")
+bool FWarCombatNextFightTest::RunTest(const FString&)
+{
+	// No place is left around the nearest enemy; the next one stands farther than it looks for a place (T713).
+	FCombatWorld Test;
+	Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 0.f);
+	for (int32 I = 0; I < 8; ++I)
+	{
+		const float Angle = I * UE_PI / 4.f;
+		Test.Dummy(TEXT("dwarf-infantry"), 1, 144.f * FMath::Cos(Angle), 144.f * FMath::Sin(Angle));
+	}
+	UWarUnit* Next = Test.Dummy(TEXT("dwarf-infantry"), 2, -360.f, 1700.f);
+	UWarUnit* Rear = Test.Unit(TEXT("dwarf-infantry"), 1, -360.f, 0.f);
+	Test.Order(*Rear, EWarOrder::AttackMove, nullptr, FVector(600.f, 0.f, 0.f));
+	TestTrue(TEXT("he goes on to the next enemy instead of waiting"), Test.Until([&] { return Next->Hits < Next->MaxHits; }, 15.f) >= 0.f);
+	return true;
+}
+
+WAR_TEST(FWarCombatTooNearTest, "Combat.TooNear")
+bool FWarCombatTooNearTest::RunTest(const FString&)
+{
+	// An engine cannot hit who stands right before it: it shoots at another in its range (T713).
+	FCombatWorld Test;
+	UWarUnit* Engine = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+	Test.Dummy(TEXT("orc"), 2, 700.f, 0.f);
+	UWarUnit* Far = Test.Dummy(TEXT("orc"), 2, 2000.f, 300.f);
+	const FVector2f Range = Test.Combat.ShotReach(*Engine);
+	TestTrue(FString::Printf(TEXT("only the far one is in its range, %.0f to %.0f cm"), Range.X, Range.Y), Range.X > 750.f && Range.X < 1900.f && Range.Y > 2100.f);
+	Test.Run(1.f);
+	TestTrue(TEXT("it aims at him"), Test.Combat.Victim(*Engine) == Far);
+	return true;
+}
+
 WAR_TEST(FWarCombatRearRankTest, "Combat.RearRank")
 bool FWarCombatRearRankTest::RunTest(const FString&)
 {

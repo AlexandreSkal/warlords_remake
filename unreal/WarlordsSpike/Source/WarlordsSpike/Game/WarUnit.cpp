@@ -254,6 +254,29 @@ EWarWalk UWarUnit::Walk(const FVector& To, float Within)
 	return EWarWalk::Walking;
 }
 
+EWarWalk UWarUnit::WalkAlong(TConstArrayView<FVector2D> Way, float Within)
+{
+	const FVector To(Way.Last(), Place().Z);
+	if (ComesDown())
+	{
+		return EWarWalk::Walking;
+	}
+	ACharacter* Body = Character();
+	URTSUnitMovement* Army = GetWorld()->GetSubsystem<URTSUnitMovement>();
+	if (On || !Body || !Army || !Army->WalkAlong(*Body, Way, Within))
+	{
+		return Walk(To, Within);
+	}
+	if (!Walked)
+	{
+		Walked = Army->PlaceOf(*Body);
+	}
+	Goal = To;
+	AskedAt = GetWorld()->GetTimeSeconds();
+	bWalking = true;
+	return EWarWalk::Walking;
+}
+
 EWarWalk UWarUnit::WalkTo(const UWarBody& Target, float Within)
 {
 	if (ComesDown())
