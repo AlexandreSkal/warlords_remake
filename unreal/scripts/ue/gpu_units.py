@@ -11,7 +11,9 @@ through headless.sh; safe to run again, also after a model was replaced.
 A flier has no foot on the ground: `fly_speeds` in its file names the clips.json
 of its clips, which says the `flySpeed` of each. `walk_speeds` does the same with `walkSpeed`, for feet
 without the bones ball_l and ball_r; it is made smaller or larger with `size` (T571).
-The units are those of unreal/units/*.json, made by import_light_unit.py."""
+`lift` (cm, T719) lets a flier hang that much higher than its clips do; its capsule grows as much, so that clicks, arrows and
+the life bar follow.
+The units are those of unreal/units/*.json, made by import_light_unit.py; files named after the script do only those."""
 import glob
 import json
 import math
@@ -33,7 +35,7 @@ def known_speeds(u):
     return {slot: clips[u[key]][key_of] * size for slot, key in (("move", "move"), ("fast", "move_fast")) if key in u}
 
 
-for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "..", "..", "units", "*.json"))):
+for file in [os.path.join(REPO, "unreal", f) for f in sys.argv[1:]] or sorted(glob.glob(os.path.join(REPO, "unreal", "units", "*.json"))):
     u = json.load(open(file))
     if eal.does_asset_exist(f"{u['folder']}/BP_{u['name']}Unit"):
         UNITS[f"{u['folder']}/BP_{u['name']}Unit"] = {
@@ -45,6 +47,8 @@ for file in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(sys.ar
             "wheel": u.get("wheel"),
             "lies": u.get("lies", ()),
             "forward": u.get("capsule", {}).get("forward", 0),
+            "lift": u.get("lift", 0),
+            "half": u.get("capsule", {}).get("half_height"),
             "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "convert", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
@@ -142,8 +146,16 @@ def add_clips(path, spec):
     clips.set_editor_property("wheels", [unreal.Vector2D(front + spec["forward"], side * way)
                                          for front, side in (spec["wheel"] or {}).get("at", ()) for way in (1, -1)])
     clips.set_editor_property("lies", [unreal.Vector2D(front, right) for front, right in spec["lies"]])
+    clips.set_editor_property("lift", spec["lift"])
     for name, clip in spec["others"].items():
         clips.set_editor_property(name, eal.load_asset(clip))
+    if spec["lift"]:  # from the size in its file, so that a second run changes nothing
+        cdo = unreal.get_default_object(unreal.BlueprintEditorLibrary.generated_class(bp))
+        room, body, half = cdo.get_editor_property("capsule_component"), cdo.get_editor_property("mesh"), spec["half"] + spec["lift"] / 2
+        room.set_editor_property("capsule_half_height", half)
+        at = body.get_editor_property("relative_location")
+        body.set_editor_property("relative_location", unreal.Vector(at.x, at.y, -half))
+        print(f"{bp.get_name()}: lifted {spec['lift']} cm, {2 * half:.0f} cm tall")
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, only_if_is_dirty=False)
 

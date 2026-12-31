@@ -11,6 +11,7 @@
   "fly_speeds": "art/models/dwarves/aafb/animation/clips.json",
   "size": 0.585,
   "capsule": {"radius": 36, "half_height": 120},
+  "lift": 60,
   "top": 305,
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]

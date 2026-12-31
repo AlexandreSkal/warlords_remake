@@ -513,6 +513,10 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is
   named as the unit in the balance (`eagle`), the art may have another name (`aaeg`). `top` (the Daemon, T389)
   is how high its clips reach, when its wings beat higher than the capsule; the export prints it.
+  `lift` (T719) hangs a flier so many cm higher than its clips do, without a new clip: 70 for the Griffon and the Eagle, 60 for the others.
+  `gpu_units.py` writes it and makes the capsule as much taller; after a change run it with only those files:
+  `scripts/headless.sh "scripts/ue/gpu_units.py units/griffon.json"`. `RTSUnitRenderer` lowers the body to the height of the clip
+  where a blow lands (the middle of Attack), or its claws would pass over a Dwarf, and to the ground in Death. Every new flier gets one.
   `size` (the Firebat, T560) makes a flier smaller or larger in the game only: blend, clips and height of flight stay.
 - `walk_speeds` (the Titan, T571) names the `clips.json` with the `walkSpeed` of clips whose feet are not `ball_l` and `ball_r`. With `size` the
   ways of the clips and these speeds change with the body, so the feet do not slide.

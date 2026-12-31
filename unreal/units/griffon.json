@@ -10,6 +10,7 @@
   "death": "Death",
   "fly_speeds": "art/models/dwarves/aari/animation/clips.json",
   "capsule": {"radius": 95, "half_height": 180},
+  "lift": 70,
   "top": 470,
   "textures": {"color": 2048, "normal": 1024, "orm": 1024},
   "lods": [[1.0, 1.0], [0.2, 0.45], [0.1, 0.18], [0.05, 0.045]]
