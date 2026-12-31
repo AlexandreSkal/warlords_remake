@@ -30,25 +30,36 @@ namespace
 	FLinearColor Hex(const TCHAR* Code) { return FLinearColor(FColor::FromHex(Code)); }
 }
 
-UTexture2D* FWarScreenArt::ReadShrinking(const FString& File, bool* CutOut)
+TArray<FImage> FWarScreenArt::ReadSizes(const FString& File, int32 Least)
 {
+	TArray<FImage> Made;
 	FImage Image;
 	if (!FImageUtils::LoadImage(*File, Image))
 	{
-		return nullptr;
+		return Made;
 	}
 	Image.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
-	if (CutOut) { *CutOut = Image.AsBGRA8()[0].A < 255; }
-	UTexture2D* Made = UTexture2D::CreateTransient(Image.SizeX, Image.SizeY, PF_B8G8R8A8, NAME_None, Image.RawData);
+	Made.Add(MoveTemp(Image));
+	for (int32 Wide = Made[0].SizeX / 2, High = Made[0].SizeY / 2; Wide >= Least && High >= Least; Wide /= 2, High /= 2)
+	{
+		FImage Small;
+		FImageCore::ResizeImageAllocDest(Made[0], Small, Wide, High);
+		Made.Add(MoveTemp(Small));
+	}
+	return Made;
+}
+
+UTexture2D* FWarScreenArt::MakeTexture(const TArray<FImage>& Sizes, bool bClamp)
+{
+	UTexture2D* Made = Sizes.IsEmpty() ? nullptr : UTexture2D::CreateTransient(Sizes[0].SizeX, Sizes[0].SizeY, PF_B8G8R8A8, NAME_None, Sizes[0].RawData);
 	if (!Made)
 	{
 		return nullptr;
 	}
-	for (int32 Wide = Image.SizeX / 2, High = Image.SizeY / 2; Wide >= 8 && High >= 8; Wide /= 2, High /= 2)
+	for (int32 Index = 1; Index < Sizes.Num(); ++Index)
 	{
-		FImage Small;
-		FImageCore::ResizeImageAllocDest(Image, Small, Wide, High);
-		FTexture2DMipMap* Mip = new FTexture2DMipMap(Wide, High, 1);
+		const FImage& Small = Sizes[Index];
+		FTexture2DMipMap* Mip = new FTexture2DMipMap(Small.SizeX, Small.SizeY, 1);
 		Mip->BulkData.Lock(LOCK_READ_WRITE);
 		FMemory::Memcpy(Mip->BulkData.Realloc(Small.RawData.Num()), Small.RawData.GetData(), Small.RawData.Num());
 		Mip->BulkData.Unlock();
@@ -57,8 +68,16 @@ UTexture2D* FWarScreenArt::ReadShrinking(const FString& File, bool* CutOut)
 	Made->SRGB = true;
 	Made->Filter = TF_Trilinear;
 	Made->NeverStream = true;
+	if (bClamp) { Made->AddressX = Made->AddressY = TA_Clamp; }
 	Made->UpdateResource();
 	return Made;
+}
+
+UTexture2D* FWarScreenArt::ReadShrinking(const FString& File, bool* CutOut)
+{
+	const TArray<FImage> Sizes = ReadSizes(File);
+	if (CutOut && !Sizes.IsEmpty()) { *CutOut = Sizes[0].AsBGRA8()[0].A < 255; }
+	return MakeTexture(Sizes);
 }
 
 const FLinearColor FWarScreenArt::Gold = Hex(TEXT("f3cf80"));

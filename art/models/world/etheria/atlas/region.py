@@ -98,6 +98,12 @@ def main():
     ragged = noise(2.2, 3, 5, 0.6)
     rivers = rivers - 0.13 - 0.10 * noise(1 / 4, 4, 3)               # threads that widen and narrow, not ribbons
     water = np.maximum(np.maximum(sea, lakes), rivers) + ragged * 0.035
+    pieces, _ = nd.label(water > 0)                                  # a thread that breaks leaves puddles in a row: only true lakes stay
+    sizes = np.bincount(pieces.ravel()) * cell ** 2
+    kept = np.zeros(len(sizes), bool)
+    kept[np.unique(pieces[(sea > 0) | (lakes > 0.1)])] = True
+    kept[np.unique(np.concatenate([pieces[0], pieces[-1], pieces[:, 0], pieces[:, -1]]))] = True
+    water = np.where((pieces > 0) & ~(kept | (sizes > 2.5))[pieces], -0.25, water)
     wet = water > 0
     chain = big("chain", 1)
     base = nd.gaussian_filter(big("height"), fine * 0.5)
@@ -115,7 +121,9 @@ def main():
     arid = sum(shares[name] for name in DRY)
     table = noise(1 / 7, 46, 6, 0.5)
     mesa = arid * (1 - high) * (0.30 * smoothstep(0.55, 0.70, table) + 0.24 * smoothstep(1.0, 1.12, table)) * smoothstep(0.25, 1.1, -water)
-    height = np.where(wet, 0.0, np.maximum(base + rough + rolling + mesa, 0.012)).astype(np.float32)
+    sand = (shares["desert"] + 0.6 * shares["horn"] + 0.35 * shares["savanna"] + 0.6 * shares["badland"]) * (1 - high) * smoothstep(0.35, 1.2, -water)
+    dunes = (1 - np.abs(noise(1 / 1.5, 48, 2, 0.35))).clip(0) ** 2 * 0.085 * smoothstep(-0.3, 0.5, noise(1 / 11, 49, 3)) * sand
+    height = np.where(wet, 0.0, np.maximum(base + rough + rolling + mesa + dunes, 0.012)).astype(np.float32)
     fixed = wet.copy()
     fixed[[0, -1]] = fixed[:, [0, -1]] = True
     flow = np.zeros((n, n), np.float32)
@@ -138,7 +146,7 @@ def main():
         wide = place["wide"] * 0.62
         if not (-wide < column * cell < units + wide and -wide < row * cell < units + wide):
             continue
-        away = np.hypot(columns - column, (rows - row)) * cell + 0.12 * wide * patch_of(noise)
+        away = np.hypot(columns - column, (rows - row)) * cell + 0.17 * wide * patch_of(noise) + 0.10 * wide * noise(0.4, 56, 3)
         level = place["z"]
         part = smoothstep(wide * 1.9, wide * 0.95, away) * ~wet
         height = height * (1 - part) + level * part
@@ -160,11 +168,13 @@ def main():
     stream = smoothstep(0.02, 0.6, flow) * (1 - rock)
     tint = np.stack([bigger(np.asarray(Image.open(options.world / "ground.png"))[..., i], box, fine, 1) for i in range(3)], -1) / 255
     grey = tint.mean(-1, keepdims=True)
-    tint = (grey + (tint - grey) * 1.45).clip(0.02, 1)
+    tint = grey + (tint - grey) * 1.45
+    broad = noise(1 / 13, 54, 5, 0.6)                                  # no plain is of one colour
+    tint = (tint * (1 + 0.13 * broad[..., None]) + np.stack([0.03, 0.0, -0.025], -1) * noise(1 / 5, 55, 4)[..., None]).clip(0.02, 1)
     picture(options.out / "tint.png", *np.moveaxis(tint, -1, 0))
     picture(options.out / "cover.png", rock, snow, np.clip(dry + 0.25 * patch * (dry > 0.05), 0, 1))
-    picture(options.out / "cover2.png", smoothstep(-0.05, 0.25, forest), beach, stream)
-    depth = smoothstep(0, 5, water)
+    picture(options.out / "cover2.png", smoothstep(-0.05, 0.25, forest) * (1 - clear), beach, stream)
+    depth = smoothstep(-0.4, 6.5, water + 0.9 * noise(1 / 6, 57, 5, 0.55) * smoothstep(0.3, 2.5, water)) ** 0.8
     foam = smoothstep(0.10, 0.02, np.abs(water - 0.05 + 0.05 * fine_)) * (sea > -0.1) * smoothstep(-0.6, 0.6, patch + fine_)
     picture(options.out / "water.png", depth, foam, smoothstep(0.6, 0.0, water))
 
@@ -176,7 +186,7 @@ def main():
         rows, columns = spots.astype(int).T
         return spots[rng.random(len(spots)) < chance[rows, columns]]
 
-    ground = (1 - clear) * smoothstep(0.05, 0.14, shore) * smoothstep(1.55, 1.0, slope) * smoothstep(3.1, 2.2, height + 0.3 * patch)
+    ground = (1 - clear * (fine_ < 0.9)) * smoothstep(0.05, 0.14, shore) * smoothstep(1.55, 1.0, slope) * smoothstep(3.1, 2.2, height + 0.3 * patch)
     woods = plant(95, smoothstep(0.0, 0.22, forest) * ground)
     loose = plant(26, np.clip(crowd, 0, 1) * smoothstep(0.35, 1.3, patch * 0.8 + 0.5 * fine_ + 0.8 * stream + 0.5 * crowd) * (forest < 0) * ground)
     spots = np.concatenate([woods, loose])

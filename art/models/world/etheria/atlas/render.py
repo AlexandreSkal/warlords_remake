@@ -20,6 +20,7 @@ from climates import LEAVES  # noqa: E402
 
 STEEP = math.radians(48)           # how far below the horizon the camera looks
 SCANS = Path.home() / "Projects/warlords/unreal/WarlordsSpike/SourceArt/PolyHaven"
+EDGE = 24                          # pixels more on each side of a plate
 MEAN = {}
 
 
@@ -29,6 +30,7 @@ def arguments():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--ppu", type=float, default=96)
     parser.add_argument("--window")
+    parser.add_argument("--plates", type=int, help="take the window in squares of so many pixels, --out is their folder; those already there stay")
     parser.add_argument("--samples", type=int, default=48)
     parser.add_argument("--scans", type=Path, default=SCANS)
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -114,7 +116,9 @@ class Nodes:
 
     def dyed(self, path, size, tint, keep):
         """The grain of a scan in the colour of the kingdom; `keep` is how much of its own colour stays."""
-        colour, mean = self.scan(path, size)
+        near, mean = self.scan(path, size)
+        far, _ = self.scan(path, size * 2.7)
+        colour = self.mix(near, far, self.add("MapRange", _0=self.add("TexNoise", _0=self.add("NewGeometry"), Scale=0.5, Detail=3.0), _1=0.4, _2=0.6))
         grain = self.add("VectorMath", settings={"operation": "DIVIDE"}, _0=colour, _1=tuple(max(float(part), 0.01) for part in mean))
         ours = self.add("VectorMath", settings={"operation": "MULTIPLY"}, _0=grain, _1=tint[:3] if isinstance(tint, tuple) else tint)
         return self.mix(ours, colour, keep)
@@ -152,18 +156,21 @@ def ground(folder, frame, scans):
 def water(folder, frame):
     m = Nodes("water", frame)
     parts = m.add("SeparateColor", _0=m.laid(folder / "water.png")).node.outputs
-    colour = m.mix((0.016, 0.085, 0.100, 1), (0.005, 0.026, 0.055, 1), parts[0])
-    colour = m.mix(colour, (0.045, 0.125, 0.105, 1), m.math("MULTIPLY", parts[2], 0.6))
+    colour = m.mix((0.014, 0.066, 0.072, 1), (0.004, 0.020, 0.040, 1), parts[0])
+    broad = m.add("TexNoise", _0=m.add("NewGeometry"), Scale=0.16, Detail=5.0, Roughness=0.6)
+    colour = m.mix(colour, (0.006, 0.040, 0.058, 1), m.add("MapRange", _0=broad, _1=0.45, _2=0.75, _4=0.55))
+    colour = m.mix(colour, (0.034, 0.075, 0.055, 1), m.math("MULTIPLY", parts[2], 0.6))
     colour = m.mix(colour, (0.72, 0.79, 0.80, 1), parts[1])
     waves = m.add("TexNoise", _0=m.add("NewGeometry"), Scale=5.0, Detail=6.0, Roughness=0.6, Distortion=0.5)
-    m.feed(m.shader, {"Base_Color": colour, "Roughness": 0.22, "Specular_IOR_Level": 0.4, "Normal": m.add("Bump", Strength=0.16, Distance=0.03, Height=waves)})
+    m.feed(m.shader, {"Base_Color": colour, "Roughness": 0.3, "Specular_IOR_Level": 0.22, "Normal": m.add("Bump", Strength=0.3, Distance=0.03, Height=waves)})
     return m.material
 
 
 def leaves(name, dark, bright):
     m = Nodes(name)
     own, clump = m.add("ObjectInfo", "Random"), m.add("TexNoise", _0=m.add("NewGeometry"), Scale=0.9, Detail=3.0)
-    part = m.add("MapRange", _0=m.math("ADD", m.math("MULTIPLY", own, 0.55), m.math("MULTIPLY", clump, 0.9)), _1=0.35, _2=1.05)
+    broad = m.math("MULTIPLY", m.math("SUBTRACT", m.add("TexNoise", _0=m.add("NewGeometry"), Scale=0.17, Detail=4.0), 0.5), 1.5)
+    part = m.add("MapRange", _0=m.math("ADD", m.math("ADD", m.math("MULTIPLY", own, 0.55), m.math("MULTIPLY", clump, 0.9)), broad), _1=0.3, _2=1.1)
     colour = m.mix((*dark, 1), (*bright, 1), part)
     up = m.add("SeparateXYZ", 2, _0=m.add("NewGeometry", "Normal"))
     cold = m.add("Attribute", "Fac", {"attribute_type": "INSTANCER", "attribute_name": "frost"})
@@ -331,10 +338,27 @@ def main():
         print(error)
     scene.view_settings.exposure = 0.45
     window = [float(part) for part in options.window.split(",")] if options.window else [west, (100 - north) * math.sin(STEEP), west + units, (100 - north + units) * math.sin(STEEP)]
-    aim(scene, window, options.ppu)
-    scene.render.filepath = str(options.out.resolve())
-    bpy.ops.render.render(write_still=True)
-    print("RENDERED", window, scene.render.resolution_x, scene.render.resolution_y)
+    if not options.plates:
+        aim(scene, window, options.ppu)
+        scene.render.filepath = str(options.out.resolve())
+        bpy.ops.render.render(write_still=True)
+        print("RENDERED", window, scene.render.resolution_x, scene.render.resolution_y)
+        return
+    scene.render.use_persistent_data = True
+    options.out.mkdir(parents=True, exist_ok=True)
+    x0, y0, x1, y1 = (round(part * options.ppu) for part in window)
+    todo = [(x, y) for y in range(y0, y1, options.plates) for x in range(x0, x1, options.plates)]
+    for number, (x, y) in enumerate(todo):
+        file = options.out.resolve() / f"{x + round(100 * options.ppu)}_{y}.png"          # its corner on the picture of the whole world
+        if file.exists():
+            continue
+        wide, high = min(options.plates, x1 - x), min(options.plates, y1 - y)
+        # The light that is guessed at the edge of a picture differs from its neighbour: take more and cut it off in tiles.py.
+        aim(scene, [(x - EDGE) / options.ppu, (y - EDGE) / options.ppu, (x + wide + EDGE) / options.ppu, (y + high + EDGE) / options.ppu], options.ppu)
+        scene.render.filepath = str(file.with_suffix(".part.png"))
+        bpy.ops.render.render(write_still=True)
+        file.with_suffix(".part.png").rename(file)
+        print("PLATE", number + 1, len(todo), flush=True)
 
 
 if __name__ == "__main__":

@@ -1605,7 +1605,18 @@ bool FWarScreenCampaignTest::RunTest(const FString&)
 		TestTrue(TEXT("nearer"), Now.Eye.Near > 1.4);
 		Do(EKeys::Zero, [&] { Now.Eye.Whole(); });
 		TestTrue(TEXT("the whole map"), Now.Eye.Near == 1.0);
-		TestFalse(TEXT("the keys of the menu and the match rest"), Screen.PressKey(EKeys::O) || Screen.PressKey(EKeys::H));
+		TestFalse(TEXT("the keys of the menu and the match rest"), Screen.PressKey(EKeys::O) || Screen.PressKey(EKeys::B));
+		Do(EKeys::H, [&] { Now.LookHome(); });
+		TestTrue(TEXT("back to the capital"), Now.Eye.Near > 1.4 && Now.Eye.ToRoom(Now.Table().Provinces()[Now.Table().Realm(Now.Race())->Capital].At).ComponentwiseAllGreaterThan(FVector2D::ZeroVector));
+		// A map of tiles with nothing in it is enough to change to it.
+		Now.AtlasFolder = FPaths::ProjectIntermediateDir() / TEXT("AtlasOfTheScreenTest");
+		FFileHelper::SaveStringToFile(TEXT("{\"format\":\"warlords-atlas\",\"version\":1,\"tile\":512,\"levels\":[1]}"), *(Now.AtlasFolder / TEXT("atlas.json")));
+		FFileHelper::SaveStringToFile(TEXT("x"), *(Now.AtlasFolder / TEXT("level-0/0_0.jpg")));
+		Do(EKeys::M, [&] { Now.SwitchMap(); });
+		TestTrue(TEXT("the new map"), Now.ShowsAtlas());
+		Do(EKeys::M, [&] { Now.SwitchMap(); });
+		TestFalse(TEXT("and the first again"), Now.ShowsAtlas());
+		IFileManager::Get().DeleteDirectory(*Now.AtlasFolder, false, true);
 		Do(EKeys::Enter, [&] { Now.Attack(); });
 		TestTrue(TEXT("nothing to attack yet"), Now.IsOpen() && Went.IsEmpty());
 		Do(EKeys::Period, [&] { Now.Choose(Now.Targets()[0]); });

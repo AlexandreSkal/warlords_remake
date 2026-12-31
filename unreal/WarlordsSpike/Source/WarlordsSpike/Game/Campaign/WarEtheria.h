@@ -21,6 +21,8 @@ struct FWarProvince
 	/** Those it touches, by land or by sea. */
 	TArray<int32> Near;
 	FVector2D At = FVector2D::ZeroVector;
+	/** What stands there on the map of tiles (T716), as "castle" or "mine"; empty on the first map. */
+	FString Figure;
 	TArray<TArray<FVector2f>> Shape;
 	FBox2D Box = FBox2D(ForceInit);
 	/** Where it glitters when it can be attacked. */
@@ -60,8 +62,8 @@ struct FWarTaken
 class WARLORDSSPIKE_API FWarEtheria
 {
 public:
-	/** Folder: content/world. False when something cannot be read, which the log tells. */
-	bool Read(const FString& Folder);
+	/** Folder: content/world. Map: where in it the shapes of one of its pictures are, "etheria/atlas" for that of tiles. False when something cannot be read, which the log tells. */
+	bool Read(const FString& Folder, const FString& Map = TEXT("etheria"));
 
 	const TArray<FWarProvince>& Provinces() const { return All; }
 	const TArray<FWarBorder>& Borders() const { return Rims; }
@@ -105,12 +107,11 @@ private:
 /** What of the map is seen: Room is the place on the screen, in its units; the map fills it once at Near 1. */
 struct WARLORDSSPIKE_API FWarMapEye
 {
-	static constexpr double Most = 8.0;
-
 	FVector2D Size = FVector2D(4.0, 3.0);
 	FVector2D Room = FVector2D(4.0, 3.0);
 	FVector2D Middle = FVector2D(2.0, 1.5);
 	double Near = 1.0;
+	double Most = 8.0;
 
 	/** Units of the screen for a point of the map. */
 	double Scale() const { return FMath::Min(Room.X / Size.X, Room.Y / Size.Y) * Near; }
@@ -123,6 +124,10 @@ struct WARLORDSSPIKE_API FWarMapEye
 	void Move(const FVector2D& By);
 	/** Brings a point into view when it is not. */
 	void Reveal(const FVector2D& Point);
+	/** Straight at a point. */
+	void Look(const FVector2D& Point, double InNear);
+	/** A view on the way from this to another, 0 to 1; what both show at the same place of the room stays there. */
+	FWarMapEye Toward(const FWarMapEye& Goal, double Part) const;
 	void Whole();
 
 private:

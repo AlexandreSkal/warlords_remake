@@ -1,0 +1,77 @@
+{
+ "about": "Size in points of borders.json; foot is where in the picture the figure stands.",
+ "figures": {
+  "castle-humans": {
+   "wide": 57.8,
+   "high": 70.02,
+   "foot": [
+    0.5,
+    0.699
+   ]
+  },
+  "castle-orcs": {
+   "wide": 57.8,
+   "high": 64.74,
+   "foot": [
+    0.5,
+    0.6744
+   ]
+  },
+  "castle-dwarves": {
+   "wide": 57.8,
+   "high": 62.92,
+   "foot": [
+    0.5,
+    0.665
+   ]
+  },
+  "castle-high-elves": {
+   "wide": 54.4,
+   "high": 89.63,
+   "foot": [
+    0.5,
+    0.7786
+   ]
+  },
+  "village": {
+   "wide": 28.9,
+   "high": 28.66,
+   "foot": [
+    0.5,
+    0.6322
+   ]
+  },
+  "tower": {
+   "wide": 12.75,
+   "high": 28.96,
+   "foot": [
+    0.5,
+    0.8394
+   ]
+  },
+  "ruin": {
+   "wide": 25.5,
+   "high": 22.42,
+   "foot": [
+    0.5,
+    0.5851
+   ]
+  },
+  "mine": {
+   "wide": 22.95,
+   "high": 23.67,
+   "foot": [
+    0.5,
+    0.6464
+   ]
+  },
+  "totem": {
+   "wide": 23.8,
+   "high": 25.55,
+   "foot": [
+    0.5,
+    0.6602
+   ]
+  }
+ }
+}
