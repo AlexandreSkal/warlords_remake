@@ -97,6 +97,10 @@ TArray<FVector2D> RTSUnitSpacing::Steps(TConstArrayView<FBody> Bodies, float Del
 		for (int32 Second = First + 1; Second < Order.Num(); ++Second)
 		{
 			const FBody& B = Bodies[Order[Second]];
+			if (A.bAir != B.bAir)
+			{
+				continue;
+			}
 			const FVector2D Between = B.At - A.At;
 			if (Between.X > A.Radius + A.Swing + Widest + LookAhead)
 			{
@@ -577,6 +581,11 @@ static double RadiusOf(const ACharacter& Character)
 	return Character.GetCapsuleComponent()->GetScaledCapsuleRadius();
 }
 
+bool URTSUnitMovement::InAir(const FUnit& Unit)
+{
+	return Unit.Is.bFlies && (Unit.bWalks || !Unit.Is.bIdle);
+}
+
 bool URTSUnitMovement::Stands(const FUnit& Unit)
 {
 	return !Unit.bWalks && (Unit.bAsleep || IsAtRest(*Unit.Character));
@@ -599,7 +608,7 @@ bool URTSUnitMovement::FindRoom(const FUnit& Unit, const FUnit& Walker, TConstAr
 	{
 		return DistanceTo(Way, Spot) >= Out - 1.0 && !Near.ContainsByPredicate([&](const FUnit* Other)
 		{
-			if (Other == &Unit || Other == &Walker)
+			if (Other == &Unit || Other == &Walker || InAir(*Other))
 			{
 				return false;
 			}
@@ -689,7 +698,7 @@ void URTSUnitMovement::GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing)
 	const double Own = RadiusOf(*Walker.Character), See = Making.Look + Own;
 	const auto Solid = [&](const FUnit& Other)
 	{
-		return Other.Aside == EAside::No && Other.Is.Side >= 0 && (Other.Is.Side != Walker.Is.Side || !Other.Is.bIdle);
+		return Other.Aside == EAside::No && InAir(Other) == InAir(Walker) && Other.Is.Side >= 0 && (Other.Is.Side != Walker.Is.Side || !Other.Is.bIdle);
 	};
 	const TArray<FVector2D> Near = WayAhead(At, Walker.Path, Walker.Next, See);
 	const bool bShut = Standing.ContainsByPredicate([&](const FUnit* Other)
@@ -817,6 +826,10 @@ void URTSUnitMovement::LookForWalkers()
 				continue;
 			}
 			Unit->Is = Who(*Unit->Character);
+			if (InAir(*Unit) != InAir(*Walker))
+			{
+				continue;
+			}
 			const FVector2D Place(Unit->Place->Of(*Unit->Character));
 			const double Touch = Own + RadiusOf(*Unit->Character);
 			// One whose way ends here does not want to pass: they settle side by side.
@@ -841,7 +854,7 @@ void URTSUnitMovement::LookForWalkers()
 			Unit->Aside = EAside::Leaving;
 			SetOut(*Unit, MoveTemp(Path), HomeNear, true);
 		}
-		if (bRound && Walker->Shut <= 0.f && Near.ContainsByPredicate([&](const FUnit* Unit) { return Unit != Walker && (Unit->Is.Side != Walker->Is.Side || !Unit->Is.bIdle); }))
+		if (bRound && Walker->Shut <= 0.f && Near.ContainsByPredicate([&](const FUnit* Unit) { return Unit != Walker && InAir(*Unit) == InAir(*Walker) && (Unit->Is.Side != Walker->Is.Side || !Unit->Is.bIdle); }))
 		{
 			Around(At, RoundFar + Own + Widest, Crowd);
 			GoRound(*Walker, Crowd);
@@ -872,6 +885,10 @@ void URTSUnitMovement::LookForWalkers()
 		const bool bComes = Walkers.ContainsByPredicate([&](const FUnit* Walker)
 		{
 			const FVector At = Walker->Place->Of(*Walker->Character);
+			if (InAir(*Walker))
+			{
+				return false;
+			}
 			const double Touch = RadiusOf(Character) + RadiusOf(*Walker->Character), See = Making.Look + Touch + Back;
 			return FVector2D::DistSquared(FVector2D(At), Home) < FMath::Square(See + Touch) && DistanceTo(WayAhead(At, Walker->Path, Walker->Next, See), Home) < Touch;
 		});
@@ -885,7 +902,7 @@ void URTSUnitMovement::LookForWalkers()
 		}
 		const bool bTaken = Others.ContainsByPredicate([&](const FUnit* Other)
 		{
-			return Other != Unit && Stands(*Other) && Other->Aside == EAside::No
+			return Other != Unit && Stands(*Other) && Other->Aside == EAside::No && !InAir(*Other)
 				&& FVector2D::Distance(FVector2D(Other->Place->Of(*Other->Character)), Home) < 0.8 * (RadiusOf(Character) + RadiusOf(*Other->Character));
 		});
 		TArray<FVector> Path;
@@ -1255,9 +1272,13 @@ void URTSUnitMovement::Tick(float DeltaTime)
 			}
 			continue;
 		}
+		if (bSolid && Unit.Is.bFlies)
+		{
+			Unit.Is = Who(Character); // whether it is still in the air
+		}
 		Moving.Add(&Unit);
 		Bodies.Add({FVector2D(Unit.bStepped ? Unit.To : Unit.Place->Of(Character)), FVector2D(Character.GetVelocity()), Character.GetCapsuleComponent()->GetScaledCapsuleRadius(), Unit.SwingRoom,
-			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle});
+			bSolid ? Unit.Is.Side : -1, !Unit.bWalks && Unit.Aside == EAside::No, Unit.Is.bIdle, bSolid && InAir(Unit)});
 	}
 	TArray<FVector2D> Steps;
 	TBitArray<> Stopped;

@@ -4,6 +4,7 @@
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
@@ -796,6 +797,19 @@ bool FWarComputerMatchTest::RunTest(const FString&)
 	UWarVictory* Victory = Test.World->GetSubsystem<UWarVictory>();
 	Victory->Watch();
 	const float Took = Test.Until([&] { return !Test.Match->IsRunning(); }, 5400.f);
+	if (Took < 0.f)
+	{
+		// Who still stands, and what he does: a match that does not end has somebody stuck.
+		const UWarCombat* Combat = Test.World->GetSubsystem<UWarCombat>();
+		for (const UWarBody* Body : Test.Match->Bodies())
+		{
+			const UWarUnit* Unit = Cast<UWarUnit>(Body);
+			const UWarBody* Foe = Unit ? Combat->Victim(*Unit) : nullptr;
+			const FWarOrder* Now = Unit ? Unit->Now() : nullptr;
+			UE_LOG(LogWar, Display, TEXT("MEETING left: side %d %s at %.0f %.0f, hits %.0f, order %d to %.0f %.0f muster %d, foe %s at %.0f %.0f"), Body->GetSide(), *Body->Type.ToString(), Body->Place().X, Body->Place().Y, Body->Hits,
+				Now ? int32(Now->Kind) : -1, Now ? Now->Place.X : 0.0, Now ? Now->Place.Y : 0.0, Now ? Now->Muster : 0, Foe ? *Foe->Type.ToString() : TEXT("-"), Foe ? Foe->Place().X : 0.0, Foe ? Foe->Place().Y : 0.0);
+		}
+	}
 	TestTrue(FString::Printf(TEXT("two computers play a match to its end in %.0f s; soldiers now %d and %d"), Took, Test.Soldiers(1), Test.Soldiers(2)), Took > 0.f);
 	TestTrue(TEXT("and one of them has lost"), Test.Match->Side(1)->bLost != Test.Match->Side(2)->bLost);
 	UE_LOG(LogWar, Display, TEXT("the match took %.0f s"), Took);

@@ -58,6 +58,7 @@ namespace RTSUnitSpacing
 		int32 Side = -1;
 		bool bStands = false;
 		bool bIdle = true;
+		bool bAir = false; // in flight: it meets only others who are
 	};
 
 	/** Whether Stands keeps its place against Walks: one of another side, or one with something to do. */
@@ -86,6 +87,7 @@ struct FRTSStanding
 {
 	int32 Side = -1;
 	bool bIdle = false; // nothing to do: it makes way for its own side
+	bool bFlies = false; // over all who walk, as long as it goes somewhere or has something to do
 };
 
 /**
@@ -229,6 +231,8 @@ private:
 	bool Project(const FUnit& Unit, const FVector& At, const FVector& Within, FVector& On) const;
 	void SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh);
 	static bool Stands(const FUnit& Unit);
+	/** Over those who walk, and in nobody's way but that of others in flight; one with nothing to do has come down among them. */
+	static bool InAir(const FUnit& Unit);
 	/** Each look: who has to make way, and who may go back. */
 	void LookForWalkers();
 	/** A way to ground where Unit is out of the way of Walker. */
