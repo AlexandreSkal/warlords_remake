@@ -1042,7 +1042,7 @@
           "building": "bwg0",
           "name": "Stone: Humans, Dwarves, High Elves",
           "how": "base",
-          "own": "made; the High Elves keep every piece, size and rule and change only the look: `high-elves/walls`"
+          "own": "made; the High Elves keep every piece, size and rule and change only the look: `high-elves/walls`, art/models/common/walls/elf.py (T704)"
         },
         {
           "building": "bwe0",
@@ -1148,7 +1148,7 @@
     {
       "id": "elf-trees",
       "name": "Great trees of the Elves",
-      "summary": "One great tree: trunk, crown and the way it grows. Leaves and foot change.",
+      "summary": "One great tree: trunk, crown and the way it grows. Leaves and foot change. Made by script in art/models/high-elves/buildings/tree_of_gold.py (T704): another tree is a change of its textures.py.",
       "base": {
         "art": "high-elves/tree-of-gold",
         "slot": "model/body"
@@ -1183,7 +1183,7 @@
     {
       "id": "elf-ranges",
       "name": "Shooting Range and Gallery",
-      "summary": "The same long court with targets.",
+      "summary": "The same long court with targets. Made by script in art/models/high-elves/buildings/shooting_range.py (T704).",
       "base": {
         "art": "high-elves/shooting-range",
         "slot": "model/body"
@@ -1206,7 +1206,7 @@
     {
       "id": "elf-towers",
       "name": "Towers of the Elves",
-      "summary": "The same round tower with a pointed roof: body and construction once, stone, roof and ornaments change.",
+      "summary": "The same round tower with a pointed roof: body and construction once, stone, roof and ornaments change. Made by script in art/models/high-elves/buildings/high_elf_tower.py (T704).",
       "base": {
         "art": "high-elves/high-elf-tower",
         "slot": "model/body"

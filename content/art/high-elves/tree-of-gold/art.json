@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:40.630Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1862001,
+              "sha256": "f9e8c27ddceac6cae22f169c5cc799174d8e6ed2d709f30ee5944816348a49cd"
+            },
+            {
+              "name": "tree-of-gold-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9735492,
+              "sha256": "a40224d6b57b62fc1af3121457885cb452930ddb8382b3ac88e9ad79d9ff709c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Tree of Gold: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:40.799Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2676196,
+              "sha256": "0d5e1b2f81466fc9fb3cbbb3a6498305abdccb35c98a3130894fb589965a7627"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1871936,
+              "sha256": "0550f3923c423aaaa799eda1809a133c214c1e677a24c40def65b1f7af68467c"
+            },
+            {
+              "name": "tree-of-gold-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6876060,
+              "sha256": "850b2ad735f7423add73a0ed1bf601f4bbd6ee0173a2a1a56b38027c36001d4f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Tree of Gold pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:41.160Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2347039,
+              "sha256": "5b90f74fa1d8fa9eefbcac217ba703dace48e2d3d0320173bb9067c324a7f54e"
+            },
+            {
+              "name": "tree-of-gold-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6060892,
+              "sha256": "07e66244948d3ed8886b86f53344dd15b66f9672b52ca66a369d1d8ac7d6ced4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:41.363Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2390413,
+              "sha256": "1b95da3efe6598bf6786be788ae8f106557190724f676fe9e735d582d608c7c3"
+            },
+            {
+              "name": "tree-of-gold-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6414452,
+              "sha256": "53e607c7524d81dbe718844e417f444261bcbea943e7b2148f8bc50929284c36"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:41.578Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 389642,
+              "sha256": "a6305d3149a9a9efbcfae7fadf329de3caebee670d472e7d863babb838057765"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:36.131Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1729490,
+              "sha256": "9babfd3c57dac2f9c7d85432eb4d1e63268c7c1ed03c3cdc7513211af19be2c6"
+            },
+            {
+              "name": "high-elf-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8153168,
+              "sha256": "f601e7cdb8939a262ffb82b8e04041de1a932e681e4a2895c020ad81a7a891c8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "High Elf Tower: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:36.389Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2422442,
+              "sha256": "4ca78382200e9e7d34af18f4ff561a583bd126298ea10a6627dd07e181f74a18"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1725513,
+              "sha256": "2cb917da097b39acde5eeb4d199c8e2073486a96804d02f77570619359f58b53"
+            },
+            {
+              "name": "high-elf-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5468996,
+              "sha256": "c62324dddc5ee7e62df3dfefd45b5d0d0a5b7105b165e24a709649b586337c32"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "High Elf Tower pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:36.826Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2388162,
+              "sha256": "290bd25c8dd641eb54a5f7bd3d3ab82312e5b9c031c6956a51b0ffe2776aa393"
+            },
+            {
+              "name": "high-elf-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5563668,
+              "sha256": "1cdefa579e586d7816e38aee3c4c9b713d42f5fd97187760d93fc9495fa5b758"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:37.092Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2465021,
+              "sha256": "fcf1fa2984c95c9396c6c935cf21f1bfbf20ebee5306e9572700a673ce2cb623"
+            },
+            {
+              "name": "high-elf-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6155136,
+              "sha256": "a22b1bcfbba86c5da3b8fa7bb2c8640c9efbfe090fa2664c3571a07a425d1d1b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:37.347Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 388166,
+              "sha256": "83e0fc11b14344b3ce9a5e026a651bf6038d69ccc7a0116cc3f757842b4c5a3f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
