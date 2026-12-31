@@ -11,6 +11,8 @@ The owner reported overlapping fighters in the centre, lost or passive second ra
 
 ## Recorded runs · T708 · 7daf26bc
 
+[Start here · 50 vs 50 at half speed, gameplay beside diagnostics, 6–13 s](/effects-media/t708-ranks-focus.mp4)
+
 | Scenario | Gameplay | Diagnostics | Inspect |
 | --- | --- | --- | --- |
 | 50 vs 50 · ten wide vs five wide | [Watch](/effects-media/t708-ranks.mp4) | [Analyze](/effects-media/t708-ranks-debug.mp4) | 7–11 s, rear ranks and open shoulders |
