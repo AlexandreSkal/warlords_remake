@@ -1469,6 +1469,32 @@ void AWarScreen::SetBenchRace(int32 Of, FName Race)
 	Refresh();
 }
 
+void AWarScreen::SaveBenchArmy(int32 Of)
+{
+	if (Bench().Save(Of, BenchName[Of - 1]))
+	{
+		BenchName[Of - 1].Reset();
+	}
+}
+
+void AWarScreen::TakeBenchArmy(int32 Of, const FString& Name)
+{
+	const FName Race = Bench().Army(Of).Race;
+	Name.IsEmpty() ? Bench().TakeNext(Of) : Bench().Take(Of, Name);
+	if (Of == MarkedSide && Bench().Army(Of).Race != Race)
+	{
+		MarkedRow = INDEX_NONE; // another list of units
+	}
+	Refresh();
+}
+
+void AWarScreen::ClearBench()
+{
+	Bench().Clear();
+	OpenBench(true);
+	Refresh();
+}
+
 void AWarScreen::PlaceBenchHere()
 {
 	if (const AWarCameraPawn* Mine = Eye())
@@ -1504,6 +1530,7 @@ bool AWarScreen::PressBenchKey(const FKey& Key, bool bCtrl, bool bShift)
 	if (Key == EKeys::BackSpace) { bShift ? PlaceBenchHere() : (void)Now.Place(); return true; }
 	if (Key == EKeys::End) { Now.NextApart(); return true; }
 	if (Key == EKeys::Insert) { Lead(3 - Side()); return true; }
+	if (bCtrl && Key == EKeys::Delete) { ClearBench(); return true; }
 	if (Key == EKeys::Home) { SetSpeed((NowSpeed + 1) % FMath::Max(AllSpeeds.Num(), 1)); return true; }
 	if (!IsBenchOpen())
 	{
@@ -1535,6 +1562,8 @@ bool AWarScreen::PressBenchKey(const FKey& Key, bool bCtrl, bool bShift)
 		return true;
 	}
 	if (Key == EKeys::Delete) { Now.Empty(MarkedSide); return true; }
+	if (Key == EKeys::F5) { SaveBenchArmy(MarkedSide); return true; }
+	if (Key == EKeys::F6) { bCtrl ? (void)Now.Forget(MarkedSide) : TakeBenchArmy(MarkedSide); return true; }
 	return false;
 }
 

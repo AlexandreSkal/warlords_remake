@@ -5,6 +5,7 @@
 
 class AWarScreen;
 class SConstraintCanvas;
+class SEditableTextBox;
 class SWarCampaignMap;
 struct FSlateBrush;
 struct FWarButton;
@@ -92,7 +93,9 @@ private:
 	/** In SWarStartMenu.cpp. */
 	TSharedRef<SWidget> StartMenu();
 	TSharedRef<SWidget> TestTools();
-	TSharedRef<SWidget> Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, bool bUnits = false);
+	TSharedRef<SWidget> Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, TFunction<FString(FName)> Name = nullptr);
+	/** A line to write a name in. Enter: when Enter is pressed; Changed: at each letter. */
+	TSharedRef<SEditableTextBox> NameBox(const TCHAR* Hint, TFunction<void()> Enter = nullptr, TFunction<void(const FString&)> Changed = nullptr);
 	FName TestRace = TEXT("dwarves");
 	/** In SWarCampaign.cpp. */
 	TSharedRef<SWidget> CampaignPage();

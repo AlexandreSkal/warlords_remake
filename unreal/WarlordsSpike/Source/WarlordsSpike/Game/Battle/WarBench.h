@@ -26,6 +26,14 @@ struct WARLORDSSPIKE_API FWarArmy
 	static bool Read(const FString& Text, FWarArmy& Out);
 };
 
+/** An army of the bench kept under a name. */
+struct FWarSavedArmy
+{
+	FString Name;
+	/** As FWarArmy::Text writes it; read only when it is taken, so that a unit missing today is not lost from the file. */
+	FString Text;
+};
+
 namespace WarBench
 {
 	/** The races of `first-units` in content/mechanics/starting-towers.json. */
@@ -70,6 +78,25 @@ public:
 	/** More or fewer of a unit. The armies stand anew a moment later, unless they were already sent. */
 	void Change(int32 Side, FName Type, int32 By);
 	void Empty(int32 Side);
+	/** Takes both armies away at once, from the map too, also in the middle of a fight. */
+	void Clear();
+
+	/** Armies kept under a name (T720). Any of them can stand on either side. */
+	const TArray<FWarSavedArmy>& Saved() const { return Kept; }
+	/** The saved army a side was taken from or saved as last; empty when there is none. */
+	const FString& SavedAs(int32 Side) const { return Names[Side - 1]; }
+	/** Whether the army is no longer as it was saved. */
+	bool DiffersFromSaved(int32 Side) const;
+	/** Keeps the army of a side, in place of one of the same name. Without a name it gets one from its units. News says what came of it. */
+	bool Save(int32 Side, const FString& Name);
+	/** Puts a saved army on a side, on the map at once. */
+	bool Take(int32 Side, const FString& Name);
+	/** The one after the army this side has now. */
+	bool TakeNext(int32 Side);
+	/** Drops the saved army this side was taken from; the units stay. */
+	bool Forget(int32 Side);
+	/** Where saved armies are kept. */
+	FString SavedFile;
 
 	/** Metres between the first rows. Below about 25 they see each other and fight at once. */
 	int32 Apart() const { return Metres; }
@@ -104,6 +131,11 @@ private:
 	void Step();
 	void Touch();
 	void Keep() const;
+	bool ReadSaved();
+	bool WriteSaved() const;
+	int32 FindSaved(const FString& Name) const;
+	/** "Orcs: 10 Ogre, 10 Goblin". */
+	FString NameFor(const FWarArmy& Army) const;
 	/** Where everybody would stand around a place, side 1 at the left of the screen. */
 	TArray<FStand> Stands(const FVector& Around) const;
 	/** Moves a place onto ground that can be walked on; false when there is none. */
@@ -131,6 +163,10 @@ private:
 	bool bChanged = false;
 	/** Somebody was given an order since they were placed. */
 	bool bSent = false;
+	TArray<FWarSavedArmy> Kept;
+	FString Names[2];
+	/** The file of saved armies is there but cannot be read: it is not written over. */
+	bool bSavedBroken = false;
 	double PlaceAfter = 0.0;
 	double LookAfter = 0.0;
 	FString Told;

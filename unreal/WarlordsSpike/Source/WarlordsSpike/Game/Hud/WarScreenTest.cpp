@@ -160,9 +160,24 @@ bool FWarScreenBenchTest::RunTest(const FString&)
 		TestFalse(TEXT("a match has no bench"), Screen.IsBenchShown() || Screen.PressKey(EKeys::BackSpace));
 		Screen.Lead(2);
 		TestEqual(TEXT("nor can its enemy be led"), Screen.Side(), 1);
+		Bench.SavedFile = FPaths::ProjectIntermediateDir() / TEXT("BenchArmiesOfTheScreen.json");
+		IFileManager::Get().Delete(*Bench.SavedFile);
+		ON_SCOPE_EXIT { IFileManager::Get().Delete(*Bench.SavedFile); };
 		Bench.Open(TEXT("?Bench=1?Army1=dwarves_dwarf-infantry.4?Army2=orcs_orc.4"), false);
 		TestTrue(TEXT("it begins with its armies open"), Screen.IsBenchOpen());
 		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click, bool bCtrl = false, bool bShift = false) { bKeys ? (void)Screen.PressKey(Key, bCtrl, bShift) : Click(); };
+
+		// Saved, all away, and back as they were (T720).
+		Screen.BenchName[0] = TEXT("Four");
+		Do(EKeys::F5, [&] { Screen.SaveBenchArmy(1); });
+		TestTrue(TEXT("saved under the written name"), Bench.Saved().Num() == 1 && Bench.SavedAs(1) == TEXT("Four") && Screen.BenchName[0].IsEmpty());
+		Screen.OpenBench(false);
+		Do(EKeys::Delete, [&] { Screen.ClearBench(); }, true);
+		TestTrue(TEXT("both armies cleared, the lists open"), Bench.Alive(1).IsEmpty() && Bench.Alive(2).IsEmpty() && Screen.IsBenchOpen());
+		Do(EKeys::F6, [&] { Screen.TakeBenchArmy(1, TEXT("Four")); });
+		TestTrue(TEXT("the saved one stands again"), Bench.Alive(1).Num() == 4 && Bench.SavedAs(1) == TEXT("Four"));
+		Do(EKeys::F6, [&] { Bench.Forget(1); }, true);
+		TestTrue(TEXT("forgotten"), Bench.Saved().IsEmpty() && Bench.Alive(1).Num() == 4);
 
 		// The third unit of each side, counted from the first.
 		Screen.PressKey(EKeys::PageDown);

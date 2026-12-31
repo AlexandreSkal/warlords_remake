@@ -346,7 +346,7 @@ key Escape
 click 952 864
 240
 expect layout 'Match' map 'Green Valley'
-click 1110 725
+tap start-name
 5
 key M
 type My base
@@ -354,14 +354,14 @@ type My base
 expect map 'Green Valley'
 shot {OUT}/7-name.png
 10
-click 1424 725
+tap start-save
 10
 expect layout 'My base'
 shot {OUT}/8-saved.png
 10
-click 1424 725
+tap start-forget
 10
-expect layouts 8
+expect layouts 5
 key Three
 10
 key Enter
@@ -385,16 +385,38 @@ key Escape
 10
 click 952 864
 240
-key Six
+key Four
 10
-expect layout '500 against 500'
+expect layout 'Army against army'
+shot {OUT}/11-bench-menu.png
+10
 key Enter
-500
-shot {OUT}/11-battle.png
+300
+tap bench-name-1
+5
+type Fifty B
+5
+shot {OUT}/12-bench-name.png
+10
+tap bench-save-1
+10
+tap bench-save-2
+10
+shot {OUT}/13-bench-saved.png
+10
+tap bench-clear
+30
+shot {OUT}/14-bench-clear.png
+10
+key F6
+30
+shot {OUT}/15-bench-taken.png
+10
+tap bench-saved-2
+20
+shot {OUT}/16-bench-list.png
 10
 key Escape
-10
-shot {OUT}/12-battle-pause.png
 10
 """
 elif os.environ.get("HUD_CAMPAIGN"):  # by play_match.sh --campaign: the map of Etheria, a battle that is won and one that is lost (T659)

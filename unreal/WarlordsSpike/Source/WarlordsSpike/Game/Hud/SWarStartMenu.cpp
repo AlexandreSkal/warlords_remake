@@ -18,24 +18,37 @@
 #include "Game/WarCatalog.h"
 #include "Game/Vision/WarSight.h"
 
-TSharedRef<SWidget> SWarScreen::Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, bool bUnits)
+TSharedRef<SWidget> SWarScreen::Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, TFunction<FString(FName)> Name)
 {
 	return SNew(SBox).HeightOverride(40.f)
 	[
 		SNew(SComboButton)
 		.ButtonContent()[Words(Label, 17.f, FLinearColor::White)]
-		.OnGetMenuContent_Lambda([Items, Pick, bUnits]() -> TSharedRef<SWidget>
+		.OnGetMenuContent_Lambda([Items, Pick, Name]() -> TSharedRef<SWidget>
 		{
 			FMenuBuilder List(true, nullptr);
 			for (FName Id : Items())
 			{
-				const FString Text = bUnits ? FWarCatalog::Get().Unit(Id)->Name : WarBench::RaceName(Id);
+				const FString Text = Name ? Name(Id) : WarBench::RaceName(Id);
 				List.AddMenuEntry(FText::FromString(Text), FText::GetEmpty(), FSlateIcon(),
 					FUIAction(FExecuteAction::CreateLambda([Pick, Id] { Pick(Id); })));
 			}
 			return SNew(SBox).MaxDesiredHeight(360.f)[SNew(SScrollBox) + SScrollBox::Slot()[List.MakeWidget()]];
 		})
 	];
+}
+
+TSharedRef<SEditableTextBox> SWarScreen::NameBox(const TCHAR* Hint, TFunction<void()> Enter, TFunction<void(const FString&)> Changed)
+{
+	return SNew(SEditableTextBox)
+		.Font(FWarScreenArt::Font(17.f))
+		.HintText(FText::FromString(Hint))
+		.OnTextChanged_Lambda([Changed](const FText& Text) { if (Changed) { Changed(Text.ToString()); } })
+		.OnTextCommitted_Lambda([Enter](const FText&, ETextCommit::Type How)
+		{
+			if (How == ETextCommit::OnEnter && Enter) { Enter(); }
+			FSlateApplication::Get().SetAllUserFocusToGameViewport();
+		});
 }
 
 TSharedRef<SWidget> SWarScreen::CheatButton(int32 Index, TFunction<bool()> On, TFunction<void()> Do, float Pixels)
@@ -82,10 +95,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 	Rules->AddSlot().AutoHeight().Padding(0.f, 3.f)
 		[Row([Menu] { return Menu->Now().Units ? FString::Printf(TEXT("%d of every unit at the start: yes (E)"), Menu->Now().Units) : FString(TEXT("Some of every unit at the start: no (E)")); }, [Menu] { Menu->SwitchUnits(); })];
 
-	const TSharedRef<SEditableTextBox> Name = SNew(SEditableTextBox)
-		.Font(FLook::Font(17.f))
-		.HintText(FText::FromString(TEXT("Name to save it under")))
-		.OnTextCommitted_Lambda([](const FText&, ETextCommit::Type) { FSlateApplication::Get().SetAllUserFocusToGameViewport(); });
+	const TSharedRef<SEditableTextBox> Name = NameBox(TEXT("Name to save it under"));
 	const TWeakPtr<SEditableTextBox> Written = Name;
 	const auto Save = [this, Written]
 	{
@@ -96,11 +106,11 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 		FSlateApplication::Get().SetAllUserFocusToGameViewport();
 	};
 	const TSharedRef<SWidget> Keep = SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Name]
-		+ SHorizontalBox::Slot().AutoWidth().Padding(8.f, 0.f, 0.f, 0.f)[SNew(SBox).WidthOverride(120.f)[Row([] { return FString(TEXT("Save")); }, Save)]]
+		+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Named(TEXT("start-name"), Name)]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(8.f, 0.f, 0.f, 0.f)[Named(TEXT("start-save"), SNew(SBox).WidthOverride(120.f)[Row([] { return FString(TEXT("Save")); }, Save)])]
 		+ SHorizontalBox::Slot().AutoWidth()
 		[
-			ShownWhen([Menu] { return Menu->Now().bOwn; }, SNew(SBox).WidthOverride(130.f).Padding(FMargin(8.f, 0.f, 0.f, 0.f))[Row([] { return FString(TEXT("Delete")); }, [Menu] { Menu->Forget(); })])
+			ShownWhen([Menu] { return Menu->Now().bOwn; }, Named(TEXT("start-forget"), SNew(SBox).WidthOverride(130.f).Padding(FMargin(8.f, 0.f, 0.f, 0.f))[Row([] { return FString(TEXT("Delete")); }, [Menu] { Menu->Forget(); })]))
 		];
 
 	return ShownWhen([this, Menu] { return Menu->IsAsking() && !Screen->Campaign().IsOpen(); },
@@ -151,7 +161,7 @@ TSharedRef<SWidget> SWarScreen::TestTools()
 	{
 		const FWarUnitType* Selected = FWarCatalog::Get().Unit(Screen->TestUnit);
 		return Selected ? Selected->Name : FString(TEXT("Choose a unit"));
-	}, [this] { return WarBench::Units(TestRace); }, [this](FName Id) { Screen->TestUnit = Id; Screen->TestResult.Reset(); }, true);
+	}, [this] { return WarBench::Units(TestRace); }, [this](FName Id) { Screen->TestUnit = Id; Screen->TestResult.Reset(); }, [](FName Id) { return FWarCatalog::Get().Unit(Id)->Name; });
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[Words(TEXT("Add units"), 24.f, FLook::Gold)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 4)[Race]

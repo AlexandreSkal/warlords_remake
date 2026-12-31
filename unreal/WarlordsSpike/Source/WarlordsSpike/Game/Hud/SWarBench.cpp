@@ -5,6 +5,8 @@
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarStandIn.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/SBoxPanel.h"
@@ -14,6 +16,7 @@ namespace
 	using FLook = FWarScreenArt;
 	constexpr int32 MostRows = 32; // units of a race the list can show
 	constexpr float RowHigh = 30.f;
+	constexpr int32 NameLetters = 30; // of a saved army on its button
 
 	const TCHAR* Whose(int32 Side) { return Side == 1 ? TEXT("You") : TEXT("Enemy"); }
 }
@@ -64,6 +67,7 @@ TSharedRef<SWidget> SWarScreen::BenchOrders()
 	}
 	All->AddSlot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("Shift: back, Ctrl: stop"), 13.f, FLook::Dim)];
 	All->AddSlot().AutoHeight().Padding(0.f, 12.f, 0.f, 2.f)[Button(TEXT("bench-place"), [] { return FString(TEXT("Place again (Backspace)")); }, [Bench] { Bench->Place(); }, [Bench] { return Bench->IsWaiting(); })];
+	All->AddSlot().AutoHeight().Padding(0.f, 2.f)[Button(TEXT("bench-clear"), [] { return FString(TEXT("Clear both armies (Ctrl+Delete)")); }, [this] { Screen->ClearBench(); })];
 	All->AddSlot().AutoHeight().Padding(0.f, 2.f)[Button(TEXT("bench-here"), [] { return FString(TEXT("Place where I look (Shift+Backsp.)")); }, [this] { Screen->PlaceBenchHere(); })];
 	All->AddSlot().AutoHeight().Padding(0.f, 2.f)[Button(TEXT("bench-apart"), [Bench] { return FString::Printf(TEXT("%d m apart (End)"), Bench->Apart()); }, [Bench] { Bench->NextApart(); })];
 	All->AddSlot().AutoHeight().Padding(0.f, 2.f)[Button(TEXT("bench-lead"), [this] { return FString::Printf(TEXT("You command: %s (Insert)"), Screen->Side() == 1 ? TEXT("your army") : TEXT("the enemy")); }, [this] { Screen->Lead(3 - Screen->Side()); })];
@@ -81,7 +85,7 @@ TSharedRef<SWidget> SWarScreen::BenchOrders()
 	All->AddSlot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
 	[
 		ShownWhen([Bench] { return Bench->IsWaiting() || !Bench->News().IsEmpty(); },
-			Words([Bench] { return Bench->IsWaiting() ? FString(TEXT("The armies changed: place them again")) : Bench->News(); }, 15.f, FLook::Ember, true))
+			Words([Bench] { return Bench->News().IsEmpty() ? FString(TEXT("The armies changed: place them again")) : Bench->News(); }, 15.f, FLook::Ember, true))
 	];
 	return SNew(SBox).WidthOverride(290.f)[Framed(TEXT("menu"), 16.f, All)];
 }
@@ -122,6 +126,48 @@ TSharedRef<SWidget> SWarScreen::BenchArmy(int32 Side)
 		Step(10);
 		Rows->AddSlot()[ShownWhen([Id, Row] { return !Id(Row).IsNone(); }, SNew(SBox).HeightOverride(RowHigh)[Line])];
 	}
+	// The keys work on the side that is marked, so only its buttons name them.
+	const auto Keyed = [this, Side](const TCHAR* Text, const TCHAR* Key) { return FString(Text) + (Screen->BenchSide() == Side ? FString::Printf(TEXT(" (%s)"), Key) : FString()); };
+	const TSharedRef<SEditableTextBox> Name = NameBox(TEXT("Name (optional)"), [this, Side] { Screen->SaveBenchArmy(Side); },
+		[this, Side](const FString& Text) { Screen->BenchName[Side - 1] = Text; });
+	Name->SetText(TAttribute<FText>::CreateLambda([this, Side] { return FText::FromString(Screen->BenchName[Side - 1]); }));
+	const TSharedRef<SWidget> Saved = SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot()
+			[
+				Named(FName(FString::Printf(TEXT("bench-saved-%d"), Side)), Choice([Bench, Side, Keyed]
+				{
+					const FString& Now = Bench->SavedAs(Side);
+					if (Now.IsEmpty())
+					{
+						return Bench->Saved().IsEmpty() ? FString(TEXT("No saved army yet")) : Keyed(TEXT("Saved armies"), TEXT("F6"));
+					}
+					return (Now.Len() > NameLetters ? Now.Left(NameLetters - 3) + TEXT("...") : Now) + (Bench->DiffersFromSaved(Side) ? TEXT(" *") : TEXT(""));
+				}, [Bench]
+				{
+					TArray<FName> All;
+					for (const FWarSavedArmy& Each : Bench->Saved()) { All.Add(FName(*Each.Name)); }
+					return All;
+				}, [this, Side](FName Id) { Screen->TakeBenchArmy(Side, Id.ToString()); }, [](FName Id) { return Id.ToString(); }))
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				ShownWhen([Bench, Side] { return !Bench->SavedAs(Side).IsEmpty(); }, Named(FName(FString::Printf(TEXT("bench-forget-%d"), Side)),
+					SNew(SBox).WidthOverride(84.f).HeightOverride(40.f).Padding(FMargin(6.f, 0.f, 0.f, 0.f))[PlainButton([] { return FString(TEXT("Forget")); }, 15.f, [Bench, Side] { Bench->Forget(Side); })]))
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().VAlign(VAlign_Center)[Named(FName(FString::Printf(TEXT("bench-name-%d"), Side)), Name)]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				Named(FName(FString::Printf(TEXT("bench-save-%d"), Side)), SNew(SBox).WidthOverride(150.f).HeightOverride(34.f).Padding(FMargin(6.f, 0.f, 0.f, 0.f))
+					[PlainButton([Keyed] { return Keyed(TEXT("Save army"), TEXT("F5")); }, 15.f, [this, Side] { Screen->SaveBenchArmy(Side); FSlateApplication::Get().SetAllUserFocusToGameViewport(); })])
+			]
+		];
 	return SNew(SBox).WidthOverride(370.f)
 	[
 		SNew(SVerticalBox)
@@ -131,12 +177,13 @@ TSharedRef<SWidget> SWarScreen::BenchArmy(int32 Side)
 			Named(FName(FString::Printf(TEXT("bench-race-%d"), Side)),
 				Choice([Bench, Side, IsMarked] { return FString(IsMarked(INDEX_NONE) ? TEXT("> ") : TEXT("")) + WarBench::RaceName(Bench->Army(Side).Race); }, &WarBench::Races, [this, Side](FName Race) { Screen->SetBenchRace(Side, Race); }))
 		]
-		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).MaxDesiredHeight(560.f)[Rows]]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 6.f)[Saved]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).MaxDesiredHeight(476.f)[Rows]]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
 		[
 			Named(FName(FString::Printf(TEXT("bench-empty-%d"), Side)), SNew(SBox).HeightOverride(34.f)[PlainButton([] { return FString(TEXT("Take all away (Delete)")); }, 15.f, [Bench, Side] { Bench->Empty(Side); })])
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 6.f, 0.f, 0.f)
-			[Words(Side == 1 ? TEXT("Grey: no model yet, a plain figure") : TEXT("Keys: Page Up, Page Down, -, = (Shift: 10)"), 14.f, FLook::Dim)]
+			[Words(Side == 1 ? TEXT("Grey: no model yet, a plain figure. *: changed since saved") : TEXT("Page Up, Page Down, -, = (Shift: 10). Ctrl+F6: forget"), 14.f, FLook::Dim)]
 	];
 }
