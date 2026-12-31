@@ -129,6 +129,16 @@ void AWarGameMode::StartPlay()
 		AskWhatToPlay();
 		return;
 	}
+#if !UE_BUILD_SHIPPING
+	if (UGameplayStatics::GetIntOption(OptionsString, TEXT("CombatLab"), 0) == 1)
+	{
+		Match->AddSide(1);
+		Match->AddSide(2);
+		Cover(false);
+		Match->Begin();
+		return;
+	}
+#endif
 	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
 	{
 		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);
