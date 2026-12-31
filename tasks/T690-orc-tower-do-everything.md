@@ -68,4 +68,5 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - Primary checkout: OrcTower imported with its rubble; all of `Warlords.Game` passed there but `Hud.Screen.Upgrade`, which asks for 22 GB.
 - `vfx/attack` v003 passed. Left open: below the horns the edge of the boulder may sink up to 11 cm into the frame of the door at a target at its very
   foot (`wall` 205 instead of 195 would clear it), and nobody is seen throwing.
-- Waits for the owner: the step `game`. The primary checkout has the art of the tower; the last C++ (v003 of the throw) needs a build there.
+- The primary checkout has the art and the last C++; every test of `Warlords.Game` passed there but `Hud.Screen.Upgrade`, not run: it asks for 22 GB.
+- Waits for the owner: the step `game`.
