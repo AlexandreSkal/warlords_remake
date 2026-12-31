@@ -1608,6 +1608,10 @@ bool FWarScreenCampaignTest::RunTest(const FString&)
 		TestFalse(TEXT("the keys of the menu and the match rest"), Screen.PressKey(EKeys::O) || Screen.PressKey(EKeys::B));
 		Do(EKeys::H, [&] { Now.LookHome(); });
 		TestTrue(TEXT("back to the capital"), Now.Eye.Near > 1.4 && Now.Eye.ToRoom(Now.Table().Provinces()[Now.Table().Realm(Now.Race())->Capital].At).ComponentwiseAllGreaterThan(FVector2D::ZeroVector));
+		Do(EKeys::E, [&] { Now.SwitchExample(); });
+		TestTrue(TEXT("the example"), Now.ShowsExample());
+		Do(EKeys::E, [&] { Now.SwitchExample(); });
+		TestFalse(TEXT("and one's own campaign"), Now.ShowsExample());
 		// A map of tiles with nothing in it is enough to change to it.
 		Now.AtlasFolder = FPaths::ProjectIntermediateDir() / TEXT("AtlasOfTheScreenTest");
 		FFileHelper::SaveStringToFile(TEXT("{\"format\":\"warlords-atlas\",\"version\":1,\"tile\":512,\"levels\":[1]}"), *(Now.AtlasFolder / TEXT("atlas.json")));

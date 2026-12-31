@@ -42,6 +42,14 @@ whole continent, the switch to it, and the picture of the Hub, in tasks of their
 11. Motion: sea, shadows of clouds, snow in the north, smoke and lava at the Daemons. No day and night.
 12. The present map stays in the game until the owner approves the new one.
 
+## Owner after the first try (2026-12-31)
+
+- No landmarks for now, only the castles of the capitals (instead of decision 9); other details come later. Their clearings are still in the tiles:
+  leave ordinary places out of `region.py --places` before the next long render.
+- The sword stands in the middle of the province. What can be attacked glitters much more. Banners are seen from afar, and the lands take the
+  colour of who holds them, so that one sees at any zoom what is taken.
+- "Example (E)" shows lands taken late in a campaign, only to look at; it is never saved.
+
 ## Acceptance checks
 
 - [x] The stretch can be played in the game, beside the present map (M).
@@ -60,7 +68,7 @@ whole continent, the switch to it, and the picture of the Hub, in tasks of their
 - Tiles: 47 MB now. Estimate for the whole continent at 160: about 350 MB, about two hours of Blender on the processor in parts, 9 to 11 GB of memory.
 - Repaired on the way: `ReadShrinking` sent a texture to the render thread while its smaller versions were still added. It was there before, and
   crashed the game once when the reading became faster.
-- `check_atlas.steps` looks at the map, `play_match.sh --campaign` still passes with both battles.
+- `check_atlas.steps` (with the example) looks at the map, `play_match.sh --campaign` still passes with both battles.
 - All tests of `Warlords.Game` passed in the worktree. No independent critic has looked at it.
 - Not made: falling snow in the north, smoke and lava at the Daemons (outside the stretch); the sea has glints but no waves. Eight races show their old
   castle figure, as agreed.

@@ -46,6 +46,20 @@ shot {OUT}/07-whole.png
 10
 300
 expect near 1
+tap campaign-example
+60
+shot {OUT}/10-example-whole.png
+10
+tap campaign-home
+120
+shot {OUT}/11-example-near.png
+10
+tap campaign-farther
+tap campaign-farther
+120
+shot {OUT}/12-example-middle.png
+10
+tap campaign-example
 tap campaign-map
 30
 shot {OUT}/08-first-map.png

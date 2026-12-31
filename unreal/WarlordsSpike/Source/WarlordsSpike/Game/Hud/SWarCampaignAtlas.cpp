@@ -23,7 +23,7 @@ namespace
 
 	// Units of the screen for a point: nearer than Close the lands have their own names and lines, farther only the realms.
 	constexpr double Close = 2.4;
-	constexpr double LeastCastle = 1.05, LeastLandmark = 1.5;   // a castle never gets smaller than at this scale, a landmark goes away
+	constexpr double LeastCastle = 1.05;   // a castle never gets smaller than at this scale
 	constexpr double CastleSize = 0.85;                         // of its picture, which is sharp a little nearer than one can go
 	constexpr double GlideSpeed = 13.0;                         // of the way, for a second
 	constexpr double Ahead = 0.15;                              // tiles asked for beyond the edges of the view, in parts of it
@@ -144,7 +144,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 	Layer += 2 + Tiles.Coarsest();
 	if (Colours)
 	{
-		Box(Layer, Colours.Get(), Eye.ToRoom(FVector2D::ZeroVector), Eye.Size * Scale, FLinearColor(1.f, 1.f, 1.f, 0.75f));
+		Box(Layer, Colours.Get(), Eye.ToRoom(FVector2D::ZeroVector), Eye.Size * Scale, FLinearColor(1.f, 1.f, 1.f, float(FMath::GetMappedRangeValueClamped(FVector2D(1.5, 6.0), FVector2D(1.0, 0.45), Scale))));
 	}
 
 	// ---------------------------------------------------------------- What moves on it
@@ -212,6 +212,8 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 			}
 		}
 	};
+	// Under all that tells something: a cloud must not hide a banner.
+	Sky(++Layer, false);
 	Layer += 2;
 	if (!bClose)
 	{
@@ -229,13 +231,22 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 	{
 		for (const int32 Index : Campaign->Targets())
 		{
-			Outline(Index, OpenInk, 2.f);
+			// It breathes, with a wide light round it.
+			const float Breath = float(0.5 + 0.5 * FMath::Sin(Now * 2.6));
+			for (const TArray<FVector2f>& Line : All[Index].Shape)
+			{
+				if (InView(All[Index].Box))
+				{
+					Lines(Layer - 1, Line, FLinearColor(1.f, 0.62f, 0.12f, 0.16f + 0.22f * Breath), 13.f);
+				}
+			}
+			Outline(Index, OpenInk, 2.5f + Breath);
 		}
 	}
 	Layer += 2;
 	Outline(Over, FArt::Pale, 2.5f);
 	Outline(Campaign->Chosen(), FArt::Gold, 3.5f);
-	++Layer;
+	Layer += 2;
 	if (bStars)
 	{
 		const FSlateBrush* Star = Picture(TEXT("star"));
@@ -244,21 +255,21 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 			for (int32 Spot = 0; Spot < All[Index].Spots.Num(); ++Spot)
 			{
 				const double Phase = Now / StarSeconds + Spot * 0.32 + Index * 0.13;
-				const double Half = FMath::Clamp(3.0 * Scale, 5.0, 17.0) * (0.5 - 0.5 * FMath::Cos(Phase * UE_DOUBLE_TWO_PI));
+				const double Lit = FMath::Sqrt(0.5 - 0.5 * FMath::Cos(Phase * UE_DOUBLE_TWO_PI)), Half = FMath::Clamp(6.0 * Scale, 13.0, 40.0) * Lit;
 				if (Half > 0.7)
 				{
+					Box(Layer - 1, Picture(TEXT("sky-glow")), Eye.ToRoom(All[Index].Spots[Spot]) - FVector2D(Half, Half) * 1.7, FVector2D(Half, Half) * 3.4, FLinearColor(1.f, 0.72f, 0.2f, float(0.75 * Lit)));
 					Box(Layer, Star, Eye.ToRoom(All[Index].Spots[Spot]) - FVector2D(Half, Half), FVector2D(Half, Half) * 2.0);
 				}
 			}
 		}
 	}
 
-	// ---------------------------------------------------------------- Castles, landmarks and banners
+	// ---------------------------------------------------------------- Castles and banners
 	TArray<int32> Order;
 	for (int32 Index = 0; Index < All.Num(); ++Index)
 	{
-		// From afar only the castles are left, and what a race holds.
-		if (All[Index].bCapital || Scale > LeastLandmark || Lands.Holder(Index))
+		if (All[Index].bCapital || Lands.Holder(Index))
 		{
 			Order.Add(Index);
 		}
@@ -285,8 +296,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 		}
 		if (const FFigure* Figure = Figures.Find(Name))
 		{
-			const float Solid = Each.bCapital ? 1.f : float(FMath::GetMappedRangeValueClamped(FVector2D(LeastLandmark, LeastLandmark + 0.7), FVector2D(0.0, 1.0), Scale));
-			Box(++Layer, Picture(TEXT("atlas-") + Name), Foot - Figure->Size * Figure->Foot * Shown, Figure->Size * Shown, FLinearColor(1.f, 1.f, 1.f, Solid));
+			Box(++Layer, Picture(TEXT("atlas-") + Name), Foot - Figure->Size * Figure->Foot * Shown, Figure->Size * Shown);
 		}
 		else if (Each.bCapital)
 		{
@@ -302,15 +312,14 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 			if (Part > 0.0)
 			{
 				const FSlateBrush* Cloth = Banner(Holder->Race);
-				const double Fall = FMath::Square(1.0 - Part), High = FMath::Clamp(13.0 * Scale, 24.0, 92.0) * (1.0 + 0.5 * Fall);
+				const double Fall = FMath::Square(1.0 - Part), High = FMath::Clamp(20.0 * Scale, Each.bCapital ? 50.0 : 42.0, 120.0) * (1.0 + 0.5 * Fall);
 				const FVector2D Size(High * Cloth->GetImageSize().X / FMath::Max(Cloth->GetImageSize().Y, 1.f), High);
-				// Beside the figure; from afar over its castle.
-				const FVector2D Stands = Foot + (Each.bCapital ? (bClose ? FVector2D(21.0, 6.0) * Shown : FVector2D(0.0, -20.0 * Shown)) : FVector2D(Scale > LeastLandmark ? 9.0 * Scale : 0.0, 2.0)) - FVector2D(0.0, High * 1.2 * Fall);
+				// Beside its castle, from afar over it; in the middle of any other land, and a step aside for the sword.
+				const FVector2D Stands = Foot + (Each.bCapital ? (bClose ? FVector2D(21.0, 6.0) * Shown : FVector2D(0.0, -20.0 * Shown)) : FVector2D(Index == Campaign->Chosen() ? Size.X * 0.8 : 0.0, High * 0.5)) - FVector2D(0.0, High * 1.2 * Fall);
 				Box(++Layer, Cloth, Stands - FVector2D(Size.X * 0.5, Size.Y), Size, FLinearColor(1.f, 1.f, 1.f, float(FMath::Min(1.0, Part * 2.0))));
 			}
 		}
 	}
-	Sky(++Layer, false);
 
 	// ---------------------------------------------------------------- Names
 	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
@@ -331,7 +340,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 	const auto WriteProvince = [&](int32 Index, bool bAlways)
 	{
 		const FWarProvince& Each = All[Index];
-		const double Under = Each.bCapital ? 15.0 * FMath::Max(Scale * CastleSize, LeastCastle) : 8.0 * Scale;
+		const double Under = Each.bCapital ? 15.0 * FMath::Max(Scale * CastleSize, LeastCastle) : Index == Campaign->Chosen() ? FMath::Clamp(15.0 * Scale, 30.0, 85.0) : Lands.Holder(Index) ? FMath::Clamp(10.0 * Scale, 21.0, 60.0) : 0.0;
 		Write(Each.Name, Eye.ToRoom(Each.At) + FVector2D(0.0, Under + 12.0), Each.bCapital ? 22.f : 17.f, Each.bCapital, Each.bCapital ? CapitalInk : NameInk, bAlways);
 	};
 	if (All.IsValidIndex(Over))
@@ -366,7 +375,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 		const double Turn = FMath::Max(FMath::Abs(FMath::Cos(FMath::Fmod(Now, TurnSeconds) / TurnSeconds * UE_DOUBLE_TWO_PI)), 0.12);
 		const double High = FMath::Clamp(30.0 * Scale, 60.0, 170.0);
 		const FVector2D Size(High * Sword->GetImageSize().X / FMath::Max(Sword->GetImageSize().Y, 1.f) * Turn, High);
-		Box(++Layer, Sword, Eye.ToRoom(All[Campaign->Chosen()].At) - FVector2D(Size.X * 0.5, Size.Y + 10.0 * Scale), Size);
+		Box(++Layer, Sword, Eye.ToRoom(All[Campaign->Chosen()].At) - Size * 0.5, Size);
 	}
 	return Layer;
 }
