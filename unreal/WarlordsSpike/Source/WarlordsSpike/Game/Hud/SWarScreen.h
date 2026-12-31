@@ -101,6 +101,10 @@ private:
 	TSharedRef<SWidget> Menu();
 	/** Camera and size of the bases, to try while the match runs. */
 	TSharedRef<SWidget> TryPanel();
+	/** The test bench. In SWarBench.cpp. */
+	TSharedRef<SWidget> BenchPanel();
+	TSharedRef<SWidget> BenchOrders();
+	TSharedRef<SWidget> BenchArmy(int32 Side);
 	/** A slider for each kind of sound. In SWarSoundPanel.cpp. */
 	TSharedRef<SWidget> SoundPanel();
 	TSharedRef<SWidget> HeroAtTheEnd();

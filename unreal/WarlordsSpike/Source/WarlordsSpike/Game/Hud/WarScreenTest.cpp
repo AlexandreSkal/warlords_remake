@@ -12,6 +12,7 @@
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Battle/WarBench.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Voice/WarVoices.h"
 #include "Game/Vision/WarSight.h"
@@ -143,6 +144,78 @@ bool FWarScreenSandboxTest::RunTest(const FString&)
 		if (bKeys) Screen.PressKey(EKeys::G);
 		else Screen.ToggleTestFog();
 		TestEqual(TEXT("button reveals and key restores fog"), Sight.IsOn(), bKeys);
+	}
+	return true;
+}
+
+WAR_TEST(FWarScreenBenchTest, "Hud.Screen.Bench")
+bool FWarScreenBenchTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarBench& Bench = Screen.Bench();
+		TestFalse(TEXT("a match has no bench"), Screen.IsBenchShown() || Screen.PressKey(EKeys::BackSpace));
+		Screen.Lead(2);
+		TestEqual(TEXT("nor can its enemy be led"), Screen.Side(), 1);
+		Bench.Open(TEXT("?Bench=1?Army1=dwarves_dwarf-infantry.4?Army2=orcs_orc.4"), false);
+		TestTrue(TEXT("it begins with its armies open"), Screen.IsBenchOpen());
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click, bool bCtrl = false, bool bShift = false) { bKeys ? (void)Screen.PressKey(Key, bCtrl, bShift) : Click(); };
+
+		// The third unit of each side, counted from the first.
+		Screen.PressKey(EKeys::PageDown);
+		Screen.PressKey(EKeys::PageDown);
+		const FName Third = Bench.Roster(1)[2];
+		const int32 Had = Bench.Army(1).Count(Third);
+		Do(EKeys::Equals, [&] { Bench.Change(1, Third, 10); }, false, true);
+		Do(EKeys::Hyphen, [&] { Bench.Change(1, Third, -1); });
+		TestEqual(TEXT("ten more and one less"), Bench.Army(1).Count(Third), Had + 9);
+		Test.Run(1.f);
+		TestEqual(TEXT("they stand on the map"), Bench.Alive(1).Num(), Had ? 13 : 4 + 9);
+		while (Screen.BenchSide() == 1) { Screen.PressKey(EKeys::PageDown); }
+		TestEqual(TEXT("down into the other side, first its race"), Screen.BenchRow(), int32(INDEX_NONE));
+		const TArray<FName> Races = WarBench::Races();
+		const FName Next = Races[(Races.IndexOfByKey(FName(TEXT("orcs"))) + 1) % Races.Num()];
+		Do(EKeys::Equals, [&] { Screen.SetBenchRace(2, Next); });
+		TestTrue(TEXT("the enemy is of another race"), Bench.Army(2).Race == Next && Test.Match->Side(2)->Race == Next);
+		Do(EKeys::Delete, [&] { Bench.Empty(2); });
+		TestEqual(TEXT("without an army"), Bench.Army(2).Size(), 0);
+		Screen.SetBenchRace(2, TEXT("orcs"));
+		Do(EKeys::End, [&] { Bench.NextApart(); });
+		TestEqual(TEXT("farther apart"), Bench.Apart(), 60);
+		Do(EKeys::BackSpace, [&] { Bench.Place(); });
+		TestEqual(TEXT("placed at once"), Bench.Alive(2).Num(), 10);
+
+		for (const TPair<FKey, int32>& Each : {TPair<FKey, int32>(EKeys::F2, 2), {EKeys::F3, 1}, {EKeys::F4, 0}})
+		{
+			const auto Is = [&](bool bOn) { return Bench.IsAttacking(1) == (bOn && Each.Value != 2) && Bench.IsAttacking(2) == (bOn && Each.Value != 1); };
+			Do(Each.Key, [&] { Bench.Order(Each.Value, EWarBenchOrder::Attack); });
+			TestTrue(Each.Key.ToString() + TEXT(" attacks"), Is(true));
+			Do(Each.Key, [&] { Bench.Order(Each.Value, EWarBenchOrder::Stop); }, true);
+			TestTrue(Each.Key.ToString() + TEXT(" with Ctrl stops"), Is(false));
+			Do(Each.Key, [&] { Bench.Order(Each.Value, EWarBenchOrder::Back); }, false, true);
+			const UWarUnit* Somebody = Bench.Alive(FMath::Max(Each.Value, 1))[0];
+			TestTrue(Each.Key.ToString() + TEXT(" with Shift goes back"), Is(false) && Somebody->Now() && Somebody->Now()->Kind == EWarOrder::Move);
+		}
+
+		Do(EKeys::Insert, [&] { Screen.Lead(2); });
+		Test.Player->Select({Bench.Alive(2)[0]});
+		TestTrue(TEXT("the enemy obeys the player"), Screen.Side() == 2 && Test.Player->SelectedUnits().Num() == 1);
+		Do(EKeys::Insert, [&] { Screen.Lead(1); });
+		TestTrue(TEXT("and no more"), Screen.Side() == 1 && Test.Player->SelectedUnits().IsEmpty());
+		const int32 Speed = Screen.Speed();
+		Do(EKeys::Home, [&] { Screen.SetSpeed(Speed + 1); });
+		TestEqual(TEXT("faster"), Screen.Speed(), Speed + 1);
+
+		Test.Eye->GoTo(FVector(4000.f, 0.f, 0.f));
+		Do(EKeys::BackSpace, [&] { Screen.PlaceBenchHere(); }, false, true);
+		TestTrue(TEXT("placed where the camera looks"), FVector::Dist2D(Bench.Middle(), FVector(4000.f, 0.f, 0.f)) < 10.f);
+		Do(EKeys::F1, [&] { Screen.OpenBench(false); });
+		TestTrue(TEXT("the armies close, the orders stay"), !Screen.IsBenchOpen() && Screen.IsBenchShown());
+		Do(EKeys::F1, [&] { Screen.OpenBench(true); });
+		Screen.PressKey(EKeys::Escape);
+		TestTrue(TEXT("Esc closes them too, without the menu"), !Screen.IsBenchOpen() && !Screen.IsMenuOpen());
 	}
 	return true;
 }

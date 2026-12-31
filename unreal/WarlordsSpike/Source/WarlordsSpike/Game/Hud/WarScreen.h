@@ -12,6 +12,7 @@
 class AWarCameraPawn;
 class SWarScreen;
 class UTexture2D;
+class UWarBench;
 class UWarBuildings;
 class UWarMatch;
 class UWarCampaign;
@@ -200,6 +201,20 @@ public:
 	FString TestResult;
 	void GiveTestUnit(int32 Team);
 
+	/** The test bench (T710): its orders are shown while it runs, its armies when opened. */
+	UWarBench& Bench() const;
+	bool IsBenchShown() const;
+	bool IsBenchOpen() const { return bBench && IsBenchShown(); }
+	void OpenBench(bool bOpen);
+	/** What the keys change: the side, and the unit of its roster; INDEX_NONE is the race. */
+	int32 BenchSide() const { return MarkedSide; }
+	int32 BenchRow() const { return MarkedRow; }
+	void SetBenchRace(int32 Side, FName Race);
+	/** Puts both armies around the place the camera looks at. */
+	void PlaceBenchHere();
+	/** The player commands this side from now on, in a test only. */
+	void Lead(int32 NewSide);
+
 	bool IsMenuOpen() const { return bMenu; }
 	void OpenMenu(bool bOpen);
 	const TArray<FWarSpeed>& Speeds() const { return AllSpeeds; }
@@ -274,6 +289,7 @@ private:
 	bool IsRefused() const;
 	bool PressStartKey(const FKey& Key);
 	bool PressCampaignKey(const FKey& Key);
+	bool PressBenchKey(const FKey& Key, bool bCtrl, bool bShift);
 	bool PressSoundKey(const FKey& Key);
 	void ReadKeys();
 	void ReadRally();
@@ -349,6 +365,9 @@ private:
 	bool bMenu = false;
 	bool bTry = false;
 	bool bSound = false;
+	bool bBench = true;
+	int32 MarkedSide = 1;
+	int32 MarkedRow = 0;
 	bool bViews = false;
 	EWarVolume NowSound = EWarVolume::All;
 	FString SaveNews;

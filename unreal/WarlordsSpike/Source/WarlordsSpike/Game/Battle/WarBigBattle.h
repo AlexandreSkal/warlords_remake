@@ -17,4 +17,6 @@ namespace WarBigBattle
 
 	/** Puts Armies armies of Count units each around Middle, face to face, and keeps them at the enemy. Returns how many units stand. */
 	WARLORDSSPIKE_API int32 SetUp(UWarMatch& Match, int32 Count, int32 Armies, const FVector& Middle);
+	/** Whoever has nothing to do goes for the nearest enemy. Side: only of this one; 0: of all. */
+	WARLORDSSPIKE_API void SendIdle(UWarMatch& Match, int32 Side = 0);
 }

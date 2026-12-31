@@ -27,6 +27,8 @@ public:
 	/** Steps of the wheel; up is closer. */
 	void Zoom(float Steps);
 	float Width() const;
+	/** Shows so many cm across the ground, as far as the wheel goes. */
+	void Widen(float Wide);
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaTime) override;

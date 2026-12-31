@@ -19,41 +19,41 @@ namespace
 		return Behind < 0.55f ? TEXT("dwarf-infantry") : Behind < 0.7f ? TEXT("dwarf-berserker") : Behind < 0.95f ? TEXT("dwarf-crossbow") : Index % 2 ? TEXT("runelord") : TEXT("catapult");
 	}
 
-	/** Whoever has nothing to do goes for the nearest enemy, one way for all of an army that stand together. */
-	void SendIdle(UWarMatch& Match)
+}
+
+void WarBigBattle::SendIdle(UWarMatch& Match, int32 Side)
+{
+	TArray<UWarUnit*> Alive;
+	for (UWarBody* Body : Match.Bodies())
 	{
-		TArray<UWarUnit*> Alive;
-		for (UWarBody* Body : Match.Bodies())
+		if (UWarUnit* Unit = Cast<UWarUnit>(Body); IsValid(Unit) && Unit->IsAlive())
 		{
-			if (UWarUnit* Unit = Cast<UWarUnit>(Body); IsValid(Unit) && Unit->IsAlive())
+			Alive.Add(Unit);
+		}
+	}
+	for (UWarUnit* Unit : Alive)
+	{
+		if (Unit->Now() || (Side && Unit->GetSide() != Side))
+		{
+			continue;
+		}
+		const UWarUnit* Nearest = nullptr;
+		double Best = MAX_dbl;
+		for (const UWarUnit* Other : Alive)
+		{
+			const double Far = Other->IsEnemyOf(*Unit) ? FVector::DistSquared2D(Other->Place(), Unit->Place()) : MAX_dbl;
+			if (Far < Best)
 			{
-				Alive.Add(Unit);
+				Best = Far;
+				Nearest = Other;
 			}
 		}
-		for (UWarUnit* Unit : Alive)
+		if (Nearest)
 		{
-			if (Unit->Now())
-			{
-				continue;
-			}
-			const UWarUnit* Nearest = nullptr;
-			double Best = MAX_dbl;
-			for (const UWarUnit* Other : Alive)
-			{
-				const double Far = Other->IsEnemyOf(*Unit) ? FVector::DistSquared2D(Other->Place(), Unit->Place()) : MAX_dbl;
-				if (Far < Best)
-				{
-					Best = Far;
-					Nearest = Other;
-				}
-			}
-			if (Nearest)
-			{
-				FWarOrder Go;
-				Go.Kind = EWarOrder::AttackMove;
-				Go.Place = Nearest->Place();
-				Unit->Give(Go);
-			}
+			FWarOrder Go;
+			Go.Kind = EWarOrder::AttackMove;
+			Go.Place = Nearest->Place();
+			Unit->Give(Go);
 		}
 	}
 }
