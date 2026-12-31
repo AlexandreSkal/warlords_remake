@@ -1,5 +1,7 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Buildings/WarBuildingLook.h"
+#include "Game/Buildings/WarWallLook.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Combat/WarMissiles.h"
@@ -8,8 +10,10 @@
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
+#include "Game/Sound/WarClash.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
+#include "Game/Voice/WarVoices.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarGameMode.h"
 #include "Game/WarPlayerController.h"
@@ -539,7 +543,7 @@ bool FWarOrcsTowerBoulderTest::RunTest(const FString&)
 WAR_TEST(FWarOrcsTowerRimTest, "Orcs.TowerRim")
 bool FWarOrcsTowerRimTest::RunTest(const FString&)
 {
-	// The drum is 1.5 m from its middle to its side and 6.1 m high, the horns reach 7.1 m; a boulder is 0.6 m across.
+	// The drum is 1.5 m from its middle to its side and 6.1 m high; the horns stand from 5.7 to 7.1 m high and reach 2.1 m out. A boulder is 0.6 m across.
 	FOrcFight Test;
 	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
 	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
@@ -567,7 +571,7 @@ bool FWarOrcsTowerRimTest::RunTest(const FString&)
 				const FVector At = Boulders.Drawn(Shot, Shot.Seconds * Part / 200.f);
 				const double Out = FVector::Dist2D(At, Foot), Up = At.Z - Foot.Z;
 				InWall += Out < 178.0 && Up < 640.0;
-				InHorns += Out > 150.0 && Out < 188.0 && Up < 730.0;
+				InHorns += Out > 150.0 && Out < 240.0 && Up > 545.0 && Up < 735.0;
 				Leaps += FVector::Dist(At, Was) > 60.0;
 				Was = At;
 			}
@@ -859,6 +863,118 @@ bool FWarOrcsScreenTest::RunTest(const FString&)
 				Screen.PressKey(EKeys::Escape);
 			}
 		}
+	}
+	return true;
+}
+
+/** The last look (T709): a button or a key ends in the building, unit, research or level itself, not only in the order for it. */
+WAR_TEST(FWarOrcsWholeTest, "Orcs.Whole")
+bool FWarOrcsWholeTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		const TCHAR* By = bKeys ? TEXT(" by its key") : TEXT(" by its button");
+		FOrcWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarStartMenu::Apply(TEXT("?Free=1?Instant=1?Unlocked=1?NoLimit=1"), Test.Side);
+		UWarUnit* Kobold = Test.Unit(TEXT("kobold"), 1, 0.f, 0.f);
+		const auto Of = [&](FName Type) { return Test.Match->Bodies().FilterByPredicate([&](const UWarBody* Body) { return Body->Type == Type && Body->IsAlive(); }); };
+		float Along = -16000.f;
+		for (const TCHAR* Page : {TEXT("build"), TEXT("walls")})
+		{
+			const auto Open = [&]
+			{
+				Test.Player->Select({Kobold});
+				if (Screen.Dialog() == EWarDialog::None) { bKeys ? (void)Screen.PressKey(FString(Page) == TEXT("build") ? EKeys::B : EKeys::W) : Screen.Press(Page); }
+			};
+			Open();
+			const TArray<FWarButton> Cards = Screen.Cards();
+			for (const FWarButton& Card : Cards)
+			{
+				Open();
+				bKeys ? (void)Screen.PressKey(Card.Key) : Screen.Pick(Card.Id);
+				Screen.Click(nullptr, FVector(Along, 6000.f, 0.f), false);
+				if (Screen.Placing().Type == Card.Id) { Screen.Click(nullptr, FVector(Along + 800.f, 6000.f, 0.f), false); } // a wall goes on to its other end
+				Test.Player->EndMode();
+				Test.Run(0.2f);
+				const TArray<TObjectPtr<UWarBody>> Made = Of(Card.Id);
+				TestTrue(Card.Name + TEXT(" stands") + By, !Made.IsEmpty() && CastChecked<UWarBuilding>(Made[0])->Built >= 1.f && Made[0]->GetSide() == 1);
+				Along += 2600.f;
+			}
+		}
+		for (const FWarBuildingType* Each : FOrcWorld::All())
+		{
+			const TArray<TObjectPtr<UWarBody>> Found = Of(Each->Id);
+			if (Found.IsEmpty()) { continue; } // told above
+			UWarBuilding* House = CastChecked<UWarBuilding>(Found[0]);
+			const FWarBuildingPlan& Plan = House->Plan();
+			const auto Ask = [&](const FString& Id)
+			{
+				Test.Player->Select({House});
+				if (Screen.Dialog() == EWarDialog::None) { bKeys ? (void)Screen.PressKey(EKeys::K) : Screen.Press(TEXT("produce")); }
+				const TArray<FWarButton> Cards = Screen.Cards();
+				const FWarButton* Card = Cards.FindByPredicate([&](const FWarButton& One) { return One.Id == Id; });
+				if (!TestNotNull(Each->Name + TEXT(" has a card for ") + Id, Card)) { return; }
+				bKeys ? (void)Screen.PressKey(Card->Key) : Screen.Pick(Card->Id);
+				Test.Run(0.3f);
+			};
+			for (int32 Level = House->Level + 1; Level <= Plan.Levels.Num(); ++Level)
+			{
+				Ask(TEXT("upgrade"));
+				TestEqual(Each->Name + TEXT(" is raised") + By, House->Level, Level);
+			}
+			for (const FWarOffer& Offer : Plan.Trains)
+			{
+				const int32 Before = Of(Offer.Id).Num();
+				Ask(Offer.Id.ToString());
+				TestEqual(Offer.Name + TEXT(" is there") + By, Of(Offer.Id).Num(), Before + 1);
+			}
+			for (const FWarOffer& Offer : Plan.Researches)
+			{
+				Ask(Offer.Id.ToString());
+				TestTrue(Offer.Name + TEXT(" is known") + By, Test.Side.Known.Contains(Offer.Id));
+			}
+			if (Screen.Dialog() != EWarDialog::None) { Screen.PressKey(EKeys::Escape); } // else it would open the menu
+		}
+	}
+	return true;
+}
+
+/** Everything of the race looks and sounds like itself: model, card, voice, sound of its blow (T709). */
+WAR_TEST(FWarOrcsLooksTest, "Orcs.Looks")
+bool FWarOrcsLooksTest::RunTest(const FString&)
+{
+	FOrcWorld Test;
+	TArray<TObjectPtr<UTexture2D>> Kept;
+	const TSharedRef<FWarScreenArt> Art = FWarScreenArt::Load(Kept);
+	TSet<FName> Army = {TEXT("orc-hero"), TEXT("thrall")}; // Slavehorde calls the Thralls
+	for (const FWarBuildingType* Each : FOrcWorld::All())
+	{
+		const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each->Id);
+		TestNotNull(Each->Name + TEXT(" has its card"), Art->Face(Each->Id));
+		if (!Plan.Wall.IsNone())
+		{
+			TestNotNull(Each->Name + TEXT(" has its model"), WarWallLook::Mesh(Plan, Plan.bGate ? TEXT("Gate") : TEXT("Post")));
+		}
+		else
+		{
+			TSet<UClass*> Models;
+			for (int32 Level = 1; Level <= FMath::Max(Plan.Levels.Num(), 1); ++Level) { Models.Add(WarBuildingLook::ClassOf(Each->Id, Level)); }
+			TestTrue(Each->Name + TEXT(" has a model for each level"), !Models.Contains(AWarPlainBuilding::StaticClass()) && Models.Num() == FMath::Max(Plan.Levels.Num(), 1));
+		}
+		for (const FWarOffer& Offer : Plan.Trains) { Army.Add(Offer.Id); }
+	}
+	TestEqual(TEXT("their whole army"), Army.Num(), 16);
+	const TSet<FName> Plain = {TEXT("basilisk")}; // no model in the game yet (T670): take it out of here when it is imported
+	UWarVoices& Voices = *Test.World->GetSubsystem<UWarVoices>();
+	for (const FName Type : Army)
+	{
+		const FString Name = Type.ToString();
+		TestNotNull(Name + TEXT(" has its card"), Art->Face(Type));
+		TestEqual(Name + TEXT(" has its model"), WarStandIn::UnitClass(Type) == AWarStandInUnit::StaticClass(), Plain.Contains(Type));
+		UWarUnit* Unit = Test.Unit(Type, 1, 0.f, 0.f);
+		TestTrue(Name + TEXT(" has its voice"), Voices.Speaker({Unit}) == Unit);
+		TestFalse(Name + TEXT(" is heard when it strikes"), Test.World->GetSubsystem<UWarClash>()->StrikeOf(*Unit, nullptr).IsNone());
 	}
 	return true;
 }

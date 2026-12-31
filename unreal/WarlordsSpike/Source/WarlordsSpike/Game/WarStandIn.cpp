@@ -9,6 +9,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -26,6 +27,25 @@ void WarStandIn::Paint(UStaticMeshComponent& Part, const FLinearColor& Colour)
 	}
 }
 
+namespace
+{
+	/** The Blueprint unreal/units/<Type>.json names, as /Game/.../BP_NameUnit; empty without that file. */
+	FString Blueprint(FName Type)
+	{
+		const FString File = FPaths::ProjectDir() / TEXT("../units") / Type.ToString() + TEXT(".json");
+		FString Text;
+		TSharedPtr<FJsonObject> Json;
+		return FPaths::FileExists(File) && FFileHelper::LoadFileToString(Text, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json
+			? Json->GetStringField(TEXT("folder")) / TEXT("BP_") + Json->GetStringField(TEXT("name")) + TEXT("Unit") : FString();
+	}
+}
+
+bool WarStandIn::HasModel(FName Type)
+{
+	const FString Path = Blueprint(Type);
+	return !Path.IsEmpty() && FPackageName::DoesPackageExist(Path);
+}
+
 UClass* WarStandIn::UnitClass(FName Type)
 {
 	// A model found once is kept: its file is not read again for every unit that is made.
@@ -34,14 +54,9 @@ UClass* WarStandIn::UnitClass(FName Type)
 	{
 		return Kept;
 	}
-	const FString File = FPaths::ProjectDir() / TEXT("../units") / Type.ToString() + TEXT(".json");
-	FString Text;
-	TSharedPtr<FJsonObject> Json;
-	if (FPaths::FileExists(File) && FFileHelper::LoadFileToString(Text, *File) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) && Json)
+	if (const FString Path = Blueprint(Type); !Path.IsEmpty())
 	{
-		const FString Name = TEXT("BP_") + Json->GetStringField(TEXT("name")) + TEXT("Unit");
-		const FString Path = Json->GetStringField(TEXT("folder")) / Name;
-		if (UClass* Class = LoadClass<ACharacter>(nullptr, *FString::Printf(TEXT("%s.%s_C"), *Path, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		if (UClass* Class = LoadClass<ACharacter>(nullptr, *FString::Printf(TEXT("%s.%s_C"), *Path, *FPaths::GetCleanFilename(Path)), nullptr, LOAD_NoWarn | LOAD_Quiet))
 		{
 			Known.Add(Type, Class);
 			return Class;

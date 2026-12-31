@@ -1278,6 +1278,70 @@
           "code": "VA01"
         }
       ]
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:36:18.144Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 42249,
+              "sha256": "6c5851a70432e435e2875ab335112e80d1dfb3ec9ded7f6806c1d73fff68b80b"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "giant-bat",
+              "art": "orcs/giant-bat",
+              "clip": "idle",
+              "at": 0,
+              "turn": 287,
+              "up": 24
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:49:29.607Z",
+          "author": "hub",
+          "note": "From animation/idle v001",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 43434,
+              "sha256": "ae950183aee13f7855eac4ad0a872e8a42b6ee0eae7ec8a2ed26d747fc85c34e"
+            }
+          ],
+          "tool": {
+            "provider": "Blender",
+            "picture": {
+              "id": "giant-bat",
+              "art": "orcs/giant-bat",
+              "clip": "idle",
+              "at": 0.25,
+              "turn": 287,
+              "up": 55
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
     }
   }
 }

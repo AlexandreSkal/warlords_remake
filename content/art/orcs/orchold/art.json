@@ -1121,7 +1121,7 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-31T00:02:16.746Z",
+          "created": "2026-12-31T00:02:40.208Z",
           "author": "agent",
           "note": "",
           "basedOn": null,
@@ -1139,96 +1139,6 @@
               "store": "content",
               "size": 221104,
               "sha256": "2133ad1b80cd3775f9915679fa0c261cd53ee4dd14152d525cd40ee9a3fa6908"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-2",
-              "code": "BKO1"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-31T00:02:17.287Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 138738,
-              "sha256": "87c1c061c1805c0ffc426efa4245e13df6f095b31b20c06133cbf85894158c5b"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 237440,
-              "sha256": "df50a8f3db91667d169f6782f7afd2c65a3a90fcbc632d17615bd972414ee0ab"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-2",
-              "code": "BKO1"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-31T00:02:17.827Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 141946,
-              "sha256": "3f429fce772a8cf596a276220b730fb3fd612bbd3b5bb3e79cf87737cb8c82c9"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 262690,
-              "sha256": "5f13e6519218595c30b517d9d5d0c2c93705ddd4395e6715e6fac154ee0ef363"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-2",
-              "code": "BKO1"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-31T00:02:18.363Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 144177,
-              "sha256": "e7b6068405a11413ed8c64bc12e305c587d2cdb809636a8353f9aa6cb3cd3cc9"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 273436,
-              "sha256": "8132d1964333eb6e7a2b0a2b0cb6122d7edd62fc9d373f684a822a1ca55dfccc"
             }
           ],
           "tool": {
@@ -1281,37 +1191,7 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-31T00:02:16.827Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 135247,
-              "sha256": "4f302d17e04a213cca61fea3c1e77c3d11279f60c13e3fb21934c1f42c37e012"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 221104,
-              "sha256": "2133ad1b80cd3775f9915679fa0c261cd53ee4dd14152d525cd40ee9a3fa6908"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-3",
-              "code": "BKO2"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-31T00:02:17.368Z",
+          "created": "2026-12-31T00:02:40.507Z",
           "author": "agent",
           "note": "",
           "basedOn": null,
@@ -1329,66 +1209,6 @@
               "store": "content",
               "size": 237440,
               "sha256": "df50a8f3db91667d169f6782f7afd2c65a3a90fcbc632d17615bd972414ee0ab"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-3",
-              "code": "BKO2"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-31T00:02:17.907Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 141996,
-              "sha256": "4feb68e2ba908cac3d7fe5c30cc30ad71a1b2ad785033ba082678eec78f0c06c"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 262690,
-              "sha256": "5f13e6519218595c30b517d9d5d0c2c93705ddd4395e6715e6fac154ee0ef363"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-3",
-              "code": "BKO2"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-31T00:02:18.454Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 144219,
-              "sha256": "22f1c38a110320da268433babeec84b0f972fe2b02864ba9488a80b199e65175"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 273436,
-              "sha256": "8132d1964333eb6e7a2b0a2b0cb6122d7edd62fc9d373f684a822a1ca55dfccc"
             }
           ],
           "tool": {
@@ -1441,67 +1261,7 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-31T00:02:16.902Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 135035,
-              "sha256": "627770b1cd52ef1cf7abaf25ec12a771e4bebc56330a67e6d0cc5eac3ef07a5b"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 221104,
-              "sha256": "2133ad1b80cd3775f9915679fa0c261cd53ee4dd14152d525cd40ee9a3fa6908"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-4",
-              "code": "BKO3"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-31T00:02:17.435Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 138602,
-              "sha256": "c3f198452fb43f6f751e54df9a297110eefde4a3e98d8cd824556291d4860fdd"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 237440,
-              "sha256": "df50a8f3db91667d169f6782f7afd2c65a3a90fcbc632d17615bd972414ee0ab"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-4",
-              "code": "BKO3"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-31T00:02:17.979Z",
+          "created": "2026-12-31T00:02:40.823Z",
           "author": "agent",
           "note": "",
           "basedOn": null,
@@ -1519,36 +1279,6 @@
               "store": "content",
               "size": 262690,
               "sha256": "5f13e6519218595c30b517d9d5d0c2c93705ddd4395e6715e6fac154ee0ef363"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-4",
-              "code": "BKO3"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-31T00:02:18.522Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 144032,
-              "sha256": "cf174c213e682c6bc8762d4a0dcb6281f8688f7482ce1b05271a2f49c97e9bf9"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 273436,
-              "sha256": "8132d1964333eb6e7a2b0a2b0cb6122d7edd62fc9d373f684a822a1ca55dfccc"
             }
           ],
           "tool": {
@@ -1601,97 +1331,7 @@
         },
         {
           "id": "v002",
-          "created": "2026-12-31T00:02:16.983Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 135155,
-              "sha256": "4872dc8244b413a7ab98ae65ffa0dba37f5f17bb8dc2b1e6c2e7a3d080956359"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 221104,
-              "sha256": "2133ad1b80cd3775f9915679fa0c261cd53ee4dd14152d525cd40ee9a3fa6908"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-5",
-              "code": "BKO4"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v003",
-          "created": "2026-12-31T00:02:17.509Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 138711,
-              "sha256": "a3d940a1791ae9461e27090d80856241b5da81636c65311a23bee2971f108b9a"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 237440,
-              "sha256": "df50a8f3db91667d169f6782f7afd2c65a3a90fcbc632d17615bd972414ee0ab"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-5",
-              "code": "BKO4"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v004",
-          "created": "2026-12-31T00:02:18.062Z",
-          "author": "agent",
-          "note": "",
-          "basedOn": null,
-          "files": [
-            {
-              "name": "card.png",
-              "kind": "image",
-              "store": "content",
-              "size": 141885,
-              "sha256": "7b875fde4ea1dffc2647a894b2ac799e12ef619b9d55421d1dd62e4c5fba1e91"
-            },
-            {
-              "name": "drawing.webp",
-              "kind": "image",
-              "store": "content",
-              "size": 262690,
-              "sha256": "5f13e6519218595c30b517d9d5d0c2c93705ddd4395e6715e6fac154ee0ef363"
-            }
-          ],
-          "tool": {
-            "upgrade": {
-              "id": "orchold-level-5",
-              "code": "BKO4"
-            }
-          },
-          "verdict": null
-        },
-        {
-          "id": "v005",
-          "created": "2026-12-31T00:02:18.596Z",
+          "created": "2026-12-31T00:02:41.138Z",
           "author": "agent",
           "note": "",
           "basedOn": null,
@@ -3262,6 +2902,214 @@
         }
       ],
       "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:32.402Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2572334,
+              "sha256": "30debb039107f0a87589911cba75cf140c37cea783d8aeb76917dc47c1a8acdf"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2456853,
+              "sha256": "dfbdf164f7c77da4e2d5f838535c92cf737a2fda28abdf7d70e51e9642ce899b"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9886095,
+              "sha256": "6a7b56d9a4f8b9181bc4587d88f2ae22e51f869ab5c86b11b994da16bef4260f"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2629726,
+              "sha256": "da2afbcb7637b0d5aa4e1f7e96f12a505a56b94835c794454b52fd193404085b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 1"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:33.864Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2517555,
+              "sha256": "19f3e7d772274925f6567034bd2697b4066f3d3a68719d60be07cc4f6578ad46"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9888910,
+              "sha256": "a6f09c3cd0c1d29ab235101b058664a59aded8e80d1108fee4899a1b2fd7301c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 2"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:35.401Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2577256,
+              "sha256": "9eee2b448d5b3be1ffc9ca7cce5f0cfb4f3380e65b89d70050d89adc94b7819b"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9924723,
+              "sha256": "7aabaa8843626f3eb6ef67a150c701e3389f1d2703b4acc9a577c25df1037c06"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 3"
+    },
+    "model/level-4-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:36.747Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2592568,
+              "sha256": "963c3cc02b6ecfc13885a72c962060222cdc76b40ebbdde052c6d2c3b454c5a6"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9916434,
+              "sha256": "e3d963bffdd08eead3f596fc29108aae99049c13a4e1ddbadda114863b516d4b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 4"
+    },
+    "model/level-5-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:39.134Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2580640,
+              "sha256": "a61eb43064f611bb58ed4cb1caef80ddb5f56af9183a7cbce36d0e2e6da5c5d8"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9921894,
+              "sha256": "c3c3c79e3d92f919793b043e9ca7cae3d5488804d7d4a5f475928e2ae2b66584"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559321,
+              "sha256": "a94e4066362c5f4be47387901a994b35d21020fd29fd68f47c4311b4f5f5c37e"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2634604,
+              "sha256": "735fecbc64bfb378aae6a38cbed1d0f31e5942830ebb3c1f88ed61fd9aba24d4"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 5"
     }
   }
 }

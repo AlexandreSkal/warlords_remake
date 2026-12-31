@@ -199,6 +199,16 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	Battle.Menu.Begin();
 	TestTrue(TEXT("a battle"), Battle.Map == TEXT("L_Field") && Option(Battle.Options, TEXT("Battle")) == TEXT("200") && Option(Battle.Options, TEXT("Armies")) == TEXT("8"));
 
+	FMenuWorld Bench;
+	Bench.Choose(TEXT("Army against army"));
+	TestFalse(TEXT("two armies have no rules of a base"), Bench.Menu.Now().HasBases());
+	Bench.Menu.Begin();
+	TestTrue(TEXT("on the flat field, as a test"), Bench.Map == TEXT("L_Field") && Option(Bench.Options, TEXT("Bench")) == TEXT("1") && UWarStartMenu::IsTest(TEXT("?") + Bench.Options));
+	FMenuWorld Elsewhere;
+	Elsewhere.Choose(TEXT("Army against army"));
+	Elsewhere.Menu.NextMap();
+	TestTrue(TEXT("or on any other map"), Elsewhere.Menu.Now().bBench && Elsewhere.Menu.Now().Map == TEXT("L_Terrains"));
+
 	// The menu again after that battle: a match needs mines, so it leaves the field.
 	FMenuWorld Back;
 	Back.Menu.Ask(TEXT("L_Field"), false, [&](const FString& Map, const FString&) { Back.Map = Map; });

@@ -194,9 +194,6 @@
       "prompt": "43fc3edab0af2fa7351b3cd4f3789554de213751ea078613b67c04621713c58f"
     }
   ],
-  "auto": {
-    "started": "2026-12-30T12:42:37.226Z"
-  },
   "parts": {
     "base": {
       "date": "2026-12-30T12:59:41.928Z",
@@ -205,6 +202,10 @@
     "tech": {
       "date": "2026-12-30T16:43:30.564Z",
       "left": "The computer does not play the Orcs; Trolls throw no sheep; walls need the model of bone-walls; the test Hud.Screen.Upgrade did not run (22 GB); the reviewer failed it twice, all findings are mended, the owner decides (T666)"
+    },
+    "final": {
+      "date": "2026-12-31T01:17:19.006Z",
+      "left": "Basilisk without model and effect (T670 waits for the owner); owner decides Orchold, Ogre v005/v007 and card of the Giant Bat v002; painted cards for Giant Bat, Harpy, Rampart and Rampart Gate; test Hud.Screen.Upgrade not run (memory)"
     }
   }
 }

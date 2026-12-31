@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:39.658Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1901963,
+              "sha256": "96823323bbfed2d965751fae20c463205661615c6c5340d74bed845627d89695"
+            },
+            {
+              "name": "shooting-range-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7846212,
+              "sha256": "3485e51f4d713ce344df97581a515d9aa287b9f4686cbe26903665c843291ba4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Shooting Range: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:39.839Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2654978,
+              "sha256": "a81c8e2628fd1605382f78a71a8bd2bb0274d9233f175cf1ca384187e1734d09"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1893606,
+              "sha256": "e75b854e62c6b51844f85a6940de224f2d0f936dadfa9d1a16d539f46bdcf330"
+            },
+            {
+              "name": "shooting-range-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5478064,
+              "sha256": "b09f1e4e81cd4ee992bfdfd353e2a518f5a47864705818190bbbc61de3b85b4b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Shooting Range pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:40.112Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2389458,
+              "sha256": "630d7b817d3203ec5635cfed5e242f140f183105dc40641b3a624dc31700e7a3"
+            },
+            {
+              "name": "shooting-range-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5326164,
+              "sha256": "2c549a03b2e79d0421df59495278200aa162e48136419105535b78c44a84ac87"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:40.309Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2398527,
+              "sha256": "7bf62f44b7bd6d77bf6235e7474bf5316808c8e3385adb31db6adc88e7513ed6"
+            },
+            {
+              "name": "shooting-range-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5479628,
+              "sha256": "940df9c308df0a16c4750e786562a73916ca18c8a1b91751d129d668279d01d4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:40.512Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 268772,
+              "sha256": "16b921428bf33c2c9f0bd0bfa890bcf85d4dd9c717d322ac3d5a68d0c417926a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

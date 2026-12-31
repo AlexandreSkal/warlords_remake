@@ -812,7 +812,7 @@
     },
     "model/assembled": {
       "approved": "v005",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1062,12 +1062,76 @@
             "reason": "In a real match: same Ogre as the concept, clearly larger than dwarf and goblin, blow lands with the blood, dead with arm and club above the ground on meadow and slope; audit inside every limit. Remarks: skin close to the team blue, quick steps for such a heavy body",
             "date": "2026-12-30T18:34:20.530Z"
           }
+        },
+        {
+          "id": "v006",
+          "created": "2026-12-31T00:55:47.700Z",
+          "author": "claude",
+          "note": "In a real match with the new skin of rig/body v004: only the cloth takes the colour of the side. blue-and-red.png is a blue and a red Ogre side by side.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3980748,
+              "sha256": "4e59ef1ff3d189a059c7cab36b45360286501d4b9100f81130d086566a7997ba"
+            },
+            {
+              "name": "blue-and-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1477781,
+              "sha256": "37094863e75d4fc05b2a0ebffdee3ca705419992b692429f6016895ec3d64dcc"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v004"
+          ],
+          "code": "VA06"
+        },
+        {
+          "id": "v007",
+          "created": "2026-12-31T01:00:52.443Z",
+          "author": "claude",
+          "note": "In a real match with rig/body v005: skin slate on every side, only the cloth takes its colour, club brown. No reviewer saw this one.",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1043537,
+              "sha256": "474664552da746425dbf69328a6e50944475f5ee543d959c824a14581d9bf956"
+            },
+            {
+              "name": "blue-and-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1478238,
+              "sha256": "a2c45b70856959e34c9b8d641464d6c78cc12f053ce16bafaa1cb4aa1bdd1e39"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "settings": "play_match.sh --steps"
+          },
+          "verdict": null,
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA07"
         }
       ]
     },
     "rig/body": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1242,6 +1306,119 @@
             "reason": "Shared skeleton with weapon_l, at most 4 weights; belly bends in one soft fold, joints do not tear, club stays in the hand. Remarks: cloth edge smeared on the raised left shoulder, tip of the front flap sticks out in the blow, stiff hem corner",
             "date": "2026-12-30T17:14:45.635Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-31T00:55:47.141Z",
+          "author": "claude",
+          "note": "Shape, weights and clips of v003. Only the colour picture is new (light/skin.py, T709): the slate skin was so blue that the game dyed it with the team colour; the club is brown again.",
+          "basedOn": "v003",
+          "files": [
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9736940,
+              "sha256": "9c923442234c5ddd8b4ed6bb1ecde98bda042fbc2192f9510e295092d4d1185c"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9397869,
+              "sha256": "66d695cf074b70e5db005d9ce5aebdf2183ba8065bf74ca2dde56465b0439965"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8955436,
+              "sha256": "1745215f34b155704be62a63823258326092201006ab6f3ca2700d2363e4d245"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            },
+            {
+              "name": "T_Ogre_color.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5809797,
+              "sha256": "45b200b55c6dd89391ffa4f94966ab38c9f6430991705ed65f5d9b0652126dea"
+            },
+            {
+              "name": "ogre-new.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1172002,
+              "sha256": "2129076e23c9b22803ee1d95356bc723caed5edac8d609ae7cdca06f87cae6c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/ogre/light/skin.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-31T01:00:52.152Z",
+          "author": "claude",
+          "note": "As v004, with the club red-brown again; the reviewer refused v004 for its grey club. After two refusals the owner decides.",
+          "basedOn": "v004",
+          "files": [
+            {
+              "name": "ogre.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9843188,
+              "sha256": "f41bd10727cd27dad8329f3afc23fb43de62cb68b775f5ab75a6305575ac9a1d"
+            },
+            {
+              "name": "ogre.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 9507945,
+              "sha256": "7b31c4b8e9a5ceb051c1a20c4f1fa7e8f1a2438f633007d15bc07b45a333b086"
+            },
+            {
+              "name": "SK_Ogre.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 8955436,
+              "sha256": "1745215f34b155704be62a63823258326092201006ab6f3ca2700d2363e4d245"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 797,
+              "sha256": "75c9077e46b11ce7703e757adf593f001e053a4fe39d71bea15b792043b65464"
+            },
+            {
+              "name": "club-colours.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1345567,
+              "sha256": "2ee658cbc1dfa9f3776add0827678df002e665bfdcf42ad02567c8e3be600460"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/ogre/light/skin.py"
+          },
+          "verdict": null,
+          "sources": [
+            "model/assembled@v003"
+          ],
+          "code": "VA05"
         }
       ]
     },

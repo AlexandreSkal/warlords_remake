@@ -1,7 +1,7 @@
 ---
 id: T706
 title: Keep both melee ranks engaged
-status: review
+status: done
 implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T706-active-front

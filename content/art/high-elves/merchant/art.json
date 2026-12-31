@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:37.495Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1783304,
+              "sha256": "4820572ed1927a71781c75a6ed87db8c99500e1b6edc8f678b185293e64650db"
+            },
+            {
+              "name": "merchant-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9148696,
+              "sha256": "7616f5838ee79b0152ecc790cbb0da7c2241e1ab62a5aa12c6ffcc45e655186b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Merchant: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:37.711Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559887,
+              "sha256": "7d83cf6a242fae5c87f966eaf0b4b2a062c39c933ea88fbe2033521466870f4f"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1774739,
+              "sha256": "38358aac431793d0b759b5d237fb722d58595d072e1ac0cefa23fb6684ba63b8"
+            },
+            {
+              "name": "merchant-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5975312,
+              "sha256": "0d63a6f9470db79a406b693fb169e6c34f7373817e7c1c7eb017f1e5e3d71356"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Merchant pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:38.048Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2425182,
+              "sha256": "6c312df30e76319c27fd920f1669efdf2d8712eb78c5751bfa2aefeb218a06ad"
+            },
+            {
+              "name": "merchant-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6054956,
+              "sha256": "2f9a3c56851a43a4c43a03f796393286dd635a70321a0269325afb6e2149d959"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:38.253Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2481800,
+              "sha256": "aff8d62c9de602aa833a0058d8ba7ee161c923cc5c509138a1f99d9aac4d07ff"
+            },
+            {
+              "name": "merchant-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7316280,
+              "sha256": "0f1fc9caaee050eab2974119bf17a9bf2b5ce318c01c6bf4c0f4bba985c541dc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:38.490Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 432878,
+              "sha256": "7323704d94d25de2dc597870635d8891435a6575adea36577e68101bab5703a3"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

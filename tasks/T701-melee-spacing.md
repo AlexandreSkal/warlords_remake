@@ -1,7 +1,7 @@
 ---
 id: T701
 title: Improve melee spacing and film the battle
-status: review
+status: done
 implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T701-melee-spacing

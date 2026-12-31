@@ -191,6 +191,10 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
 `unreal/scripts/play_match.sh --menu <folder>`.
 
+`Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
+for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
+buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`.
+
 Tests: `Tests/WarTestWorld.h` gives a small world with a running match. Run
 `unreal/scripts/build_and_test.sh Warlords.Game.<Part>`.
 

@@ -1,7 +1,7 @@
 ---
 id: T705
 title: Reserve melee positions and compare with T701
-status: review
+status: done
 implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T705-melee-reservations

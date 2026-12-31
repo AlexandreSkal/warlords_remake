@@ -43,9 +43,6 @@
       "concept": "v001"
     }
   },
-  "auto": {
-    "started": "2026-12-30T18:46:05.982Z"
-  },
   "slots": {
     "concept/option-a": {
       "approved": "v001",
@@ -1047,8 +1044,8 @@
       "title": "Construção"
     },
     "vfx/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1078,13 +1075,68 @@
             "model": "Unreal Engine 5.9"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T23:55:23.493Z",
+          "author": "claude",
+          "note": "Up and out over the horns, down outside the wall, also at one who stands at its foot; first two long throws, then three short ones. Scene warlords.Effect orc-tower",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1235223,
+              "sha256": "cbac40740f6dccda8c34414047c28d7fef098edaeee1531a23a970f592676386"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1797598,
+              "sha256": "119cfabef2bbc39c12895031a64645da9d2f212008ef71fa1e9a766bb5b40d3e"
+            }
+          ],
+          "tool": null,
+          "verdict": null
+        },
+        {
+          "id": "v003",
+          "created": "2026-12-31T00:09:06.692Z",
+          "author": "claude",
+          "note": "Falls past the reach of the horns also at one who stands at its foot, and comes in again only below them. Two long throws, then three short ones. Scene warlords.Effect orc-tower",
+          "basedOn": "v002",
+          "files": [
+            {
+              "name": "effect.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1222467,
+              "sha256": "643288216335d9dc2f0757d07a6418000d5d56b5592a5569c69f86efe09c1adc"
+            },
+            {
+              "name": "effect.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1797405,
+              "sha256": "8161ac2b4ccb5e6e48fd243933860b060faddae18b85e8279e4f6d94a7b45c97"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Clear of wall and horns at every distance and direction, the Troll's stone and dust, rules unchanged",
+            "date": "2026-12-31T00:14:43.227Z"
+          }
         }
       ],
       "title": "Pedra atirada do topo"
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1156,6 +1208,78 @@
             "model": "Unreal Engine 5.9"
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T23:55:23.621Z",
+          "author": "claude",
+          "note": "Purer colour of the side, red is red; the boulder clears the rim at every distance. A real match, camera of the game; in-game.mp4 is the construction, in-game-throw.mp4 the tower throwing at Dwarves near and far",
+          "basedOn": "v001",
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4033716,
+              "sha256": "e0afc1a7a76ebda7afaa152359c93dc4a721d02964ffe9039975c7545ff23971"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4074453,
+              "sha256": "04e3315964bb9df1d6c8ab24a264f60e1ff0032b4d6f19e6b7218f973dcd6363"
+            },
+            {
+              "name": "in-match-throw.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4230170,
+              "sha256": "42cc12be209a090a38cd2f451a8786364b9a36680544a82481b3b9d532fd4879"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4233870,
+              "sha256": "474da491f586b10fad40b2264a6bc939f35393607bbec8a4c6b0ad5f2641411a"
+            },
+            {
+              "name": "in-game-red.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4249277,
+              "sha256": "02af990f5af209cb9debd4881843938128bb3ee355d81d54a2ca0872a0df59cb"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4252244,
+              "sha256": "8b758d312192f55e3d1755751c3f23f760c33d5e130b428c6910b1d29db8e4c4"
+            },
+            {
+              "name": "in-game.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 1484043,
+              "sha256": "22615109f4a382ca09ee3d8e04beafaaf5e3d8b7e70f7d5386e722e47e6aa81c"
+            },
+            {
+              "name": "in-game-throw.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 2634968,
+              "sha256": "84c0357938f7e81ec605b9d5919c0ff6cb6b4d77dc5f51cd51df31bf4f6fec5a"
+            }
+          ],
+          "tool": null,
+          "verdict": null,
+          "approval": {
+            "by": "reviewer",
+            "reason": "Red reads as red, three versions by distance, works and ruin as approved, seen in a real match",
+            "date": "2026-12-30T23:59:30.870Z"
+          }
         }
       ],
       "title": "Torre no jogo"

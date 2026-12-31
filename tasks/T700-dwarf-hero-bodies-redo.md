@@ -63,3 +63,5 @@ Fourth part (2026-12-30): Unreal and portraits.
   The "Women" and "Proportions" lines of `style.json` and the base prompt of the race no longer ask for the refused face. The proof pictures
   of the base prompt are still those of the old text.
 - The Flow of `hero-portraits` asked to pick one for ever. Now each is approved, and then it ends.
+- Merged, built, imported and tested in the primary checkout: Base, Start and Hero (26), Hud (45); the other groups (207) in the worktree.
+  Not reviewed by an independent critic.

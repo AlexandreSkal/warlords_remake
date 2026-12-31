@@ -3,6 +3,7 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Game/Battle/WarBench.h"
 #include "Game/Battle/WarBigBattle.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Computer/WarComputerHero.h"
@@ -139,6 +140,23 @@ void AWarGameMode::StartPlay()
 		return;
 	}
 #endif
+	if (UWarBench::Wanted(OptionsString))
+	{
+		// Nobody wins or loses there and nothing is recorded: the same fight is placed again and again.
+		UWarBench& Bench = *GetWorld()->GetSubsystem<UWarBench>();
+		Bench.Open(OptionsString, !FApp::IsUnattended());
+		Cover(false);
+		if (const APlayerController* Player = GetWorld()->GetFirstPlayerController())
+		{
+			if (AWarCameraPawn* Eye = Cast<AWarCameraPawn>(Player->GetPawn()))
+			{
+				Eye->GoTo(Bench.Middle());
+				Eye->Widen(FVector::Dist2D(Match->Side(1)->StartPoint, Match->Side(2)->StartPoint) * 1.6f); // both armies, and room for the panel
+			}
+		}
+		Match->Begin();
+		return;
+	}
 	if (const int32 Army = UGameplayStatics::GetIntOption(OptionsString, TEXT("Battle"), 0); Army > 0)
 	{
 		WarBigBattle::SetUp(*Match, Army, UGameplayStatics::GetIntOption(OptionsString, TEXT("Armies"), 2), FVector::ZeroVector);

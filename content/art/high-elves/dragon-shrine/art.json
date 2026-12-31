@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:43.674Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1738482,
+              "sha256": "fe7ec16cac1bbe09e8cbff8c296c465b11b75fa4b15d1d2d4ec341ba75077c09"
+            },
+            {
+              "name": "dragon-shrine-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8323736,
+              "sha256": "6c85380e450cce1292ed0f223d41763ab1da06463cf64e28a39a519b5c12a990"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Dragon Shrine: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:43.840Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2435990,
+              "sha256": "a0ad96584afea3f6ef7f2038f0671333a32efea6de19530579960e33a7a107f4"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1771098,
+              "sha256": "dcc49a581a30e52c864f53f37d939983bdcd15893d2b8852d87cc948a9ec6607"
+            },
+            {
+              "name": "dragon-shrine-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5764592,
+              "sha256": "b508fd247686cbcbe67735063c9f1d17cf7c24f660d4b1b9785ff58f05d597bf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Dragon Shrine pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:44.186Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2362455,
+              "sha256": "f802cf58a7b0d8beb4f70e9e12d508883e442c5f6acd8599f4c2b621b0f7cdbc"
+            },
+            {
+              "name": "dragon-shrine-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5544772,
+              "sha256": "60f8ce6d6548f9494cbf5c66ec664eb8debf1cc110289685a109b1c2e1ad17d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:44.375Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2415476,
+              "sha256": "44e6184ce877c2b6223eddb2283f132c3a02e1dba12c52c2f14bd559287b241b"
+            },
+            {
+              "name": "dragon-shrine-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6075940,
+              "sha256": "1cc207c646c093faab1d286fd6de36306713ba92ef7eec881db84f5eae840999"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:44.551Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 350028,
+              "sha256": "8a89b7105cbbd66b074c3a89cbf78ea2ce5d0d378ec9680fc04340f94b3a8fff"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

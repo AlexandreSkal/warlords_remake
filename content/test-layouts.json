@@ -11,6 +11,7 @@
     {"name": "Match", "text": "The game as it is: you against the computer, with your own hero.", "opponent": "ask"},
     {"name": "Build freely", "text": "Every building stands at one click and costs nothing. Nobody attacks. To see how bases lie.", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true},
     {"name": "See the units", "text": "Five of every unit of your race stand on open ground, and any other comes at one click.", "map": "L_Field", "opponent": "none", "free": true, "instant": true, "unlocked": true, "noLimit": true, "units": 5},
+    {"name": "Army against army", "text": "Choose the civilization and the units of both sides on the map, then tell each when to attack. No bases.", "map": "L_Field", "opponent": "none", "bench": true},
     {"name": "Defend a free base", "text": "Build and train at one click while a Knight plays by the normal rules and attacks.", "opponent": "knight", "free": true, "instant": true, "unlocked": true, "noLimit": true},
     {"name": "Normal rules, nobody attacks", "text": "Prices and times as in a match, against a side that does nothing.", "opponent": "none"},
     {"name": "500 against 500", "text": "Two armies meet on open ground. No bases.", "map": "L_Field", "battle": 500, "armies": 2},

@@ -84,6 +84,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `art/models/humans/buildings/`: the buildings of the Humans as Blender solids written by script, without Tripo (T607); their concepts and the
   scripts that publish them: `art/concepts/humans/buildings/`. "Buildings of the Humans" in `unreal/NOTES.md`.
 - `art/models/orcs/buildings/`: the same for the Orcs (T667): `kit/README.md` first, one `<building>.py` each; published by `art/concepts/orcs/buildings/publish.sh`.
+- `art/models/high-elves/buildings/`: the same for the High Elves (T704), base of the towers, range and tree of the other elves; published by `art/concepts/high-elves/buildings/publish.sh`. Their wall is `art/models/common/walls/elf.py`.
 - `art/models/humans/kit/`: join, rig, clips, check and publishing shared by the Humans; one `rig/unit.py` of measures for each unit (T607).
   Riders: `horse.py`, `ride.py`, `ride_clips.py`, `ride_verify.py`; without a rider `mount.py`; beasts that fly `fly.py`, `fly_clips.py`, `fly_verify.py` (T703); `make_gear.py` for loose gear, `check_rig.py` for a pose test.
 - `art/models/world/etheria/`: the campaign map as 3D terrain, the one of WBC2 grown inside its own mountains (T618); plan in `plan.py`.
@@ -131,7 +132,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.
 - `content/test-layouts.json`: what the start menu of the Unreal game offers (T330): maps and
-  layouts with rules switched off for tests. `L_Terrains` has every ground of the game on one map (T663). Those the owner saves stay in `Saved/TestLayouts.json`.
+  layouts with rules switched off for tests; "Army against army" is the bench to try combat (T710). `L_Terrains` has every ground of the game on one map (T663). Those the owner saves stay in `Saved/TestLayouts.json`.
 - Music of the match (T557): the five pieces of WBC2, from `game-files/wbc2/Music/`, brought in by
   `unreal/scripts/ue/import_music.py`; when they play is in `content/mechanics/match-music.json`.
 - `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`

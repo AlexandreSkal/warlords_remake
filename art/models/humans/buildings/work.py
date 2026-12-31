@@ -465,8 +465,9 @@ def main():
             put(p, .80 + .13 * i / max(1, len(tops)), AFTER, (0, 0, .45), .014)
         for p, a, e in scaffold(getattr(b, "climb", None) or [(*b.scaffolds[0][:4], 6.6)], plan, (.03, .10), (.92, .97)):
             s.piece(p, a, e, (0, 0, .8), .012, leaves=True)
-        top = max(p.high() for p in new if p.phase == "wall")
-        C = Crane(tuple(C.BASE[:2]), tuple(C.HOOK[:2] - (2.0, 0)), min(top, 14) + 3.6, lambda q: lo + (top - lo) * min(1, max(0, (q - .34) / .30)))
+        top = max((p.high() for p in new if p.phase == "wall"), default=lo + span)
+        top = min(top, getattr(b, "crane_top", top))            # what goes up higher is carried up the scaffold
+        C = Crane(tuple(C.BASE[:2]), tuple(C.HOOK[:2] - (2.0, 0)), min(top, getattr(b, "crane_top", 14)) + 3.6, lambda q: lo + (top - lo) * min(1, max(0, (q - .34) / .30)))
         for p, a, e, kind, path, leaves in crane_pieces(C, .03, .90):
             s.piece(p, a, e, path, .012, kind=kind, leaves=leaves)
         file = out / f"{name}-upgrade.npz"

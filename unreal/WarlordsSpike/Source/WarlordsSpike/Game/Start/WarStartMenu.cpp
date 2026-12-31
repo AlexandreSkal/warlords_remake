@@ -46,6 +46,11 @@ FString FWarLayout::Options() const
 	{
 		Parts.Append({TEXT("Test=1"), TEXT("Hero=none")});
 	}
+	if (bBench)
+	{
+		Parts.Add(TEXT("Bench=1")); // the rest is chosen there
+		return FString::Join(Parts, TEXT("?"));
+	}
 	for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
 	{
 		if (Has(EWarCheat(Index)))
@@ -88,7 +93,7 @@ bool UWarStartMenu::Wanted(const FString& Options, bool bUnattended)
 	{
 		return true;
 	}
-	for (const TCHAR* Key : {TEXT("Layout"), TEXT("Level"), TEXT("Hero"), TEXT("Computers"), TEXT("Battle")})
+	for (const TCHAR* Key : {TEXT("Layout"), TEXT("Level"), TEXT("Hero"), TEXT("Computers"), TEXT("Battle"), TEXT("Bench")})
 	{
 		if (UGameplayStatics::HasOption(Options, Key))
 		{
@@ -176,6 +181,7 @@ bool UWarStartMenu::Read(const FString& File, bool bOwn)
 		(*From)->TryGetNumberField(TEXT("units"), Each.Units);
 		(*From)->TryGetNumberField(TEXT("battle"), Each.Battle);
 		(*From)->TryGetNumberField(TEXT("armies"), Each.Armies);
+		(*From)->TryGetBoolField(TEXT("bench"), Each.bBench);
 		for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
 		{
 			bool bOn = false;
@@ -224,6 +230,7 @@ bool UWarStartMenu::WriteOwn() const
 		Row->SetNumberField(TEXT("units"), Each.Units);
 		Row->SetNumberField(TEXT("battle"), Each.Battle);
 		Row->SetNumberField(TEXT("armies"), Each.Armies);
+		Row->SetBoolField(TEXT("bench"), Each.bBench);
 		for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
 		{
 			Row->SetBoolField(CheatNames[Index].Key, Each.Has(EWarCheat(Index)));

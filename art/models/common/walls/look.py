@@ -1,6 +1,6 @@
 """Pictures of the detailed walls (T592), from the pieces of kit.py.
 
-    blender -b --factory-startup -P look.py -- <textures> <out> <stone|wood|bone> <views,...> [pixels] [samples]
+    blender -b --factory-startup -P look.py -- <textures> <out> <stone|wood|bone|elf> <views,...> [pixels] [samples]
 
 views: sheet:<turn> and sides (the bone wall), front, left, back, right (straight on), game (38 degrees, gate open) or one-<Mesh> (a single piece).
 """

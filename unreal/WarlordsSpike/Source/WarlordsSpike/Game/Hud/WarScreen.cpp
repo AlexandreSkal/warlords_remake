@@ -1,6 +1,7 @@
 #include "Game/Hud/WarScreen.h"
 
 #include "Game/Effects/WarEffects.h"
+#include "Game/Battle/WarBench.h"
 #include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Hero/WarHeroes.h"
@@ -593,6 +594,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		{
 			OpenTry(false);
 		}
+		else if (Key == EKeys::Escape && IsBenchOpen())
+		{
+			OpenBench(false);
+		}
 		else
 		{
 			OpenMenu(true);
@@ -605,7 +610,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (IsTest() && (Key == EKeys::One || Key == EKeys::Two || Key == EKeys::G))
 		{
 			if (Key == EKeys::G) ToggleTestFog();
-			else GiveTestUnit(Key == EKeys::One ? Side() : 2);
+			else GiveTestUnit(Key == EKeys::One ? Side() : 3 - Side());
 			return true;
 		}
 		const int32 Cheat = CheatOf(Key);
@@ -637,6 +642,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		return Level != nullptr;
 	}
+	if (Bench().IsOn() && PressBenchKey(Key, bCtrl, bShift)) { return true; }
 	if (Key == EKeys::F10) { OpenTry(!bTry); return true; }
 	if (Key == EKeys::F8) { ShowRanges(!bRanges); return true; }
 	if (bTry)
@@ -717,6 +723,7 @@ void AWarScreen::ReadKeys()
 	static const TArray<FKey> Watched = []
 	{
 		TArray<FKey> Keys = {EKeys::Escape, EKeys::F12, EKeys::Enter, EKeys::Period, EKeys::Tab, EKeys::SpaceBar, EKeys::Delete, EKeys::Up, EKeys::Down,
+			EKeys::F1, EKeys::PageUp, EKeys::PageDown, EKeys::Home, EKeys::End, EKeys::Insert, EKeys::BackSpace,
 			EKeys::F2, EKeys::F3, EKeys::F4, EKeys::F5, EKeys::F6, EKeys::F7, EKeys::F8, EKeys::F9, EKeys::F10, EKeys::Left, EKeys::Right, EKeys::Hyphen, EKeys::Subtract, EKeys::Equals, EKeys::Add, EKeys::Zero,
 			EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 		for (TCHAR Letter = 'A'; Letter <= 'Z'; ++Letter)
@@ -1378,13 +1385,13 @@ bool AWarScreen::PressStartKey(const FKey& Key)
 	UWarStartMenu& Menu = Start();
 	const int32 Digit = MakeArrayView(Digits).IndexOfByKey(Key);
 	const int32 Cheat = CheatOf(Key);
-	const bool bRules = Menu.Now().Battle <= 0;
+	const bool bRules = Menu.Now().HasBases();
 	if (Digit != INDEX_NONE) { Menu.Choose(Digit); return true; }
 	if (Key == EKeys::Up || Key == EKeys::Down) { Menu.Choose(Menu.Chosen() + (Key == EKeys::Up ? -1 : 1)); return true; }
 	if (Key == EKeys::Enter) { Menu.Begin(); return true; }
 	if (Key == EKeys::C) { Menu.OpenCampaign(); return true; }
 	if (bRules && Cheat != INDEX_NONE) { Menu.Switch(EWarCheat(Cheat)); return true; }
-	if (bRules && Key == EKeys::M) { Menu.NextMap(); return true; }
+	if ((bRules || Menu.Now().bBench) && Key == EKeys::M) { Menu.NextMap(); return true; }
 	if (bRules && Key == EKeys::O) { Menu.NextOpponent(); return true; }
 	if (bRules && Key == EKeys::E) { Menu.SwitchUnits(); return true; }
 	return false;
@@ -1404,6 +1411,101 @@ bool AWarScreen::PressSoundKey(const FKey& Key)
 		return true;
 	}
 	if (Key == EKeys::Zero) { ResetVolumes(); return true; }
+	return false;
+}
+
+UWarBench& AWarScreen::Bench() const
+{
+	return *GetWorld()->GetSubsystem<UWarBench>();
+}
+
+bool AWarScreen::IsBenchShown() const
+{
+	return Bench().IsOn() && !bMenu && !IsTryOpen() && !IsSoundOpen() && !ShowsEnd();
+}
+
+void AWarScreen::OpenBench(bool bOpen)
+{
+	bBench = bOpen;
+	if (bOpen)
+	{
+		bTry = bSound = false; // they lie in the same place
+	}
+}
+
+void AWarScreen::SetBenchRace(int32 Of, FName Race)
+{
+	Bench().SetRace(Of, Race);
+	MarkedRow = Of == MarkedSide ? INDEX_NONE : MarkedRow;
+	Refresh();
+}
+
+void AWarScreen::PlaceBenchHere()
+{
+	if (const AWarCameraPawn* Mine = Eye())
+	{
+		Bench().PlaceAt(Ground(Mine->GetActorLocation()));
+	}
+}
+
+void AWarScreen::Lead(int32 NewSide)
+{
+	if (!IsTest() || !HasAuthority() || !Match()->Side(NewSide) || !Match()->Side(NewSide)->bTest)
+	{
+		return;
+	}
+	CloseDialog();
+	Player()->EndMode();
+	Player()->Select({});
+	Player()->Side = NewSide;
+	GetWorld()->GetSubsystem<UWarSight>()->LookAs(NewSide);
+	Refresh();
+}
+
+bool AWarScreen::PressBenchKey(const FKey& Key, bool bCtrl, bool bShift)
+{
+	UWarBench& Now = Bench();
+	const FKey Sides[] = {EKeys::F4, EKeys::F3, EKeys::F2}; // both, the player, the enemy
+	if (const int32 Side = MakeArrayView(Sides).IndexOfByKey(Key); Side != INDEX_NONE)
+	{
+		Now.Order(Side, bCtrl ? EWarBenchOrder::Stop : bShift ? EWarBenchOrder::Back : EWarBenchOrder::Attack);
+		return true;
+	}
+	if (Key == EKeys::F1) { OpenBench(!IsBenchOpen()); return true; }
+	if (Key == EKeys::BackSpace) { bShift ? PlaceBenchHere() : (void)Now.Place(); return true; }
+	if (Key == EKeys::End) { Now.NextApart(); return true; }
+	if (Key == EKeys::Insert) { Lead(3 - Side()); return true; }
+	if (Key == EKeys::Home) { SetSpeed((NowSpeed + 1) % FMath::Max(AllSpeeds.Num(), 1)); return true; }
+	if (!IsBenchOpen())
+	{
+		return false;
+	}
+	if (Key == EKeys::PageUp || Key == EKeys::PageDown)
+	{
+		// Down one side and on into the other; above the units is the race.
+		MarkedRow += Key == EKeys::PageUp ? -1 : 1;
+		if (MarkedRow < INDEX_NONE || MarkedRow >= Now.Roster(MarkedSide).Num())
+		{
+			MarkedSide = 3 - MarkedSide;
+			MarkedRow = Key == EKeys::PageUp ? Now.Roster(MarkedSide).Num() - 1 : INDEX_NONE;
+		}
+		return true;
+	}
+	const bool bMore = Key == EKeys::Equals || Key == EKeys::Add;
+	if (bMore || Key == EKeys::Hyphen || Key == EKeys::Subtract)
+	{
+		if (Now.Roster(MarkedSide).IsValidIndex(MarkedRow))
+		{
+			Now.Change(MarkedSide, Now.Roster(MarkedSide)[MarkedRow], (bMore ? 1 : -1) * (bShift ? 10 : 1));
+		}
+		else
+		{
+			const TArray<FName> Races = WarBench::Races();
+			SetBenchRace(MarkedSide, Races[(Races.IndexOfByKey(Now.Army(MarkedSide).Race) + (bMore ? 1 : Races.Num() - 1)) % Races.Num()]);
+		}
+		return true;
+	}
+	if (Key == EKeys::Delete) { Now.Empty(MarkedSide); return true; }
 	return false;
 }
 

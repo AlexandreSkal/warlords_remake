@@ -204,6 +204,13 @@
       "turn": 285,
       "up": 10
     },
+    "giant-bat": {
+      "art": "orcs/giant-bat",
+      "clip": "idle",
+      "at": 0.25,
+      "turn": 287,
+      "up": 55
+    },
     "titan-dwarf": {
       "art": "dwarves/atdx",
       "painted": true

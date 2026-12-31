@@ -1,7 +1,7 @@
 ---
 id: T708
 title: Build and film a combat lab and track quality in the Hub
-status: review
+status: done
 implementer: codex       # claude only in a session the owner opened
 reviewer: codex
 branch: codex/T708-combat-lab
