@@ -12,13 +12,20 @@
 #include "Game/WarUnit.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/ConfigCacheIni.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "NavigationSystem.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
 
 namespace
 {
 	const TCHAR* Section = TEXT("Warlords");
 	const TCHAR* ArmyKeys[] = {TEXT("BenchArmy1"), TEXT("BenchArmy2")};
 	const TCHAR* ApartKey = TEXT("BenchApart");
+	const TCHAR* ArmiesFormat = TEXT("warlords-bench-armies");
+	constexpr int32 NameMost = 40;
 	const FName FirstRaces[] = {TEXT("dwarves"), TEXT("orcs")};
 	constexpr int32 Distances[] = {20, 40, 60, 80};
 	constexpr int32 FirstCount = 10;
@@ -150,6 +157,7 @@ bool UWarBench::DoesSupportWorldType(const EWorldType::Type Type) const
 void UWarBench::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	SavedFile = FPaths::ProjectSavedDir() / TEXT("BenchArmies.json");
 	Match = Collection.InitializeDependency<UWarMatch>();
 	Match->On(EWarPhase::Orders).AddWeakLambda(this, [this](float) { Step(); });
 	Match->OnGiven.AddWeakLambda(this, [this](int32, const TArray<UWarUnit*>&, const FWarOrder&) { bSent = true; });
@@ -165,12 +173,13 @@ void UWarBench::Open(const FString& Options, bool bRemember)
 {
 	bOn = true;
 	bKeeps = bRemember;
+	bSavedBroken = FPaths::FileExists(SavedFile) && !ReadSaved();
 	if (bKeeps)
 	{
-		int32 Kept = 0;
-		if (GConfig->GetInt(Section, ApartKey, Kept, GGameUserSettingsIni) && MakeArrayView(Distances).Contains(Kept))
+		int32 Last = 0;
+		if (GConfig->GetInt(Section, ApartKey, Last, GGameUserSettingsIni) && MakeArrayView(Distances).Contains(Last))
 		{
-			Metres = Kept;
+			Metres = Last;
 		}
 	}
 	for (int32 Number = 1; Number <= 2; ++Number)
@@ -179,11 +188,11 @@ void UWarBench::Open(const FString& Options, bool bRemember)
 		Side->bTest = true;
 		Side->Cheats = (1 << int32(EWarCheat::Count)) - 1;
 		FWarArmy Wanted;
-		FString Kept;
+		FString Last;
 		const FString Named = UGameplayStatics::ParseOption(Options, FString::Printf(TEXT("Army%d"), Number));
 		const bool bNamed = FWarArmy::Read(Named, Wanted);
 		UE_CLOG(!Named.IsEmpty() && !bNamed, LogWar, Error, TEXT("The bench cannot read ?Army%d=%s"), Number, *Named);
-		const bool bKept = !bNamed && bKeeps && GConfig->GetString(Section, ArmyKeys[Number - 1], Kept, GGameUserSettingsIni) && FWarArmy::Read(Kept, Wanted);
+		const bool bKept = !bNamed && bKeeps && GConfig->GetString(Section, ArmyKeys[Number - 1], Last, GGameUserSettingsIni) && FWarArmy::Read(Last, Wanted);
 		if (const int64 Shape = StaticEnum<EWarFormation>()->GetValueByNameString(UGameplayStatics::ParseOption(Options, FString::Printf(TEXT("Shape%d"), Number))); Shape != INDEX_NONE)
 		{
 			Shapes[Number - 1] = EWarFormation(Shape);
@@ -202,6 +211,7 @@ void UWarBench::SetRace(int32 Side, FName Race)
 	FWarArmy& Army = Armies[Side - 1];
 	Army = FWarArmy();
 	Army.Race = Race;
+	Names[Side - 1].Reset();
 	Match->Side(Side)->Race = Race;
 	TArray<FName>& Roster = Rosters[Side - 1];
 	Roster = WarBench::Units(Race);
@@ -264,7 +274,173 @@ void UWarBench::Change(int32 Side, FName Type, int32 By)
 void UWarBench::Empty(int32 Side)
 {
 	Armies[Side - 1].Troops.Reset();
+	Names[Side - 1].Reset();
 	Touch();
+}
+
+void UWarBench::Clear()
+{
+	Empty(1);
+	Empty(2);
+	Place();
+}
+
+// ---------------------------------------------------------------- Saved armies
+
+bool UWarBench::ReadSaved()
+{
+	Kept.Reset();
+	FString Text;
+	TSharedPtr<FJsonObject> Json;
+	const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+	FString Format;
+	if (!FFileHelper::LoadFileToString(Text, *SavedFile) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Json) || !Json
+		|| !Json->TryGetStringField(TEXT("format"), Format) || Format != ArmiesFormat || !Json->TryGetArrayField(TEXT("armies"), Rows))
+	{
+		UE_LOG(LogWar, Error, TEXT("The saved armies in %s cannot be read"), *SavedFile);
+		return false;
+	}
+	for (const TSharedPtr<FJsonValue>& Row : *Rows)
+	{
+		const TSharedPtr<FJsonObject>* From = nullptr;
+		FWarSavedArmy Each;
+		if (Row->TryGetObject(From) && (*From)->TryGetStringField(TEXT("name"), Each.Name) && (*From)->TryGetStringField(TEXT("army"), Each.Text))
+		{
+			Kept.Add(Each);
+		}
+	}
+	return true;
+}
+
+bool UWarBench::WriteSaved() const
+{
+	TArray<TSharedPtr<FJsonValue>> Rows;
+	for (const FWarSavedArmy& Each : Kept)
+	{
+		const TSharedRef<FJsonObject> Row = MakeShared<FJsonObject>();
+		Row->SetStringField(TEXT("name"), Each.Name);
+		Row->SetStringField(TEXT("army"), Each.Text);
+		Rows.Add(MakeShared<FJsonValueObject>(Row));
+	}
+	const TSharedRef<FJsonObject> Out = MakeShared<FJsonObject>();
+	Out->SetStringField(TEXT("format"), ArmiesFormat);
+	Out->SetNumberField(TEXT("version"), 1);
+	Out->SetArrayField(TEXT("armies"), Rows);
+	FString Text;
+	return FJsonSerializer::Serialize(Out, TJsonWriterFactory<>::Create(&Text)) && FFileHelper::SaveStringToFile(Text, *SavedFile, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+}
+
+int32 UWarBench::FindSaved(const FString& Name) const
+{
+	return Name.IsEmpty() ? INDEX_NONE : Kept.IndexOfByPredicate([&](const FWarSavedArmy& Each) { return Each.Name == Name; });
+}
+
+FString UWarBench::NameFor(const FWarArmy& Army) const
+{
+	constexpr int32 Named = 3;
+	TArray<FString> Parts;
+	for (int32 Index = 0; Index < FMath::Min(Army.Troops.Num(), Named); ++Index)
+	{
+		Parts.Add(FString::Printf(TEXT("%d %s"), Army.Troops[Index].Value, *FWarCatalog::Get().Unit(Army.Troops[Index].Key)->Name));
+	}
+	FString Made = WarBench::RaceName(Army.Race) + TEXT(": ") + FString::Join(Parts, TEXT(", "));
+	if (Army.Troops.Num() > Named)
+	{
+		Made += FString::Printf(TEXT(" and %d more"), Army.Troops.Num() - Named);
+	}
+	// Another army may have this name already; only a name written by hand takes the place of one.
+	FString Free = Made;
+	for (int32 Number = 2, At = FindSaved(Free); At != INDEX_NONE && Kept[At].Text != Army.Text(); At = FindSaved(Free))
+	{
+		Free = FString::Printf(TEXT("%s (%d)"), *Made, Number++);
+	}
+	return Free;
+}
+
+bool UWarBench::DiffersFromSaved(int32 Side) const
+{
+	const int32 At = FindSaved(SavedAs(Side));
+	return At != INDEX_NONE && Kept[At].Text != Army(Side).Text();
+}
+
+bool UWarBench::Save(int32 Side, const FString& Wanted)
+{
+	if (!Army(Side).Size())
+	{
+		Told = TEXT("There is no unit to save");
+		return false;
+	}
+	if (bSavedBroken)
+	{
+		Told = TEXT("Your saved armies cannot be read, so nothing was written over them");
+		return false;
+	}
+	FString Name = Wanted.TrimStartAndEnd().Left(NameMost);
+	Name = Name.IsEmpty() ? NameFor(Army(Side)) : Name;
+	const TArray<FWarSavedArmy> Before = Kept;
+	const int32 At = FindSaved(Name);
+	(At == INDEX_NONE ? Kept.AddDefaulted_GetRef() : Kept[At]) = {Name, Army(Side).Text()};
+	if (!WriteSaved())
+	{
+		Kept = Before;
+		Told = TEXT("It could not be saved");
+		return false;
+	}
+	Names[Side - 1] = Name;
+	Told = TEXT("Saved: ") + Name;
+	return true;
+}
+
+bool UWarBench::Take(int32 Side, const FString& Name)
+{
+	const int32 At = FindSaved(Name);
+	FWarArmy Wanted;
+	if (At == INDEX_NONE || !FWarArmy::Read(Kept[At].Text, Wanted))
+	{
+		Told = At == INDEX_NONE ? TEXT("There is no such saved army") : TEXT("This army cannot be read");
+		return false;
+	}
+	SetRace(Side, Wanted.Race);
+	Armies[Side - 1] = Wanted;
+	Names[Side - 1] = Kept[At].Name;
+	Place();
+	return true;
+}
+
+bool UWarBench::TakeNext(int32 Side)
+{
+	if (Kept.IsEmpty())
+	{
+		Told = TEXT("No army is saved yet");
+		return false;
+	}
+	return Take(Side, FString(Kept[(FindSaved(SavedAs(Side)) + 1) % Kept.Num()].Name));
+}
+
+bool UWarBench::Forget(int32 Side)
+{
+	const int32 At = FindSaved(SavedAs(Side));
+	if (At == INDEX_NONE || bSavedBroken)
+	{
+		return false;
+	}
+	const FWarSavedArmy Was = Kept[At];
+	Kept.RemoveAt(At);
+	if (!WriteSaved())
+	{
+		Kept.Insert(Was, At);
+		Told = TEXT("It could not be deleted");
+		return false;
+	}
+	for (FString& Each : Names)
+	{
+		if (Each == Was.Name)
+		{
+			Each.Reset();
+		}
+	}
+	Told = TEXT("Deleted: ") + Was.Name;
+	return true;
 }
 
 void UWarBench::NextApart()

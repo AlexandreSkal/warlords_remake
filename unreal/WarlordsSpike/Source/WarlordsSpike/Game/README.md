@@ -200,7 +200,8 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
-buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`.
+buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`. Armies kept under a name (T720) go to
+`Saved/BenchArmies.json`, and any of them can stand on either side: `tasks/T720-bench-saved-armies.md`.
 `?Shape1=TwoFlanks` and `?Shape2=` give each side its formation. `Battle.Ranks` (`Battle/WarRanksTest.cpp`) plays three fights of Dwarves
 and Orcs and measures who fights and who is stuck; with `-RanksTrace`, `unreal/scripts/draw_ranks.py` draws them from above.
 

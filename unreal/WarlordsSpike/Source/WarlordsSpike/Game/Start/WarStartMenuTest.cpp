@@ -185,7 +185,12 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	UWarStartMenu::Apply(TEXT("?") + Free.Options, *Free.Match->Side(1));
 	TestTrue(TEXT("with all four rules off"), Free.Match->Side(1)->Cheats == 15 && Free.Match->Side(1)->bTest);
 
-	FMenuWorld Woman;
+	TestEqual(TEXT("the layouts of the game"), Free.Menu.Layouts().Num(), 5);
+	// What only a layout written by hand has: a body for the hero, a battle.
+	const FString ByHand = Free.Menu.OwnFile;
+	FFileHelper::SaveStringToFile(TEXT("{\"format\": \"warlords-test-layouts\", \"layouts\": [{\"name\": \"The Axe Woman\", \"body\": \"axe-woman\", \"opponent\": \"none\", \"free\": true},")
+		TEXT("{\"name\": \"Eight armies of 200\", \"map\": \"L_Field\", \"battle\": 200, \"armies\": 8}]}"), *ByHand);
+	FMenuWorld Woman(false);
 	Woman.Choose(TEXT("The Axe Woman"));
 	Woman.Menu.ChooseRace(TEXT("orcs"));
 	TestTrue(TEXT("another race has its own hero"), Woman.Menu.Now().Body.IsEmpty());
@@ -194,10 +199,11 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	TestTrue(TEXT("a body of the hero"), Option(Woman.Options, TEXT("Body")) == TEXT("axe-woman") && UWarStartMenu::IsTest(TEXT("?") + Woman.Options));
 	TestTrue(TEXT("no other layout has one"), Option(Free.Options, TEXT("Body")).IsEmpty());
 
-	FMenuWorld Battle;
+	FMenuWorld Battle(false);
 	Battle.Choose(TEXT("Eight armies of 200"));
 	Battle.Menu.Begin();
 	TestTrue(TEXT("a battle"), Battle.Map == TEXT("L_Field") && Option(Battle.Options, TEXT("Battle")) == TEXT("200") && Option(Battle.Options, TEXT("Armies")) == TEXT("8"));
+	IFileManager::Get().Delete(*ByHand);
 
 	FMenuWorld Bench;
 	Bench.Choose(TEXT("Army against army"));

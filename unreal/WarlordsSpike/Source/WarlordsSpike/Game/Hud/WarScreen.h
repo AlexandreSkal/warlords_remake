@@ -214,6 +214,13 @@ public:
 	void SetBenchRace(int32 Side, FName Race);
 	/** Puts both armies around the place the camera looks at. */
 	void PlaceBenchHere();
+	/** Saved armies of the bench (T720). BenchName: what is written in the box of a side, 1 or 2; empty is fine. */
+	FString BenchName[2];
+	void SaveBenchArmy(int32 Side);
+	/** Without a name: the next one. */
+	void TakeBenchArmy(int32 Side, const FString& Name = FString());
+	/** Both armies away, and the lists open to put others together. */
+	void ClearBench();
 	/** The player commands this side from now on, in a test only. */
 	void Lead(int32 NewSide);
 

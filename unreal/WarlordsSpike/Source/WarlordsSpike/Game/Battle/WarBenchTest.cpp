@@ -1,5 +1,8 @@
 #include "Game/Battle/WarBench.h"
 #include "Game/Tests/WarTestWorld.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -74,6 +77,64 @@ bool FWarBenchArmiesTest::RunTest(const FString&)
 	TestTrue(TEXT("a side can be empty, and the match goes on"), Bench.Alive(2).IsEmpty() && Test.Match->IsRunning());
 	Bench.Order(1, EWarBenchOrder::Attack);
 	TestTrue(TEXT("then there is nobody to attack"), !Bench.IsAttacking(1) && !Bench.News().IsEmpty());
+	return true;
+}
+
+WAR_TEST(FWarBenchSavedTest, "Battle.Bench.Saved")
+bool FWarBenchSavedTest::RunTest(const FString&)
+{
+	const FString File = FPaths::ProjectIntermediateDir() / TEXT("BenchArmiesOfTheTest.json");
+	IFileManager::Get().Delete(*File);
+	const TCHAR* Fight = TEXT("?Bench=1?Army1=dwarves_dwarf-infantry.4?Army2=orcs_ogre.3_goblin.5");
+	{
+		FWarTestWorld Test;
+		UWarBench& Bench = *Test.World->GetSubsystem<UWarBench>();
+		Bench.SavedFile = File;
+		Bench.Open(Fight, false);
+		TestTrue(TEXT("nothing is saved at first"), Bench.Saved().IsEmpty() && !Bench.TakeNext(1) && !Bench.Forget(1));
+		TestTrue(TEXT("saved under a name"), Bench.Save(2, TEXT(" The \"horde\" ")) && Bench.SavedAs(2) == TEXT("The \"horde\""));
+		TestTrue(TEXT("or one of its units"), Bench.Save(1, TEXT("")) && Bench.SavedAs(1).StartsWith(TEXT("Dwarves: 4 ")));
+		Bench.Save(1, TEXT(""));
+		TestEqual(TEXT("the same army once"), Bench.Saved().Num(), 2);
+
+		// Changed, and saved over it.
+		Bench.Change(1, TEXT("dwarf-infantry"), 2);
+		TestTrue(TEXT("it is no longer as saved"), Bench.DiffersFromSaved(1) && !Bench.DiffersFromSaved(2));
+		Bench.Save(1, TEXT("Six"));
+		Bench.Change(1, TEXT("dwarf-infantry"), 1);
+		Bench.Save(1, TEXT("Six"));
+		TestTrue(TEXT("the same name takes its place"), Bench.Saved().Num() == 3 && Bench.Saved()[2].Text == TEXT("dwarves_dwarf-infantry.7") && !Bench.DiffersFromSaved(1));
+
+		// In the middle of a fight: all away, and others in their place.
+		Bench.Order(0, EWarBenchOrder::Attack);
+		Test.Run(2.f);
+		Bench.Clear();
+		Test.Run(0.5f);
+		TestTrue(TEXT("both are gone at once"), Bench.Alive(1).IsEmpty() && Bench.Alive(2).IsEmpty() && !Bench.Army(1).Size() && !Bench.Army(2).Size() && !Bench.IsWaiting() && Bench.SavedAs(1).IsEmpty());
+		TestFalse(TEXT("an empty army is not saved"), Bench.Save(1, TEXT("Nobody")));
+		TestTrue(TEXT("the horde on the other side"), Bench.Take(1, TEXT("The \"horde\"")) && Bench.Army(1).Race == TEXT("orcs") && Bench.Roster(1).Contains(TEXT("ogre")) && Test.Match->Side(1)->Race == TEXT("orcs"));
+		TestTrue(TEXT("against the six"), Bench.Take(2, TEXT("Six")) && Count(Bench, 1, TEXT("ogre")) == 3 && Count(Bench, 1, TEXT("goblin")) == 5 && Bench.Alive(2).Num() == 7);
+		TestTrue(TEXT("the next after the last is the first"), Bench.TakeNext(2) && Bench.SavedAs(2) == TEXT("The \"horde\"") && Bench.Alive(2).Num() == 8);
+		TestFalse(TEXT("none of an unknown name"), Bench.Take(1, TEXT("Penguins")));
+	}
+	{
+		FWarTestWorld Later;
+		UWarBench& Bench = *Later.World->GetSubsystem<UWarBench>();
+		Bench.SavedFile = File;
+		Bench.Open(Fight, false);
+		TestTrue(TEXT("they are there the next time"), Bench.Saved().Num() == 3 && Bench.Take(1, TEXT("Six")) && Bench.Alive(1).Num() == 7);
+		TestTrue(TEXT("forgotten, the units stay"), Bench.Forget(1) && Bench.Saved().Num() == 2 && Bench.SavedAs(1).IsEmpty() && Bench.Alive(1).Num() == 7);
+	}
+	// What cannot be read is not written over.
+	AddExpectedError(TEXT("cannot be read"), EAutomationExpectedErrorFlags::Contains, 1);
+	FFileHelper::SaveStringToFile(TEXT("{ broken"), *File);
+	FWarTestWorld Broken;
+	UWarBench& Bench = *Broken.World->GetSubsystem<UWarBench>();
+	Bench.SavedFile = File;
+	Bench.Open(Fight, false);
+	FString Text;
+	TestTrue(TEXT("a broken file is left alone"), !Bench.Save(1, TEXT("New")) && !Bench.News().IsEmpty() && FFileHelper::LoadFileToString(Text, *File) && Text == TEXT("{ broken"));
+	IFileManager::Get().Delete(*File);
 	return true;
 }
 
