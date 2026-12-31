@@ -97,6 +97,10 @@ private:
 		TWeakObjectPtr<UWarBody> Victim;
 		double LookAt = 0.0;          // next choice of a target
 
+		// Where an engine falls back to, and until when it does not look again who is near
+		FVector Back = FVector::ZeroVector;
+		double BackUntil = 0.0;
+
 		// Short approach to a free position relative to a moving enemy.
 		TWeakObjectPtr<UWarBody> SeatTarget;
 		FVector SeatOffset = FVector::ZeroVector;
@@ -202,6 +206,8 @@ private:
 
 	/** One step of the fight with Target: walks up, strikes. bWalk false stays where it is. */
 	void Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk);
+	/** An engine with a least range leaves enemies who have come too near (T717); false: it has no reason to, or no way. */
+	bool FallsBack(UWarBody& Body, FState& Mine, const UWarBody& Target);
 	/** The enemy beside whom it has a place and is on its way to; null without one. */
 	UWarBody* Seat(const UWarUnit& Unit, const FState& Mine) const;
 	/** Walks to the nearest free place from where it can strike by hand: at Target, or at any other enemy unless it was sent against him. */
@@ -266,7 +272,7 @@ private:
 	TMap<int32, FLead> Leads;
 	TMap<FName, FMana> Casters;
 	/** content/mechanics/target-choice.json, read once. */
-	struct FChoice { float Base = 0.f, Distance = 0.f, Attacker = 0.f, Harmless = 0.f, NearCells = 0.f, LookSeconds = 0.f, LoseCells = 0.f, PostCells = 0.f, GuardCells = 0.f, FleeCells = 0.f, AlarmSeconds = 0.f; };
+	struct FChoice { float Base = 0.f, Distance = 0.f, Attacker = 0.f, Harmless = 0.f, NearCells = 0.f, LookSeconds = 0.f, LoseCells = 0.f, PostCells = 0.f, GuardCells = 0.f, FleeCells = 0.f, EngineBackCells = 0.f, AlarmSeconds = 0.f; };
 	FChoice Choice;
 	mutable TMap<TPair<int32, FName>, FLearned> Learned; // UWarBuildings::Learned, kept: it is asked thousands of times a step
 	double SecondAt = 0.0;
