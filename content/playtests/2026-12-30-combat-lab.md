@@ -9,6 +9,27 @@ decisions: []
 
 The owner reported overlapping fighters in the centre, lost or passive second ranks and front fighters waiting for an opponent to walk up. Spreading the crowd made some fights less active than T701. Judge spacing and time to engage together. A paused rear rank can be correct if there is no path to contact.
 
+## Recorded runs · T708 · 7daf26bc
+
+| Scenario | Gameplay | Diagnostics | Inspect |
+| --- | --- | --- | --- |
+| 50 vs 50 · ten wide vs five wide | [Watch](/effects-media/t708-ranks.mp4) | [Analyze](/effects-media/t708-ranks-debug.mp4) | 7–11 s, rear ranks and open shoulders |
+| 20 vs 20 · 50 m gap | [Watch](/effects-media/t708-line.mp4) | [Analyze](/effects-media/t708-line-debug.mp4) | 6–10 s, first contact |
+| 12 vs giant | [Watch](/effects-media/t708-giant.mp4) | [Analyze](/effects-media/t708-giant-debug.mp4) | 2–6 s, room around the giant |
+| 18 vs 14 · six riders | [Watch](/effects-media/t708-flank.mp4) | [Analyze](/effects-media/t708-flank-debug.mp4) | 3–9 s, turn into the rear |
+| 30 vs 12 · citadel and two towers | [Watch](/effects-media/t708-siege.mp4) | [Analyze](/effects-media/t708-siege-debug.mp4) | 9–18 s, approach under fire |
+| 16 vs 16 · withdraw at 8 s | [Watch](/effects-media/t708-retreat.mp4) | [Analyze](/effects-media/t708-retreat-debug.mp4) | 8–15 s, break contact and pursuit |
+
+Blue and red rings mark team and projected footprint. Yellow lines point to targets. Mint lines show navigation paths and their endpoints. Pink dots flag units outside striking range with a target or path and less than 20 cm net movement over one second. Turning, a blocked path and legitimate waiting can all trigger this. In range does not mean a blow landed.
+
+## Findings and next experiment
+
+- At about 8 s in the 50 vs 50 case, 22 of 95 living units had targets in reach, 18 were moving and 55 were flagged. Twenty remained flagged through every sample from frames 120 to 165. Prioritize this sequence. Compare reachable attack positions on the shoulders and let one fighter reserve each opening. Measure delays and overlaps together against this take.
+- In retreat, both sides lost contact by 10 s. The pursuers caught up near 14 s. Check pursuit separately from order compliance.
+- The lab build breaks autonomous melee score ties in favor of a reachable enemy. The regression failed before the change and passed after. No paired capture yet isolates its effect on crowds.
+
+Repeat with LAB_OUT set to a fresh directory and run unreal/scripts/combat_lab.sh in the built T708 checkout. The silent films are 1600 × 900 at 15 fps. Raw samples, frame counts and films live in ~/Projects/warlords-media/combat-lab. The Hub serves copies from effects/t708-*.mp4.
+
 ## Review queue
 
 | Priority | Issue | What to look for |
