@@ -676,6 +676,618 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:33.054Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1811983,
+              "sha256": "d25d4f74622ca68c1285669814a8ebd6d44c06b77428b94965d7bd7f29e39234"
+            },
+            {
+              "name": "white-tower-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8132876,
+              "sha256": "0c1f55a254ce2237f016709a4aa2ca638e7f90140a00159502028e80416d47a6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "White Tower: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:33.255Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2557349,
+              "sha256": "8f3f0116cb163acbe996c5d2660aaf82ae15b7995257205a5f3c8ce1a1d90110"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1816002,
+              "sha256": "df19b9818153400f589fa73ded2bd9fd6f0d0e28099cbda60e2e4947a02bf73d"
+            },
+            {
+              "name": "white-tower-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5436008,
+              "sha256": "108b663c77df13ade9639047ca4ccc90b5966668d52707d9defc014ad446e0b2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "White Tower pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:33.494Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2373578,
+              "sha256": "332f2fef7cd2ecdcabbb73c4022334e53dd62fa74cc98ef283d8ded8ef4eaa72"
+            },
+            {
+              "name": "white-tower-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5813320,
+              "sha256": "e85b5b00fc8b533a12975f1f68de26a8ae4070e650fffdcd29554bd406db4dd6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:33.665Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2466613,
+              "sha256": "bddd96adf6c83dba317c552e6edb54a6b768e209b5f58ad854a4103b932e43e3"
+            },
+            {
+              "name": "white-tower-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6627796,
+              "sha256": "abd47bb6c1394522e01dd258a8685c54f792d70a05ec6153e77860ad0ec7b86c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:33.878Z",
+          "author": "claude",
+          "note": "What stays from level 1 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1776269,
+              "sha256": "9fb89092b9180c2b2206579cfa26f7f958b3e860d495ce2993791e76cd67614c"
+            },
+            {
+              "name": "white-tower-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8547692,
+              "sha256": "817e081a7e5c25a6075e40e703ac5c4c5b3ba4d5d5a84435a7315e77af16ab77"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 2: sólido"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:34.090Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2498561,
+              "sha256": "5569f09d1a4183c041799df52d76318fa98b2af6b6a4ef4b6cfba0188cedd0e9"
+            },
+            {
+              "name": "level-2-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1778819,
+              "sha256": "2e4a82ab284ed676fdfe894133d41dcd24e058299d12173e81078015811eb52b"
+            },
+            {
+              "name": "white-tower-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5684120,
+              "sha256": "04050d061c6a44bfda5381690a078e6d2a8297343223ce5df9e37128b7d2ff86"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 2 pronto para o jogo"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:34.379Z",
+          "author": "claude",
+          "note": "What stays from level 2 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1716057,
+              "sha256": "07e80fa585b4825a37e2787baf2c48653c753b7d0c1237c90275aa3072fcd609"
+            },
+            {
+              "name": "white-tower-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8650652,
+              "sha256": "8fc15430a0cd8b5999d01d08e96d8812e6dfec94b7575ec97dd391ca9132b90b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 3: sólido"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:34.543Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2406009,
+              "sha256": "5c035fb22eab8d161d15e85f7cdeece0ae85ed1b5422d16bc2dd6d1d5f80c363"
+            },
+            {
+              "name": "level-3-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1719145,
+              "sha256": "374438f9680d049fed39a7b4be9554fa496e35e4d6d40cfcadc3ece854cf07f6"
+            },
+            {
+              "name": "white-tower-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5740852,
+              "sha256": "0294310db44361d93292dec058391f674ab314bd15477ed4fd880040a2888442"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 3 pronto para o jogo"
+    },
+    "model/level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:34.792Z",
+          "author": "claude",
+          "note": "What stays from level 3 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1722072,
+              "sha256": "b6dc17cb0e16eb15200def6d0ba97789d5ffabd1b3ff5d2589b77e964c203a00"
+            },
+            {
+              "name": "white-tower-level-4-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9220320,
+              "sha256": "c7e14b4eff0a34aaf6cdba06a0399d1ea8c59dfca70fed70763c3f5adc9cbc26"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 4: sólido"
+    },
+    "model/level-4-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:34.958Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2420857,
+              "sha256": "092b7ad48ee574de37c32e6315663a70120461fcbe2b16ca3417b2090169b944"
+            },
+            {
+              "name": "level-4-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1723008,
+              "sha256": "b3ddbb111d182a44046eb5390d45ced901f36de085de215ec25a95b06a6cc91e"
+            },
+            {
+              "name": "white-tower-level-4-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6085992,
+              "sha256": "43f1004ba6e4238179d9819e86ff1bf47db9b73dd77e500d7334ec387c68cc4d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 4 pronto para o jogo"
+    },
+    "model/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.234Z",
+          "author": "claude",
+          "note": "What stays from level 4 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1724540,
+              "sha256": "8cb9c76b323f11825de445e89ddb482be9c08c965dfcdff7251823f50d125dfc"
+            },
+            {
+              "name": "white-tower-level-5-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9563388,
+              "sha256": "76ca78c87594cb9e3577a556c0082f791ba1cfdc118cc134ada5af425187420c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 5: sólido"
+    },
+    "model/level-5-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.395Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2431833,
+              "sha256": "11f71cb9deef847be0da54736346d1bf42fbbd0eeba11cb3e4b1252ef807fd54"
+            },
+            {
+              "name": "level-5-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1719710,
+              "sha256": "2f3f3428fb55c3127f5ffd9693094686baeadb83d293c2e514d9106ddd16c7b6"
+            },
+            {
+              "name": "white-tower-level-5-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6278640,
+              "sha256": "cf3596ff19bcf80c6125d79393aef2045db8f957b06e4e5ae5a95b22949234f9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 5 pronto para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.704Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 383188,
+              "sha256": "732edce05996f87f7b7af5dd358c7446d32c4e7e929a810c428d334cde74fca1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
+    },
+    "animation/level-2-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.793Z",
+          "author": "claude",
+          "note": "From level 1: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 244110,
+              "sha256": "fc993184f3b21a27059aaa52e0a7bc070710a31da39d4e0a2352390145342e8b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 2"
+    },
+    "animation/level-3-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.868Z",
+          "author": "claude",
+          "note": "From level 2: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 212173,
+              "sha256": "cc6e8c2a2ec520e33251956b06bafce1da93a287b029593050765f42b125d09b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 3"
+    },
+    "animation/level-4-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:35.946Z",
+          "author": "claude",
+          "note": "From level 3: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 191823,
+              "sha256": "e1161c175e87475507bf4c4d9cf65b778dbcdbfd3d055c18b8af0dac015b45b9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 4"
+    },
+    "animation/level-5-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:36.021Z",
+          "author": "claude",
+          "note": "From level 4: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 193412,
+              "sha256": "44426d4bdca67de95c962c29ecb404ce72f78ef758c1543f998526756a8ca3b1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 5"
     }
   },
   "steps": {

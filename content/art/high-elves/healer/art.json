@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:41.702Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1740599,
+              "sha256": "758b88b38cf59a20fe90c93d6c9cd88b0fab9602d3250e873f29c6dc29022982"
+            },
+            {
+              "name": "healer-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7943116,
+              "sha256": "96bfa74f1d0966feb6c30a9d936d37342c7121fcb97f7cac84095a645c99b0ba"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Healer: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:41.898Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2445913,
+              "sha256": "ecfdb6c21f2476e5a28895567e49f69ec32ecfe6d43015b05b99bc701aa3e70c"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1774356,
+              "sha256": "f909c645652a7f4f2e1472c9b62158ce721dc1e0404c3bb5cf675c961a9c42aa"
+            },
+            {
+              "name": "healer-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5466356,
+              "sha256": "d549ec54277637eba80c3a28cb969b5e5fd8938ef371d83b41c1209bdf571042"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Healer pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:42.219Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2362022,
+              "sha256": "390526f25e9e43accdbfe5b2d229e20ee205e7bbd79de54268708eff8b6bb55d"
+            },
+            {
+              "name": "healer-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5377364,
+              "sha256": "b67b1a48ac00e689f1d2056f0ce51ba3a67e806043702048f46db112059f1193"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:42.413Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2408064,
+              "sha256": "e0836bd332521db761d707c349bb5d194832b13adbe0db3907e541a73c3b54e1"
+            },
+            {
+              "name": "healer-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5659440,
+              "sha256": "d563560692a0a5b33aa3c387c9e8cdf09848551f4893198a434611f2752fcff6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:42.602Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 342574,
+              "sha256": "bdb53914aac865bd75743637d12651ee95fed1a066a239bdfe1dd1673b010a88"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

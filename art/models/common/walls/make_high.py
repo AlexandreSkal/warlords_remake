@@ -1,6 +1,6 @@
 """The walls with all their detail as models for the Hub (T592, T605): the line with its gate, in its real materials.
 
-    blender -b --factory-startup -P make_high.py -- <textures> <out> <stone|wood|bone> [pixels]
+    blender -b --factory-startup -P make_high.py -- <textures> <out> <stone|wood|bone|elf> [pixels]
 
 The shapes keep their modifiers (worn corners, uneven faces), with one subdivision in place of the two of look.py. The
 materials of solid.py are baked onto the shapes themselves, each part at the place where make_light.py bakes it, so that

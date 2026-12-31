@@ -1,6 +1,6 @@
 """Pictures of the light walls (T592): what the game gets, in one line with its gate.
 
-    blender -b --factory-startup -P look_light.py -- <folder of make_light.py> <out> <stone|wood|bone> <views,...> [pixels] [progress]
+    blender -b --factory-startup -P look_light.py -- <folder of make_light.py> <out> <stone|wood|bone|elf> <views,...> [pixels] [progress]
 
 views as in look.py, and aslant (a line that turns aslant). With a progress (0 to 1) the building site stands there.
 film: the whole work, a picture for each of its FRAMES. glb: the line with its gate as one model, for the Hub.
@@ -90,15 +90,15 @@ def card(gate):
     m = kit.move
     if gate:
         w = kit.WIDE if KIND == "wood" else kit.OPEN
-        return [("Post", m(-6)), ("Gate", m()), ("Post", m(6)), ("Leaf", m(-w, .35, turn=62)), ("Leaf", m(w, .35, turn=118))] + ([("Brazier", m(-6)), ("Brazier", m(6))] if KIND == "stone" else [])
-    return [("Post", m(-4)), ("Section", m()), ("Section", m(4)), ("Section", m(8))] + ([("Steps", m(-4)), *(("Merlon", m(-4, turn=q)) for q in (0, 180, 270))] if KIND == "stone" else [])
+        return [("Post", m(-6)), ("Gate", m()), ("Post", m(6)), ("Leaf", m(-w, .35, turn=62)), ("Leaf", m(w, .35, turn=118))] + ([("Brazier", m(-6)), ("Brazier", m(6))] if KIND in kit.STONE else [])
+    return [("Post", m(-4)), ("Section", m()), ("Section", m(4)), ("Section", m(8))] + ([("Steps", m(-4)), *(("Merlon", m(-4, turn=q)) for q in (0, 180, 270))] if KIND in kit.STONE else [])
 
 
 def aslant():
     m, s = kit.move, 4.0
     made = [("Post", m(-10)), ("Section", m(-6)), ("Section", m(-2)), ("Post", m(2)), ("Aslant", m(2 + s, s, 0, 45)), ("Aslant", m(2 + 2 * s, 2 * s, 0, 45)), ("Post", m(2 + 3 * s, 3 * s)),
             ("Stub", m(2, 0, 0, 45)), ("Stub", m(2 + 3 * s, 3 * s, 0, 225))]
-    return made + ([("Steps", m(-10)), ("Steps", m(2, 0, 0, 180))] if KIND == "stone" else [])
+    return made + ([("Steps", m(-10)), ("Steps", m(2, 0, 0, 180))] if KIND in kit.STONE else [])
 
 
 world = scene.world = bpy.data.worlds.new("sky")

@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:38.607Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1715534,
+              "sha256": "bfdda23e05f02602d94cae3dc1f5bdbb2bb0f08d8b5863663375fdcd5479b649"
+            },
+            {
+              "name": "tower-of-the-moon-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8464780,
+              "sha256": "b51bc18cefed2a26fd8194c7f076f941dff0c26b0f35e9987f0a7f02e405ecfd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Tower of the Moon: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:38.784Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2404940,
+              "sha256": "385054283bd4d3ae269acc06ec26da5b50343ff988dac69ffa5b3958ccfe1711"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1709555,
+              "sha256": "af1977e1d3f3fa84c33e9b3df6c537d4513540e0da65aface64b5221e13e37a3"
+            },
+            {
+              "name": "tower-of-the-moon-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5629496,
+              "sha256": "3d2a51592dcc12170d4374c78aa01eb0b95cb85a896bfc44fb9f8c385189dc72"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Tower of the Moon pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:39.061Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2359535,
+              "sha256": "f7bb8cbd5ec106b071b0da1ce0c88bbfb166df6c4ef1fbac0118fa79db4bbafb"
+            },
+            {
+              "name": "tower-of-the-moon-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5814020,
+              "sha256": "7d59cf07dae697eadbb8649b0b5611773d8c4fb37d23d5c7d2c4d12a8e48d041"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:39.318Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2429250,
+              "sha256": "4154906ecafee1b53d2457a8f8091583ab9fde461be529d7e142992df7be8d79"
+            },
+            {
+              "name": "tower-of-the-moon-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6745248,
+              "sha256": "5cb47a62c407f076f7cb41b96a699cb4a577b4e51ac4fe14aef8bc564373d385"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:39.514Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 316598,
+              "sha256": "bd5222ca988b227e4d9d2401c3dc6cd9c1881af876acfa951345b0ec451e3fab"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {
