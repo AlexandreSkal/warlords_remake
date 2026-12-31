@@ -5,7 +5,7 @@
   "name": "Forming up",
   "status": "implemented",
   "category": "movement",
-  "summary": "A group sent to an attack from afar takes its formation first and then marches in it. It goes at once when an enemy is near, when the way is short, when its units stand far from each other or when somebody would have to turn back.",
+  "summary": "A group sent to an attack from afar takes its formation first and then marches in it. It goes at once when an enemy is near, when the way is short, when its units stand far from each other or when somebody would have to turn back. Near the enemy each goes at his own speed.",
   "parameters": [
     { "id": "units", "type": "number", "default": 4, "description": "Fewer units go without forming up." },
     { "id": "way-cells", "type": "number", "default": 7.5, "description": "A way no longer than this is walked at once." },
@@ -14,7 +14,9 @@
     { "id": "back-cells", "type": "number", "default": 2, "description": "Nobody turns back farther than this for his place." },
     { "id": "most-seconds", "type": "number", "default": 5, "description": "After this time those who are there go without the others." },
     { "id": "loose-times", "type": "number", "default": 1.8, "description": "Room between skirmishers, by that of the other formations." },
-    { "id": "flank-gap-cells", "type": "number", "default": 1.5, "description": "Ground between the middle and each of two flanks, at least." }
+    { "id": "flank-gap-cells", "type": "number", "default": 1.5, "description": "Ground between the middle and each of two flanks, at least." },
+    { "id": "charge-cells", "type": "number", "default": 16, "description": "A group marches at the speed of its slowest; a unit with an enemy unit this near goes at its own. Farther than the longest shot, so nobody walks slowly under fire." },
+    { "id": "charge-seconds", "type": "number", "default": 3, "description": "So long after the last enemy near it falls back into the speed of the group." }
   ],
-  "notes": "Owner, 2026-12-31 (T713). WBC2 has eight formations and no forming up; Two Flanks and all numbers are ours. Computer players form up too. Read by Unreal."
+  "notes": "Owner, 2026-12-31 (T713). WBC2 has eight formations and no forming up; Two Flanks and all numbers are ours. Computer players form up too. Own speed near the enemy: T721; WBC2 keeps the slowest speed until the order ends. Read by Unreal."
 }

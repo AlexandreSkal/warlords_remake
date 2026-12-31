@@ -88,7 +88,7 @@ struct FWarOrder
 	UPROPERTY() TObjectPtr<UWarBody> Target;
 	/** A type or a spell, when the order needs one. */
 	UPROPERTY() FName What;
-	/** A group walks at the speed of its slowest, in cm/s; 0: at its own. UWarMatch::Order sets it. */
+	/** A group walks at the speed of its slowest, in cm/s, until an enemy is near (UWarCombat::IsFree); 0: at its own. UWarMatch::Order sets it. */
 	UPROPERTY() float MostSpeed = 0.f;
 	/** Where the whole group was sent; Place is that of the unit in it. Zero: it was sent alone. */
 	UPROPERTY() FVector Aim = FVector::ZeroVector;

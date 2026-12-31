@@ -465,14 +465,59 @@ bool FWarCombatOrdersTest::RunTest(const FString&)
 		Test.Run(3.f);
 		TestTrue(TEXT("holding, it stays"), Axe->Place().Size2D() < 5.f && Foe->Hits == 100000.f && Axe->Doing(EWarOrder::Hold));
 
-		UWarUnit* Runner = Test.Unit(TEXT("dwarf-runner"), 1, 0.f, -3000.f);
-		UWarUnit* Slow = Test.Unit(TEXT("dwarf-berserker"), 1, 0.f, -3300.f);
+		UWarUnit* Runner = Test.Unit(TEXT("dwarf-runner"), 1, 0.f, -5000.f);
+		UWarUnit* Slow = Test.Unit(TEXT("dwarf-berserker"), 1, 0.f, -5300.f);
 		FWarOrder Move;
 		Move.Place = FVector(0.f, -9000.f, 0.f);
 		Test.Match->Order(1, {Runner, Slow}, Move, false);
 		Test.Run(1.f);
 		TestEqual(TEXT("a group walks at its slowest, Speed 2"), Runner->Speed(), WarPace(2.f));
 		TestEqual(TEXT("which does not slow his fists"), Test.Combat.Fighter(*Runner).Speed, 8.f);
+	}
+	return true;
+}
+
+WAR_TEST(FWarCombatOwnSpeedTest, "Combat.OwnSpeed")
+bool FWarCombatOwnSpeedTest::RunTest(const FString&)
+{
+	// A group marches at the speed of its slowest until an enemy is near; then each goes at his own (T721).
+	const float Fast = WarPace(14.f), Slow = WarPace(3.f);
+	for (const EWarOrder Kind : {EWarOrder::AttackMove, EWarOrder::Move})
+	{
+		FCombatWorld Test;
+		UWarUnit* Knight = Test.Unit(TEXT("knight"), 1, 0.f, 0.f);
+		UWarUnit* Engine = Test.Unit(TEXT("catapult"), 1, -1200.f, 0.f);
+		UWarUnit* Foe = Test.Dummy(TEXT("dwarf-infantry"), 2, 4000.f, 0.f);
+		FWarOrder Go;
+		Go.Kind = Kind;
+		Go.Place = FVector(9000.f, 0.f, 0.f);
+		Test.Match->Order(1, {Knight, Engine}, Go, false);
+		Test.Run(1.f);
+		TestEqual(TEXT("far from the enemy at the speed of the slowest"), Knight->Speed(), Slow, 1.f);
+		TestTrue(TEXT("he comes near and has his own speed again"), Test.Until([&] { return Knight->Speed() > Fast - 1.f; }, 12.f) > 0.f);
+		const float Apart = Test.Apart(*Knight, *Foe);
+		TestTrue(FString::Printf(TEXT("before he picks whom to strike: %.0f cm"), Apart), Apart > 2900.f && Apart < 3400.f);
+		Foe->Hurt(1000000.f, nullptr);
+		Test.Run(1.f);
+		TestEqual(TEXT("not at once slow when the enemy is gone"), Knight->Speed(), Fast, 1.f);
+		Test.Run(4.f);
+		TestEqual(TEXT("then the group marches together again"), Knight->Speed(), Slow, 1.f);
+	}
+	for (const TCHAR* Hunter : {TEXT("griffon"), TEXT("knight")})
+	{
+		// The owner's case: sent with slow engines, neither could catch a Catapult that fell back.
+		FCombatWorld Test;
+		UWarUnit* Chaser = Test.Unit(Hunter, 1, 0.f, 0.f);
+		UWarUnit* Own = Test.Unit(TEXT("catapult"), 1, -1500.f, 0.f);
+		UWarUnit* Prey = Test.Unit(TEXT("catapult"), 2, 2600.f, 0.f);
+		FWarOrder Go;
+		Go.Kind = EWarOrder::AttackMove;
+		Go.Place = FVector(12000.f, 0.f, 0.f);
+		Test.Match->Order(1, {Chaser, Own}, Go, false);
+		Go.Kind = EWarOrder::Move;
+		Test.Match->Order(2, {Prey}, Go, false);
+		const float Took = Test.Until([&] { return !Prey->IsAlive(); }, 25.f);
+		TestTrue(FString::Printf(TEXT("a %s catches a Catapult that runs: %.1f s"), Hunter, Took), Took > 0.f && Took < 20.f);
 	}
 	return true;
 }

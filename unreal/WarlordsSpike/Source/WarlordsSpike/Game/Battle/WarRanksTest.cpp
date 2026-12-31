@@ -273,4 +273,51 @@ bool FWarRanksFlightTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarRanksChargeTest, "Battle.Ranks.Charge")
+bool FWarRanksChargeTest::RunTest(const FString&)
+{
+	// The owner's fight, Humans against Dwarves: the Knights march with the Catapults and charge at their own speed (T721).
+	FWarTestWorld Test;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+	Nav->OnNavigationBoundsUpdated(Test.World->SpawnActor<AWarTestNavBounds>());
+	Test.Run(0.1f);
+	Test.Until([&] { return !Nav->IsNavigationBuildInProgress(); }, 60.f);
+	UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	UWarBench& Bench = *Test.World->GetSubsystem<UWarBench>();
+	Bench.Open(TEXT("?Bench=1?Army1=humans_knight.12_pikeman.20_mercenary.10_catapult.3?Army2=dwarves_dwarf-infantry.30_dwarf-crossbow.10_ballista.3"), false);
+	Test.Run(1.f);
+	Bench.Order(1, EWarBenchOrder::Attack);
+	const FName Rider(TEXT("knight"));
+	TMap<const UWarUnit*, FVector> Were;
+	for (const UWarUnit* Each : Bench.Alive(1)) { Were.Add(Each, Each->Place()); }
+	constexpr float Every = 0.5f;
+	double March = 0.0, Charge = 0.0;
+	int32 Marches = 0, Charges = 0;
+	float Contact = 0.f, Time = 0.f;
+	for (; Time < 60.f && !Bench.Alive(1).IsEmpty() && !Bench.Alive(2).IsEmpty(); Time += Every)
+	{
+		Test.Run(Every);
+		for (const UWarUnit* Each : Bench.Alive(1))
+		{
+			if (Each->Type != Rider) { continue; }
+			double Near = MAX_dbl;
+			for (const UWarUnit* Foe : Bench.Alive(2)) { Near = FMath::Min(Near, FVector::Dist2D(Foe->Place(), Each->Place())); }
+			const double Went = FVector::Dist2D(Were[Each], Each->Place()) / Every;
+			Were[Each] = Each->Place();
+			const UWarBody* Foe = Combat.Victim(*Each);
+			if (Contact == 0.f && Foe && Combat.InReach(*Each, *Foe)) { Contact = Time; }
+			if (Contact == 0.f && Went > 50.0)
+			{
+				if (Near > 3600.0) { March += Went; ++Marches; }
+				else if (Near < 1800.0) { Charge += Went; ++Charges; }
+			}
+		}
+	}
+	March /= FMath::Max(Marches, 1);
+	Charge /= FMath::Max(Charges, 1);
+	UE_LOG(LogWar, Display, TEXT("MEETING charge: march %.0f cm/s (%d), charge %.0f cm/s (%d), contact %.1f s, over at %.1f s, left %d and %d"), March, Marches, Charge, Charges, Contact, Time, Bench.Alive(1).Num(), Bench.Alive(2).Num());
+	TestTrue(FString::Printf(TEXT("they charge faster than they march: %.0f and %.0f cm/s"), Charge, March), Marches > 0 && Charges > 0 && Charge > 1.4 * March);
+	return true;
+}
+
 #endif

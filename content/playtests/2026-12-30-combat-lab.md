@@ -64,4 +64,6 @@ Runs differ by some points. 200 against 200: a frame of the fight takes 8.1 ms, 
 [Watch · Griffons over a line of Orcs, four times slower](/effects-media/t719-griffons-over-orcs.mp4) and
 [the bench fight with 20 Griffons, four times slower](/effects-media/t719-griffons-bench-slow.mp4): they fly straight, over everyone below (T719).
 
+[Humans against Dwarves, two times slower](/effects-media/t721-knights-charge.mp4): the Knights leave the march and charge at their own speed, 571 cm/s, before 283 (T721).
+
 Open: the owner's look at the clash.
