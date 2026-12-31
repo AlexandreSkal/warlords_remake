@@ -1,7 +1,7 @@
 ---
 id: T667
 title: Orchold of the Orcs, from the four sides to the Unreal game, five levels
-status: blocked
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T667-orchold-do-everything
@@ -44,25 +44,26 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orchold with its five levels, all 
 
 ## Done and next
 
+Owner, 2026-12-30, in chat: "take the main base that stands still, look at the references of WBC2 and finish all its levels". The door follows
+WBC2 (`BKO1` to `BKO4`): stair and terrace in front, door and pergola in the building's own left wall.
+
 | Part | State |
 |---|---|
-| Four sides, level 1 (`views/body` v004) | approved by the reviewer |
-| Half built (`concept/stage-2` v003) | approved by the reviewer |
-| Foundation (`concept/stage-1`, `views/stage-1` v003), sides of half built (`views/stage-2` v003) | refused a third time, **stopped**: a wedge missing in the mound, uneven top, treadwheel cut by the edge of the picture. All mended in the code since, not published |
-| Sides of levels 2 and 3 (`views/level-2`, `views/level-3` v004) | refused a third time, **stopped**, see "For the owner". Slits in the terrace, holes under the ridge and a floating brick corner are mended in the code, not published |
-| Model of level 1 | `body`, `light`, `stage-2` v003 approved by the reviewer; `stage-1` waits for its drawing |
-| Films and Unreal | not begun: the building comes into the game with the work that raises it, and that shows the refused foundation; levels 2 to 5 wait for the door |
+| Solids of the five levels | done, 10,066 to 12,336 triangles (limit 15,000); door, pergola and arch door on the left wall, a small window in the front of the wing |
+| Stages of level 1 (`concept/stage-*`, `views/stage-*` v004) | in review: mound whole, nothing cut by the edge of the picture |
+| Sides of levels 2 to 5 (`views/level-2`, `-3` v005, `-4`, `-5` v002) | in review |
+| Models (`model/body`, `light`, `stage-*`, `level-N`, `level-N-light`) | in review |
+| Films (`animation/construction`, `level-N-upgrade`) | in review, 10 seconds each |
+| Ruin of each level | `ruin(level)` in `orchold.py`, 5,863 to 6,928 triangles (limit 7,000) |
+| Cards | painted from the WBC2 picture and our model: `picture/card` v001, `upgrade/to-level-2` to `-5` v002 |
+| Unreal | in the primary as `BP_Orchold` to `BP_Orchold5`, built by a Kobold, raised to level 5 and destroyed in a match of the Orcs: `model/assembled`, `model/level-N-assembled` v001, in review |
 | Effects | none needed: no attack, no spells, its hearth is burnt out. `vfx/attack` stays empty |
-
-The code builds all five levels, their works and light models already (9,749 to 11,952 triangles, limit 15,000).
 
 ## For the owner
 
-1. **Door of levels 2 to 5: front or left side?** The front drawings show door and pergola in front; the corner drawings and WBC2 have them on
-   the building's own left. The solids follow the front drawing. The answer decides the sides, models, works and Unreal of levels 2 to 5.
-2. The solids are plainer, cleaner and more orange than the painted sheets.
-3. Is level 1, 16 to 18 m wide, large enough beside the others?
-4. The skull is that of the Minotaur's staff made over: narrower than in the sheet.
+1. The solids are plainer, cleaner and more orange than the painted sheets.
+2. Is level 1, 16 to 18 m wide, large enough beside the others? In WBC2 it is smaller too.
+3. The skull is that of the Minotaur's staff made over: narrower than in the sheet.
 
 ## Remarks of the reviewer on the models (none blocks)
 
@@ -71,16 +72,18 @@ gap between hide and first rafter from the ground; colour is 2048 px but normal 
 
 ## Checks
 
-- `verify_move.py` on all five: worst 0.11 mm. `check_scaffold.py` levels 1 to 4: nothing touches; on level 5 only feet on the hides. `check_backs.py`
-  level 1: 67 of 194,059 rays, below the limit of 0.05 %.
-  Levels 2 to 5 have 0.05, 0.08, 0.13 and 0.08 %, mostly undersides at the edges of the hides: over the limit, look at them before those models go to review.
-- The scripts of the Humans are shared and were changed: their Stables come out the same (points to 1e-14, pictures to 4e-5).
-- `npm test` in `hub/`: 414 pass.
+- `verify_move.py` on all five: worst 0.10 mm. `check_scaffold.py` levels 1 to 4: nothing touches; on level 5 only feet on the hides. `check_backs.py`:
+  0.01 to 0.03 % of the rays on all levels (limit 0.05 %), 0.06 and 0.08 % on the two stages of level 1, undersides of the planks of the scaffold.
+- What closed the gaps: a roll of hide over the ridge, a log at the upper edge of the wing, the front wall led into the terrace.
+- The plot stays 10 x 8; stones and hides reach at most 0.45 m over it at the sides (`over` in `content/balance/buildings/orcs.json`).
+- `Hud.Screen.OrcholdUpgrade`: every climb by button and by key, cancelled and asked again, with the meshes of each level.
 
-## How to go on
+## How to make it again
 
-1. `kit/run.py work orchold <level> <work>`, `show`, `export glb` (`kit/README.md`), then `art/concepts/orcs/buildings/publish.sh orchold Orchold <work> views 1`
-   for the mended stages. Frames of `show` that cut nothing: `frame=1.5,0,25` finished level 1, `frame=2.6,0,29` its stages (moments 0.3 and 0.56,
-   views `sheet-front sheet-corner sheet-back body-*`), `frame=0,0,22.5` levels 2 to 5. Source pictures: `warlords-media/art/orcs/buildings-kit/img/`.
-2. After the answer about the door: move it in `orchold.py`, sides of levels 2 and 3 again, then models and films, then Unreal ("Buildings of the Orcs" in
-   `unreal/NOTES.md`). T666 is on `main`, so the Orchold can be looked at in a match of the Orcs.
+`kit/run.py work | show | export | film | ruin orchold <level>` (`kit/README.md`), `publish.sh orchold Orchold <work> stages|views|models|films <levels>`;
+frames of `show`: `frame=1.5,0,25` level 1, `frame=2.6,0,29` its stages (0.3 and 0.56), `frame=0.4,0,22.5` levels 2 to 5. Then "Buildings of the Orcs" in
+`unreal/NOTES.md`. The level cards: `upgrade-cli.js add orcs orchold upgrade/to-level-N <drawing> --only`; without `--only` it goes on all four.
+
+In the primary on 2026-12-30: build, import of the five with their ruins, `Hud.Screen.OrcholdUpgrade`, `Buildings` and `Orcs.Screen` pass (12.8 GB at the
+peak). `play_match.sh --raise` cannot be used for the Orchold: K opens its page and trains a Kobold there; a steps file that asks once per level does it.
+No independent reviewer looked at this round; the owner decides in the Hub.
