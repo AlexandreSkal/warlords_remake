@@ -1356,6 +1356,8 @@ timed by itself.
   lines of the Hub (`voice/lines`: the approved version, else the newest) into
   `/Game/Warlords/Voices`. `Content/` is not in git: run it once in each
   checkout, and again after a voice changes; only what changed is imported.
+  The folder is the id of the unit in `content/balance`, also when its art is filed under a code of WBC2 (T709: before,
+  Harpy, Dragon, Eagle, Griffon, Firebat, Daemon, Titan, Battering Ram and Catapult were silent).
 - `scripts/check_voices.sh <dir>` plays with true clicks, records the sound of
   the game and looks for each line in it (about a minute). It proves that the
   right wave comes out, not that it sounds good.
