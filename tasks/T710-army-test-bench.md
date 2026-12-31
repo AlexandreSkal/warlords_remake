@@ -52,6 +52,8 @@ become the standard for the next civilizations.
 - New tests `Battle.Bench.Armies`, `Battle.Bench.Orders`, `Hud.Screen.Bench` (each action by key and by button); `Start.Menu` extended.
   Tests and code were written together, so no failing run came first.
 - `play_match.sh --steps` on L_Field, L_Match, L_Westeros and L_Terrains: placed, sent and fought, pictures looked at.
+- Primary checkout after the merge: all of Warlords.Game and Warlords.RTSUnits in three runs, 293 passed, none failed.
+- Copying `Intermediate/` into a worktree makes the build go to the primary checkout; leave it out.
 - No independent reviewer.
 
 ## Open
