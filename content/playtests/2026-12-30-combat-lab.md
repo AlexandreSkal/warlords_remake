@@ -61,4 +61,7 @@ Dwarves against Orcs without a window (`Battle.Ranks`), share of living units in
 Runs differ by some points. 200 against 200: a frame of the fight takes 8.1 ms, 7.9 before; the game thread 6.0 ms, 5.1 before.
 [Watch · Two Flanks of Dwarves against Orcs](/effects-media/t717-two-flanks.mp4): the rear ranks open, the Ballistas fall back when the Ogres come near (T717).
 
+[Watch · Griffons over a line of Orcs, four times slower](/effects-media/t719-griffons-over-orcs.mp4) and
+[the bench fight with 20 Griffons, four times slower](/effects-media/t719-griffons-bench-slow.mp4): they fly straight, over everyone below (T719).
+
 Open: the owner's look at the clash.

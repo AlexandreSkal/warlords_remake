@@ -37,6 +37,7 @@ namespace
 	constexpr float SeenEvery = 0.1f;
 	// Of machines: how far over and under a wheel its ground is looked for, the steepest it leans and how fast.
 	constexpr double WheelReach = 150.0, Steepest = 0.7, LeanRate = 9.0, FallRate = 3.0;
+	constexpr float LiftSpread = 0.2f; // of its Lift one hangs higher or lower than the next: they pass over each other
 	constexpr float LiftRate = 4.f; // of its whole Lift a flier goes up or down in a second
 }
 
@@ -233,7 +234,8 @@ void URTSUnitRenderer::Show(FUnit& Unit)
 		Piece.Own->SetVisibility(false);
 		Piece.Own->SetComponentTickEnabled(false);
 	}
-	Unit.Lifted = Unit.Clips->Lift;
+	Unit.High = 1.f + LiftSpread * FMath::FRandRange(-1.f, 1.f);
+	Unit.Lifted = LiftOf(Unit);
 	Unit.Clip = nullptr;
 	Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
 	Dye(Unit);
@@ -365,18 +367,18 @@ float URTSUnitRenderer::LiftOf(const FUnit& Unit) const
 {
 	const URTSUnitClips& Clips = *Unit.Clips;
 	const UAnimSequence* Clip = Unit.Clip.Get();
-	if (Clips.Lift <= 0.f || !Clip || Clip == Clips.Death)
+	if (Clips.Lift <= 0.f || (Clip && Clip == Clips.Death))
 	{
 		return 0.f;
 	}
-	if (Clip != Clips.Attack)
+	if (!Clip || Clip != Clips.Attack)
 	{
-		return Clips.Lift;
+		return Clips.Lift * Unit.High;
 	}
 	// Down where the blow lands, about the middle of the clip, and up again.
 	const float Played = Unit.RateFrom + float(GetWorld()->GetTimeSeconds() - Unit.RateSince) * Unit.Rate, Long = FMath::Max(Clip->GetPlayLength(), 0.001f);
 	const float Part = Unit.bLoops ? FMath::Fmod(Played / Long, 1.f) : FMath::Clamp(Played / Long, 0.f, 1.f);
-	return Clips.Lift * (1.f - FMath::Sin(Part * PI));
+	return Clips.Lift * Unit.High * (1.f - FMath::Sin(Part * PI));
 }
 
 void URTSUnitRenderer::Move(FUnit& Unit, const URTSUnitMovement* Army, bool bAll)

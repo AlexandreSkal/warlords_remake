@@ -39,6 +39,8 @@ namespace
 	constexpr double SeatAgain = 0.5;      // seconds between two looks for a way
 	constexpr double SeatPause = 0.3;      // and between two searches in any case, whatever the first one found
 	constexpr double SeatGoOn = 4.0;       // seconds it keeps to an enemy farther off, when the near ones have no place left
+	constexpr int32 AirPlaces = 12;        // round an enemy that one who flies looks at
+	constexpr double AirShared = 350.0;   // cm it would rather fly on for each flier who is at an enemy already
 	constexpr float SeatWait = 450.f;      // cm to the enemy at which it waits when all places are taken
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
 	const FName Poisoned(TEXT("poison")), Diseased(TEXT("disease"));
@@ -739,8 +741,74 @@ UWarBody* UWarCombat::Seat(const UWarUnit& Unit, const FState& Mine) const
 	return Foe && IsOut(*Foe) && Unit.IsEnemyOf(*Foe) ? Foe : nullptr;
 }
 
+bool UWarCombat::TakeAir(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach, EWarWalk& Went)
+{
+	const FWarOrder* Order = Unit.Now();
+	const bool bOnlyHim = Order && Order->Kind == EWarOrder::Attack;
+	const FVector From = Unit.Place();
+	const FVector2D Here(From);
+	const double Radius = Unit.Radius(), Own = Radius * RTSUnitSpacing::AirShare;
+	const FWarFighter Self = Fighter(Unit);
+	const bool bPost = !Order && Unit.Stance == EWarStance::Defensive && !Berserk(Unit);
+	TArray<RTSUnitWay::FClosed> Taken; // where others hang, or will
+	TMap<const UWarBody*, int32> Has;  // how many of its own side are at each enemy
+	TArray<UWarBody*, TInlineAllocator<32>> Foes = {&Target};
+	Near(From, SeatFar + Radius, [&](UWarBody& Other)
+	{
+		const UWarUnit* Them = Cast<UWarUnit>(&Other);
+		if (!Them || Them == &Unit) { return; }
+		if (Unit.IsEnemyOf(Other) && &Other != &Target && !bOnlyHim && Worth(Unit, Self, Other) && !(bPost && Other.DistanceTo(Mine.Post) > Choice.PostCells * War::Cell))
+		{
+			Foes.Add(&Other);
+		}
+		if (!Them->Has(TagFlier)) { return; }
+		const FState* Theirs = Known(Other);
+		const UWarBody* Foe = Theirs ? Seat(*Them, *Theirs) : nullptr;
+		if (const UWarBody* His = Foe ? Foe : Theirs ? Theirs->Victim.Get() : nullptr; His && !Unit.IsEnemyOf(Other)) { ++Has.FindOrAdd(His); }
+		Taken.Add({FVector2D(Foe ? Foe->Place() + Theirs->SeatOffset : Other.Place()), Own + Other.Radius() * RTSUnitSpacing::AirShare});
+	});
+	const auto Go = [&](UWarBody& Foe, const FVector2D& Place)
+	{
+		Mine.Victim = Mine.SeatTarget = &Foe;
+		Mine.SeatOffset = FVector(Place, Foe.Place().Z) - Foe.Place();
+		Mine.SeatUntil = Now() + SeatSeconds;
+		Went = Unit.Walk(FVector(Place, From.Z), Reach * 0.2f);
+		return true;
+	};
+	const auto IsFree = [&](const FVector2D& Place) { return RTSUnitWay::IsClear(Taken, Place, Place, 2.0); };
+	if (UWarBody* Old = Seat(Unit, Mine); Old && (!bOnlyHim || Old == &Target))
+	{
+		if (const FVector2D Place(Old->Place() + Mine.SeatOffset); IsFree(Place)) { return Go(*Old, Place); }
+	}
+	// The nearest place beside any of them, rather at one no other flier is after: so they go over the first line and spread out.
+	UWarBody* Best = nullptr;
+	FVector2D BestPlace = FVector2D::ZeroVector;
+	double Least = MAX_dbl;
+	for (UWarBody* Foe : Foes)
+	{
+		const FVector2D At(Foe->Place()), Back = (Here - At).GetSafeNormal();
+		const double Out = Foe->Radius() + Radius + Reach * SeatReach * 0.9, Shared = AirShared * Has.FindRef(Foe);
+		for (int32 Turn = 0; Turn < AirPlaces; ++Turn)
+		{
+			const FVector2D Place = At + Back.GetRotated(360.0 * Turn / AirPlaces) * Out;
+			const double Way = FVector2D::Distance(Here, Place) + Shared - (Foe == &Target ? Radius : 0.0);
+			if (Way < Least && IsFree(Place))
+			{
+				Least = Way;
+				Best = Foe;
+				BestPlace = Place;
+			}
+		}
+	}
+	return Best && Go(*Best, BestPlace);
+}
+
 EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, float Reach)
 {
+	if (EWarWalk Went; Unit.Has(TagFlier) && TakeAir(Unit, Mine, Target, Reach, Went))
+	{
+		return Went;
+	}
 	const FWarOrder* Order = Unit.Now();
 	const bool bOnlyHim = Order && Order->Kind == EWarOrder::Attack; // the player chose him
 	const FVector From = Unit.Place();
@@ -1324,7 +1392,7 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	});
 	// He is on his way to a free place: only one he can strike at once makes him leave it.
 	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
-	if (UWarBody* Foe = Unit && Cells > 0.f && Best ? Seat(*Unit, Mine) : nullptr; Foe && Foe != Best && !InReach(Body, *Best) && Fits(*Foe))
+	if (UWarBody* Foe = Unit && Cells > 0.f && Best ? Seat(*Unit, Mine) : nullptr; Foe && Foe != Best && (Unit->Has(TagFlier) || !InReach(Body, *Best)) && Fits(*Foe)) // who flies passes over those on its way
 	{
 		Best = Foe;
 	}

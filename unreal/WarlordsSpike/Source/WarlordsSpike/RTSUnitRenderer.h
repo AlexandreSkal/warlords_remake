@@ -129,6 +129,7 @@ private:
 		bool bSettles = false;                   // it is not there yet
 
 		float Lifted = 0.f; // cm, of its Lift, now
+		float High = 1.f;   // times its Lift: each at its own height
 	};
 
 	void Show(FUnit& Unit);

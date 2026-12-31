@@ -58,8 +58,11 @@ namespace RTSUnitSpacing
 		int32 Side = -1;
 		bool bStands = false;
 		bool bIdle = true;
-		bool bAir = false; // in flight: it meets only others who are
+		bool bAir = false; // it flies: it meets only others who do, and only to part from them, never to turn aside
 	};
+
+	/** Of the radius of one who flies, what keeps others in the air away: their wings pass over each other (T719). */
+	inline constexpr float AirShare = 0.6f;
 
 	/** Whether Stands keeps its place against Walks: one of another side, or one with something to do. */
 	WARLORDSSPIKE_API bool IsSolid(const FBody& Stands, const FBody& Walks);
@@ -87,7 +90,7 @@ struct FRTSStanding
 {
 	int32 Side = -1;
 	bool bIdle = false; // nothing to do: it makes way for its own side
-	bool bFlies = false; // over all who walk, as long as it goes somewhere or has something to do
+	bool bFlies = false; // over all who walk, always
 };
 
 /**
@@ -208,6 +211,7 @@ private:
 
 		// Making way
 		FRTSStanding Is;                           // as last asked
+		bool bKnown = false;                       // whether it flies has been asked
 		EAside Aside = EAside::No;
 		FVector Home = FVector::ZeroVector;        // its place, at the height of its middle
 		float HomeYaw = 0.f;
@@ -231,8 +235,8 @@ private:
 	bool Project(const FUnit& Unit, const FVector& At, const FVector& Within, FVector& On) const;
 	void SetOut(FUnit& Unit, TArray<FVector>&& Path, float Within, bool bNavMesh);
 	static bool Stands(const FUnit& Unit);
-	/** Over those who walk, and in nobody's way but that of others in flight; one with nothing to do has come down among them. */
-	static bool InAir(const FUnit& Unit);
+	/** Over those who walk, also while it hangs there with nothing to do: neither is ever in the way of the other. */
+	static bool InAir(const FUnit& Unit) { return Unit.Is.bFlies; }
 	/** Each look: who has to make way, and who may go back. */
 	void LookForWalkers();
 	/** A way to ground where Unit is out of the way of Walker. */
