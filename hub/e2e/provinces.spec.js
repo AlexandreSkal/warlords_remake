@@ -16,6 +16,7 @@ test('clicking a province of our Etheria shows its owner, its stage and its neig
   await details.getByRole('button', { name: 'Siria (by sea)' }).click();
   await expect(details.getByRole('heading', { name: 'Siria' })).toBeVisible();
   await expect(details.getByText('Humans, whose capital it is')).toBeVisible();
+  await expect(details.getByText('null', { exact: false })).toHaveCount(0);
 });
 
 test('every stage is in the list, which opens the province, and an idea can be commented', async ({ page, request }) => {
