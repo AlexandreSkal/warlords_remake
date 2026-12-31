@@ -112,6 +112,41 @@ bool FWarCombatTooNearTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarCombatEngineBackTest, "Combat.EngineBack")
+bool FWarCombatEngineBackTest::RunTest(const FString&)
+{
+	// An engine falls back from who comes too near, until it can shoot at him (T717).
+	{
+		FCombatWorld Test;
+		UWarUnit* Engine = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+		UWarUnit* Near = Test.Dummy(TEXT("orc"), 2, 700.f, 0.f);
+		const float Took = Test.Until([&] { return Near->Hits < Near->MaxHits; }, 25.f);
+		TestTrue(FString::Printf(TEXT("it goes back and shoots: %.1f s, now %.0f cm away"), Took, Test.Apart(*Engine, *Near)), Took > 0.f && Engine->Place().X < -200.0);
+		const FVector Stands = Engine->Place();
+		Test.Run(4.f);
+		TestTrue(TEXT("and stays where it can shoot"), FVector::Dist2D(Stands, Engine->Place()) < 200.0);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Engine = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+		Test.Dummy(TEXT("orc"), 2, 350.f, 0.f);
+		Test.Dummy(TEXT("orc"), 2, 2000.f, 300.f);
+		Test.Run(6.f);
+		TestTrue(FString::Printf(TEXT("it leaves one who has arrived although it can shoot at another: %.0f"), Engine->Place().X), Engine->Place().X < -150.0);
+	}
+	for (const bool bOrder : {false, true})
+	{
+		FCombatWorld Test;
+		UWarUnit* Engine = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+		Test.Dummy(TEXT("orc"), 2, 500.f, 0.f);
+		if (bOrder) { Test.Order(*Engine, EWarOrder::Hold, nullptr); }
+		else { Engine->Stance = EWarStance::StandGround; }
+		Test.Run(3.f);
+		TestTrue(TEXT("told to stand, it stands"), FVector::Dist2D(Engine->Place(), FVector::ZeroVector) < 30.0);
+	}
+	return true;
+}
+
 WAR_TEST(FWarCombatRearRankTest, "Combat.RearRank")
 bool FWarCombatRearRankTest::RunTest(const FString&)
 {
@@ -563,6 +598,7 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 		}
 
 		UWarUnit* Close = Test.Dummy(TEXT("dwarf-infantry"), 2, -900.f, 0.f);
+		Catapult->Stance = EWarStance::StandGround; // or it falls back until it can (T717)
 		Test.Order(*Catapult, EWarOrder::Attack, Close);
 		Test.Run(10.f);
 		TestEqual(TEXT("nearer than 6 cells it cannot shoot"), Close->Hits, 100000.f);

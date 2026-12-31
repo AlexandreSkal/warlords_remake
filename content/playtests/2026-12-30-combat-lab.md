@@ -59,4 +59,6 @@ Dwarves against Orcs without a window (`Battle.Ranks`), share of living units in
 | Mixed, with Ballistas and Runelords | 61 % | 69 % | 23 % | 13 % |
 
 Runs differ by some points. 200 against 200: a frame of the fight takes 8.1 ms, 7.9 before; the game thread 6.0 ms, 5.1 before.
-Open: the owner's look at the clash; an engine still cannot shoot when every enemy is inside its least range.
+[Watch · Two Flanks of Dwarves against Orcs](/effects-media/t717-two-flanks.mp4): the rear ranks open, the Ballistas fall back when the Ogres come near (T717).
+
+Open: the owner's look at the clash.

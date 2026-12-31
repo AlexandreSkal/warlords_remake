@@ -68,11 +68,17 @@
       "description": "A cowardly unit runs this far at a time."
     },
     {
+      "id": "engine-back-cells",
+      "type": "number",
+      "default": 3,
+      "description": "An engine with a least range falls back from an enemy unit nearer than this, even when it can shoot at another. With nobody in its range it falls back from any inside its least range. Hold and Stand Ground stay."
+    },
+    {
       "id": "alarm-seconds",
       "type": "number",
       "default": 4,
       "description": "It remembers an attack for this long."
     }
   ],
-  "notes": "WBC2 program (0x5287c0, 0x528e30, attitudes 0x4fb8b0; notes/gameplay.md, T250). lose-cells is ours. WBC2 gives neutral buildings 21 points; we leave them alone without an order."
+  "notes": "WBC2 program (0x5287c0, 0x528e30, attitudes 0x4fb8b0; notes/gameplay.md, T250). lose-cells and engine-back-cells (owner, 2026-12-31, T717) are ours. WBC2 gives neutral buildings 21 points; we leave them alone without an order."
 }
