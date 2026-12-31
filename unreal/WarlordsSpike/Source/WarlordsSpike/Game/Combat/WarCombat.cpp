@@ -1291,10 +1291,11 @@ EWarStep UWarCombat::DoAttackMove(UWarUnit& Unit, FWarOrder& Order)
 	}
 	if (Target)
 	{
+		Match->SetOut(Order);
 		Fight(Unit, Mine, *Target, true);
 		return EWarStep::Going;
 	}
-	if (Swing(Unit, Mine) || Unit.Walk(Order.Place) == EWarWalk::Walking)
+	if (Swing(Unit, Mine) || Match->FormsUp(Unit, Order) || Unit.Walk(Order.Place) == EWarWalk::Walking)
 	{
 		return EWarStep::Going;
 	}
@@ -2080,7 +2081,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 		}
 	}
 
-	const float Most = Unit.Now() ? Unit.Now()->MostSpeed : 0.f;
+	const float Most = Unit.Now() && !Unit.Now()->Muster ? Unit.Now()->MostSpeed : 0.f; // to its place in the formation it hurries
 	const float Group = Most > 0.f ? FMath::Min(Most / WarPace(Unit.SpeedPoints()), 1.f) : 1.f;
 	if (Group != Mine.Group)
 	{

@@ -48,6 +48,9 @@ public:
 	void Halt();
 	void Face(const FVector& At);
 
+	/** The shape it takes with others; a group takes that of most of its members. */
+	UPROPERTY(Replicated) EWarFormation Formation = EWarFormation::Block;
+
 	/** Points for what it killed, its level from 1, and what the levels gave it; UWarExperience moves them. */
 	UPROPERTY(Replicated) int32 Experience = 0;
 	UPROPERTY(Replicated) int32 Level = 1;
