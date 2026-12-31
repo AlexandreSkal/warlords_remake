@@ -62,3 +62,19 @@ test('Home hides empty owner requests and successful validation', async ({page})
   await expect(page.getByRole('region',{name:'Needs you'})).toHaveCount(0);
   await expect(page.locator('main a[href="/api/validate"]')).toHaveCount(0);
 });
+
+test('Home pages the newest owner tasks and links to the full board', async ({ page }) => {
+  const owner = [8, 12, 9, 10, 11, 13].map(n => ({ id: 'T' + n, title: 'Review' }));
+  await page.route('**/api/home', route => route.fulfill({ json: { owner, recent: [], next: [] } }));
+  await page.goto('/');
+  const panel = page.getByRole('region', { name: 'Needs you' });
+  const tasks = panel.getByRole('link', { name: /Review/ });
+  await expect(tasks).toHaveCount(5, { timeout: 1500 });
+  await expect(tasks.first()).toContainText('T13');
+  await panel.getByRole('button', { name: 'Next' }).click();
+  await expect(tasks).toHaveText(['T8 · Review']);
+  await panel.getByRole('button', { name: 'Previous' }).click();
+  await expect(tasks).toHaveCount(5);
+  await panel.getByRole('link', { name: 'All tasks' }).click();
+  await expect(page).toHaveURL(/\/production\/tasks$/);
+});

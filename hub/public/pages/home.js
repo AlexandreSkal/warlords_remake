@@ -1,6 +1,6 @@
 import { icon } from '../components/icon.js';
 import { api } from '../api.js';
-import { main, el, link, list, empty } from '../dom.js';
+import { button, main, el, link, list, empty } from '../dom.js';
 import { heading } from '../components/page.js';
 import { standardWarning } from '../components/unit-standard.js';
 import { asyncPanel } from '../components/panel.js';
@@ -24,13 +24,34 @@ export default async function renderHome() {
     api('/api/home').catch(() => null), api('/api/feedback').catch(() => null), standardWarning(),
   ]);
   if (warning) main.append(warning);
-  const needs = board?.owner.map(task => [taskLink(task), task.owner_action && ' — ' + task.owner_action]) ?? [];
+  const needs = [];
+  if (board?.owner.length) {
+    const tasks = board.owner.sort((a, b) => Number(b.id.slice(1)) - Number(a.id.slice(1)));
+    const size = 5;
+    let start = 0;
+    const rows = el('ul');
+    const count = el('span', { role: 'status' });
+    const previous = button('Previous', () => show(start - size));
+    const next = button('Next', () => show(start + size));
+    function show(offset) {
+      start = offset;
+      const page = tasks.slice(start, start + size);
+      rows.replaceChildren(...page.map(task => el('li', {}, taskLink(task),
+        task.owner_action && ' — ' + task.owner_action)));
+      previous.disabled = start === 0;
+      next.disabled = start + size >= tasks.length;
+      count.textContent = (start + 1) + '–' + (start + page.length) + ' of ' + tasks.length;
+    }
+    show(0);
+    needs.push(rows, el('div', { class: 'section-heading' },
+      tasks.length > size ? [previous, count, next] : null, link('All tasks', '/production/tasks')));
+  }
   const pending = comments?.filter(item => item.status === 'pending').length;
   if (pending) needs.push(link(pending + (pending === 1 ? ' pending comment' : ' pending comments'),
     '/production/feedback?status=pending'));
   if (!comments) needs.push(empty('Could not load feedback.'));
   if (!board) needs.push(empty('Could not load task and milestone data.'));
-  if (needs.length) main.append(section('Needs you', needs));
+  if (needs.length) main.append(el('section', { class: 'panel', 'aria-label': 'Needs you' }, el('h2', {}, 'Needs you'), ...needs));
   if (board) main.append(
     section('Recently done', board.recent.map(row => row.id ? taskLink(row) : row.title), 'No milestones yet.'),
     section('Next up', board.next.map(task => [taskLink(task), ' ', el('span', { class: 'badge-open' }, task.status)]),
