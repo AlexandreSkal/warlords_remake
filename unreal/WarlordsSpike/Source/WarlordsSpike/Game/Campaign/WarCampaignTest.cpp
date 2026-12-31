@@ -152,7 +152,7 @@ bool FWarAtlasTest::RunTest(const FString&)
 	{
 		const FWarProvince& Each = Lands.Provinces()[Index];
 		Lost += Lands.Under(Each.At) != Index;
-		TestTrue(Each.Name + TEXT(" has a figure"), Each.bCapital ? Each.Figure == TEXT("castle") : FPaths::FileExists(World / TEXT("etheria/atlas/figures") / Each.Figure + TEXT(".png")));
+		TestEqual(Each.Name + TEXT(": only a capital has a figure"), Each.Figure, Each.bCapital ? TEXT("castle") : TEXT(""));
 	}
 	TestEqual(TEXT("each is found where its figure stands"), Lost, 0);
 
@@ -197,6 +197,29 @@ bool FWarAtlasTest::RunTest(const FString&)
 	TestFalse(TEXT("one can go far away"), SeesHome());
 	Now.LookHome();
 	TestTrue(TEXT("and back"), SeesHome());
+	const auto Held = [](const UWarCampaign& Of) { int32 All = 0; for (const FWarRealm& Realm : Of.Table().Realms()) { All += Realm.Lands.Num(); } return All; };
+	const int32 Before = Held(Now);
+	Now.SwitchExample();
+	TestTrue(TEXT("an example with many lands taken, also of the player"), Now.ShowsExample() && Held(Now) > 50 && Now.Table().Realm(Now.Race())->Lands.Num() > 3);
+	Now.Switch(EWarMapView::Names);
+	{
+		FCampaignWorld Other(false);
+		Other.Campaign.AtlasFolder = Folder;
+		Other.Open();
+		TestTrue(TEXT("it is never saved"), Held(Other.Campaign) == Before && !Other.Campaign.ShowsExample());
+	}
+	Now.Choose(Now.Targets()[0]);
+	Now.Attack();
+	TestTrue(TEXT("nor is there a battle in it"), Now.IsOpen() && Test.Options.IsEmpty() && !Now.WhyNot().IsEmpty());
+	Now.SwitchMap();
+	Now.SwitchMap();
+	TestTrue(TEXT("the other map shows it too"), Held(Now) > 50);
+	Now.SwitchExample();
+	TestTrue(TEXT("and then the campaign is as it was"), !Now.ShowsExample() && Held(Now) == Before);
+	Now.SwitchExample();
+	Now.StartAnew();
+	Now.StartAnew();
+	TestTrue(TEXT("a new campaign ends it"), !Now.ShowsExample() && Held(Now) == Before);
 	FCampaignWorld Again(false);
 	Again.Campaign.AtlasFolder = Folder;
 	Again.Open();

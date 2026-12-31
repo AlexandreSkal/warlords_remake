@@ -119,7 +119,9 @@ void SWarCampaignMap::Tint()
 {
 	const FWarEtheria& Lands = Campaign->Table();
 	const FString& Point = Campaign->Pointed();
-	if (Regions.IsEmpty() || (Point.IsEmpty() && !Campaign->Shows(EWarMapView::Colours)))
+	// From afar the map of tiles tells by colour who holds what, also without this view (owner, 2026-12-31).
+	const bool bPlain = !Campaign->Shows(EWarMapView::Colours);
+	if (Regions.IsEmpty() || (Point.IsEmpty() && bPlain && !bAtlas))
 	{
 		Colours.Reset();
 		return;
@@ -130,7 +132,7 @@ void SWarCampaignMap::Tint()
 		const FWarRealm* Holder = Lands.Holder(Index);
 		if (Holder && (Point.IsEmpty() || Holder->Race == Point))
 		{
-			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(0.4f).ToFColorSRGB() : FColor(255, 176, 20, 165);
+			Paint[Lands.Provinces()[Index].Number] = Point.IsEmpty() ? Lands.Colour(Holder->Race).CopyWithNewOpacity(bAtlas && bPlain ? 0.34f : 0.5f).ToFColorSRGB() : FColor(255, 176, 20, 165);
 		}
 	}
 	TArray<FColor> Pixels;

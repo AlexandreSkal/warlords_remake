@@ -89,8 +89,32 @@ void UWarCampaign::SwitchMap()
 	}
 }
 
+void UWarCampaign::SwitchExample()
+{
+	if (Real)
+	{
+		Lands.Restore(*Real);
+		Real.Reset();
+	}
+	else
+	{
+		Real = Lands.Write();
+		FRandomStream Same(11);
+		for (int32 Turn = 0; Turn < 16; ++Turn)
+		{
+			if (const TArray<int32> Open = Lands.Targets(Own); Turn % 2 == 0 && !Open.IsEmpty())
+			{
+				Lands.Take(Own, Open[Same.RandHelper(Open.Num())]);
+			}
+			Lands.OthersMove(Own, Same);
+		}
+	}
+	Changed();
+}
+
 bool UWarCampaign::Read()
 {
+	Real.Reset();
 	if (Lands.Provinces().IsEmpty() && !ReadMap(false))
 	{
 		return false;
@@ -155,7 +179,7 @@ void UWarCampaign::Write() const
 		Ids.Add(MakeShared<FJsonValueString>(Lands.Provinces()[Each].Id));
 	}
 	Out->SetArrayField(TEXT("fresh"), Ids);
-	Out->SetObjectField(TEXT("realms"), Lands.Write());
+	Out->SetObjectField(TEXT("realms"), Real ? Real.ToSharedRef() : Lands.Write());
 	FString Text;
 	if (!FJsonSerializer::Serialize(Out, TJsonWriterFactory<>::Create(&Text)) || !FFileHelper::SaveStringToFile(Text, *File, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
 	{
@@ -237,6 +261,10 @@ FString UWarCampaign::WhyNot() const
 	{
 		return TEXT("Choose a province that glitters");
 	}
+	if (Real)
+	{
+		return TEXT("This is only an example (E)");
+	}
 	if (Border.Contains(Picked))
 	{
 		return FString();
@@ -286,6 +314,7 @@ void UWarCampaign::StartAnew()
 		return;
 	}
 	bAnew = false;
+	Real.Reset();
 	Lands.Home();
 	Told.Reset();
 	Planted.Reset();

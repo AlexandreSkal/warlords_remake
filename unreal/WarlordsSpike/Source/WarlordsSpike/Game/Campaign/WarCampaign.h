@@ -68,6 +68,10 @@ public:
 	/** Back to the capital of the player. */
 	void LookHome();
 
+	/** Lands as they may be held late in a campaign, only to look at: nothing of it is saved and no battle begins (T716). */
+	void SwitchExample();
+	bool ShowsExample() const { return Real.IsValid(); }
+
 	/** What happened after the last battle. */
 	const FString& News() const { return Told; }
 	/** What changed hands then, for the banners that are planted. */
@@ -103,6 +107,8 @@ private:
 	void Decided(bool bWon);
 
 	FWarEtheria Lands;
+	/** What the player really holds, while the example is shown. */
+	TSharedPtr<FJsonObject> Real;
 	FString Own, Point, Told;
 	TArray<int32> Border, Planted;
 	FGo Go;

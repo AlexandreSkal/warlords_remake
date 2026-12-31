@@ -54,16 +54,26 @@ def main(world, whole, figures):
     lost = {row["number"] for row in data} - set(np.unique(picture).tolist())
     assert not lost, f"hidden by mountains: {lost}"
     shapes, lines = trace(picture, POINTS / FINE)
-    places = {}
+    places, number_of = {}, {row["id"]: row["number"] for row in data}
     for place in json.loads((Path(__file__).parent / "places.json").read_text())["places"]:
         x, y = place["x"] + 100, (100 - place["y"]) * math.sin(STEEP) - place["z"] * math.cos(STEEP)
-        places[place["id"]] = {"at": [round(x * POINTS, 1), round(y * POINTS, 1)], "figure": place["kind"]}
+        if place["kind"] == "castle":
+            places[place["id"]] = {"at": [round(x * POINTS, 1), round(y * POINTS, 1)], "figure": "castle"}
+            continue
+        # No landmarks for now (owner, 2026-12-31): the banner and the sword stand in the middle of what is seen of the land.
+        inside = np.pad(picture == number_of[place["id"]], 1)
+        rows, columns = np.nonzero(inside)
+        deep = nd.distance_transform_edt(inside)
+        off = np.hypot(rows - rows.mean(), columns - columns.mean())
+        best = (np.minimum(deep[rows, columns], 0.7 * deep.max()) - 0.25 * off).argmax()
+        places[place["id"]] = {"at": [round((columns[best] - 0.5) * POINTS / FINE, 1), round((rows[best] - 0.5) * POINTS / FINE, 1)], "figure": ""}
     drawn = [json.dumps(line) for line in sorted(lines)]
     (OUT / "borders.json").write_text(f'{{"format": "warlords-map-borders", "version": 1, "width": {WIDE * POINTS}, "height": {round(HIGH * POINTS)},\n"shapes": {{\n'
         + ",\n".join(f'"{number}": "{path}"' for number, path in sorted(shapes.items())) + '\n},\n"borders": [\n' + ",\n".join(drawn)
         + '\n],\n"places": {\n' + ",\n".join(f'"{key}": {json.dumps(value)}' for key, value in places.items()) + "\n}}\n")
     Image.fromarray(np.stack([picture[::4, ::4]] * 3, -1)).save(OUT / "regions.png", optimize=True)
     about = json.loads((figures / "figures.json").read_text())
+    about = {name: figure for name, figure in about.items() if name.startswith("castle-")}
     for name, figure in about.items():
         image = np.asarray(Image.open(figures / f"{name}.png").convert("RGBA")).astype(np.float32)
         image[..., 3] = np.clip((image[..., 3] - 14) / (255 - 14) * 255, 0, 255)          # the plane that catches the shadow leaves a faint veil

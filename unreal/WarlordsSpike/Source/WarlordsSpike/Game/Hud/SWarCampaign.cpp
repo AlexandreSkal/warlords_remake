@@ -51,6 +51,13 @@ TSharedRef<SWidget> SWarScreen::CampaignPage()
 			+ SHorizontalBox::Slot().AutoWidth()[Small(TEXT("campaign-home"), TEXT("Capital (H)"), 126.f, [Campaign] { Campaign->LookHome(); })]
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
+				SNew(SBox).WidthOverride(150.f).Padding(FMargin(4.f, 0.f, 0.f, 0.f))
+				[
+					Row(TEXT("campaign-example"), [Campaign] { return FString(Campaign->ShowsExample() ? TEXT("My lands (E)") : TEXT("Example (E)")); }, [Campaign] { Campaign->SwitchExample(); }, 38.f, 17.f, [Campaign] { return Campaign->ShowsExample(); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
 				ShownWhen([Campaign] { return Campaign->HasAtlas() || Campaign->ShowsAtlas(); }, SNew(SBox).WidthOverride(150.f).Padding(FMargin(4.f, 0.f, 0.f, 0.f))
 				[
 					Row(TEXT("campaign-map"), [Campaign] { return FString(Campaign->ShowsAtlas() ? TEXT("First map (M)") : TEXT("New map (M)")); }, [Campaign] { Campaign->SwitchMap(); })
