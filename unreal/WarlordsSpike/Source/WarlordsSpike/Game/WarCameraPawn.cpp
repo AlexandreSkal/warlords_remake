@@ -58,6 +58,11 @@ void AWarCameraPawn::Zoom(float Steps)
 	Camera->SetOrthoWidth(FMath::Clamp(Camera->OrthoWidth * FMath::Pow(ZoomStep, -Steps), Closest, Farthest));
 }
 
+void AWarCameraPawn::Widen(float Wide)
+{
+	Camera->SetOrthoWidth(FMath::Clamp(Wide, Closest, Farthest));
+}
+
 void AWarCameraPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);

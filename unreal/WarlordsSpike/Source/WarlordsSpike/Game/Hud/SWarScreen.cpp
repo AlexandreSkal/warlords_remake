@@ -214,6 +214,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		.Visibility(EVisibility::SelfHitTestInvisible)
 		+ SOverlay::Slot()[SAssignNew(Canvas, SConstraintCanvas).Visibility(EVisibility::SelfHitTestInvisible)]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[TryPanel()]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 110.f, 0.f, 0.f)[BenchPanel()]
 		+ SOverlay::Slot()[StartMenu()]
 		+ SOverlay::Slot()[CampaignPage()]
 		+ SOverlay::Slot()[LevelChoice()]

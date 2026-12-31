@@ -132,7 +132,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
   state in Unreal, shown in the Hub at `/game/mechanics` (T250). Update the
   `unreal` state with the code; only the owner closes an `open` card.
 - `content/test-layouts.json`: what the start menu of the Unreal game offers (T330): maps and
-  layouts with rules switched off for tests. `L_Terrains` has every ground of the game on one map (T663). Those the owner saves stay in `Saved/TestLayouts.json`.
+  layouts with rules switched off for tests; "Army against army" is the bench to try combat (T710). `L_Terrains` has every ground of the game on one map (T663). Those the owner saves stay in `Saved/TestLayouts.json`.
 - Music of the match (T557): the five pieces of WBC2, from `game-files/wbc2/Music/`, brought in by
   `unreal/scripts/ue/import_music.py`; when they play is in `content/mechanics/match-music.json`.
 - `content/effects/`: special effects (T280): `library.json` is the Hub page `/game/effects`
