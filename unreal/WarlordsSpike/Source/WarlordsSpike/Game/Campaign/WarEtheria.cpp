@@ -97,14 +97,15 @@ namespace
 	}
 }
 
-bool FWarEtheria::Read(const FString& Folder)
+bool FWarEtheria::Read(const FString& Folder, const FString& Look)
 {
-	const TSharedPtr<FJsonObject> World = ReadJson(Folder / TEXT("etheria.json")), Map = ReadJson(Folder / TEXT("etheria/borders.json")), Rules = ReadJson(Folder / TEXT("etheria/campaign.json"));
+	const TSharedPtr<FJsonObject> World = ReadJson(Folder / TEXT("etheria.json")), Map = ReadJson(Folder / Look / TEXT("borders.json")), Rules = ReadJson(Folder / TEXT("etheria/campaign.json"));
 	const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
 	const TArray<TSharedPtr<FJsonValue>>* Edges = nullptr;
 	const TSharedPtr<FJsonObject>* Shapes = nullptr;
 	const TSharedPtr<FJsonObject>* Chances = nullptr;
 	const TSharedPtr<FJsonObject>* Paints = nullptr;
+	const TSharedPtr<FJsonObject>* Places = nullptr;
 	if (!World || !Map || !Rules || !World->TryGetArrayField(TEXT("provinces"), Rows) || !Map->TryGetArrayField(TEXT("borders"), Edges) || !Map->TryGetObjectField(TEXT("shapes"), Shapes)
 		|| !Rules->TryGetObjectField(TEXT("chances"), Chances) || !Rules->TryGetObjectField(TEXT("colours"), Paints))
 	{
@@ -122,6 +123,7 @@ bool FWarEtheria::Read(const FString& Folder)
 		Colours.Add(FString(*Paint.Key), FLinearColor(FColor::FromHex(Paint.Value->AsString())));
 	}
 
+	Map->TryGetObjectField(TEXT("places"), Places);
 	TMap<int32, int32> ByNumber;
 	TMap<FString, int32> ById;
 	for (const TSharedPtr<FJsonValue>& Row : *Rows)
@@ -140,6 +142,12 @@ bool FWarEtheria::Read(const FString& Folder)
 		From.TryGetStringField(TEXT("battlefield"), Made.Battlefield);
 		const TArray<TSharedPtr<FJsonValue>>& At = From.GetArrayField(TEXT("at"));
 		Made.At = FVector2D(At[0]->AsNumber(), At[1]->AsNumber()) * Wide;
+		if (const TSharedPtr<FJsonObject>* Place = nullptr; Places && (*Places)->TryGetObjectField(Made.Id, Place))
+		{
+			const TArray<TSharedPtr<FJsonValue>>& Foot = (*Place)->GetArrayField(TEXT("at"));
+			Made.At = FVector2D(Foot[0]->AsNumber(), Foot[1]->AsNumber());
+			Made.Figure = (*Place)->GetStringField(TEXT("figure"));
+		}
 		FString Path;
 		(*Shapes)->TryGetStringField(FString::FromInt(Number), Path);
 		Made.Shape = ReadLines(Path);
@@ -383,6 +391,22 @@ void FWarMapEye::Reveal(const FVector2D& Point)
 		Middle = Point;
 		Hold();
 	}
+}
+
+void FWarMapEye::Look(const FVector2D& Point, double InNear)
+{
+	Near = FMath::Clamp(InNear, 1.0, Most);
+	Middle = Point;
+	Hold();
+}
+
+FWarMapEye FWarMapEye::Toward(const FWarMapEye& Goal, double Part) const
+{
+	FWarMapEye Made = Goal;
+	// Even steps of what a unit of the screen covers: only so a place that is the same in both does not wander.
+	Made.Near = 1.0 / FMath::Lerp(1.0 / Near, 1.0 / Goal.Near, Part);
+	Made.Middle = FMath::Lerp(Middle, Goal.Middle, Part);
+	return Made;
 }
 
 void FWarMapEye::Whole()

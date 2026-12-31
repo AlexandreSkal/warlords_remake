@@ -48,6 +48,14 @@ TSharedRef<SWidget> SWarScreen::CampaignPage()
 			+ SHorizontalBox::Slot().AutoWidth()[Small(TEXT("campaign-nearer"), TEXT("+"), 46.f, [Campaign] { Campaign->Eye.Zoom(1.5); })]
 			+ SHorizontalBox::Slot().AutoWidth()[Small(TEXT("campaign-farther"), TEXT("-"), 46.f, [Campaign] { Campaign->Eye.Zoom(1.0 / 1.5); })]
 			+ SHorizontalBox::Slot().AutoWidth()[Small(TEXT("campaign-whole"), TEXT("Whole map (0)"), 140.f, [Campaign] { Campaign->Eye.Whole(); })]
+			+ SHorizontalBox::Slot().AutoWidth()[Small(TEXT("campaign-home"), TEXT("Capital (H)"), 126.f, [Campaign] { Campaign->LookHome(); })]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				ShownWhen([Campaign] { return Campaign->HasAtlas() || Campaign->ShowsAtlas(); }, SNew(SBox).WidthOverride(150.f).Padding(FMargin(4.f, 0.f, 0.f, 0.f))
+				[
+					Row(TEXT("campaign-map"), [Campaign] { return FString(Campaign->ShowsAtlas() ? TEXT("First map (M)") : TEXT("New map (M)")); }, [Campaign] { Campaign->SwitchMap(); })
+				])
+			]
 		]
 		+ SVerticalBox::Slot().AutoHeight().Padding(4.f, 6.f, 0.f, 0.f)
 		[

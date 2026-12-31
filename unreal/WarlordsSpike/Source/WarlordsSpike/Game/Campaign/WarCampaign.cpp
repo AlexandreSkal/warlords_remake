@@ -18,6 +18,8 @@ namespace
 	const TCHAR* CampaignFormat = TEXT("warlords-campaign-save");
 	const TCHAR* ViewWords[] = {TEXT("Names of the regions"), TEXT("Names of the capitals"), TEXT("Banners"), TEXT("What can be attacked"), TEXT("Colour by holder"), TEXT("Seen from the sky")};
 	static_assert(UE_ARRAY_COUNT(ViewWords) == int32(EWarMapView::Count));
+	// The world of tiles is about nine screens wide where it opens; nearer than NearestAtlas its finest tiles are blurred at 4K.
+	constexpr double OpenAtlas = 9.0, NearestAtlas = 14.0;
 	constexpr uint8 FirstViews = 1 << int32(EWarMapView::Capitals) | 1 << int32(EWarMapView::Banners) | 1 << int32(EWarMapView::Stars);
 }
 
@@ -34,13 +36,62 @@ void UWarCampaign::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	// A check that plays by itself never touches the campaign of the player.
 	File = FPaths::ProjectSavedDir() / (FApp::IsUnattended() ? TEXT("CampaignOfChecks.json") : TEXT("Campaign.json"));
+	// Beside every checkout, as the records of the matches (T129).
+	AtlasFolder = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("../../../warlords-media/world/etheria/atlas"));
 	Dice.GenerateNewSeed();
 	Views = FirstViews;
 }
 
+bool UWarCampaign::HasAtlas() const { return FPaths::FileExists(AtlasFolder / TEXT("atlas.json")); }
+
+bool UWarCampaign::ReadMap(bool bTiles)
+{
+	FWarEtheria Other;
+	if (!Other.Read(FWarCatalog::ContentFolder() / TEXT("world"), bTiles ? TEXT("etheria/atlas") : TEXT("etheria")))
+	{
+		return false;
+	}
+	if (!Lands.Provinces().IsEmpty())
+	{
+		Other.Restore(*Lands.Write());
+	}
+	Lands = MoveTemp(Other);
+	bAtlas = bTiles;
+	return true;
+}
+
+void UWarCampaign::Look()
+{
+	Eye.Size = Lands.Size();
+	Eye.Most = bAtlas ? NearestAtlas : FWarMapEye().Most;
+	Eye.Whole();
+	if (bAtlas)
+	{
+		LookHome();
+	}
+}
+
+void UWarCampaign::LookHome()
+{
+	if (const FWarRealm* Mine = Lands.Realm(Own))
+	{
+		Eye.Look(Lands.Provinces()[Mine->Capital].At, bAtlas ? OpenAtlas : 3.0);
+	}
+}
+
+void UWarCampaign::SwitchMap()
+{
+	if ((bAtlas || HasAtlas()) && ReadMap(!bAtlas))
+	{
+		Look();
+		Changed();
+		Write();
+	}
+}
+
 bool UWarCampaign::Read()
 {
-	if (Lands.Provinces().IsEmpty() && !Lands.Read(FWarCatalog::ContentFolder() / TEXT("world")))
+	if (Lands.Provinces().IsEmpty() && !ReadMap(false))
 	{
 		return false;
 	}
@@ -64,6 +115,13 @@ bool UWarCampaign::Read()
 			int32 Seen = Views;
 			Json->TryGetNumberField(TEXT("views"), Seen);
 			Views = uint8(Seen);
+			bool bTiles = false;
+			Json->TryGetBoolField(TEXT("atlas"), bTiles);
+			bTiles &= HasAtlas();
+			if (bTiles != bAtlas)
+			{
+				ReadMap(bTiles);
+			}
 			TArray<FString> Ids;
 			Json->TryGetStringArrayField(TEXT("fresh"), Ids);
 			for (const FString& Id : Ids)
@@ -90,6 +148,7 @@ void UWarCampaign::Write() const
 	Out->SetStringField(TEXT("race"), Own);
 	Out->SetStringField(TEXT("news"), Told);
 	Out->SetNumberField(TEXT("views"), Views);
+	Out->SetBoolField(TEXT("atlas"), bAtlas);
 	TArray<TSharedPtr<FJsonValue>> Ids;
 	for (const int32 Each : Planted)
 	{
@@ -122,8 +181,7 @@ bool UWarCampaign::Open(FGo Then)
 	Point.Reset();
 	bAnew = false;
 	bOpen = true;
-	Eye.Size = Lands.Size();
-	Eye.Whole();
+	Look();
 	Changed();
 	return true;
 }

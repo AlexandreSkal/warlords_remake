@@ -66,6 +66,9 @@ The rules of a match. The server decides; clients see what is replicated.
   `CampaignOfChecks.json`. Drawn by `Hud/SWarCampaignMap`, the page around it is `Hud/SWarCampaign.cpp`. Chances, colours and battlefield:
   `content/world/etheria/campaign.json`; a province can name its own map with `battlefield` in `etheria.json`. Check:
   `unreal/scripts/play_match.sh --campaign <folder>`; in its steps `tap province-<id>` clicks on a province.
+  Key M changes to the map of tiles (T716) when `warlords-media/world/etheria/atlas` is there: `Hud/WarAtlas` loads its tiles in the
+  background, `Hud/SWarCampaignAtlas.cpp` draws it, shapes and figures are in `content/world/etheria/atlas/`. Look at it with
+  `HUD_STEPS=unreal/scripts/check_atlas.steps MATCH_OPTIONS=?Menu=1 unreal/scripts/play_match.sh --steps <folder>`.
 - `Hud/` reads the state and sends orders and commands through
   `AWarPlayerController`. No rules there.
   `WarHudModel` works out what is shown without widgets, `AWarScreen` turns
