@@ -539,7 +539,7 @@ bool FWarOrcsTowerBoulderTest::RunTest(const FString&)
 WAR_TEST(FWarOrcsTowerRimTest, "Orcs.TowerRim")
 bool FWarOrcsTowerRimTest::RunTest(const FString&)
 {
-	// The drum is 1.5 m from its middle to its side and 6.1 m high, the horns reach 7.1 m; a boulder is 0.6 m across.
+	// The drum is 1.5 m from its middle to its side and 6.1 m high; the horns stand from 5.7 to 7.1 m high and reach 2.1 m out. A boulder is 0.6 m across.
 	FOrcFight Test;
 	const UWarBoulders& Boulders = *Test.World->GetSubsystem<UWarBoulders>();
 	const UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
@@ -567,7 +567,7 @@ bool FWarOrcsTowerRimTest::RunTest(const FString&)
 				const FVector At = Boulders.Drawn(Shot, Shot.Seconds * Part / 200.f);
 				const double Out = FVector::Dist2D(At, Foot), Up = At.Z - Foot.Z;
 				InWall += Out < 178.0 && Up < 640.0;
-				InHorns += Out > 150.0 && Out < 188.0 && Up < 730.0;
+				InHorns += Out > 150.0 && Out < 240.0 && Up > 545.0 && Up < 735.0;
 				Leaps += FVector::Dist(At, Was) > 60.0;
 				Was = At;
 			}
