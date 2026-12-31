@@ -50,6 +50,11 @@
       "done": "2026-12-30T22:46:15.712Z",
       "by": "agent",
       "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:23.472Z",
+      "by": "owner",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -514,8 +519,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -726,8 +731,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -856,8 +861,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1158,8 +1163,8 @@
       "title": "Picture on the cards"
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1221,8 +1226,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1277,8 +1282,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1333,8 +1338,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1396,8 +1401,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

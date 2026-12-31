@@ -352,8 +352,8 @@
       "title": "Sword"
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -396,8 +396,8 @@
       ]
     },
     "model/standard": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -438,8 +438,8 @@
       ]
     },
     "model/sword": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -480,8 +480,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -538,8 +538,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -636,8 +636,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -699,8 +699,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -762,8 +762,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -818,8 +818,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -874,8 +874,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -937,8 +937,8 @@
       ]
     },
     "animation/convert": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1000,8 +1000,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1063,8 +1063,8 @@
       ]
     },
     "voice/lines": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1298,7 +1298,7 @@
       "title": "Voice"
     },
     "picture/card": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -1326,6 +1326,41 @@
               "at": 0,
               "turn": 285,
               "up": 10
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:05.858Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 171768,
+              "sha256": "b31f1d71a154fd26f22cea9c8cd836a300d46b88eb0c6b2d61fd63799bbde068"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 342100,
+              "sha256": "4cbec90394132532eb28d63b36b613080db600cc1a9a24e261c1580760994e46"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "art": "orcs/orc-hero",
+              "clip": "idle",
+              "at": 0,
+              "turn": 285,
+              "up": 10,
+              "id": "orc-hero",
+              "painted": true
             }
           },
           "verdict": null
@@ -1378,6 +1413,11 @@
     "unreal": {
       "done": "2026-12-30T22:46:18.962Z",
       "by": "agent",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:24.445Z",
+      "by": "owner",
       "concept": "v001"
     }
   }

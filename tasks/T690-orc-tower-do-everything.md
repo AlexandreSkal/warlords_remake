@@ -1,7 +1,7 @@
 ---
 id: T690
 title: Orc Tower of the Orcs, from the approved views to the Unreal game
-status: in-progress
+status: review
 implementer: claude
 reviewer: owner
 branch: claude/T690-orc-tower-do-everything
@@ -60,6 +60,12 @@ Owner, 2026-12-30 (Hub, "Do everything"): the Orc Tower, all that is left: stage
 - `vfx/attack` v001 refused: at a close target the boulder went through the wall. Test `Orcs.TowerRim` failed first; now `rims` in `boulders` of
   `content/effects/settings.json` says how far out and how high it is clear of the tower, and `UWarBoulders::Drawn` takes it over the horns and
   down outside the wall. Only what is seen: time, damage, speed, range and who is hit stay.
-- `model/assembled` v001 refused: red was lost on the band. `b.dye` of the design (1.1, .85), as the Totem and the Prison.
+- `model/assembled` v001 refused: red was lost on the band. `b.dye` of the design (.55, .97): the painted wall is lighter than the shields the dye counts with, so more colour, not more light.
 - The tips of the horns are closed since the Totem (T691): 6,247 triangles, 70 fewer than the approved v003, nothing else changed.
-- Next: `vfx/attack` v002, `model/assembled` v002, the primary checkout.
+- `model/assembled` v002 passed. Left open: chips of the band turn grey-blue on a red tower, the cut top of the ruin is plain, windows are dark.
+- `vfx/attack` v002 refused: at a target closer than 3 m the boulder went through the horns, which reach 2.1 m, and the test did not look there. The
+  test now covers them (it failed first); `rims` has four values: past the horns, over them, below them, and how close it may come to the wall there.
+- Primary checkout: OrcTower imported with its rubble; all of `Warlords.Game` passed there but `Hud.Screen.Upgrade`, which asks for 22 GB.
+- `vfx/attack` v003 passed. Left open: below the horns the edge of the boulder may sink up to 11 cm into the frame of the door at a target at its very
+  foot (`wall` 205 instead of 195 would clear it), and nobody is seen throwing.
+- Waits for the owner: the step `game`. The primary checkout has the art of the tower; the last C++ (v003 of the throw) needs a build there.

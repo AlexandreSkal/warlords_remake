@@ -1,7 +1,7 @@
 ---
 id: T680
 title: Goblin Shaman of the Orcs, from the approved views to the Unreal game
-status: review
+status: done
 implementer: claude
 reviewer: owner
 branch: claude/T680-goblin-shaman-do-everything
@@ -13,8 +13,6 @@ critics: [art-reviewer]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: true
-waiting_on: owner
-owner_action: approve body, light model, assembled, rig, clips and `vfx/attack` of the Goblin Shaman in the Hub
 ---
 
 ## Goal
@@ -79,3 +77,5 @@ Import, film of a match with his spell, `vfx/attack`; then the owner approves in
 ## Taken up again (owner, 2026-12-30)
 
 Hair and buckle are mended (v004), rig and clips made on them.
+
+Approved by the owner in chat, 2026-12-30.

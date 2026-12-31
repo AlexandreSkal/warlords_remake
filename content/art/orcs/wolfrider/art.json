@@ -45,6 +45,16 @@
       "done": "2026-12-30T17:19:27.578Z",
       "by": "reviewer",
       "concept": "v001"
+    },
+    "unreal": {
+      "done": "2026-12-30T23:39:24.917Z",
+      "by": "owner",
+      "concept": "v001"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:25.160Z",
+      "by": "owner",
+      "concept": "v001"
     }
   },
   "slots": {
@@ -1233,8 +1243,8 @@
       ]
     },
     "model/assembled": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v007",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

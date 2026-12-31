@@ -508,6 +508,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T23:56:41.650Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4494663,
+              "sha256": "f68877fa8df30c3ec224f784b09e7a31693621916fccf8aba45fa0becacd5ba3"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4206551,
+              "sha256": "f08c5b0fa3efb2f71a5c6b01118f6741cc5a6ec89bdec5df17e1ba081f99fbc3"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4297781,
+              "sha256": "451845bfc15ea4b16cebe7045814b23a2650e8f9e396fe49aa77d858b3a76a56"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4334869,
+              "sha256": "a7a97250d3d6fbd8c634d179678f14338738f253d4eaf972fb09cbbd230ad677"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Nível 2: quatro lados"
@@ -726,6 +768,48 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v005",
+          "created": "2026-12-30T23:56:41.900Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5410342,
+              "sha256": "5ff11523acd3a1aaee86e07f204eff8f7ca16756bb81e65d9e337f1c8fe99f97"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4842897,
+              "sha256": "25abc100314de525cfe4b5181a13327e2bde36d4404b7881f98370af3b5bc661"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5118637,
+              "sha256": "15055e800c47070ecac3275d4c2b536c78da74142ba3e2851c16a37fe77cdac3"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 4843687,
+              "sha256": "d6fce40fe8b95da25b326d1e0a0487a12a392d1088cfc21325cad2ac2d4a665e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Nível 3: quatro lados"
@@ -767,7 +851,7 @@
     },
     "views/level-4": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -818,8 +902,51 @@
             "concept/level-4@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T23:56:42.152Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5358180,
+              "sha256": "af96d6c316bab9c308d1f482acdb39a460e9491ede51138a0ed35ccee5097bae"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5093217,
+              "sha256": "288645050684860797b97b81428f8e8cfb04d967a3ecbcf51e89213aba4a8774"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5060251,
+              "sha256": "e448e2acc9245236d9e9db615c6afddcd67e61a500ee253b4394b76c0c5fbc27"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5186821,
+              "sha256": "8d7c24ccdc7c7fefb91fb22b0de03d2c21a0f4983b97d3095a5417e1acaf5059"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
-      ]
+      ],
+      "title": "Nível 4: quatro lados"
     },
     "concept/level-5": {
       "approved": "v001",
@@ -858,7 +985,7 @@
     },
     "views/level-5": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -909,12 +1036,55 @@
             "concept/level-5@v001"
           ],
           "code": "VA01"
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-30T23:56:42.416Z",
+          "author": "claude",
+          "note": "Straight on, from one solid; left is the building's own left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 6197224,
+              "sha256": "12721bba7326f83ed3f8a37c05b0296da73dababde237130d25a9d0d42de0a3a"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5646134,
+              "sha256": "a356e27f795be08ebe6317a36fa15b0628e3ef0c691b12a292da2b05eff8e9fa"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5853762,
+              "sha256": "a8dab621f0c0bb5d86edb03012fc0abe3096fa0d9d721b3af5ae2c0c6b232b08"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 5791692,
+              "sha256": "0b4879d94463b2f8165b5652344ff3e21ed1652250ad631303518e9535ccd25b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
-      ]
+      ],
+      "title": "Nível 5: quatro lados"
     },
     "upgrade/to-level-2": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -948,13 +1118,43 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:40.208Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 135223,
+              "sha256": "5bb09acd213fc12181f77073e0ed65a50555adae262f62f92bfe9e6f4a6bbaef"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 221104,
+              "sha256": "2133ad1b80cd3775f9915679fa0c261cd53ee4dd14152d525cd40ee9a3fa6908"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "orchold-level-2",
+              "code": "BKO1"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold Level 2"
     },
     "upgrade/to-level-3": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -988,13 +1188,43 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:40.507Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 138829,
+              "sha256": "dfcc024e61775b4751c3c19f0319c2ff6e508cf2850b32e4ea8dd8ac2550b096"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 237440,
+              "sha256": "df50a8f3db91667d169f6782f7afd2c65a3a90fcbc632d17615bd972414ee0ab"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "orchold-level-3",
+              "code": "BKO2"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold Level 3"
     },
     "upgrade/to-level-4": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1028,13 +1258,43 @@
             }
           },
           "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:40.823Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 141810,
+              "sha256": "6bc8aa5f24bac94c0ebe3dfeaa3d8eb7b819966a26e6d84ead4d0b46e68e0dba"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 262690,
+              "sha256": "5f13e6519218595c30b517d9d5d0c2c93705ddd4395e6715e6fac154ee0ef363"
+            }
+          ],
+          "tool": {
+            "upgrade": {
+              "id": "orchold-level-4",
+              "code": "BKO3"
+            }
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold Level 4"
     },
     "upgrade/to-level-5": {
       "approved": "v001",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1062,6 +1322,36 @@
           "tool": {
             "provider": "tripo-studio",
             "model": "GPT Image 2.5",
+            "upgrade": {
+              "id": "orchold-level-5",
+              "code": "BKO4"
+            }
+          },
+          "verdict": null
+        },
+        {
+          "id": "v002",
+          "created": "2026-12-31T00:02:41.138Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 144132,
+              "sha256": "0ca9d187cf461ccf4aecce72f9a2a990cd4f8e02f2920180506bd409ab8d19d3"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 273436,
+              "sha256": "8132d1964333eb6e7a2b0a2b0cb6122d7edd62fc9d373f684a822a1ca55dfccc"
+            }
+          ],
+          "tool": {
             "upgrade": {
               "id": "orchold-level-5",
               "code": "BKO4"
@@ -1153,6 +1443,34 @@
               "store": "content",
               "size": 2440671,
               "sha256": "394a7ca8df9c1be2799d01ba4e9d94eddde324130826771fc4bcc59e1b57fc87"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:39.910Z",
+          "author": "claude",
+          "note": "The work at 0.3 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2199427,
+              "sha256": "c5f9311ccc693e8b497f48169b2c865659cbb9d5c1032c2a746852cf85ef382c"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1194511,
+              "sha256": "96b7e48e85ea12d02ec85f3d054d2f9d401d16fb05902d028cad8747f96e5a0a"
             }
           ],
           "tool": {
@@ -1294,13 +1612,55 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:40.035Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2805062,
+              "sha256": "d93eb611b44fe349faa66240f1396cef622711d521eb34cd589bbb8085634aa7"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2675770,
+              "sha256": "9c50732453ae30e849dc86c924f57c0688d47c2831a4a7fa8ef9aa53842abefe"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2747325,
+              "sha256": "59f561b9bcde447aeac460e1a1c971097439406b609b48f82094b941f4ee0d70"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2722770,
+              "sha256": "561e4641c08cf977507e8b00a21d78f685514cce1eed0ac73bcea32da58e131f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Fundação: quatro lados"
     },
     "concept/stage-2": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1391,6 +1751,34 @@
             "reason": "Same building, footprint and wall as the finished one; bare rafters, two decks clear of the posts, ladder and crane; hides, skulls and shields rightly missing",
             "date": "2026-12-30T14:34:49.080Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:41.276Z",
+          "author": "claude",
+          "note": "The work at 0.56 of the way, with scaffold, crane and stock; in-game.png is the camera of the match",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2898680,
+              "sha256": "cf732b229dcaeca72cab8d5153c5a0ff16b129f8e2cf52361cbb2736bd79fb53"
+            },
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1250554,
+              "sha256": "854826102bddfe063838605388bcc0d5c3d91cd7c12d49bc48f2ea56b7fb2d88"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
@@ -1525,13 +1913,55 @@
             "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
           },
           "verdict": null
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:41.404Z",
+          "author": "claude",
+          "note": "The same work from its four sides",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3346872,
+              "sha256": "5468f0cb711796af90a663319211cff7cb7bc08fec1ac409a11469748c86d179"
+            },
+            {
+              "name": "left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3030870,
+              "sha256": "a078be4516bc314aa58550c13fe90772bab5553b9037ba7494376c3b9671295f"
+            },
+            {
+              "name": "back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3250720,
+              "sha256": "d1eef834c9ea7888c8c4efca8e0e4dad4e940e344d113d9c2ba45ccf5424a3e9"
+            },
+            {
+              "name": "right.png",
+              "kind": "image",
+              "store": "content",
+              "size": 3107920,
+              "sha256": "e8bf35ee57a0582c5cd4b6e078aed2dedda4994f19b9a9588534570e38901653"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra: quatro lados"
     },
     "model/body": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1622,13 +2052,41 @@
             "reason": "Every part of concept and WBC2 is there, shields have a back, no pole through the hides, ridge log ends at its post",
             "date": "2026-12-30T15:03:43.551Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:42.691Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1887821,
+              "sha256": "071d75b06ce59ab7431057a4ad18674e44c7c59962269c4952fa3228cfd3d692"
+            },
+            {
+              "name": "orchold-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10756912,
+              "sha256": "645c12ab8cd2cf7804b7d31c553c06165806bd8b60d1c4ad02f67b931100818f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold: sólido"
     },
     "model/light": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1740,13 +2198,48 @@
             "reason": "9,749 triangles, 1 material, same shape as the high model to the centimetre, no holes from the game camera",
             "date": "2026-12-30T15:03:43.628Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:42.810Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2725243,
+              "sha256": "6202dcf11f1e49ca18e4530afa597e2b1aab4dcb4f1a963a32e7661f04c2f8a9"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1848029,
+              "sha256": "b217740d28d355804df672cc1b31791c7e5e1253a21c1f54969fa4dbea50cd02"
+            },
+            {
+              "name": "orchold-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7729460,
+              "sha256": "4b2e7a99e15290c7b26aa294990560981a09e2bb26d311bf1f2dc12526a6b7fc"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Orchold pronto para o jogo"
     },
     "model/stage-2": {
       "approved": "v003",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1842,9 +2335,781 @@
             "reason": "Mound, posts and rafters as in the finished light model, scaffold, ladders, crane and stock whole, 12,775 triangles",
             "date": "2026-12-30T15:03:43.696Z"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2026-12-30T23:56:43.136Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2477504,
+              "sha256": "21e6602de2a6cb9539b8a0105fc6b2dccad860e3a1a23cc29583458f35a512f3"
+            },
+            {
+              "name": "orchold-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8103308,
+              "sha256": "cb45d49a7aedc394dd9cfa8bcc9732e8fb3c8df9b3d6da70e8afb1e1e2534778"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
         }
       ],
       "title": "Meia obra"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.003Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2417297,
+              "sha256": "5d1f23afa8f2ad15d38efff4a8dc2ea93aa445d234303f4e7983d30abbb3a785"
+            },
+            {
+              "name": "orchold-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7593536,
+              "sha256": "90ea8b84982752b3baaae36fd8de0d60cad9bb31140e89e143020cfac176de9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/level-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.274Z",
+          "author": "claude",
+          "note": "What stays from level 1 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1878357,
+              "sha256": "9a003fd71850b88d0c9e628e87fe1302892b25ba5a9094ce785fb72dc4f7c7ad"
+            },
+            {
+              "name": "orchold-level-2-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 10896156,
+              "sha256": "e9cfb809a921e919946060ced532ad559650379f028980fba82f92bedee26e3a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 2: sólido"
+    },
+    "model/level-2-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.395Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2749957,
+              "sha256": "5b64d6299449146655b67ecf428c8380be17b646327944d8272b9908a983163d"
+            },
+            {
+              "name": "level-2-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1841223,
+              "sha256": "ec0326680d134f2a818c6b7332487c67b1fee0eb8f5e9aa40b8feeb684022c6c"
+            },
+            {
+              "name": "orchold-level-2-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7777624,
+              "sha256": "3fa74146ea41cf5a45ed9fe9f36cfce25b7d8af1aca571b5f3c40d6fdd043583"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 2 pronto para o jogo"
+    },
+    "model/level-3": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.596Z",
+          "author": "claude",
+          "note": "What stays from level 2 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1882184,
+              "sha256": "2516fb6f07c91c899b6963532499dc03c82be1fba35670ce05c607107cd430d5"
+            },
+            {
+              "name": "orchold-level-3-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11196440,
+              "sha256": "69dcf139f2320937ef070e98d10db2ccec384f4063358d0182a2a97a520933b8"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 3: sólido"
+    },
+    "model/level-3-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.716Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2711067,
+              "sha256": "bff90d05b1e58aaa08443a3e130636ef4b8183eab29440a668c9463bb2362341"
+            },
+            {
+              "name": "level-3-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1833950,
+              "sha256": "0bc23c45c2c726ac0c9ab741e3ad7e1ab5c99a1d3030d0492b23026efcce2862"
+            },
+            {
+              "name": "orchold-level-3-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7813228,
+              "sha256": "f76e56fd8174acb8c0815ae2883a750fba9ab40a57194032a15194e9383f371a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 3 pronto para o jogo"
+    },
+    "model/level-4": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:43.913Z",
+          "author": "claude",
+          "note": "What stays from level 3 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1898364,
+              "sha256": "5c44f163f6a59dffac3979bf6206462643c612bd4d513878fe83d0ccc3b8d459"
+            },
+            {
+              "name": "orchold-level-4-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11321612,
+              "sha256": "19c014fffa2ff24838bafe3431d22a8d47ce8487681cb30befee037dd0274346"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 4: sólido"
+    },
+    "model/level-4-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.039Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2727721,
+              "sha256": "9f6a1ab0a71a70c7cf9c5b7e7f81bf4c28a1e635e23a795cbcb52e678e34a696"
+            },
+            {
+              "name": "level-4-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1838074,
+              "sha256": "688880653b8c5ab482ebe2026c2e043ce931dd502e2925e9bd5fa4542439ccca"
+            },
+            {
+              "name": "orchold-level-4-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7907756,
+              "sha256": "ad414ae7d62a7e72a191334b31749928ee49551b4c625b28616a0d4e6d541bf1"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 4 pronto para o jogo"
+    },
+    "model/level-5": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.235Z",
+          "author": "claude",
+          "note": "What stays from level 4 is the same piece at the same place. Not from Tripo",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1849487,
+              "sha256": "219e85fea1c2411f67fed30d3bd3ff3b7f2bee3fb18f0a2dbc2753f0c96b7c40"
+            },
+            {
+              "name": "orchold-level-5-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 11533564,
+              "sha256": "79cfbcf3a623a50c4773a583ec8b972976c36f754a25a0b109e3be964b83fc57"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 5: sólido"
+    },
+    "model/level-5-light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.360Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2622133,
+              "sha256": "6c65b23f1fe350ecaad44d7fb09b60ec2d28f0cf9b1db8c23ea7be72fd81d933"
+            },
+            {
+              "name": "level-5-light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1797772,
+              "sha256": "dafca13e1d9be0aeec7febbeef781953215a8f17f2d8e25d5e5da5356d3c7d61"
+            },
+            {
+              "name": "orchold-level-5-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8042704,
+              "sha256": "527111a7c88ce11115dd6022a25068ed10895d826a903cfbeb5040ee46157998"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Nível 5 pronto para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.561Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 499863,
+              "sha256": "560bfbafbce4122056faa85a3d4e43dc51a203b16cfec3c5ed8ae5d6b1ef76ed"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
+    },
+    "animation/level-2-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.617Z",
+          "author": "claude",
+          "note": "From level 1: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-2-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 707715,
+              "sha256": "70c4281db25c4c6734b247d8a3e8b2b4c448c41bdf4b098e809b742b743e3223"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 2"
+    },
+    "animation/level-3-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.672Z",
+          "author": "claude",
+          "note": "From level 2: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-3-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 645326,
+              "sha256": "9c65c0312bb3c2585de65615c68a15c70be950d9c64659ce82bc77c461fef690"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 3"
+    },
+    "animation/level-4-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.731Z",
+          "author": "claude",
+          "note": "From level 3: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-4-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 516783,
+              "sha256": "31b2f72cf8c903da75c0d00ef9996cfdb13e15d71b36a269f5332e7dbfb036a9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 4"
+    },
+    "animation/level-5-upgrade": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:56:44.795Z",
+          "author": "claude",
+          "note": "From level 4: what stays does not move, the rest goes up behind its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "level-5-upgrade.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 367585,
+              "sha256": "a47634cb4677b2b03731c3a694defdadb574e96511a461baa442efca7ce9abc6"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/orcs/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Subida para o nível 5"
+    },
+    "picture/card": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:02:05.578Z",
+          "author": "agent",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "card.png",
+              "kind": "image",
+              "store": "content",
+              "size": 140838,
+              "sha256": "dc69e767cbf9bb55cffc5a62a5eb58bbc7f89dc08a24ceb82b89b3de116bbb84"
+            },
+            {
+              "name": "drawing.webp",
+              "kind": "image",
+              "store": "content",
+              "size": 244574,
+              "sha256": "7e7438d3876a0313d34a28dbc9b34731c02fc5b42d69adfd775c3340adf1fd2b"
+            }
+          ],
+          "tool": {
+            "picture": {
+              "id": "orchold",
+              "art": "orcs/orchold",
+              "painted": true
+            }
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Picture on the cards"
+    },
+    "model/assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:32.402Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2572334,
+              "sha256": "30debb039107f0a87589911cba75cf140c37cea783d8aeb76917dc47c1a8acdf"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2456853,
+              "sha256": "dfbdf164f7c77da4e2d5f838535c92cf737a2fda28abdf7d70e51e9642ce899b"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9886095,
+              "sha256": "6a7b56d9a4f8b9181bc4587d88f2ae22e51f869ab5c86b11b994da16bef4260f"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2629726,
+              "sha256": "da2afbcb7637b0d5aa4e1f7e96f12a505a56b94835c794454b52fd193404085b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 1"
+    },
+    "model/level-2-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:33.864Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2517555,
+              "sha256": "19f3e7d772274925f6567034bd2697b4066f3d3a68719d60be07cc4f6578ad46"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9888910,
+              "sha256": "a6f09c3cd0c1d29ab235101b058664a59aded8e80d1108fee4899a1b2fd7301c"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 2"
+    },
+    "model/level-3-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:35.401Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2577256,
+              "sha256": "9eee2b448d5b3be1ffc9ca7cce5f0cfb4f3380e65b89d70050d89adc94b7819b"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9924723,
+              "sha256": "7aabaa8843626f3eb6ef67a150c701e3389f1d2703b4acc9a577c25df1037c06"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 3"
+    },
+    "model/level-4-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:36.747Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2592568,
+              "sha256": "963c3cc02b6ecfc13885a72c962060222cdc76b40ebbdde052c6d2c3b454c5a6"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9916434,
+              "sha256": "e3d963bffdd08eead3f596fc29108aae99049c13a4e1ddbadda114863b516d4b"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 4"
+    },
+    "model/level-5-assembled": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:17:39.134Z",
+          "author": "claude",
+          "note": "In the Unreal game, in a real match of the Orcs",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "in-game.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2580640,
+              "sha256": "a61eb43064f611bb58ed4cb1caef80ddb5f56af9183a7cbce36d0e2e6da5c5d8"
+            },
+            {
+              "name": "in-game-stages.png",
+              "kind": "image",
+              "store": "content",
+              "size": 9921894,
+              "sha256": "c3c3c79e3d92f919793b043e9ca7cae3d5488804d7d4a5f475928e2ae2b66584"
+            },
+            {
+              "name": "in-match.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2559321,
+              "sha256": "a94e4066362c5f4be47387901a994b35d21020fd29fd68f47c4311b4f5f5c37e"
+            },
+            {
+              "name": "in-game-ruin.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2634604,
+              "sha256": "735fecbc64bfb378aae6a38cbed1d0f31e5942830ebb3c1f88ed61fd9aba24d4"
+            }
+          ],
+          "tool": {
+            "provider": "unreal",
+            "model": "Unreal Engine 5.9"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Na partida: nível 5"
     }
   }
 }

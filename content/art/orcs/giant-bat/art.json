@@ -10,6 +10,51 @@
       "done": "2026-12-30T13:29:37.622Z",
       "by": "reviewer",
       "concept": null
+    },
+    "concept": {
+      "done": "2026-12-30T23:39:21.400Z",
+      "by": "owner",
+      "concept": "v004"
+    },
+    "gear": {
+      "done": "2026-12-30T23:39:40.951Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "views": {
+      "done": "2026-12-30T23:39:41.189Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "tripo": {
+      "done": "2026-12-30T23:39:41.435Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "light": {
+      "done": "2026-12-30T23:39:41.687Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "blender": {
+      "done": "2026-12-30T23:39:41.938Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "animation": {
+      "done": "2026-12-30T23:39:42.174Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "unreal": {
+      "done": "2026-12-30T23:39:42.410Z",
+      "by": "agent",
+      "concept": "v004"
+    },
+    "audit": {
+      "done": "2026-12-30T23:39:42.646Z",
+      "by": "agent",
+      "concept": "v004"
     }
   },
   "slots": {
@@ -139,8 +184,8 @@
       "title": "Moderna: Caçador Noturno"
     },
     "concept/character": {
-      "approved": null,
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -408,8 +453,8 @@
       "title": "Voice"
     },
     "views/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -492,8 +537,8 @@
       ]
     },
     "views/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -555,8 +600,8 @@
       ]
     },
     "model/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -597,8 +642,8 @@
       ]
     },
     "model/wing": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -639,8 +684,8 @@
       ]
     },
     "model/light": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -682,8 +727,8 @@
       ]
     },
     "model/assembled": {
-      "approved": null,
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -794,8 +839,8 @@
       ]
     },
     "rig/body": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -850,8 +895,8 @@
       ]
     },
     "animation/idle": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -913,8 +958,8 @@
       ]
     },
     "animation/walk": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -969,8 +1014,8 @@
       ]
     },
     "animation/run": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1032,8 +1077,8 @@
       ]
     },
     "animation/attack": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1088,8 +1133,8 @@
       ]
     },
     "animation/death": {
-      "approved": null,
-      "status": "review",
+      "approved": "v001",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1138,6 +1183,97 @@
           },
           "sources": [
             "rig/body@v001"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:39:40.489Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front-large.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1297055,
+              "sha256": "24d0eef6a1c850ed95a62f6546f2713f8b6a76714b65e99636d98917405443c5"
+            },
+            {
+              "name": "with-wings-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 365874,
+              "sha256": "567461df07627a739d719853fdd1ff612fd2068611a2919d0de1e6db58dd6331"
+            },
+            {
+              "name": "with-wings-left.png",
+              "kind": "image",
+              "store": "content",
+              "size": 148886,
+              "sha256": "92f8287c1db24e67279602541d0f72461e715e338a73c693ca9bea98a828c13b"
+            },
+            {
+              "name": "with-wings-top.png",
+              "kind": "image",
+              "store": "content",
+              "size": 672155,
+              "sha256": "1dd28463862dca4aa37527686bd95b32a694c15e5dfb7de42c853c7e1691f0db"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/pieces.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The pieces of the approved concept, taken from the model itself"
+          },
+          "sources": [
+            "concept/character@v004"
+          ],
+          "code": "VA01"
+        }
+      ]
+    },
+    "concept/wing": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-30T23:39:40.723Z",
+          "author": "claude",
+          "note": "",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 896495,
+              "sha256": "46d1f905ed9433f230322bfe3d3e3d0e9f74925f9f0acce6d58d763f534c91c4"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant-bat/pieces.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "The pieces of the approved concept, taken from the model itself"
+          },
+          "sources": [
+            "concept/character@v004"
           ],
           "code": "VA01"
         }
