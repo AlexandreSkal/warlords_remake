@@ -211,6 +211,300 @@
           }
         }
       ]
+    },
+    "views/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:19.691Z",
+          "author": "claude",
+          "note": "The work of the light pieces at 30 of 100, straight on, as the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 168864,
+              "sha256": "7825ceeeded86da316a15c8364e63dcf8a30721758db90c4a4bc43020b67aafb"
+            },
+            {
+              "name": "section-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 252212,
+              "sha256": "efdac30a3fcf3643562b250298d6eaf9e983aa2ba0484e722ff49f1755d8bed5"
+            },
+            {
+              "name": "gate-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 370478,
+              "sha256": "a8715fe9cce1436738099447c484213f332c2a33fa0b9581b08bc402cde5b0fa"
+            },
+            {
+              "name": "gate-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 386708,
+              "sha256": "35fdea9aab79d1629f1fc00bee3389703a31aea3937827a5c7d3674d021db11d"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1255679,
+              "sha256": "38110ce5050e5f1bd4a91e401947c55647814ebd97abc39ee42cb055356a4b36"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação: lados"
+    },
+    "views/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:22.564Z",
+          "author": "claude",
+          "note": "The work of the light pieces at 62 of 100, straight on, as the approved views of the finished wall",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "block-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 285406,
+              "sha256": "cfca4a2f78b8680c7398bf8143b6d91caa6df1043251e450fd8f0533b844cfd7"
+            },
+            {
+              "name": "section-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 417103,
+              "sha256": "183aafa38e0f117c245b9bf5a587d3993fcd6698fb91452402a6e5b4c65f8ae8"
+            },
+            {
+              "name": "gate-front.png",
+              "kind": "image",
+              "store": "content",
+              "size": 708134,
+              "sha256": "b12363d9cd68fbe0be91f9b34c4652a8db112ad92a2f83d68d6a688221019460"
+            },
+            {
+              "name": "gate-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 733141,
+              "sha256": "f5cdf130c41ec0b9ae111313c367f395144bc9390aafe6070321ec4b14f5313f"
+            },
+            {
+              "name": "block-side.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1982798,
+              "sha256": "0da1fb9838fe45ca01775424c16d0cd316ed9d09a66b18113ac184682244a6cb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra: lados"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:23.648Z",
+          "author": "claude",
+          "note": "The work of the light model at 30 of 100, same picture set, with its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1436668,
+              "sha256": "a49a63865961f9f68f5e5276ac6e180164327c8a011717a7715d6fe46e68791c"
+            },
+            {
+              "name": "walls-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6965916,
+              "sha256": "2d77ef8d07fe4fcbebeeae8f69041bd7b27e8758364f0f9da375581b456ac846"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:24.696Z",
+          "author": "claude",
+          "note": "The work of the light model at 62 of 100, same picture set, with its scaffold",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2262846,
+              "sha256": "dbd8e4d403338697b358919cbf8be87c16bee275e03ba0d39f3db593b1e70d64"
+            },
+            {
+              "name": "walls-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 7136280,
+              "sha256": "0c6aa591139239bc7db859d058113a16488df16772ce12b50ecccce9976a52bd"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:25.222Z",
+          "author": "claude",
+          "note": "The pieces with all their detail, by script. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1320103,
+              "sha256": "c8328dea2d7bb2d7301856a98d98f05c80619551ccc2a641c8c08fd45b29b041"
+            },
+            {
+              "name": "walls-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 17119564,
+              "sha256": "2345885a86590a2ee2f35553c5d5f0946f77c6a53844944956e58cac04fe43d2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Muralha dos Altos Elfos: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:26.730Z",
+          "author": "claude",
+          "note": "Block with doors, wall with walkway, steps up to each block and gate, on the grid of the wall of the Dwarves, one picture set of 4096",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2837887,
+              "sha256": "392c11baadd87af70d8ff223a5fe443962b4a93b8a07fa775c2f06b508c7f71e"
+            },
+            {
+              "name": "light-gate.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1421769,
+              "sha256": "44547c57484f1e70c55c398d3808a233f8c40170f7c43d1a1add52b1bf9f4d09"
+            },
+            {
+              "name": "walls-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 6966460,
+              "sha256": "d555c619166b0be2196097b0ab7e83187fe6cc9397fc1d286c19e143800c71d7"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Muralha pronta para o jogo"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:34:27.007Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 472391,
+              "sha256": "3e86470b3fec4bd33a73c60095bd50af2b494d398d02af6fd660edc034ebc373"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 Cycles (walls of art/models/common/walls, elf.py)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

@@ -1,6 +1,6 @@
 """The light walls (T592): one picture set for each wall and its meshes, finished and as a building site.
 
-    blender -b --factory-startup -P make_light.py -- <textures> <out> <stone|wood|bone> [pixels] [shape]
+    blender -b --factory-startup -P make_light.py -- <textures> <out> <stone|wood|bone|elf> [pixels] [shape]
 
 `shape` only counts. Writes mine_{color,orm,normal}.png, <Mesh>.glb and <Mesh>Site.glb (metres of the art);
 the hours of each part travel in the second UV layer (start, end).

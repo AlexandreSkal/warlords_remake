@@ -316,6 +316,186 @@
           }
         }
       ]
+    },
+    "model/body": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:42.721Z",
+          "author": "claude",
+          "note": "The solid with all its detail. Not from Tripo: no credit spent",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "high-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1748623,
+              "sha256": "62b3d9406ce88c56596f4fde2cf0e96086e72d1108c92e351ba5a23827758ea5"
+            },
+            {
+              "name": "dragonstone-high.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 8217604,
+              "sha256": "71f6ab083a42be5b1780d784db6b0f9f6b87a3b8d3c3ec7fb6d2b89cd50de465"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Dragonstone: sólido"
+    },
+    "model/light": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:42.902Z",
+          "author": "claude",
+          "note": "One picture set for all the buildings of the High Elves",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "light-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2479099,
+              "sha256": "094344a1989f51b4e80f3c9301e693d696183673cfd70ed6ba592bd038399a27"
+            },
+            {
+              "name": "light-back.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1780330,
+              "sha256": "3220c3bd3902f08126c0891f20ebc03dae4d99a2fc28125058ad791c96651ba7"
+            },
+            {
+              "name": "dragonstone-light.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5660392,
+              "sha256": "7bf3df301a468cc89c52647d4c6edc558f987e1a02eff7a92676e78e936cda73"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Dragonstone pronto para o jogo"
+    },
+    "model/stage-1": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:43.161Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.3, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-1-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2378741,
+              "sha256": "a1ca701a48ea48cde76cf34d598ebfff19ab2d0e5ffbf654ed8e1002a393d3cd"
+            },
+            {
+              "name": "dragonstone-stage-1.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5325068,
+              "sha256": "d9f318a9cfd35558e3fc0d2dfb8afb37ed69ab3d9d008d3a531c6c5cb8c4f72f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Fundação"
+    },
+    "model/stage-2": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:43.340Z",
+          "author": "claude",
+          "note": "The work of the light model at 0.56, same picture set",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "stage-2-game-angle.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2419963,
+              "sha256": "d3f3740e64c2832ba905bfd2d0bb1eb5e82a1af08b290fd14b64ab8a0a27b415"
+            },
+            {
+              "name": "dragonstone-stage-2.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 5794276,
+              "sha256": "a8023262d86c2e782d6aaaf19eac6a2be61a8bb53f04da59c825a095c26d6b9c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Meia obra"
+    },
+    "animation/construction": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2026-12-31T00:18:43.562Z",
+          "author": "claude",
+          "note": "One number drives the work: it stops anywhere and runs backwards (verify_move.py)",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "construction.mp4",
+              "kind": "video",
+              "store": "media",
+              "size": 334751,
+              "sha256": "a3f6d8f10a99b437e5e1b0f7bb755eaae80acbdf44c007381c9611fd85f2dcae"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "model": "Blender 5.3 EEVEE (solid of art/models/high-elves/buildings)"
+          },
+          "verdict": null
+        }
+      ],
+      "title": "Construção"
     }
   },
   "steps": {

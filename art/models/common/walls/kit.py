@@ -3,7 +3,7 @@
 Metres of the art (2 m a cell; the match shows them half as large), a wall runs along X, front -Y, ground 0.
 A Part is one stone course, merlon, log ...: its detail is made with art/concepts/common/solid.py, its light twin is a
 few faces that share one picture (light_set.Piece). A mesh is a list of Placed parts: `meshes(kind)`, kind stone or wood,
-or bone, the wall of the evil races (T692), whose pieces are in bone.py.
+or bone, the wall of the evil races (T692), whose pieces are in bone.py; elf is stone in the look of the High Elves (T704, elf.py).
 
 stone: post, section, aslant (a section of a line that goes aslant, longer by the root of 2), stub (its end inside a
 post), steps (from a walkway up into a post, with the stones that close the end of the section), merlon (the middle one
@@ -35,6 +35,8 @@ ROW, TOOTH = .52, .24                    # height of a course, and how far it re
 BAND = (.75, 1.15)
 BLUE = (.026, .098, .33, 1)
 Z = Vector((0, 0, 1))
+TRIM = {"crown": "stone", "corner": "cast", "strap": "cast", "stud": "worn", "bowl": "cast", "foot": "stone"}  # materials that the wall of another people changes (elf.py)
+STONE = ("stone", "elf")                 # the walls made of these pieces: archers on top, steps, doors
 
 
 class Part:
@@ -123,7 +125,7 @@ def face(rows, holes=()):
         for u, v in spans:
             at = cut(u, v)
             for p, q in zip(at, at[1:]):
-                stone_box((p, q), (0, .32), (z0, z1))
+                stone_box((p, q), (0, .32), (z0, z1), TRIM["foot"] if z0 < .1 else "stone")
     lo, hi = min(r[2] for r in rows), max(r[3] for r in rows)
     solid.box("rock", (min(r[0] for r in rows), max(r[1] for r in rows)), (.07, .3), (lo, hi), bevel=0, uneven=0)
 
@@ -198,8 +200,8 @@ def lip(name, width, corbels=False, deep=.55, end=0.0):
     def make():
         at = cut(a, b, (.7, 1.2))
         for p, q in zip(at, at[1:]):
-            stone_box((p, q), (y, deep), (0, .34), bevel=.05, uneven=.06)
-        if corbels:
+            stone_box((p, q), (y, deep), (0, .34), TRIM["crown"], bevel=.05, uneven=.06)
+        if corbels and TRIM["crown"] == "stone":
             n = max(round(width / .8), 2)
             for i in range(n):
                 x = a + end + width * (i + .5) / n
@@ -224,7 +226,7 @@ def paving(name, width, deep):
 def merlon(i, size=(1.02, .55, .82)):
     x, y, z = size
     return part(f"merlon-{i}", low_box((-x / 2, x / 2), (-y / 2, y / 2), (0, z), taper=.03),
-                lambda: (solid.box("stone", (-x / 2, x / 2), (-y / 2, y / 2), (-.05, z), bevel=.07, uneven=.10), solid.box("stone", (-x / 2 - .02, x / 2 + .02), (-y / 2 - .02, y / 2 + .02), (z * .72, z + .01), bevel=.06, uneven=.06)))
+                lambda: (solid.box(TRIM["crown"], (-x / 2, x / 2), (-y / 2, y / 2), (-.05, z), bevel=.07, uneven=.10), solid.box(TRIM["crown"], (-x / 2 - .02, x / 2 + .02), (-y / 2 - .02, y / 2 + .02), (z * .72, z + .01), bevel=.06, uneven=.06)))
 
 
 def band(name, width, rivets, mat="team"):
@@ -356,9 +358,9 @@ def oak_door(a, b, y, high, planks, straps=(.45, 1.45, 2.45), wood_="oak"):
         x0, x1 = a + (b - a) * i / planks, a + (b - a) * (i + 1) / planks
         solid.box(wood_, (x0 + .012, x1 - .012), (y + random.uniform(-.012, .012), y + .16), (.03, high), grain=(0, 0, 1), bevel=.02, uneven=.03)
     for z in straps:
-        solid.box("cast", (a + .03, b - .03), (y - .05, y + .05), (z - .085, z + .085), bevel=.015, uneven=.015)
+        solid.box(TRIM["strap"], (a + .03, b - .03), (y - .05, y + .05), (z - .085, z + .085), bevel=.015, uneven=.015)
         for i in range(planks):
-            solid.stud("worn", (a + (b - a) * (i + .5) / planks, y - .05, z), (0, -1, 0), .045)
+            solid.stud(TRIM["stud"], (a + (b - a) * (i + .5) / planks, y - .05, z), (0, -1, 0), .045)
 
 
 def corner_iron():
@@ -366,12 +368,17 @@ def corner_iron():
     low = [((-o, -o, 0), (w, -o, 0), (w, -o, h), (-o, -o, h)), ((-o, w, 0), (-o, -o, 0), (-o, -o, h), (-o, w, h)), ((w, -o, 0), (w, .02, 0), (w, .02, h), (w, -o, h)), ((-o, w, h), (.02, w, h), (.02, w, 0), (-o, w, 0))]
 
     def make():
-        solid.box("cast", (-o, w), (-o, .03), (0, h), bevel=.02, uneven=.02)
-        solid.box("cast", (-o, .03), (-o, w), (0, h), bevel=.02, uneven=.02)
+        solid.box(TRIM["corner"], (-o, w), (-o, .03), (0, h), bevel=.02, uneven=.02)
+        solid.box(TRIM["corner"], (-o, .03), (-o, w), (0, h), bevel=.02, uneven=.02)
         for i in range(9):
             for at, n in (((.17, -o), (0, -1, 0)), ((-o, .17), (-1, 0, 0))):
-                solid.stud("worn", (*at, .35 + i * .55), n, .055)
+                solid.stud(TRIM["stud"], (*at, .35 + i * .55), n, .055)
     return part("corner-iron", low, make)
+
+
+def under_lip():
+    """What hangs under the edge of a block: nothing here, golden balls on the wall of the High Elves."""
+    return []
 
 
 def post():
@@ -380,13 +387,14 @@ def post():
         k = move(turn=90 * q)
         door = q % 2 == 0
         made += [Placed(post_side(door), k @ move(0, -HALF)), Placed(corner_iron(), k @ move(-HALF, -HALF)),
-                 Placed(lip("lip-post", 2 * HALF, True, .75, LIP), k @ move(0, -HALF, 5.18 if door else 5.168)), Placed(part("merlon-corner", low_box((-.44, .44), (-.44, .44), (0, .88), taper=.03), lambda: (solid.box("stone", (-.44, .44), (-.44, .44), (-.05, .88), bevel=.07, uneven=.10), solid.box("stone", (-.46, .46), (-.46, .46), (.64, .89), bevel=.06, uneven=.06))), k @ move(-HALF + .33, -HALF + .33, 5.51))]
+                 Placed(lip("lip-post", 2 * HALF, True, .75, LIP), k @ move(0, -HALF, 5.18 if door else 5.168)), Placed(part("merlon-corner", low_box((-.44, .44), (-.44, .44), (0, .88), taper=.03), lambda: (solid.box(TRIM["crown"], (-.44, .44), (-.44, .44), (-.05, .88), bevel=.07, uneven=.10), solid.box(TRIM["crown"], (-.46, .46), (-.46, .46), (.64, .89), bevel=.06, uneven=.06))), k @ move(-HALF + .33, -HALF + .33, 5.51))]
         if door:
             for s in (-1, 1):
                 made.append(Placed(band("band-door", .72, 1), k @ move(s * 1.36, -HALF, BAND[0])))
             made.append(Placed(part("lintel", low_box((-1.15, 1.15), (-.14, .02), (0, .36), "xXyZz"), lambda: stone_box((-1.15, 1.15), (-.14, .2), (0, .36), uneven=.05)), k @ move(0, -HALF, 2.95)))
         else:
             made.append(Placed(band("band-post", 2 * HALF - .5, 3), k @ move(0, -HALF, BAND[0])))
+    made += under_lip()
     made.append(Placed(paving("paving-post", 3.0, 3.0), move(z=TOP)))
     site = core((-HALF + .08, HALF - .08), (-HALF + .08, HALF - .08), 5.2) + scaffold(4.0, -HALF, 3.2)
     return shell(made), site
@@ -440,8 +448,8 @@ def leaf():
 
     def make():
         oak_door(.02, w, -t, h, 8, straps)
-        solid.box("cast", (w - .10, w), (-t - .03, 0), (.05, h), bevel=.015)
-        solid.box("cast", (0, .12), (-t - .03, 0), (.05, h), bevel=.015)
+        solid.box(TRIM["strap"], (w - .10, w), (-t - .03, 0), (.05, h), bevel=.015)
+        solid.box(TRIM["strap"], (0, .12), (-t - .03, 0), (.05, h), bevel=.015)
     f = part("leaf", [((0, -t, .03), (w, -t, .03), (w, -t, h), (0, -t, h))], make)
     edge = part("leaf-edge", low_box((0, w), (-t, t), (.03, h), "XZ"), lambda: solid.box("oak", (0, w), (-t, t), (.03, h), bevel=.01))
     back = part("leaf-back", [((-w, -t, .03), (0, -t, .03), (0, -t, h), (-w, -t, h))], lambda: (oak_door(-w, -.02, -t, h, 8, straps)))
@@ -450,11 +458,11 @@ def leaf():
 
 def brazier():
     def bowl():
-        solid.lathe("cast", (0, 0, 0), Z, [(0, .06), (.02, .32), (.10, .36), (.16, .12), (.45, .10), (.55, .34), (.62, .56), (.70, .60)], 24)
-        solid.tube("cast", [(.62 * math.cos(a / 24 * 2 * math.pi), .62 * math.sin(a / 24 * 2 * math.pi), 1.02) for a in range(25)], .045, 8)
+        solid.lathe(TRIM["bowl"], (0, 0, 0), Z, [(0, .06), (.02, .32), (.10, .36), (.16, .12), (.45, .10), (.55, .34), (.62, .56), (.70, .60)], 24)
+        solid.tube(TRIM["bowl"], [(.62 * math.cos(a / 24 * 2 * math.pi), .62 * math.sin(a / 24 * 2 * math.pi), 1.02) for a in range(25)], .045, 8)
         for i in range(8):
             a = i / 8 * 2 * math.pi
-            solid.tube("cast", [(.55 * math.cos(a), .55 * math.sin(a), .6), (.63 * math.cos(a), .63 * math.sin(a), 1.02)], .035, 8)
+            solid.tube(TRIM["bowl"], [(.55 * math.cos(a), .55 * math.sin(a), .6), (.63 * math.cos(a), .63 * math.sin(a), 1.02)], .035, 8)
         solid.lumps("clod", [((random.uniform(-.35, .35), random.uniform(-.35, .35), .78 + random.uniform(0, .12)), .17) for _ in range(16)])
     low = low_bar([((0, 0, 0), .34), ((0, 0, .12), .3), ((0, 0, .2), .11), ((0, 0, .45), .11), ((0, 0, .66), .58), ((0, 0, 1.05), .66)], 8, (False, False))
     k = [(.62 * math.cos(i / 8 * 2 * math.pi), .62 * math.sin(i / 8 * 2 * math.pi), .92) for i in range(8)]
@@ -631,6 +639,9 @@ def materials(textures, kind="stone"):
     if kind == "bone":
         import bone
         bone.materials()
+    if kind == "elf":
+        import elf
+        elf.dress()
 
 
 def meshes(kind):
@@ -638,7 +649,7 @@ def meshes(kind):
     if kind == "bone":
         import bone
         return bone.meshes()
-    if kind == "stone":
+    if kind in STONE:
         return {"Post": post(), "Section": section(), "Aslant": section(ASLANT, "-aslant"), "Stub": stub(), "Steps": steps(), "Merlon": post_merlon(),
                 "Gate": gate(), "Leaf": leaf(), "Brazier": brazier()}
     return {"Post": wood_post(), "Section": wood_section(), "Aslant": wood_section(ASLANT, "-aslant"), "Stub": wood_stub(), "Gate": wood_gate(), "Leaf": wood_leaf()}
@@ -649,7 +660,7 @@ def scene(kind, closed=True, gate_line=True):
     made = []
     for s in (-1, 1):
         made += [("Post", move(s * 6)), ("Section", move(s * 10)), ("Section", move(s * 14)), ("Post", move(s * 18))]
-        if kind == "stone":
+        if kind in STONE:
             made += [("Brazier", move(s * 6)), ("Steps", move(s * 6, turn=0 if s > 0 else 180)), ("Steps", move(s * 18, turn=180 if s > 0 else 0))]
             made += [("Merlon", move(s * 18, turn=q)) for q in (0, 180)] + [("Merlon", move(s * 6, turn=q)) for q in (0, 180)] + [("Merlon", move(s * 18, turn=90 * s))]
     made.append(("Gate", move()))
