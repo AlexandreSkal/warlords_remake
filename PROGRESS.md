@@ -5,6 +5,8 @@ the start of every session; update it in the same commit as the change when
 a task or milestone finishes. Newest entries first.
 
 ## Current state (2026-12-16)
+
+- T708 in review (2026-12-31). The combat lab is live in Hub Playtests at /production/playtests/2026-12-30-combat-lab with six encounters, diagnostic pairs and a slow-motion crop. The T708 branch adds unreal/scripts/combat_lab.sh and a melee targeting tie-break on T706. 47 Unreal tests passed. Next, check the 20 persistent rear-rank flags in ranks at 8–11 s and compare available flanks before mass animation work. Gameplay integration awaits the T701/T705/T706 chain.
 - T706 in review: front-rank advance, rear flanking and automatic retargeting. 45 tests passed. Comparisons with T705 and T701 in `~/Projects/warlords-media/shorts/05/`. See `tasks/T706-active-front.md`.
 - T705 in review: melee reservations and room during attacks, 42 tests passed. T701 comparison in `~/Projects/warlords-media/shorts/04/Compare.mp4`. See `tasks/T705-melee-reservations.md`.
 - T701 in review: gradual combat turns, free melee approaches, contact recovery and last-step speed. 40 tests passed. T698 comparison in `~/Projects/warlords-media/shorts/03/Compare.mp4`. See `tasks/T701-melee-spacing.md`.
