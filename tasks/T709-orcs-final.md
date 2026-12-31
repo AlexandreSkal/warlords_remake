@@ -70,5 +70,5 @@ smeared in the film, to be seen once in a live match.
 - `Warlords.Game.Orcs` (24) and `Warlords.Game.Hud` without `Hud.Screen.Upgrade` (44) pass in the worktree. Hub: all pass.
 - Played with true clicks and keys, `?Race=orcs`: every building placed, Orchold to level 5, Eyrie to 3, gate in the wall, seven pages of cards.
 - In the primary after the merge: Ogre and voices imported; Orcs, Ogre, Voice and RTSUnits (36) pass.
-- NOT run: `Hud.Screen.Upgrade`; it needs 22 GB and 18.3 were free after 20 minutes. `Hud.Screen.OrcholdUpgrade` and `EyrieUpgrade` passed.
+- `Hud.Screen.Upgrade` passes in the primary (18.2 GB at the peak), after 5.8 GB of old scratch files left `/tmp`, which lives in memory. `Hud.Screen.OrcholdUpgrade` and `EyrieUpgrade` passed too.
 - No person heard the voices.
