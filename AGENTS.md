@@ -12,6 +12,7 @@ the project are in English.
 1. Read this file, then `PROGRESS.md` (current state, next steps, pending
    items). Do not rely on earlier conversation context.
 2. Check `git log --oneline -10` and `git status`.
+3. Combat quality is open (T708). Before unit, rig, movement or combat work, read content/playtests/2026-12-30-combat-lab.md (Hub → Playtests → Combat lab). Check both crowding and passive ranks.
 
 ## Work profile and task flow
 
