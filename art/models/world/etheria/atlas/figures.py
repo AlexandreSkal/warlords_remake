@@ -120,7 +120,7 @@ def main():
         scene.cycles.samples, scene.cycles.use_denoising = options.samples, True
         scene.view_settings.look, scene.view_settings.exposure = "AgX - Medium High Contrast", 0.45
         left, right = wide * 0.72, wide * 0.72 + top * 1.0        # the shadow falls to the east
-        up, down = top * math.cos(math.radians(48)) + wide * 0.62, wide * 0.62
+        up, down = top * math.cos(math.radians(48)) + wide * 0.62, wide * 0.62 + top * 0.35
         foot = 100 * math.sin(math.radians(48))
         aim(scene, (-left, foot - up, right, foot + down), options.ppu)
         scene.render.image_settings.color_mode = "RGBA"

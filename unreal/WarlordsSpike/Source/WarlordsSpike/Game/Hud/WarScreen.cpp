@@ -189,6 +189,11 @@ void AWarScreen::Tick(float DeltaTime)
 	{
 		return;
 	}
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport(); Viewport && Mine->IsLocalController())
+	{
+		// The map of the campaign covers all of it. The viewport outlives this world, so it is said in every frame.
+		Viewport->bDisableWorldRendering = Campaign().IsOpen();
+	}
 	ReadKeys();
 	ReadRally();
 	const double Now = GetWorld()->GetRealTimeSeconds();

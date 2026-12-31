@@ -42,7 +42,7 @@ def seen(province, height, fine=FINE):
             ok = first + step <= last
             picture[(first + step)[ok], across[ok]] = numbers[row][ok]
     clean = nd.median_filter(picture, 7)
-    return tidy(clean, 200)
+    return tidy(clean, 2500)          # a slope that looks out between two mountains is no land of its own
 
 
 def main(world, whole, figures):

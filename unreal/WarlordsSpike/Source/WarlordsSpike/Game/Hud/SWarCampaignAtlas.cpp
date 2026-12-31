@@ -344,7 +344,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 		{
 			for (int32 Index = 0; Index < All.Num(); ++Index)
 			{
-				if (All[Index].bCapital == bCapitals && Index != Over && Campaign->Shows(bCapitals ? EWarMapView::Capitals : EWarMapView::Names))
+				if (All[Index].bCapital == bCapitals && Index != Over && (Campaign->Shows(bCapitals ? EWarMapView::Capitals : EWarMapView::Names) || (bStars && Campaign->Targets().Contains(Index))))
 				{
 					WriteProvince(Index, false);
 				}
