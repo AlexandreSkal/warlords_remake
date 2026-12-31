@@ -60,6 +60,20 @@ def weight(shape, left, top, ppu):
     return (side(shape[0], top, HIGH * ppu)[:, None] * side(shape[1], left, WIDE * ppu)[None, :]).astype(np.float32)[..., None]
 
 
+def faded(image, left, top, ppu, world, base):
+    """The stretch goes over into the world at its edges, already at its own fineness, so that no line is seen where its tiles end."""
+    image = image[:round(HIGH * ppu) - top, :round(WIDE * ppu) - left]
+    high, wide = image.shape[:2]
+    times = ppu / base
+    under = Image.fromarray(world).resize((wide, high), Image.BICUBIC, box=(left / times, top / times, min((left + wide) / times, world.shape[1]), min((top + high) / times, world.shape[0])))
+    under, part = np.asarray(under), weight((high, wide), left, top, ppu)
+    made = np.empty_like(image)
+    for row in range(0, high, 512):                             # in strips, for the memory
+        cut_ = np.s_[row:row + 512]
+        made[cut_] = (under[cut_] + (image[cut_].astype(np.float32) - under[cut_]) * part[cut_]).round().astype(np.uint8)
+    return made
+
+
 def cut(image, folder, left, top, quality, whole_only):
     """Tiles of the picture, whose corner lies at left, top of the world; whole_only leaves out those it covers in part."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -93,6 +107,7 @@ def main():
         layers.append((*assembled(Path(folder).expanduser()), int(ppu)))
     (world, left, top, base), stretches = layers[0], layers[1:]
     assert left == top == 0, "the first is the whole world"
+    stretches = [(faded(image, x, y, own, world, base), x, y, own) for image, x, y, own in stretches]
     finest = max(layer[3] for layer in layers)
     levels, ppu, about = [], finest, []
     while True:
@@ -105,7 +120,6 @@ def main():
             for index, (image, x, y, own) in enumerate(stretches):
                 if own != ppu:
                     continue
-                # Finer than the world: no fading, the coarser tile beside it shows the same place.
                 ends = (x + image.shape[1] < WIDE * ppu - 1, y + image.shape[0] < HIGH * ppu - 1)
                 made = cut(image, folder, x, y, quality, ends if any(ends) or x or y else None)
                 count, size = count + made[0], size + made[1]
@@ -115,9 +129,7 @@ def main():
                 for image, x, y, own in stretches:
                     assert own == ppu
                     high, wide = min(image.shape[0], world.shape[0] - y), min(image.shape[1], world.shape[1] - x)
-                    part = weight((high, wide), x, y, ppu)
-                    under = world[y:y + high, x:x + wide]
-                    under[:] = (under + (image[:high, :wide].astype(np.float32) - under) * part).round().astype(np.uint8)
+                    world[y:y + high, x:x + wide] = image[:high, :wide]
             count, size = cut(world, folder, 0, 0, quality, None)
             world = half(world)
         levels.append(ppu)

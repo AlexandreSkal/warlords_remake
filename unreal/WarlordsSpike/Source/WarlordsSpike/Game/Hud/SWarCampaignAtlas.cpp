@@ -24,6 +24,7 @@ namespace
 	// Units of the screen for a point: nearer than Close the lands have their own names and lines, farther only the realms.
 	constexpr double Close = 2.4;
 	constexpr double LeastCastle = 1.05, LeastLandmark = 1.5;   // a castle never gets smaller than at this scale, a landmark goes away
+	constexpr double CastleSize = 0.85;                         // of its picture, which is sharp a little nearer than one can go
 	constexpr double GlideSpeed = 13.0;                         // of the way, for a second
 	constexpr double Ahead = 0.15;                              // tiles asked for beyond the edges of the view, in parts of it
 	constexpr double GlintEvery = 7.0;
@@ -272,7 +273,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 		{
 			continue;
 		}
-		const double Shown = Each.bCapital ? FMath::Max(Scale, LeastCastle) : Scale;
+		const double Shown = Each.bCapital ? FMath::Max(Scale * CastleSize, LeastCastle) : Scale;
 		const FString Name = Each.bCapital ? TEXT("castle-") + War::Slug(Each.Race) : Each.Figure;
 		const FWarRealm* Holder = Lands.Holder(Index);
 		++Layer;
@@ -330,7 +331,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 	const auto WriteProvince = [&](int32 Index, bool bAlways)
 	{
 		const FWarProvince& Each = All[Index];
-		const double Under = Each.bCapital ? 15.0 * FMath::Max(Scale, LeastCastle) : 8.0 * Scale;
+		const double Under = Each.bCapital ? 15.0 * FMath::Max(Scale * CastleSize, LeastCastle) : 8.0 * Scale;
 		Write(Each.Name, Eye.ToRoom(Each.At) + FVector2D(0.0, Under + 12.0), Each.bCapital ? 22.f : 17.f, Each.bCapital, Each.bCapital ? CapitalInk : NameInk, bAlways);
 	};
 	if (All.IsValidIndex(Over))
@@ -355,7 +356,7 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 		for (const FWarRealm& Realm : Lands.Realms())
 		{
 			const FVector2D Foot = Eye.ToRoom(All[Realm.Capital].At);
-			Write(Realm.Race.ToUpper(), Foot + FVector2D(0.0, 15.0 * FMath::Max(Scale, LeastCastle) + 12.0), 20.f, true, CapitalInk, false);
+			Write(Realm.Race.ToUpper(), Foot + FVector2D(0.0, 15.0 * FMath::Max(Scale * CastleSize, LeastCastle) + 12.0), 20.f, true, CapitalInk, false);
 		}
 	}
 

@@ -31,6 +31,7 @@ def arguments():
     parser.add_argument("--ppu", type=float, default=96)
     parser.add_argument("--window")
     parser.add_argument("--plates", type=int, help="take the window in squares of so many pixels, --out is their folder; those already there stay")
+    parser.add_argument("--most", type=int, default=6, help="plates in one run: Blender keeps some memory of each; run again until it says ALL PLATES")
     parser.add_argument("--samples", type=int, default=48)
     parser.add_argument("--scans", type=Path, default=SCANS)
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -314,6 +315,11 @@ def aim(scene, window, ppu):
     scene.camera.rotation_euler = (math.pi / 2 - STEEP, 0, 0)
 
 
+def plate(options, x, y):
+    """Named after its corner on the picture of the whole world."""
+    return options.out.resolve() / f"{x + round(100 * options.ppu)}_{y}.png"
+
+
 def main():
     options = arguments()
     folder = options.folder.resolve()
@@ -347,18 +353,19 @@ def main():
     scene.render.use_persistent_data = True
     options.out.mkdir(parents=True, exist_ok=True)
     x0, y0, x1, y1 = (round(part * options.ppu) for part in window)
-    todo = [(x, y) for y in range(y0, y1, options.plates) for x in range(x0, x1, options.plates)]
-    for number, (x, y) in enumerate(todo):
-        file = options.out.resolve() / f"{x + round(100 * options.ppu)}_{y}.png"          # its corner on the picture of the whole world
-        if file.exists():
-            continue
+    every = [(x, y) for y in range(y0, y1, options.plates) for x in range(x0, x1, options.plates)]
+    todo = [(x, y) for x, y in every if not plate(options, x, y).exists()]
+    if not todo:
+        print("ALL PLATES")
+    for x, y in todo[:options.most]:
+        file = plate(options, x, y)
         wide, high = min(options.plates, x1 - x), min(options.plates, y1 - y)
         # The light that is guessed at the edge of a picture differs from its neighbour: take more and cut it off in tiles.py.
         aim(scene, [(x - EDGE) / options.ppu, (y - EDGE) / options.ppu, (x + wide + EDGE) / options.ppu, (y + high + EDGE) / options.ppu], options.ppu)
         scene.render.filepath = str(file.with_suffix(".part.png"))
         bpy.ops.render.render(write_still=True)
         file.with_suffix(".part.png").rename(file)
-        print("PLATE", number + 1, len(todo), flush=True)
+        print("PLATE", file.name, len(every), flush=True)
 
 
 if __name__ == "__main__":

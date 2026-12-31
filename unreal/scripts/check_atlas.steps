@@ -1,0 +1,57 @@
+move 960 1000
+60
+tap campaign
+30
+key M
+key R
+key H
+150
+move 700 1040
+20
+shot {OUT}/01-capital.png
+10
+expect near 9
+300
+expect near 9
+key Period
+40
+shot {OUT}/02-target.png
+10
+tap campaign-nearer
+120
+shot {OUT}/03-nearest.png
+10
+key H
+key Right
+key Right
+key Right
+key Down
+120
+shot {OUT}/04-east.png
+10
+tap campaign-farther
+120
+shot {OUT}/05-farther.png
+10
+tap campaign-farther
+tap campaign-farther
+120
+shot {OUT}/06-far.png
+10
+300
+expect near 2.7
+tap campaign-whole
+120
+shot {OUT}/07-whole.png
+10
+300
+expect near 1
+tap campaign-map
+30
+shot {OUT}/08-first-map.png
+10
+tap campaign-map
+tap campaign-home
+60
+shot {OUT}/09-back.png
+10

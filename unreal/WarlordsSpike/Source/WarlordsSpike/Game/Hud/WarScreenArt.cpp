@@ -51,11 +51,15 @@ TArray<FImage> FWarScreenArt::ReadSizes(const FString& File, int32 Least)
 
 UTexture2D* FWarScreenArt::MakeTexture(const TArray<FImage>& Sizes, bool bClamp)
 {
-	UTexture2D* Made = Sizes.IsEmpty() ? nullptr : UTexture2D::CreateTransient(Sizes[0].SizeX, Sizes[0].SizeY, PF_B8G8R8A8, NAME_None, Sizes[0].RawData);
+	// Given the pixels here the engine would send the texture to the render thread at once, while the smaller versions are still added below: a crash (T716).
+	UTexture2D* Made = Sizes.IsEmpty() ? nullptr : UTexture2D::CreateTransient(Sizes[0].SizeX, Sizes[0].SizeY, PF_B8G8R8A8);
 	if (!Made)
 	{
 		return nullptr;
 	}
+	FByteBulkData& First = Made->GetPlatformData()->Mips[0].BulkData;
+	FMemory::Memcpy(First.Lock(LOCK_READ_WRITE), Sizes[0].RawData.GetData(), Sizes[0].RawData.Num());
+	First.Unlock();
 	for (int32 Index = 1; Index < Sizes.Num(); ++Index)
 	{
 		const FImage& Small = Sizes[Index];
