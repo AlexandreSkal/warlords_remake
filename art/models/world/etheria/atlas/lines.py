@@ -4,7 +4,7 @@
 """Borders and places on the tiles: uv run lines.py <folder of terrain.py> <region folder of the whole world> <folder of figures.py>
 
 Writes content/world/etheria/atlas/: borders.json as provinces.py does, in points of a tenth of a unit, with `places` (where the figure of each
-province stands, by id), regions.png and the figures. The game reads them in place of those of the first map (T716).
+province stands, by id) and `villages`, regions.png and the figures. The game reads them in place of those of the first map (T716).
 """
 import json
 import math
@@ -67,13 +67,18 @@ def main(world, whole, figures):
         off = np.hypot(rows - rows.mean(), columns - columns.mean())
         best = (np.minimum(deep[rows, columns], 0.7 * deep.max()) - 0.25 * off).argmax()
         places[place["id"]] = {"at": [round((columns[best] - 0.5) * POINTS / FINE, 1), round((rows[best] - 0.5) * POINTS / FINE, 1)], "figure": ""}
+    villages, cell = [], 200 / height.shape[0]
+    for each in json.loads((Path(__file__).parent / "details.json").read_text())["villages"]:
+        up = max(float(height[int((100 - each["y"]) / cell), int((each["x"] + 100) / cell)]), 0)
+        villages.append({"at": [round((each["x"] + 100) * POINTS, 1), round(((100 - each["y"]) * math.sin(STEEP) - up * math.cos(STEEP)) * POINTS, 1)], "figure": each["figure"]})
     drawn = [json.dumps(line) for line in sorted(lines)]
     (OUT / "borders.json").write_text(f'{{"format": "warlords-map-borders", "version": 1, "width": {WIDE * POINTS}, "height": {round(HIGH * POINTS)},\n"shapes": {{\n'
         + ",\n".join(f'"{number}": "{path}"' for number, path in sorted(shapes.items())) + '\n},\n"borders": [\n' + ",\n".join(drawn)
-        + '\n],\n"places": {\n' + ",\n".join(f'"{key}": {json.dumps(value)}' for key, value in places.items()) + "\n}}\n")
+        + '\n],\n"places": {\n' + ",\n".join(f'"{key}": {json.dumps(value)}' for key, value in places.items())
+        + '\n},\n"villages": [\n' + ",\n".join(json.dumps(each) for each in villages) + "\n]}\n")
     Image.fromarray(np.stack([picture[::4, ::4]] * 3, -1)).save(OUT / "regions.png", optimize=True)
     about = json.loads((figures / "figures.json").read_text())
-    about = {name: figure for name, figure in about.items() if name.startswith("castle-")}
+    about = {name: figure for name, figure in about.items() if name.startswith(("castle-", "village-"))}
     for name, figure in about.items():
         image = np.asarray(Image.open(figures / f"{name}.png").convert("RGBA")).astype(np.float32)
         image[..., 3] = np.clip((image[..., 3] - 14) / (255 - 14) * 255, 0, 255)          # the plane that catches the shadow leaves a faint veil

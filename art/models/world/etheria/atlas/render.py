@@ -16,7 +16,7 @@ import numpy as np
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from climates import LEAVES  # noqa: E402
+from climates import PLANTS  # noqa: E402
 
 STEEP = math.radians(48)           # how far below the horizon the camera looks
 SCANS = Path.home() / "Projects/warlords/unreal/WarlordsSpike/SourceArt/PolyHaven"
@@ -144,12 +144,17 @@ def ground(folder, frame, scans):
     colour = m.mix(grass, dry, cover[2])
     colour = m.mix(colour, (0.05, 0.075, 0.022, 1), m.math("MULTIPLY", cover2[2], 0.35))
     colour = m.mix(colour, floor, m.math("MULTIPLY", cover2[0], 0.85))
+    cover3 = m.add("SeparateColor", settings={}, _0=m.laid(folder / "cover3.png")).node.outputs
+    mud = m.mix(m.dyed(file("dry_ground_rocks"), 2.2, tint, 0.0), m.dyed(file("forest_leaves_04"), 1.3, tint, 0.0), 0.5)
+    colour = m.mix(colour, mud, m.math("MULTIPLY", cover3[1], 0.9))
     colour = m.mix(colour, sand, m.math("MULTIPLY", cover2[1], 0.8))
     colour = m.mix(colour, stone, cover[0])
     colour = m.mix(colour, snow, cover[1])
+    track = m.dyed(file("sandy_gravel_02"), 1.1, m.mix(m.mix(tint, (0.60, 0.50, 0.36, 1), 0.72), (0.092, 0.083, 0.062, 1), cover3[1]), 0.1)
+    colour = m.mix(colour, track, m.math("MULTIPLY", cover3[0], 0.9))
     rough, _ = m.scan(file("aerial_rocks_02"), 1.7)
     grain = m.math("ADD", m.add("RGBToBW", _0=rough), m.math("MULTIPLY", m.add("TexNoise", _0=m.add("NewGeometry"), Scale=14.0, Detail=5.0, Roughness=0.65), 0.7))
-    m.feed(m.shader, {"Base_Color": colour, "Roughness": 0.93, "Specular_IOR_Level": 0.15,
+    m.feed(m.shader, {"Base_Color": colour, "Roughness": m.math("SUBTRACT", 0.93, m.math("MULTIPLY", cover3[1], 0.35)), "Specular_IOR_Level": 0.15,
                       "Normal": m.add("Bump", Strength=m.math("SUBTRACT", 0.75, m.math("MULTIPLY", cover[1], 0.5)), Distance=0.03, Height=grain)})
     return m.material
 
@@ -161,6 +166,13 @@ def water(folder, frame):
     broad = m.add("TexNoise", _0=m.add("NewGeometry"), Scale=0.16, Detail=5.0, Roughness=0.6)
     colour = m.mix(colour, (0.006, 0.040, 0.058, 1), m.add("MapRange", _0=broad, _1=0.45, _2=0.75, _4=0.55))
     colour = m.mix(colour, (0.034, 0.075, 0.055, 1), m.math("MULTIPLY", parts[2], 0.6))
+    cover = m.add("SeparateColor", _0=m.laid(folder / "cover3.png")).node.outputs
+    river = m.mix((0.040, 0.066, 0.048, 1), (0.008, 0.034, 0.040, 1), parts[0])
+    colour = m.mix(colour, river, m.math("MULTIPLY", cover[2], 0.85))
+    # The water of a swamp is brown, with green scum in patches.
+    scum = m.add("MapRange", _0=m.add("TexNoise", _0=m.add("NewGeometry"), Scale=2.6, Detail=9.0, Roughness=0.72), _1=0.52, _2=0.70)
+    murk = m.mix(m.mix((0.030, 0.032, 0.014, 1), (0.012, 0.017, 0.010, 1), parts[0]), (0.058, 0.076, 0.018, 1), m.math("MULTIPLY", scum, 0.75))
+    colour = m.mix(colour, murk, m.math("MULTIPLY", cover[1], 0.95))
     colour = m.mix(colour, (0.72, 0.79, 0.80, 1), parts[1])
     waves = m.add("TexNoise", _0=m.add("NewGeometry"), Scale=5.0, Detail=6.0, Roughness=0.6, Distortion=0.5)
     m.feed(m.shader, {"Base_Color": colour, "Roughness": 0.3, "Specular_IOR_Level": 0.22, "Normal": m.add("Bump", Strength=0.3, Distance=0.03, Height=waves)})
@@ -247,10 +259,31 @@ def bare(rng):
     return quads, (0.27, 0.014)
 
 
+def mangrove(rng):
+    """A broad, ragged crown on high roots."""
+    quads, _ = crown(rng, 0.135, 0.27, 620, 0.45)
+    for number in range(9):
+        turn = number * math.tau / 9 + rng.uniform(-0.2, 0.2)
+        out = np.array([math.cos(turn), math.sin(turn), 0])
+        quads.append(leaf(np.array([0, 0, 0.055]) + out * 0.035, out * 0.035 - np.array([0, 0, 0.055]), np.array([-out[1], out[0], 0]) * 0.004))
+    return quads, (0.20, 0.011)
+
+
+def reed(rng):
+    quads = []
+    for _ in range(26):
+        at, turn = np.append(rng.normal(0, 0.028, 2), 0), rng.uniform(0, math.tau)
+        up = np.array([rng.normal(0, 0.012), rng.normal(0, 0.012), rng.uniform(0.022, 0.045)])
+        quads.append(leaf(at + up, up, np.array([math.cos(turn), math.sin(turn), 0]) * 0.0028))
+    return quads, (0.01, 0.001)
+
+
+GROWN = {"conifer": conifer, "dead": bare, "mangrove": mangrove, "reed": reed}
 COLOURS = {"round": ((0.020, 0.050, 0.010), (0.095, 0.150, 0.022)), "conifer": ((0.008, 0.028, 0.012), (0.036, 0.075, 0.026)),
            "palm": ((0.020, 0.065, 0.010), (0.095, 0.150, 0.020)), "violet": ((0.050, 0.110, 0.120), (0.290, 0.075, 0.330)),
            "dusk": ((0.014, 0.018, 0.026), (0.060, 0.034, 0.078)), "gold": ((0.120, 0.075, 0.015), (0.300, 0.160, 0.030)),
-           "yellow": ((0.230, 0.150, 0.012), (0.440, 0.300, 0.028)), "dead": ((0.030, 0.023, 0.018), (0.075, 0.058, 0.045))}
+           "yellow": ((0.230, 0.150, 0.012), (0.440, 0.300, 0.028)), "dead": ((0.030, 0.023, 0.018), (0.075, 0.058, 0.045)),
+           "mangrove": ((0.016, 0.028, 0.010), (0.082, 0.094, 0.026)), "reed": ((0.055, 0.060, 0.016), (0.170, 0.150, 0.045))}
 SHAPES = 4
 
 
@@ -258,14 +291,14 @@ def forest(data):
     rng = np.random.default_rng(9)
     bark = Nodes("trunk")
     bark.feed(bark.shader, {"Base_Color": (0.045, 0.032, 0.022, 1), "Roughness": 0.95})
-    for number, name in enumerate(LEAVES):
+    for number, name in enumerate(PLANTS):
         of_kind = np.flatnonzero(data["kind"] == number)
         if not len(of_kind):
             continue
         material = leaves(name, *COLOURS[name])
         for form in range(SHAPES):
             chosen = of_kind[form::SHAPES]
-            quads, trunk = conifer(rng) if name == "conifer" else bare(rng) if name == "dead" else crown(rng)
+            quads, trunk = GROWN.get(name, crown)(rng)
             source = tree(f"{name}-{form}", material, bark.material, quads, trunk)
             cloud = bpy.data.meshes.new(f"{name}-{form}-places")
             cloud.vertices.add(len(chosen))
@@ -289,6 +322,39 @@ def forest(data):
             join(size.outputs[0], plant.inputs["Scale"])
             join(plant.outputs[0], end.inputs[0])
             put(f"{name}-{form}-planted", cloud).modifiers.new("plant", "NODES").node_group = group
+
+
+def bridges(spans):
+    """A deck of planks from bank to bank, a little arched, with rails."""
+    wood = Nodes("planks")
+    grain = wood.add("TexNoise", _0=wood.add("NewGeometry"), Scale=30.0, Detail=3.0)
+    wood.feed(wood.shader, {"Base_Color": wood.mix((0.075, 0.048, 0.028, 1), (0.19, 0.13, 0.075, 1), grain), "Roughness": 0.9})
+    points, faces = [], []
+
+    def beam(a, b, side, half, thick):
+        first = len(points)
+        for end in (a, b):
+            points.extend(end + side * x * half + Vector((0, 0, z * thick)) for x, z in ((-1, 0), (1, 0), (1, -1), (-1, -1)))
+        faces.extend([(first, first + 1, first + 5, first + 4), (first + 3, first + 7, first + 6, first + 2), (first, first + 4, first + 7, first + 3),
+                      (first + 1, first + 2, first + 6, first + 5), (first, first + 3, first + 2, first + 1), (first + 4, first + 5, first + 6, first + 7)])
+
+    for x0, y0, x1, y1 in spans:
+        start, end = Vector((x0, y0, 0.035)), Vector((x1, y1, 0.035))
+        way = end - start
+        side, count = Vector((-way.y, way.x, 0)).normalized(), max(4, round(way.length / 0.05))
+        deck = [start + way * (i / count) + Vector((0, 0, min(0.05, way.length * 0.06) * math.sin(math.pi * i / count))) for i in range(count + 1)]
+        for i, (a, b) in enumerate(zip(deck, deck[1:])):
+            beam(a + (b - a) * 0.06, b, side, 0.085, 0.014)
+            for hand in (-1, 1):
+                rail = side * 0.08 * hand
+                beam(a + rail + Vector((0, 0, 0.045)), b + rail + Vector((0, 0, 0.045)), side, 0.006, 0.010)
+                if i % 3 == 0:
+                    beam(a + rail + Vector((0, 0, 0.045)), a + rail + way.normalized() * 0.012 + Vector((0, 0, 0.045)), side, 0.006, 0.12)
+    if points:
+        mesh = bpy.data.meshes.new("bridges")
+        mesh.from_pydata(points, [], faces)
+        mesh.materials.append(wood.material)
+        put("bridges", mesh)
 
 
 def light(scene):
@@ -333,6 +399,7 @@ def main():
     sea.materials.append(water(folder, frame))
     put("sea", sea)
     forest({key: data[key] for key in ("at", "kind", "size", "frost")})
+    bridges(frame.get("bridges", []))
     light(scene)
     scene.camera = put("camera", bpy.data.cameras.new("camera"))
     scene.render.engine = "CYCLES"

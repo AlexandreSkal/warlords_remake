@@ -155,6 +155,14 @@ bool FWarAtlasTest::RunTest(const FString&)
 		TestEqual(Each.Name + TEXT(": only a capital has a figure"), Each.Figure, Each.bCapital ? TEXT("castle") : TEXT(""));
 	}
 	TestEqual(TEXT("each is found where its figure stands"), Lost, 0);
+	TestTrue(TEXT("villages stand on this map only"), First.Villages().IsEmpty() && Lands.Villages().Num() > 0);
+	for (const FWarVillage& Each : Lands.Villages())
+	{
+		const int32 Under = Lands.Under(Each.At);
+		TestTrue(Each.Figure + TEXT(" stands in a land of its people, clear of the castles"), Lands.Provinces().IsValidIndex(Under) && Each.Figure.StartsWith(TEXT("village-") + Lands.Provinces()[Under].Race.ToLower())
+			&& !Lands.Provinces().ContainsByPredicate([&](const FWarProvince& Land) { return Land.bCapital && FVector2D::Distance(Land.At, Each.At) < 25.0; }));
+		TestTrue(Each.Figure + TEXT(" has a picture"), FPaths::FileExists(World / TEXT("etheria/atlas/figures") / Each.Figure + TEXT(".png")));
+	}
 
 	const FString Folder = FPaths::ProjectIntermediateDir() / TEXT("AtlasOfTheTest");
 	IFileManager::Get().DeleteDirectory(*Folder, false, true);

@@ -30,6 +30,13 @@ FIGURES = {
     "tower": (0.75, [("humans/human-tower/model/body", 0, 0, 25, 1)]),
     "ruin": (1.5, [("Palace5/SM_Palace5Rubble.fbx", 0, 0, 25, 1)]),
     "mine": (1.35, [("common/gold-mine/model/body", 0, 0, 20, 1)]),
+    # Small villages of a race from the buildings of its base; the numbers are those of details.py.
+    "village-orcs-1": (1.7, [("orcs/orc-tower/model/body", -0.02, 0.30, 15, 0.20), ("orcs/hovel/model/body", -0.34, 0.06, 40, 0.27), ("orcs/hovel/model/body", 0.30, 0.10, -35, 0.27),
+                             ("orcs/hovel/model/body", -0.10, -0.28, 100, 0.27), ("orcs/beast-pit/model/body", 0.28, -0.30, 20, 0.36)]),
+    "village-orcs-2": (1.6, [("orcs/totem/model/body", 0.0, 0.04, 20, 0.24), ("orcs/shamans-hut/model/body", -0.32, 0.22, 35, 0.36), ("orcs/hovel/model/body", 0.33, 0.20, -40, 0.28),
+                             ("orcs/hovel/model/body", -0.28, -0.26, 70, 0.28), ("orcs/hovel/model/body", 0.24, -0.30, 160, 0.28)]),
+    "village-orcs-3": (1.6, [("orcs/goblin-tower/model/body", 0.30, 0.28, 15, 0.20), ("orcs/battleyard/model/body", -0.18, 0.14, 30, 0.46), ("orcs/hovel/model/body", 0.28, -0.12, -30, 0.28),
+                             ("orcs/hovel/model/body", -0.16, -0.34, 80, 0.28)]),
     "totem": (1.4, [("orcs/totem/model/body", 0.0, 0.10, 20, 0.40), ("orcs/hovel/model/body", -0.34, -0.18, 40, 0.36),
                     ("orcs/hovel/model/body", 0.36, -0.12, -40, 0.32)]),
 }

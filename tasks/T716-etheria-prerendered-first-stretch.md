@@ -50,6 +50,13 @@ whole continent, the switch to it, and the picture of the Hub, in tasks of their
   colour of who holds them, so that one sees at any zoom what is taken.
 - "Example (E)" shows lands taken late in a campaign, only to look at; it is never saved.
 
+## Details on the map (owner, 2026-12-31)
+
+- Details that belong to the ground are made before the long render; what the game draws over it can come later.
+- The land of Lord Antharg in the south-east (Realms of Plague, Mirefen, Sunken March, Fever Marsh) is a swamp, as in WBC2, not a meadow.
+- Small villages from the buildings of the base, seen only from near, few and only by the Orcs, to try them.
+- Made too: roads between the provinces with bridges, darker rivers with wet banks, a crater in Western Kor. The clearings of the old landmarks are gone.
+
 ## Acceptance checks
 
 - [x] The stretch can be played in the game, beside the present map (M).

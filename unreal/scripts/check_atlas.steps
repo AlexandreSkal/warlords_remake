@@ -46,6 +46,27 @@ shot {OUT}/07-whole.png
 10
 300
 expect near 1
+tap campaign-home
+key Right
+key Right
+key Right
+key Right
+120
+shot {OUT}/13-villages.png
+10
+tap campaign-farther
+key Down
+key Down
+key Down
+key Down
+key Down
+key Down
+key Down
+120
+shot {OUT}/14-swamp.png
+10
+tap campaign-whole
+120
 tap campaign-example
 60
 shot {OUT}/10-example-whole.png

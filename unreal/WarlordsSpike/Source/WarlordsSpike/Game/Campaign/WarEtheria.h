@@ -38,6 +38,13 @@ struct FWarBorder
 	FBox2D Box = FBox2D(ForceInit);
 };
 
+/** Houses that only fill a land (T716): nothing to choose or to conquer. */
+struct FWarVillage
+{
+	FVector2D At = FVector2D::ZeroVector;
+	FString Figure;
+};
+
 struct FWarRealm
 {
 	FString Race;
@@ -68,6 +75,8 @@ public:
 	const TArray<FWarProvince>& Provinces() const { return All; }
 	const TArray<FWarBorder>& Borders() const { return Rims; }
 	const TArray<FWarRealm>& Realms() const { return Races; }
+	/** From north to south; empty on the first map. */
+	const TArray<FWarVillage>& Villages() const { return Hamlets; }
 	/** The points of the map from edge to edge. */
 	FVector2D Size() const { return Wide; }
 	FLinearColor Colour(const FString& Race) const { return Colours.FindRef(Race); }
@@ -98,6 +107,7 @@ private:
 	TArray<FWarProvince> All;
 	TArray<FWarBorder> Rims;
 	TArray<FWarRealm> Races;
+	TArray<FWarVillage> Hamlets;
 	TMap<FString, FLinearColor> Colours;
 	FVector2D Wide = FVector2D::UnitVector;
 	FString FirstRace, Field;

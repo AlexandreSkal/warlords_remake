@@ -199,6 +199,15 @@ bool FWarEtheria::Read(const FString& Folder, const FString& Look)
 			Made.Line = MoveTemp(Line);
 		}
 	}
+	if (const TArray<TSharedPtr<FJsonValue>>* Houses = nullptr; Map->TryGetArrayField(TEXT("villages"), Houses))
+	{
+		for (const TSharedPtr<FJsonValue>& Each : *Houses)
+		{
+			const TArray<TSharedPtr<FJsonValue>>& At = Each->AsObject()->GetArrayField(TEXT("at"));
+			Hamlets.Add({FVector2D(At[0]->AsNumber(), At[1]->AsNumber()), Each->AsObject()->GetStringField(TEXT("figure"))});
+		}
+		Hamlets.Sort([](const FWarVillage& A, const FWarVillage& B) { return A.At.Y < B.At.Y; });
+	}
 	return !Races.IsEmpty();
 }
 

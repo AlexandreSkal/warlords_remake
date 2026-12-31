@@ -27,3 +27,7 @@ TABLE = {
     "burnt":     ((58, 50, 47),    (82, 62, 52),    (44, 40, 40),    (62, 50, 48),    9.0, 0.00, 0.10, dict(dead=1)),
 }
 CLIMATES = tuple(TABLE)
+
+# The map in tiles (T716) has two plants more, for its swamps; how these stand there.
+PLANTS = (*LEAVES, "mangrove", "reed")
+BOG = dict(mangrove=.62, dead=.38)
