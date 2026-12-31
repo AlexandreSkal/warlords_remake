@@ -47,3 +47,16 @@ Repeat with LAB_OUT set to a fresh directory and run unreal/scripts/combat_lab.s
 ## Production recommendation
 
 Continue concepts, buildings and modular parts. Validate one small fighter, one standard foot soldier, one rider and one giant before multiplying rigs and animation sets. Reuse the scenarios after movement, collision or clip changes. Record build, seed and footage. Keep issues open until a side-by-side review confirms the improvement.
+
+## After T713 · ways round, flanks and formations
+
+Dwarves against Orcs without a window (`Battle.Ranks`), share of living units in the first seconds of the fight. Stuck: no blow and no way made.
+
+| Fight | Fighting before | Now | Stuck before | Now |
+| --- | --- | --- | --- | --- |
+| Equal lines | 62 % | 78 % | 23 % | 7 % |
+| Deep block | 36 % | 63 % | 52 % | 9 % |
+| Mixed, with Ballistas and Runelords | 61 % | 69 % | 23 % | 13 % |
+
+Runs differ by some points. 200 against 200: a frame of the fight takes 8.1 ms, 7.9 before; the game thread 6.0 ms, 5.1 before.
+Open: the owner's look at the clash; an engine still cannot shoot when every enemy is inside its least range.

@@ -101,6 +101,7 @@ private:
 		TWeakObjectPtr<UWarBody> SeatTarget;
 		FVector SeatOffset = FVector::ZeroVector;
 		double SeatUntil = 0.0;
+		double SeatNext = 0.0;        // no search before this
 		double SeatLook = 0.0;        // next search for a way round the others to it
 
 		// The blow in hand

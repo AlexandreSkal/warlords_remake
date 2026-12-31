@@ -591,6 +591,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 	{
 		AddDestroy();
 	}
+	// It goes before Aggressive and Defensive, which are on the page of attitudes as well.
 	if (Units(Side, Selection).Num() > 1 && Buttons.Num() + 2 <= GridButtons)
 	{
 		Add(TEXT("formation"), TEXT("Formation"), EKeys::F, TEXT("formation"), TEXT("Choose how they stand and march"));
@@ -794,7 +795,7 @@ TArray<FWarButton> WarHud::Formations(int32 Side, FBodies Selection)
 		Card.OtherPrice.Reset();
 		Card.bOn = !Group.ContainsByPredicate([&](const UWarUnit* Each) { return Each->Formation != EWarFormation(Index); });
 	}
-	GiveKeys(Cards);
+	GiveKeys(Cards, TEXT("F")); // which closes the page again
 	return Cards;
 }
 

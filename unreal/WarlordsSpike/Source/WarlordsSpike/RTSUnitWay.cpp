@@ -5,6 +5,8 @@
 
 namespace
 {
+	constexpr double Cut = 2.0; // cm a straight way may cut a corner: less than the gap the askers leave, or their own way looks closed
+
 	/** One search over the cells around Ask.From. bAsksGround: each step asks for the ground as well, which costs far more. */
 	bool Search(const RTSUnitWay::FAsk& Ask, TConstArrayView<RTSUnitWay::FClosed> Closed, bool bAsksGround, TArray<FVector2D>& Points, int32& End)
 	{
@@ -49,7 +51,7 @@ namespace
 		const int32 First = Half * Wide + Half;
 		Best[First] = 0.f;
 		Open.HeapPush({0.f, First});
-		int32 Last = INDEX_NONE;
+		int32 Last = INDEX_NONE, Asked = 0;
 		while (!Open.IsEmpty())
 		{
 			FStep Now;
@@ -67,7 +69,12 @@ namespace
 				const int32 NextX = X + Xs[Turn], NextY = Y + Ys[Turn], Next = NextY * Wide + NextX;
 				if (NextX < 0 || NextY < 0 || NextX >= Wide || NextY >= Wide || Shut[Next]) { continue; }
 				const float Long = Now.Long + (Turn < 4 ? 1.f : UE_SQRT_2);
-				if (Long >= Best[Next] || (bAsksGround && !Ask.Ground(Place(Now.Cell), Place(Next)))) { continue; }
+				if (Long >= Best[Next]) { continue; }
+				if (bAsksGround)
+				{
+					if (++Asked > Ask.MostGround) { return false; }
+					if (!Ask.Ground(Place(Now.Cell), Place(Next))) { continue; }
+				}
 				Best[Next] = Long;
 				Came[Next] = Now.Cell;
 				Open.HeapPush({Long, Next});
@@ -84,7 +91,7 @@ namespace
 		for (int32 At = 0; At < Cells.Num() - 1;)
 		{
 			int32 Next = Cells.Num() - 1;
-			while (Next > At + 1 && !(RTSUnitWay::IsClear(Closed, Cells[At], Cells[Next], Ask.Cell * 0.2) && (!bAsksGround || Ask.Ground(Cells[At], Cells[Next])))) { --Next; }
+			while (Next > At + 1 && !(RTSUnitWay::IsClear(Closed, Cells[At], Cells[Next], FMath::Min(Ask.Cell * 0.2, Cut)) && (!bAsksGround || Ask.Ground(Cells[At], Cells[Next])))) { --Next; }
 			Points.Add(Cells[Next]);
 			At = Next;
 		}

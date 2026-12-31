@@ -36,6 +36,7 @@ namespace
 	constexpr float SeatReach = 0.8f;      // of its reach, so that a small step of the enemy does not take him out of it
 	constexpr double SeatSeconds = 0.4;    // a place is kept for him so long after he last asked
 	constexpr double SeatAgain = 0.5;      // seconds between two looks for a way
+	constexpr double SeatPause = 0.3;      // and between two searches in any case, whatever the first one found
 	constexpr double SeatGoOn = 4.0;       // seconds it keeps to an enemy farther off, when the near ones have no place left
 	constexpr float SeatWait = 450.f;      // cm to the enemy at which it waits when all places are taken
 	const FName InTerror(TEXT("terror")), InAwe(TEXT("awe")), InChaos(TEXT("chaos"));
@@ -700,8 +701,7 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 	// Who stands is in the way. So is the place an ally walks to, unless this one is nearer to it: then the ally looks for another.
 	// Thus the first rank gets the front, and those behind it already turn to the sides while the armies come on.
 	RTSUnitWay::FAsk Ask;
-	TArray<UWarBody*, TInlineAllocator<32>> Foes;
-	const FWarFighter Self = Fighter(Unit);
+	TArray<UWarBody*, TInlineAllocator<32>> Enemies, Foes;
 	Near(From, SeatFar + Radius, [&](UWarBody& Other)
 	{
 		const UWarUnit* Them = Cast<UWarUnit>(&Other);
@@ -710,14 +710,11 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 		const FVector2D At(Other.Place());
 		if (Unit.IsEnemyOf(Other))
 		{
-			Ask.Closed.Add({At, Touch});
-			if (&Other == &Target || (!bOnlyHim && Worth(Unit, Self, Other)))
-			{
-				Ask.Ends.Add({At, Touch + 2.0, Touch + Reach * SeatReach});
-				Foes.Add(&Other);
-			}
+			Enemies.Add(&Other);
+			if (!Them->Upon()) { Ask.Closed.Add({At, Touch}); }
 			return;
 		}
+		if (Them->Upon()) { return; } // on a wall: the ground below is free
 		const FState* Theirs = Known(Other);
 		const UWarBody* Foe = Theirs ? Seat(*Them, *Theirs) : nullptr;
 		if (!Foe)
@@ -767,17 +764,41 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 	{
 		return EWarWalk::Blocked;
 	}
+	if (Now() < Mine.SeatNext)
+	{
+		return EWarWalk::Walking; // it looked a moment ago, and goes on as it did
+	}
+	// Whom it may turn to by itself: never farther from its post than its stance lets it go.
+	const FWarFighter Self = Fighter(Unit);
+	const bool bPost = !Order && Unit.Stance == EWarStance::Defensive && !Berserk(Unit);
+	const auto May = [&](const UWarBody& Foe)
+	{
+		return Worth(Unit, Self, Foe) && !(bPost && Foe.DistanceTo(Mine.Post) > Choice.PostCells * War::Cell);
+	};
+	for (UWarBody* Enemy : Enemies)
+	{
+		if (Enemy == &Target || (!bOnlyHim && May(*Enemy)))
+		{
+			const double Touch = Radius + Enemy->Radius();
+			Ask.Ends.Add({FVector2D(Enemy->Place()), Touch + 2.0, Touch + Reach * SeatReach});
+			Foes.Add(Enemy);
+		}
+	}
 	Ask.From = FVector2D(From);
 	Ask.Far = SeatFar;
 	Ask.Cell = FMath::Clamp(Radius * 0.6, 20.0, 45.0);
 	TArray<FVector2D> Points;
 	int32 End = INDEX_NONE;
-	switch (Army.FindRound(*Unit.Character(), Ask, Points, End))
+	const RTSUnitWay::EFound Found = Army.FindRound(*Unit.Character(), Ask, Points, End);
+	Mine.SeatNext = Found == RTSUnitWay::EFound::Later ? 0.0 : Now() + SeatPause;
+	switch (Found)
 	{
 	case RTSUnitWay::EFound::Way:
 		Take(*Foes[End], Points.Last());
 		Mine.SeatLook = Now() + SeatAgain;
 		return Unit.WalkAlong(Points, FMath::Max(Reach * 0.1f, 5.f));
+	case RTSUnitWay::EFound::Later:
+		return EWarWalk::Walking; // it goes on as it did until its turn
 	case RTSUnitWay::EFound::Ground:
 		return Unit.WalkTo(Target, Reach); // a wall between them: the nav mesh knows the way
 	default:
@@ -788,7 +809,7 @@ EWarWalk UWarCombat::TakeSeat(UWarUnit& Unit, FState& Mine, UWarBody& Target, fl
 			float Least = NearCells(Self) * War::Cell;
 			Spots(From, Least, [&](const FSpot& Spot)
 			{
-				if (const float Apart = Spot.DistanceTo(From); Apart < Least && Spot.Body != &Target && Unit.IsEnemyOf(*Spot.Body) && !Foes.Contains(Spot.Body) && Worth(Unit, Self, *Spot.Body))
+				if (const float Apart = Spot.DistanceTo(From); Apart < Least && Spot.Body != &Target && Unit.IsEnemyOf(*Spot.Body) && !Foes.Contains(Spot.Body) && May(*Spot.Body))
 				{
 					Least = Apart;
 					Next = Spot.Body;

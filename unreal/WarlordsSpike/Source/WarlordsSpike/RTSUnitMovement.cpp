@@ -60,6 +60,7 @@ namespace
 	constexpr double RoundFar = 1100.0;  // cm around it in which it looks for a way round others
 	constexpr double RoundGap = 4.0;     // cm left between it and them
 	constexpr double RoundStep = 40.0;   // cm between two places of its way it may come back to
+	constexpr int32 RoundsAFrame = 8;    // units that may look for one in a frame; the others in the next
 	constexpr float RoundAgain = 0.5f;   // seconds before it looks again when there was none
 	const FVector GroundReach(60.f, 60.f, 250.f); // around its feet, where the nav mesh is looked for
 }
@@ -395,8 +396,13 @@ bool URTSUnitMovement::IsOpen(const ACharacter& Character, const FVector& From, 
 	return !Data || !Nav->ProjectPointToNavigation(From, Begins, GroundReach, Data, Mine) || !Data->Raycast(Begins.Location, FVector(To.X, To.Y, Begins.Location.Z), Hit, Mine);
 }
 
-RTSUnitWay::EFound URTSUnitMovement::FindRound(const ACharacter& Character, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const
+RTSUnitWay::EFound URTSUnitMovement::FindRound(const ACharacter& Character, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End)
 {
+	if (RoundsLeft <= 0)
+	{
+		return RTSUnitWay::EFound::Later;
+	}
+	--RoundsLeft;
 	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 	const ANavigationData* Data = Nav ? Nav->GetDefaultNavDataInstance() : nullptr;
 	FNavLocation On;
@@ -730,9 +736,10 @@ void URTSUnitMovement::GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing)
 	}
 	TArray<FVector2D> Points;
 	int32 End = INDEX_NONE;
-	if (Ask.Ends.IsEmpty() || FindRound(*Walker.Character, Ask, Points, End) != RTSUnitWay::EFound::Way)
+	const RTSUnitWay::EFound Found = Ask.Ends.IsEmpty() ? RTSUnitWay::EFound::Nothing : FindRound(*Walker.Character, Ask, Points, End);
+	if (Found != RTSUnitWay::EFound::Way)
 	{
-		Walker.Shut = RoundAgain;
+		Walker.Shut = Found == RTSUnitWay::EFound::Later ? 0.f : RoundAgain;
 		return;
 	}
 	TArray<FVector> Path;
@@ -747,6 +754,7 @@ void URTSUnitMovement::GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing)
 	}
 	Walker.Path = MoveTemp(Path);
 	Walker.Next = 1;
+	Walker.Shut = RoundAgain;
 }
 
 void URTSUnitMovement::LookForWalkers()
@@ -1150,6 +1158,7 @@ void URTSUnitMovement::Tick(float DeltaTime)
 {
 	WAR_TIME(Spacing);
 	Super::Tick(DeltaTime);
+	RoundsLeft = RoundsAFrame;
 	const int32 Had = Units.Num();
 	Units.RemoveAll([&](const FUnit& Unit)
 	{

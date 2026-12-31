@@ -390,6 +390,30 @@ bool FWarMusterTest::RunTest(const FString&)
 	Go.Place = FVector(9000.f, 200.f, 0.f);
 	Test.Match->Order(1, Group, Go, false);
 	TestTrue(TEXT("they go for him at once"), Group[0]->Now() && !Group[0]->Now()->Muster && Foe->IsAlive());
+
+	// Two squads on their way to two places keep them; so does one who is far ahead.
+	FWarTestWorld Other;
+	TArray<UWarUnit*> Two;
+	for (int32 Index = 0; Index < 8; ++Index) { Two.Add(Other.Unit(TEXT("dwarf-infantry"), 1, Index * 150.f, 0.f)); }
+	const TConstArrayView<UWarUnit*> West(Two.GetData(), 4), East(Two.GetData() + 4, 4);
+	FWarOrder Walk;
+	Walk.Place = FVector(-6000.f, 0.f, 0.f);
+	Other.Match->Order(1, West, Walk, false);
+	Walk.Place = FVector(6000.f, 0.f, 0.f);
+	Other.Match->Order(1, East, Walk, false);
+	Other.Run(0.2f);
+	Form.What = TEXT("Wedge");
+	Form.Units.Reset();
+	Form.Units.Append(Two);
+	TestTrue(TEXT("both squads take the formation"), Other.Match->Command(1, Form).IsEmpty() && Two[0]->Formation == EWarFormation::Wedge && Two[7]->Formation == EWarFormation::Wedge);
+	TestTrue(TEXT("and still go where each was sent"), Two[0]->Now() && Two[7]->Now() && Two[0]->Now()->Place.X < -5000.0 && Two[7]->Now()->Place.X > 5000.0);
+
+	FWarTestWorld Far;
+	TArray<UWarUnit*> Strung;
+	for (int32 Index = 0; Index < 8; ++Index) { Strung.Add(Far.Unit(TEXT("dwarf-infantry"), 1, Index == 7 ? 3000.f : Index * 150.f, 0.f)); }
+	Go.Place = FVector(8000.f, 0.f, 0.f);
+	Far.Match->Order(1, Strung, Go, false);
+	TestTrue(TEXT("nobody turns back to form up"), Strung[7]->Now() && !Strung[7]->Now()->Muster);
 	return true;
 }
 

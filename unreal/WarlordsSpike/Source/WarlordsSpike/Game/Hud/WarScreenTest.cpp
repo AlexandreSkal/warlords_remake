@@ -1324,6 +1324,8 @@ bool FWarScreenFormationTest::RunTest(const FString&)
 			TestTrue(Id.ToString() + TEXT(": they go to their places"), Group.ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::Move); }));
 			bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Press(TEXT("formation"));
 			TestTrue(TEXT("the present one is marked"), Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; })->bOn);
+			bKeys ? (void)Screen.PressKey(EKeys::F) : Screen.Press(TEXT("formation"));
+			TestTrue(TEXT("a second time closes the page and changes nothing"), Screen.Dialog() == EWarDialog::None && Group[0]->Formation == EWarFormation(Index));
 			Screen.CloseDialog();
 		}
 	}

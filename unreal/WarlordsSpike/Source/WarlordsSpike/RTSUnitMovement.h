@@ -139,7 +139,7 @@ public:
 	/** Sends it from point to point as they are, such as a way round others (T713); false when it is not moved here. */
 	bool WalkAlong(ACharacter& Unit, TConstArrayView<FVector2D> Points, float Within);
 	/** The nearest end of Ask round the bodies in it and what the nav mesh leaves out. Ask.Ground is set here. */
-	RTSUnitWay::EFound FindRound(const ACharacter& Unit, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End) const;
+	RTSUnitWay::EFound FindRound(const ACharacter& Unit, RTSUnitWay::FAsk& Ask, TArray<FVector2D>& Points, int32& End);
 	/** Whether the nav mesh lets the unit go straight from one place to the other; true without one. */
 	bool IsOpen(const ACharacter& Unit, const FVector& From, const FVector& To) const;
 	void Stop(ACharacter& Unit);
@@ -234,6 +234,7 @@ private:
 	/** A way to ground where Unit is out of the way of Walker. */
 	bool FindRoom(const FUnit& Unit, const FUnit& Walker, TConstArrayView<const FUnit*> Near, TArray<FVector>& Path) const;
 	/** Solid ones stand on its way: it takes one round them, and goes on as before from there. */
+	int32 RoundsLeft = 8; // looks for a way round others still allowed in this frame
 	void GoRound(FUnit& Walker, TConstArrayView<FUnit*> Standing);
 	/** One frame of a unit that made way. */
 	void GoOnAside(FUnit& Unit, float DeltaTime);

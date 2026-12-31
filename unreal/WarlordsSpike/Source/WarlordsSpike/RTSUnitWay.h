@@ -27,6 +27,7 @@ namespace RTSUnitWay
 	{
 		FVector2D From = FVector2D::ZeroVector;
 		double Far = 900.0;  // it does not look farther than this, in X and in Y
+		int32 MostGround = 600; // questions about the ground; then it is a long way, for the nav mesh
 		double Cell = 25.0;  // no smaller gap or end is seen for sure
 		TArray<FClosed> Closed;
 		TArray<FEnd> Ends;
@@ -38,6 +39,7 @@ namespace RTSUnitWay
 	{
 		Way,
 		Nothing, // bodies close every way
+		Later,   // nobody looked: too many have in this frame, ask again in the next
 		Ground,  // so does the ground: a longer way over the nav mesh may lead there
 	};
 

@@ -223,6 +223,34 @@ bool FWarWayRoundTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarRoundsAFrameTest, "Base.StepAside.RoundsAFrame")
+bool FWarRoundsAFrameTest::RunTest(const FString&)
+{
+	// Two armies that meet all look for a way at once; the frame must not wait for all of them (T713).
+	FLane Test(false);
+	UWarUnit* Unit = Test.Runner(0.f);
+	Test.Run(1.f);
+	const auto Looks = [&](int32 Times)
+	{
+		int32 Looked = 0;
+		for (int32 Time = 0; Time < Times; ++Time)
+		{
+			RTSUnitWay::FAsk Ask;
+			Ask.From = FVector2D(Unit->Place());
+			Ask.Ends.Add({Ask.From + FVector2D(300.0, 0.0), 0.0, 40.0});
+			TArray<FVector2D> Points;
+			int32 End = INDEX_NONE;
+			Looked += Test.Army->FindRound(*Unit->Character(), Ask, Points, End) == RTSUnitWay::EFound::Way;
+		}
+		return Looked;
+	};
+	const int32 First = Looks(200);
+	TestTrue(FString::Printf(TEXT("some look in one frame, not all: %d of 200"), First), First > 0 && First <= 20);
+	Test.Run(0.1f);
+	TestTrue(TEXT("and others in the next"), Looks(1) == 1);
+	return true;
+}
+
 WAR_TEST(FWarBehindEnginesTest, "Base.StepAside.BehindEngines")
 bool FWarBehindEnginesTest::RunTest(const FString&)
 {

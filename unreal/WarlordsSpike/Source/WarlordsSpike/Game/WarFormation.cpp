@@ -10,9 +10,10 @@ namespace
 
 	constexpr float WideRoom = 20.f; // cm left between two bodies that are too wide for the usual gap
 
-	constexpr float LooseTimes = 1.8f; // the gap of skirmishers, by the usual one
 	constexpr int32 WidestRow = 40;    // more stand in a second row or ring
-	constexpr float FlankGap = 300.f;  // cm from the middle to each of the two flanks, at least
+
+	/** A value of content/mechanics/formation.json. */
+	float Forming(const TCHAR* Name) { return float(FWarCatalog::Get().Number(TEXT("formation"), Name)); }
 
 	/** Rows of Wide, the first in front, each centred on the line through Centre. */
 	FVector Slot(int32 Index, int32 Count, int32 Wide, const FVector& Centre, const FVector& Ahead, const FVector& Right, float Gap)
@@ -68,7 +69,7 @@ TArray<FVector> WarFormation::Shape(EWarFormation Formation, TConstArrayView<FMe
 	const FVector Ahead = Way.GetSafeNormal2D().IsNearlyZero() ? FVector::ForwardVector : Way.GetSafeNormal2D();
 	const FVector Right(-Ahead.Y, Ahead.X, 0.0);
 	const bool bLoose = Formation == EWarFormation::Skirmish;
-	const float Gap = bLoose ? Spacing * LooseTimes : Spacing;
+	const float Gap = bLoose ? Spacing * Forming(TEXT("loose-times")) : Spacing;
 	const auto Aside = [&](int32 Index) { return Members[Index].At | Right; };
 	TArray<FVector> Places;
 	Places.SetNumZeroed(Members.Num());
@@ -160,7 +161,7 @@ TArray<FVector> WarFormation::Shape(EWarFormation Formation, TConstArrayView<FMe
 			if (Flank.IsEmpty()) { continue; }
 			const int32 Row = FMath::CeilToInt32(FMath::Sqrt(float(Flank.Num())));
 			const FVector2D Half = Rows(Flank, Same(Row), Centre);
-			const FVector Out = Right * (Side * (FMath::Max(Core.X + Gap * 0.5, double(FlankGap)) + Half.X));
+			const FVector Out = Right * (Side * (FMath::Max(Core.X + Gap * 0.5, double(Forming(TEXT("flank-gap-cells")) * War::Cell)) + Half.X));
 			for (const int32 Index : Flank) { Places[Index] += Out; }
 		}
 		break;

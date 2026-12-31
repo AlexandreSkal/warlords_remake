@@ -1,7 +1,7 @@
 ---
 id: T713
 title: Units go round obstacles, spread to the flanks before contact, and hold a chosen formation
-status: in-progress
+status: review
 implementer: claude       # the owner asked in chat, 2026-12-31
 reviewer: codex
 branch: claude/T713-battle-formations
@@ -13,8 +13,8 @@ critics: [critic-architecture, critic-gameplay]
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
-waiting_on:
-owner_action:
+waiting_on: owner
+owner_action: try "Army against army" with F and tell what still gets stuck
 ---
 
 ## Goal
@@ -36,8 +36,21 @@ Owner, 2026-12-31 (chat), after a fight of Dwarves against Orcs on the bench of 
 
 ## Acceptance checks
 
-- [ ] Movement: a walker goes round a row of solid units of its own side. Seen failing first.
-- [ ] Combat: a Runelord behind busy Ballistas gets into range. Seen failing first.
-- [ ] Combat: rear ranks take open places at the sides before the lines meet; fewer stuck than before, measured on the same fights.
-- [ ] Formations: chosen by button and by key, both tested, kept for later orders and seen on the bench.
-- [ ] Films or pictures of Dwarves against Orcs looked at.
+- [x] Movement: a walker goes round a row of solid units of its own side. Seen failing first.
+- [x] Combat: a Runelord behind busy Ballistas gets into range. Seen failing first.
+- [x] Combat: rear ranks take open places at the sides before the lines meet; fewer stuck than before, measured on the same fights.
+- [x] Formations: chosen by button and by key, both tested, kept for later orders and seen on the bench.
+- [x] Films or pictures of Dwarves against Orcs looked at.
+
+## Report
+
+- Ways round (`RTSUnitWay`): walkers pass solid units; a fighter looks for a free place beside an enemy, also on the flanks.
+- Nine formations, button Formation or F. A group sent to an attack forms up first, five seconds at most.
+- Measured: stuck 23, 52 and 23 % before, 7, 9 and 13 % now; table in `content/playtests/2026-12-30-combat-lab.md`.
+- Tests: `Base.StepAside.WayRound`, `BehindEngines`, `RoundsAFrame`, `Combat.NextFight`, `TooNear`, `Battle.Ranks.*`, `Base.Formations`,
+  `Base.FormUp`, `Hud.Screen.Formation`. Looked at in the game on L_Field: Two Flanks form, march, meet.
+- `critic-architecture` asked for changes. Done: a pause between searches and a limit of ground questions, enemies weighed only when
+  needed, squads with two destinations keep them, no turning back to form up, Defensive units keep to their post (no test of its own),
+  units on walls close no ground, F closes the page, numbers of the rules in `formation.json`. Not done: Formation keeps its button
+  before Aggressive and Defensive when room is short, because the owner asked for it. The mended version was not reviewed again.
+- Not done: turning a formation with the arrow keys; a least range of engines that lets them step back.
