@@ -29,6 +29,7 @@ namespace
 	constexpr float BreachWithin = 600.f;  // cm to the wall that closes the way
 	constexpr int32 Immune = 9;            // the armor that lets nothing through
 	constexpr int32 TooNearLess = 1000;    // points less for who stands nearer than an engine can hit
+	constexpr double BackSeconds = 1.0;    // an engine that falls back looks again after this who is near
 	constexpr float BreachLook = 2.f;      // seconds between two looks for a way beside it
 	// Places beside an enemy, for who fights by hand (T713)
 	constexpr float SeatFrom = 900.f;      // cm to the enemy from where it looks for one
@@ -150,7 +151,7 @@ void UWarCombat::Initialize(FSubsystemCollectionBase& Collection)
 	}
 	const auto Chosen = [](const TCHAR* Name) { return float(Number(TEXT("target-choice"), Name)); };
 	Choice = {Chosen(TEXT("base")), Chosen(TEXT("distance")), Chosen(TEXT("attacker")), Chosen(TEXT("harmless")), Chosen(TEXT("near-cells")), Chosen(TEXT("look-seconds")),
-		Chosen(TEXT("lose-cells")), Chosen(TEXT("post-cells")), Chosen(TEXT("guard-cells")), Chosen(TEXT("flee-cells")), Chosen(TEXT("alarm-seconds"))};
+		Chosen(TEXT("lose-cells")), Chosen(TEXT("post-cells")), Chosen(TEXT("guard-cells")), Chosen(TEXT("flee-cells")), Chosen(TEXT("engine-back-cells")), Chosen(TEXT("alarm-seconds"))};
 	if (const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana")))
 	{
 		for (const TArray<FString>& Row : Mana->Rows)
@@ -643,7 +644,7 @@ FVector2f UWarCombat::ShotReach(const UWarBody& Body) const
 void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWalk)
 {
 	Mine.Victim = &Target;
-	if (Swing(Body, Mine))
+	if (Swing(Body, Mine) || (bWalk && FallsBack(Body, Mine, Target)))
 	{
 		return;
 	}
@@ -682,6 +683,54 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 		Mine.WaitUntil = Now() + TryAgain;
 		LookForBreach(*Unit, Mine, Target.Place());
 	}
+}
+
+bool UWarCombat::FallsBack(UWarBody& Body, FState& Mine, const UWarBody& Target)
+{
+	UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	Unit = Unit && Unit->Has(TagSiege) ? Unit : nullptr;
+	const FWarFighter Self = Unit ? Fighter(Body) : FWarFighter();
+	const float Least = Unit && Self.Arms ? WarRules::LeastReach(Self) : 0.f;
+	if (Least <= 0.f || Unit->Stance == EWarStance::StandGround)
+	{
+		return false;
+	}
+	if (Now() < Mine.BackUntil && Unit->Walk(Mine.Back, 50.f) == EWarWalk::Walking)
+	{
+		return true;
+	}
+	// Away from all who are too near, most from the nearest.
+	const FVector From = Unit->Place();
+	const float Own = Unit->Radius(), Arrived = InReach(Body, Target) ? FMath::Min(Choice.EngineBackCells * War::Cell, Least) : Least;
+	float Nearest = MAX_flt;
+	FVector Away = FVector::ZeroVector;
+	Near(From, Least + Own, [&](UWarBody& Other)
+	{
+		if (Other.IsA<UWarUnit>() && Unit->IsEnemyOf(Other) && CanAttack(Other, Body))
+		{
+			const float Apart = FMath::Max(Other.DistanceTo(From) - Own, 1.f);
+			Nearest = FMath::Min(Nearest, Apart);
+			Away += (From - Other.Place()).GetSafeNormal2D() / Apart;
+		}
+	});
+	if (Nearest >= Arrived)
+	{
+		return false;
+	}
+	Away = Away.GetSafeNormal2D();
+	Away = Away.IsNearlyZero() ? -Unit->Facing().Vector().GetSafeNormal2D() : Away;
+	const float Far = Least - Nearest + War::Cell;
+	for (const float Turn : {0.f, 50.f, -50.f, 100.f, -100.f}) // a wall behind it: along that
+	{
+		const FVector Goal = URTSUnitOrders::WalkableGoal(Unit->GetOwner(), From + Away.RotateAngleAxis(Turn, FVector::UpVector) * Far);
+		if (FVector::Dist2D(Goal, From) > FMath::Min(Far * 0.5f, 2.f * War::Cell) && Unit->Walk(Goal, 50.f) == EWarWalk::Walking)
+		{
+			Mine.Back = Goal;
+			Mine.BackUntil = Now() + BackSeconds;
+			return true;
+		}
+	}
+	return false; // no way out: it stays, and shoots if it can
 }
 
 UWarBody* UWarCombat::Seat(const UWarUnit& Unit, const FState& Mine) const
