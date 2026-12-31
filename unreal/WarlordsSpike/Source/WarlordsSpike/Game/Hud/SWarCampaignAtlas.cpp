@@ -25,6 +25,7 @@ namespace
 	constexpr double Close = 2.4;
 	constexpr double LeastCastle = 1.05;   // a castle never gets smaller than at this scale
 	constexpr double CastleSize = 0.85;                         // of its picture, which is sharp a little nearer than one can go
+	constexpr double VillagesFrom = 2.6, VillagesFull = 4.0;     // they come into sight between these scales
 	constexpr double GlideSpeed = 13.0;                         // of the way, for a second
 	constexpr double Ahead = 0.15;                              // tiles asked for beyond the edges of the view, in parts of it
 	constexpr double GlintEvery = 7.0;
@@ -145,6 +146,17 @@ int32 SWarCampaignMap::PaintAtlas(const FGeometry& Room, FSlateWindowElementList
 	if (Colours)
 	{
 		Box(Layer, Colours.Get(), Eye.ToRoom(FVector2D::ZeroVector), Eye.Size * Scale, FLinearColor(1.f, 1.f, 1.f, float(FMath::GetMappedRangeValueClamped(FVector2D(1.5, 6.0), FVector2D(1.0, 0.45), Scale))));
+	}
+
+	if (const float Solid = float(FMath::Clamp((Scale - VillagesFrom) / (VillagesFull - VillagesFrom), 0.0, 1.0)); Solid > 0.f)
+	{
+		for (const FWarVillage& Each : Lands.Villages())
+		{
+			if (const FFigure* Figure = Figures.Find(Each.Figure))
+			{
+				Box(++Layer, Picture(TEXT("atlas-") + Each.Figure), Eye.ToRoom(Each.At) - Figure->Size * Figure->Foot * Scale, Figure->Size * Scale, FLinearColor(1.f, 1.f, 1.f, Solid));
+			}
+		}
 	}
 
 	// ---------------------------------------------------------------- What moves on it

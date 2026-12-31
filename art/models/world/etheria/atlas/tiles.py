@@ -3,7 +3,7 @@
 # ///
 """Cut the plates of render.py into the tiles that the game loads (T716).
 
-    uv run tiles.py <out folder> <plates of the whole world>:<ppu> [<plates of a stretch>:<ppu> ...] [--quality 88]
+    uv run tiles.py <out folder> <plates of the whole world>:<ppu> [<plates of a stretch>[+<of the one south of it>]:<ppu> ...] [--quality 88]
 
 Out folder: level-<n>/<column>_<row>.jpg of 512 pixels and atlas.json. Level 0 is the finest, each next one half as fine. A stretch lies over
 the world and fades into it at its edges. Above the fineness of the world only the tiles inside a stretch exist; the game shows a coarser one there.
@@ -47,6 +47,34 @@ def half(image):
         part = image[top * 2:top * 2 + 2048].astype(np.uint16)
         small[top:top + 1024] = (part[::2, ::2] + part[1::2, ::2] + part[::2, 1::2] + part[1::2, 1::2] + 2) // 4
     return small
+
+
+def joined(upper, lower):
+    """Two stretches of the same width, one under the other, as one. They were made one by one and differ a little where both are: the cut
+    runs where they differ least, and is soft for a few pixels."""
+    (above, left, top), (below, x, y) = upper, lower
+    assert left == x and above.shape[1] == below.shape[1] and top < y < top + above.shape[0], "they must overlap"
+    both, small = top + above.shape[0] - y, 8
+    a, b = above[-both:], below[:both]
+    rows, columns = both // small, a.shape[1] // small
+    apart = np.abs(a[:rows * small, :columns * small].astype(np.int16) - b[:rows * small, :columns * small]).reshape(rows, small, columns, small, 3).mean((1, 3, 4))
+    cost = apart ** 2 + 1
+    cost[:4] = cost[-4:] = 1e9                                  # the edges of a picture lack the shadows from outside
+    cost[:rows // 5] += 200                                     # the most of all at the north of the lower one
+    total, came = cost.copy(), np.zeros((rows, columns), np.int8)
+    for column in range(1, columns):
+        ways = np.stack([np.r_[np.inf, total[:-1, column - 1]], total[:, column - 1], np.r_[total[1:, column - 1], np.inf]])
+        came[:, column] = ways.argmin(0) - 1
+        total[:, column] += ways.min(0)
+    line = np.zeros(columns, int)
+    line[-1] = total[:, -1].argmin()
+    for column in range(columns - 1, 0, -1):
+        line[column - 1] = line[column] + came[line[column], column]
+    seam = np.interp(np.arange(a.shape[1]), (np.arange(columns) + 0.5) * small, (line + 0.5) * small)
+    part = np.clip((np.arange(both)[:, None] - seam[None]) / 24 + 0.5, 0, 1).astype(np.float32)[..., None]
+    middle = (a + (b.astype(np.float32) - a) * part).round().astype(np.uint8)
+    print("joined; they differ by", round(float(apart[line, np.arange(columns)].mean()), 1), "of 255 along the cut", flush=True)
+    return np.concatenate([above[:-both], middle, below[both:]]), left, top
 
 
 def weight(shape, left, top, ppu):
@@ -104,7 +132,10 @@ def main():
     layers = []
     for part in given[1:]:
         folder, ppu = part.rsplit(":", 1)
-        layers.append((*assembled(Path(folder).expanduser()), int(ppu)))
+        parts = [assembled(Path(each).expanduser()) for each in folder.split("+")]
+        while len(parts) > 1:
+            parts[:2] = [joined(*parts[:2])]
+        layers.append((*parts[0], int(ppu)))
     (world, left, top, base), stretches = layers[0], layers[1:]
     assert left == top == 0, "the first is the whole world"
     stretches = [(faded(image, x, y, own, world, base), x, y, own) for image, x, y, own in stretches]
