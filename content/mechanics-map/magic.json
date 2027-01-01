@@ -67,7 +67,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "T730, mechanics/hero-magic, table chance. Items are not in the game."
+        "note": "T730, mechanics/hero-magic, table chance. Worn items add Magery and skill in spells (T731)."
       }
     },
     {
@@ -149,7 +149,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Class, prices 1 1 1 1 2 2 2 4 4 6, a point of sphere skill for 1 more each time, saved with the hero (T730, WarMagic::Lessons and Learn). On the end screen: button Magic, key 5, with pages of six spells. Rune Lore, Chanting, Herbalism, Disguise and Fires of Hades open a second sphere (T728)."
+        "note": "Class, prices 1 1 1 1 2 2 2 4 4 6, a point of sphere skill for 1 more each time, saved with the hero (T730, WarMagic::Lessons and Learn). On the end screen: button Magic, key 5, with pages of six spells. Rune Lore, Chanting, Herbalism, Disguise, Fires of Hades, Research and Artifice open a second sphere (T728)."
       }
     },
     {
@@ -224,9 +224,9 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "Alchemy and Rune spells make an item for the hero to wear, with skill bonuses adding up to 1 to 9 by spell and mastery. It needs room in the inventory.",
-        "source": "spell tables; notes/heroes.md",
-        "certainty": "manual"
+        "rule": "Alchemy and Rune spells make an item for the hero to wear, with skill bonuses adding up to 1 to 9 by spell and mastery. Four are offered to choose from; the chosen one goes into a chest at his feet, so the backpack may be full.",
+        "source": "spell tables; notes/heroes.md; 0x564860",
+        "certainty": "confirmed"
       },
       "links": [
         "heroes/items",
@@ -234,9 +234,10 @@
         "magic/sphere-rune"
       ],
       "firstPlayable": false,
+      "values": "mechanics/hero-items",
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T731: Lesser, Minor and Major Item, Create Artifact and Rune Item offer four items of different kinds; the one he picks lies in a chest at his feet. Ours: who wants none gets the mana back, which is not measured."
       }
     },
     {
@@ -517,7 +518,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Work (T730): Charm, Acquire. Wait: Lesser Item, Transmute, Stone Golem, Minor Item, Summon Guardian, Major Item, Bronze Golem, Create Artifact."
+        "note": "Work (T730): Charm, Acquire, and since T731 Lesser, Minor and Major Item and Create Artifact. Wait: Transmute, Stone Golem, Summon Guardian, Bronze Golem."
       }
     },
     {
@@ -583,7 +584,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Work (T730): Stoneskin, Gem of Wisdom, Dig, Earthpower, Resist Magic, Doomstones, Resist Missile, Stonecall. Wait: Summon Guardian, Rune Item. Doomstones of a hero strikes all at once; that of the RuneLord stays ours (T656)."
+        "note": "Work (T730): Stoneskin, Gem of Wisdom, Dig, Earthpower, Resist Magic, Doomstones, Resist Missile, Stonecall, Rune Item (T731). Wait: Summon Guardian. Doomstones of a hero strikes all at once; that of the RuneLord stays ours (T656)."
       }
     },
     {

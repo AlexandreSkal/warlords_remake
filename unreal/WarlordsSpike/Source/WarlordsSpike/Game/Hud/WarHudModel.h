@@ -199,6 +199,11 @@ namespace WarHud
 	 * whose Text is what would come out.
 	 */
 	TArray<FWarButton> Trade(const UWarMatch& Match, const UWarBuilding& Building, const FWarTrading& Choice);
+	/**
+	 * Cards of the items of the hero of a side (T731): place-<number of FWarHeroItems>, then chest-<number> of the chest
+	 * beside him; or, while a spell offers some, offer-<number> and "refuse". None without a hero.
+	 */
+	TArray<FWarButton> Items(const UWarMatch& Match, int32 Side);
 	/** What the side has most of for what it has least of. */
 	FWarTrading UsualTrade(const AWarSide& Side);
 

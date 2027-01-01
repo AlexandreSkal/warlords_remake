@@ -27,7 +27,7 @@
       "columns": ["Ability", "Name", "Of", "Ability points", "After", "Waits for", "What it does"],
       "rows": [
         ["jack-of-all-trades", "Jack of All Trades", "humans", 5, "", "", "Researches cost 25% less"],
-        ["research", "Research", "humans", 5, "", "its first spell", "+5 Alchemy casting and its first spell"],
+        ["research", "Research", "humans", 5, "", "", "+5 Alchemy casting and its first spell"],
         ["knight-commander", "Knight Commander", "humans", 6, "", "", "Knights cost half"],
         ["rune-lore", "Rune Lore", "dwarves", 5, "", "", "+5 Rune casting and its first spell"],
         ["dwarven-armor", "Dwarven Armor", "dwarves", 4, "", "", "+1 armor against everything"],
@@ -55,7 +55,7 @@
         ["touch-of-purity", "Touch of Purity", "healer", 5, "", "", "+50 hits from each Healing spell"],
         ["healing-mastery", "Healing Mastery", "healer", 12, "", "", "Healing spells work better"],
         ["healing-grandmastery", "Healing Grandmastery", "healer", 20, "healing-mastery", "", "Healing spells work much better"],
-        ["artifice", "Artifice", "runemaster", 5, "", "its first spell", "+5 Alchemy casting and its first spell"],
+        ["artifice", "Artifice", "runemaster", 5, "", "", "+5 Alchemy casting and its first spell"],
         ["book-of-wisdom", "Book of Wisdom", "runemaster", 5, "", "", "+5 Magery"],
         ["rune-mastery", "Rune Mastery", "runemaster", 12, "", "", "Rune spells work better"],
         ["rune-grandmastery", "Rune Grandmastery", "runemaster", 20, "rune-mastery", "", "Rune spells work much better"],

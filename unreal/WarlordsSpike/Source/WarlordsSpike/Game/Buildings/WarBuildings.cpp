@@ -338,7 +338,7 @@ FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet, FName What) c
 	const FWarTable* Table = FWarCatalog::Get().Table(Merchant, TEXT("cost"));
 	const UWarUnit* Hero = Match->Hero(Number);
 	const int32 Fixed = FWarComputerLevel::Of(Side).Merchant;
-	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant) + GetWorld()->GetSubsystem<UWarCombat>()->Charmed(*Hero, TEXT("merchant")))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
+	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant) + Hero->Learned().Items.Bonus(EWarSkill::Merchant) + GetWorld()->GetSubsystem<UWarCombat>()->Charmed(*Hero, TEXT("merchant")))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
 	const double Share = Hero && !What.IsNone() ? Hero->Learned().Share(TEXT("price"), FWarCatalog::Get().Unit(What) ? What : FName(TEXT("research"))) : 1.0;
 	FWarCost Made;
 	for (int32 Index = 0; Index < War::Resources; ++Index)
@@ -1526,7 +1526,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 		const UWarUnit* Unit = Cast<UWarUnit>(Body);
 		if (Unit && Unit->Has(TEXT("hero")))
 		{
-			Command = Unit->UnitType().Skill(EWarSkill::Command);
+			Command = Unit->UnitType().Skill(EWarSkill::Command) + Unit->Learned().Items.Bonus(EWarSkill::Command);
 		}
 	}
 	const double Bend = Catalog.Number(Limits, TEXT("command-bend"));

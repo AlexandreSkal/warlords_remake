@@ -555,6 +555,20 @@ TSharedRef<SWidget> SWarScreen::Hero()
 									[Bold([Now] { return FString::FromInt(Now().Level); }, 19.f, [] { return FArt::Pale; })]
 								]
 							]
+							+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom)
+							[
+								// What he wears and carries.
+								SNew(SBox).WidthOverride(48.f).HeightOverride(34.f)
+								[
+									Named(TEXT("items"), SNew(SButton).ButtonStyle(&Art->Command).IsFocusable(false).ContentPadding(FMargin(4.f, 0.f)).VAlign(VAlign_Center)
+									.OnClicked_Lambda([this] { Screen->OpenItems(!Screen->IsItemsOpen()); return FReply::Handled(); })
+									[
+										SNew(SHorizontalBox)
+										+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Bold([] { return FString(TEXT("O")); }, 15.f, [this] { return Screen->IsItemsOpen() ? FArt::Gold : FArt::Pale; })]
+										+ SHorizontalBox::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center)[Image(Art->Picture(TEXT("icon_items")), 22.f)]
+									])
+								]
+							]
 							+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(4.f, 0.f)[Bold([] { return FString(TEXT("H")); }, 15.f, [] { return FArt::Pale; })]
 						])
 					]

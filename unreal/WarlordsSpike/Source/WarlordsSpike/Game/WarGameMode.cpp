@@ -11,6 +11,7 @@
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Hero/WarItems.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
 #include "Game/Campaign/WarCampaign.h"
@@ -87,6 +88,7 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 			Best = FMath::Max(Best, His ? His->Learned().Level : 0);
 		}
 		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, FWarComputerLevel::Of(Side).Hero, Match.Dice), Match.Dice);
+		Match.GetWorld()->GetSubsystem<UWarItems>()->Equip(Made);
 		Hero = &Made;
 		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d%s: %s, level %d"), Number, *(Level.IsNone() ? FString() : TEXT(", ") + Level.ToString()), *Made.Class.ToString(), Made.Level);
 	}
@@ -251,6 +253,7 @@ void AWarGameMode::Open(FName Level)
 		const FString Own = UGameplayStatics::ParseOption(OptionsString, FString::Printf(TEXT("Level%d"), Each->Side)); // ?Level2=knight
 		FoundAt(*Each, true, Own.IsEmpty() ? Level : FName(*Own));
 	}
+	GetWorld()->GetSubsystem<UWarItems>()->Scatter(GetWorld()->GetSubsystem<UWarHeroes>()->Across);
 	Start(UWarStartMenu::IsTest(OptionsString) ? TEXT("test") : TEXT(""));
 }
 

@@ -369,6 +369,7 @@ void UWarUnit::AddSpeed(FName Reason, float More)
 float UWarUnit::SpeedPoints() const
 {
 	float Result = UnitType().Speed;
+	const int32 Worn = Hero.Items.Bonus(EWarSkill::Speed);
 	if (Result <= 0.f)
 	{
 		return 0.f; // it does not walk
@@ -377,7 +378,7 @@ float UWarUnit::SpeedPoints() const
 	{
 		Result += Each.Value;
 	}
-	return FMath::Clamp(Result, 0.f, 30.f);
+	return FMath::Clamp(Result + Worn, 0.f, 30.f);
 }
 
 float UWarUnit::Speed() const

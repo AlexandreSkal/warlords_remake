@@ -62,8 +62,8 @@ TArray<const FWarSpell*> UWarMagic::Known(const UWarUnit& Hero) const
 int32 UWarMagic::Skill(const UWarUnit& Hero, const FWarSpell& Spell) const
 {
 	const int32 Own = WarMagic::Skill(Hero.Learned(), Spell.Sphere);
-	// Magery helps only who has the sphere (0x513200).
-	return Spell.Modifier + (Own > 0 ? Own + WarMagic::Mana(Hero.UnitType().Skill(EWarSkill::Magery)).Bonus : 0) + Better.FindRef({Hero.GetSide(), Spell.Id})
+	// Magery and items help only who has the sphere (0x513200).
+	return Spell.Modifier + (Own > 0 ? Own + WarMagic::Mana(Hero.UnitType().Skill(EWarSkill::Magery) + Hero.Learned().Items.Bonus(EWarSkill::Magery)).Bonus + Hero.Learned().Items.Bonus(FName(TEXT("spells"))) : 0) + Better.FindRef({Hero.GetSide(), Spell.Id})
 		+ (Spell.Sphere == IceSphere && IsFrozen() ? Ice : 0);
 }
 

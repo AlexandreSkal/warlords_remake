@@ -147,6 +147,14 @@ bool UWarHeroes::BuyAbility(FName What)
 	return bDone;
 }
 
+void UWarHeroes::Keep(int32 Side, const FWarHeroItems& Items)
+{
+	if (Own() && Side == Number)
+	{
+		Hero.Items = Items;
+	}
+}
+
 void UWarHeroes::Learn(int32 Experience)
 {
 	if (Own())
@@ -207,7 +215,8 @@ int32 UWarHeroes::Worth(const AWarSide& Side, bool bWon) const
 	}
 	Points = FMath::Clamp(Points, Value(TEXT("least")), Value(TEXT("most")));
 	Points += Points * FromTable(TEXT("training"), TEXT("training"), Hero.Grown(Base()).Skill(EWarSkill::Training)) / 100;
-	return Done.bFell ? Points * Value(TEXT("fallen")) / 100 : Points;
+	Points = Done.bFell ? Points * Value(TEXT("fallen")) / 100 : Points;
+	return Points * FMath::Max(int32(Hero.Items.Gift(TEXT("experience"))), 1); // the whole Treasure of Sirian, won or lost
 }
 
 void UWarHeroes::End(const AWarSide& Side, bool bWon)

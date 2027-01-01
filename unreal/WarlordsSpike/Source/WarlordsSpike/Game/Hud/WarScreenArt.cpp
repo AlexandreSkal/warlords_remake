@@ -133,6 +133,30 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 			Made->Add(Name, Texture, Margins.FindRef(Name));
 		}
 	}
+	const auto AddFace = [&](const FString& Name, UTexture2D* Texture, bool bCutOut)
+	{
+		Pictures.Add(Texture);
+		TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
+		Brush->SetResourceObject(Texture);
+		Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
+		Made->Faces.Add(FName(*Name), Brush);
+		for (const float From : bCutOut ? TArray<float>() : TArray<float>{0.f, 0.98f})
+		{
+			const TSharedPtr<FSlateBrush> Strip = MakeShared<FSlateBrush>(*Brush);
+			Strip->SetUVRegion(FBox2f(FVector2f(From, 0.f), FVector2f(From + 0.02f, 1.f)));
+			Made->Paintings.FindOrAdd(Brush.Get()).Add(Strip);
+		}
+	};
+	// The artifacts of the heroes (T731), much larger than a card.
+	if (const FWarTable* Artifacts = FWarCatalog::Get().Table(TEXT("hero-items"), TEXT("artifacts")))
+	{
+		for (const TArray<FString>& Row : Artifacts->Rows)
+		{
+			TArray<FImage> Sizes = ReadSizes(FWarCatalog::ContentFolder() / TEXT("heroes/items") / Row[0] / TEXT("picture.jpg"));
+			while (Sizes.Num() > 1 && Sizes[0].SizeX > 256) { Sizes.RemoveAt(0); }
+			if (UTexture2D* Texture = MakeTexture(Sizes)) { AddFace(TEXT("items/") + Row[0], Texture, false); }
+		}
+	}
 	const FString FacesFolder = Folder / TEXT("pictures");
 	Files.Reset();
 	IFileManager::Get().FindFilesRecursive(Files, *FacesFolder, TEXT("*.png"), true, false);
@@ -141,20 +165,10 @@ TSharedRef<FWarScreenArt> FWarScreenArt::Load(TArray<TObjectPtr<UTexture2D>>& Pi
 		bool bCutOut = false;
 		if (UTexture2D* Texture = ReadShrinking(File, &bCutOut))
 		{
-			Pictures.Add(Texture);
-			TSharedPtr<FSlateBrush> Brush = MakeShared<FSlateBrush>();
-			Brush->SetResourceObject(Texture);
-			Brush->SetImageSize(FVector2D(Texture->GetSizeX(), Texture->GetSizeY()));
 			// "citadel", and "dwarves/mithril" for the upgrade of a race (T553).
 			FString Name = FPaths::GetBaseFilename(File, false);
 			FPaths::MakePathRelativeTo(Name, *(FacesFolder / TEXT("")));
-			Made->Faces.Add(FName(*Name), Brush);
-			for (const float From : bCutOut ? TArray<float>() : TArray<float>{0.f, 0.98f})
-			{
-				const TSharedPtr<FSlateBrush> Strip = MakeShared<FSlateBrush>(*Brush);
-				Strip->SetUVRegion(FBox2f(FVector2f(From, 0.f), FVector2f(From + 0.02f, 1.f)));
-				Made->Paintings.FindOrAdd(Brush.Get()).Add(Strip);
-			}
+			AddFace(Name, Texture, bCutOut);
 		}
 	}
 	Made->Regions = ReadLayout(Folder / TEXT("layout.json"));

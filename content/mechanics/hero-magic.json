@@ -276,16 +276,16 @@
         ["summon-treant", "Summon Treant", "nature", 8, 40, -4, "the unit it brings has no model in the game yet"],
         ["change-weather", "Change Weather", "nature", 9, 25, 0, "it needs a page to choose the weather"],
         ["elementalism", "Elementalism", "nature", 10, 50, -5, "the unit it brings has no model in the game yet"],
-        ["lesser-item", "Lesser Item", "alchemy", 1, 12, 4, "the items of the heroes are not in the game yet"],
+        ["lesser-item", "Lesser Item", "alchemy", 1, 12, 4, ""],
         ["transmute", "Transmute", "alchemy", 2, 15, 0, "it needs a page to choose what to exchange"],
         ["charm", "Charm", "alchemy", 3, 6, 0, ""],
         ["stone-golem-spell", "Stone Golem", "alchemy", 4, 14, -1, "the unit it brings has no model in the game yet"],
-        ["minor-item", "Minor Item", "alchemy", 5, 24, -1, "the items of the heroes are not in the game yet"],
+        ["minor-item", "Minor Item", "alchemy", 5, 24, -1, ""],
         ["acquire", "Acquire", "alchemy", 6, 22, -6, ""],
         ["golem-guardian", "Summon Guardian", "alchemy", 7, 24, -1, "the building it raises is not in the game yet"],
-        ["major-item", "Major Item", "alchemy", 8, 40, -4, "the items of the heroes are not in the game yet"],
+        ["major-item", "Major Item", "alchemy", 8, 40, -4, ""],
         ["bronze-golem-spell", "Bronze Golem", "alchemy", 9, 36, -4, "the unit it brings has no model in the game yet"],
-        ["create-artifact", "Create Artifact", "alchemy", 10, 70, -6, "the items of the heroes are not in the game yet"],
+        ["create-artifact", "Create Artifact", "alchemy", 10, 70, -6, ""],
         ["summon-quasit", "Summon Quasit", "summoning", 1, 10, 4, "the unit it brings has no model in the game yet"],
         ["circle-of-power", "Circle of Power", "summoning", 2, 4, 1, "the building it raises is not in the game yet"],
         ["phantom-steed", "Phantom Steed", "summoning", 3, 5, 0, ""],
@@ -314,7 +314,7 @@
         ["doomstones", "Doomstones", "rune", 6, 16, 0, ""],
         ["rune-guardian", "Summon Guardian", "rune", 7, 24, -3, "the building it raises is not in the game yet"],
         ["resist-missile", "Resist Missile", "rune", 8, 35, -4, ""],
-        ["rune-item", "Rune Item", "rune", 9, 40, -4, "the items of the heroes are not in the game yet"],
+        ["rune-item", "Rune Item", "rune", 9, 40, -4, ""],
         ["stonecall", "Stonecall", "rune", 10, 50, -4, ""],
         ["hand-of-ice", "Hand of Ice", "ice", 1, 10, 4, ""],
         ["storm", "Storm", "ice", 2, 8, 0, ""],
@@ -407,7 +407,12 @@
         ["drain-mana", "drain", "enemies", 50, 75, 125, 0, 0, 0, "command", "command", "command", "", "drain-mana", "mana"],
         ["learn-spell", "learn", "self", 5, 25, 50, 0, 0, 0, 0, 0, 0, "", "light-darkness", "never"],
         ["wildfire", "strike", "enemies-and-buildings", 50, 100, 150, 0, 0, 0, "command", "command", "command", "magic", "lightning", "enemies"],
-        ["chaos-plague", "plague", "enemies", 50, 40, 33, 0, 0, 0, "command", "command", "command", "disease", "drain-mana", "enemies"]
+        ["chaos-plague", "plague", "enemies", 50, 40, 33, 0, 0, 0, "command", "command", "command", "disease", "drain-mana", "enemies"],
+        ["lesser-item", "make-item", "self", 1, 2, 3, 0, 0, 0, 0, 0, 0, "", "cure", "never"],
+        ["minor-item", "make-item", "self", 3, 4, 5, 0, 0, 0, 0, 0, 0, "", "cure", "never"],
+        ["major-item", "make-item", "self", 5, 6, 7, 0, 0, 0, 0, 0, 0, "", "cure", "never"],
+        ["rune-item", "make-item", "self", 5, 6, 7, 0, 0, 0, 0, 0, 0, "", "cure", "never"],
+        ["create-artifact", "make-item", "self", 7, 8, 9, 0, 0, 0, 0, 0, 0, "", "cure", "never"]
       ]
     },
     {
@@ -490,7 +495,12 @@
         ["drain-mana", "Takes {0} mana from each enemy within {1} m who has any", "", ""],
         ["learn-spell", "He learns a random spell for this battle, {0} times in 100", "one of level 3", ""],
         ["wildfire", "Does {0} magic damage to each enemy and enemy building", "within {1} m", ""],
-        ["chaos-plague", "Enemies within {1} m fall ill and keep {0}% of their hits", "", ""]
+        ["chaos-plague", "Enemies within {1} m fall ill and keep {0}% of their hits", "", ""],
+        ["lesser-item", "Makes an item with bonuses of {0} in all; he picks one of", "four", ""],
+        ["minor-item", "Makes an item with bonuses of {0} in all; he picks one of", "four", ""],
+        ["major-item", "Makes an item with bonuses of {0} in all; he picks one of", "four", ""],
+        ["rune-item", "Makes an item with bonuses of {0} in all; he picks one of", "four", ""],
+        ["create-artifact", "Makes an item with bonuses of {0} in all; he picks one of", "four", ""]
       ]
     }
   ],

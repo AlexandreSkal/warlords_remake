@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Hero/WarItem.h"
 #include "Game/Magic/WarHeroMagic.h"
 #include "Game/WarTypes.h"
 #include "WarHero.generated.h"
@@ -28,6 +29,9 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() FWarHeroMagic Magic;
 	/** The abilities he bought (WarAbility.h). */
 	UPROPERTY() TArray<FName> Abilities;
+
+	/** What he wears and carries (WarItem.h). Its bonuses are not in Grown: they are added where a skill is used. */
+	UPROPERTY() FWarHeroItems Items;
 
 	/** The body he wears, by its id in `heroBodies` (content/art/<race>/style.json), none for his own: looks only, chosen for the match and not saved. */
 	FName Body;

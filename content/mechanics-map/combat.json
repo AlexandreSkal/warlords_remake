@@ -525,7 +525,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Assassinate, Poison, Killing Blow and Garrotting give a hero 4% each, Backstab 3%, with the Resistance of an enemy hero (T728). No unit Assassins and no items yet."
+        "note": "Assassinate, Poison, Killing Blow and Garrotting give a hero 4% each, Backstab 3%, with the Resistance of an enemy hero (T728). The whole Serpentine Treasure gives 10% (T731). No unit Assassins yet."
       }
     },
     {
@@ -542,7 +542,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "A hero with Vampirism gets a third of the damage of his blows at units (T728). No Vampires, Bats with the research or items yet."
+        "note": "A hero with Vampirism gets a third of the damage of his blows at units (T728). The whole Vampire's Treasure does it too, and both together give half (T731). No Vampires or Bats with the research yet."
       }
     },
     {
