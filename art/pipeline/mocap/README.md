@@ -29,6 +29,8 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `knocked-back.json` | Quaternius Universal Animation Library 2, `Hit_Knockback` (T648) | CC0 1.0 |
 | `sword-combo.json` | Quaternius Universal Animation Library 2, `Sword_Regular_Combo`: thrust, cut across, step and chop (T668) | CC0 1.0 |
 | `fall-on-face.json` | CMU 90_16, frames 260 to 500, rears up and falls on his face; `ground=1 cut=26,52,14 straight=1`, because the actor leapt (T668) | CMU, see below |
+| `bat-swing.json` | CMU 124_07, swing of a baseball bat with both hands, frames 960 to 1220, `face=70`; the blow lands near row 14 (T727) | CMU, see below |
+| `big-steps-walk.json` | 100STYLE, `BigSteps_FW`, frames 311-5603, straightened (`mocap.py run`) (T727) | CC BY 4.0 |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"
 (https://ianxmason.github.io/100style, CC BY 4.0) and say it was changed.

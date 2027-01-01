@@ -100,6 +100,7 @@ what it had and where to read it (`git show godot-final:game/README.md`). Its C+
 - `content/art/shared-parts.json`: what units and buildings share across civilizations (one horse, one skeleton, one Eyrie), page
   `/production/shared-parts` (T645). `art-cli.js step` prints it as `REUSE`: read it before any concept, model or rig.
 - `content/art/<race>/<unit>/art.json`: versioned unit art (concept, views, model, rig, animation) shown in the Hub at `/production/art` (T129). Heavy files (video, GLB, FBX, blend) live outside git in `~/Projects/warlords-media/`; agents add versions with `node hub/server/art-cli.js`.
+- `/production/art/<race>/<unit>/motion` in the Hub: two versions of a movement side by side in 3D at the speed of the match (T727), to check clips before Unreal.
 - `content/voice/recipe.json`: the timbre every unit voice gets (T267). "Make the voice" in the Hub, or `node hub/server/voice-cli.js`; read `art/pipeline/voice/README.md`. The lines are the art slot `voice/lines`.
 - `buildingStyles` in `content/art/<race>/style.json`: the styles (skins) a base can have; the same building in another style is art of its own (T369). `gameStyle` there is the one the match shows (T419).
 - `heroBodies` in the same file: the bodies and portraits a player can choose for the hero, looks only (T598).

@@ -76,6 +76,7 @@ export const routes = [
   ['art', /^\/production\/art\/?$/],
   ['art-compare', /^\/production\/art\/compare\/?$/],
   ['art-unit', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/?$/],
+  ['motion', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/motion\/?$/],
   ['art-tree', /^\/production\/art\/(?<race>[a-z0-9-]+)\/(?<unit>[a-z0-9-]+)\/tree\/?$/],
   ['upgrades', /^\/production\/upgrades\/?$/],
   ['shared-parts', /^\/production\/shared-parts\/?$/],
