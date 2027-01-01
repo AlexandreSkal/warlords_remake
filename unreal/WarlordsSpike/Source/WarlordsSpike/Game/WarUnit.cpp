@@ -33,6 +33,7 @@ void UWarUnit::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetime
 	DOREPLIFETIME(UWarUnit, Formation);
 	DOREPLIFETIME(UWarUnit, Experience);
 	DOREPLIFETIME(UWarUnit, Level);
+	DOREPLIFETIME(UWarUnit, OwnName);
 	DOREPLIFETIME(UWarUnit, MoreCombat);
 	DOREPLIFETIME(UWarUnit, MoreSpeed);
 	DOREPLIFETIME(UWarUnit, MoreResistance);

@@ -63,6 +63,13 @@ public:
 	/** A spell brought it: it takes nothing of the army limit. */
 	bool bSummoned = false;
 
+	/** It stood there when the match began, bought with set-up points: it takes nothing of the army limit either (WBC2, 0x51d140). */
+	bool bStarter = false;
+	/** Its place in the retinue of the hero it came with; none for the others. */
+	int32 Veteran = INDEX_NONE;
+	/** Its own name, of a member of the retinue; empty for the others. */
+	UPROPERTY(Replicated) FString OwnName;
+
 	/** Off the map, into a building; it keeps its orders and is safe there. */
 	void Enter(UWarBody& Building);
 	/** Up on a wall, seen, with its feet at At. It leaves with Leave; ComeDown is called when an order sends it elsewhere. */

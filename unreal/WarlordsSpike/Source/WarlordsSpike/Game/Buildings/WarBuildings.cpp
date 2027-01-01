@@ -1464,7 +1464,7 @@ int32 UWarBuildings::Army(int32 Side, bool bQueues) const
 		{
 			continue;
 		}
-		if (const UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit->bSummoned)
+		if (const UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && (Unit->bSummoned || Unit->bStarter))
 		{
 			continue;
 		}

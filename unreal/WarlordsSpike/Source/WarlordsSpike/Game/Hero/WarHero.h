@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Game/Hero/WarItem.h"
+#include "Game/Hero/WarRetinue.h"
 #include "Game/Magic/WarHeroMagic.h"
 #include "Game/WarTypes.h"
 #include "WarHero.generated.h"
@@ -27,6 +28,8 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() int32 Extra[10] = {};
 	/** His spells and his skill in the spheres (Game/Magic). */
 	UPROPERTY() FWarHeroMagic Magic;
+	/** The units that stay with him. */
+	UPROPERTY() FWarRetinue Retinue;
 	/** The abilities he bought (WarAbility.h). */
 	UPROPERTY() TArray<FName> Abilities;
 

@@ -6,6 +6,7 @@
 #include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Effects/WarEffects.h"
@@ -20,6 +21,7 @@
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
 #include "Materials/Material.h"
+#include "Kismet/GameplayStatics.h"
 #include "Misc/ScopeExit.h"
 #include "Game/WarPlayerController.h"
 #include "RTSBuilding.h"
@@ -2085,6 +2087,103 @@ bool FWarScreenSetupTest::RunTest(const FString&)
 		Do(EKeys::P, [&] { Menu.OpenSetup(true); });
 		TestFalse(TEXT("two armies without bases have none"), Menu.ShowsSetup());
 	}
+	return true;
+}
+
+/** The retinue (T732): who joins, goes and changes places at the end of a match, and who is brought to the next. */
+WAR_TEST(FWarScreenRetinueTest, "Hud.Screen.Retinue")
+bool FWarScreenRetinueTest::RunTest(const FString&)
+{
+	const auto Kept = [](const TCHAR* Name, FName Type, int32 Level, int32 Experience, int32 Combat)
+	{
+		FWarVeteran Made;
+		Made.Name = Name;
+		Made.Type = Type;
+		Made.Level = Level;
+		Made.Experience = Experience;
+		Made.Combat = Combat;
+		return Made;
+	};
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Heroes.Open(1, TEXT("dwarf-hero"), FString());
+		Heroes.Learn(75);
+		const int32 Places = Test.World->GetSubsystem<UWarVeterans>()->Places();
+		Heroes.Change([&](FWarHero& Hero)
+		{
+			Hero.Retinue.Members.Add(Kept(TEXT("Khor"), TEXT("dwarf-infantry"), 5, 40, 11));
+			while (Hero.Retinue.Members.Num() < Places) { Hero.Retinue.Members.Add(Kept(TEXT("Dhul"), TEXT("dwarf-infantry"), 3, 10, 9)); }
+		});
+		for (const int32 Experience : {10, 20}) { Test.World->GetSubsystem<UWarExperience>()->Give(*Test.Unit(TEXT("dwarf-infantry"), 1, 500.f * Experience, 0.f), Experience); }
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		const WarHud::FGrowth& Shown = Screen.Growth();
+		if (!TestTrue(TEXT("a button for it beside his professions"), Shown.Buttons.Num() == 3 && Shown.Pages.Num() == 1 && Shown.Pages[0].Key == EKeys::Eight && Shown.Pages[0].Name == TEXT("Retinue") && Shown.Pages[0].Text == TEXT("2 may join") && Shown.Members.IsEmpty()))
+		{
+			return false;
+		}
+		Pick(EKeys::Eight, TEXT("retinue"));
+		if (!TestTrue(TEXT("the page: who belongs to it and who may join"), Shown.Buttons.IsEmpty() && Shown.Members.Num() == Places && Shown.Recruits.Num() == 2 && Shown.Pages.Num() == 1))
+		{
+			return false;
+		}
+		TestTrue(TEXT("a member: ") + Shown.Members[0].Name + TEXT(" ") + Shown.Members[0].Text, Shown.Members[0].Key == EKeys::Q && Shown.Members[0].Name == TEXT("Khor, Dwarf Infantry") && Shown.Members[0].Text == TEXT("level 5, Combat 11, 2 points"));
+		TestTrue(TEXT("a recruit"), Shown.Recruits[1].Key == EKeys::S && Shown.Recruits[1].Name.EndsWith(TEXT(", Dwarf Infantry")) && Shown.Recruits[1].Text == TEXT("level 4, Combat 10, 1 point"));
+		TestEqual(TEXT("the places"), Shown.Lines[0], FString::Printf(TEXT("Retinue: %d of %d places"), Places, Places));
+		const FString New = Shown.Recruits[1].Name;
+		Pick(EKeys::S, TEXT("recruit-1"));
+		TestTrue(TEXT("no free place: he waits for one"), Shown.Recruits[1].bOn && Shown.Members[0].Name.StartsWith(TEXT("Khor")));
+		Pick(EKeys::S, TEXT("recruit-1"));
+		TestFalse(TEXT("or not"), Shown.Recruits[1].bOn);
+		Pick(EKeys::S, TEXT("recruit-1"));
+		Pick(EKeys::Q, TEXT("member-0"));
+		TestTrue(TEXT("he takes that of another"), Shown.Members[0].Name == New && Shown.Recruits[1].Name.StartsWith(TEXT("Khor")) && !Shown.Recruits[1].bOn && Heroes.Own()->Retinue.Members[0].Experience == 20);
+		Pick(EKeys::Q, TEXT("member-0"));
+		TestTrue(TEXT("sent away"), Shown.Members.Num() == Places - 1 && Shown.Recruits.Num() == 3);
+		Pick(EKeys::S, TEXT("recruit-1"));
+		TestTrue(TEXT("into the free place"), Shown.Recruits.Num() == 2 && Shown.Members.Last().Name.StartsWith(TEXT("Khor")) && Heroes.Own()->Retinue.Members.Last().Experience == 40);
+		Pick(EKeys::Eight, TEXT("retinue"));
+		TestTrue(TEXT("and back"), Shown.Members.IsEmpty() && Shown.Recruits.IsEmpty() && Shown.Buttons.Num() == 3);
+		Pick(EKeys::Two, Shown.Buttons[1].Id);
+		TestFalse(TEXT("the rest of the screen works as before"), Heroes.Own()->Profession.IsNone());
+	}
+
+	const FString Slot(TEXT("WarlordsScreenRetinueTest"));
+	UWarHeroSave* Save = NewObject<UWarHeroSave>();
+	FWarHero Hero;
+	for (int32 Index = 0; Index < 8; ++Index) { Hero.Retinue.Members.Add(Kept(TEXT("Khor"), TEXT("dwarf-infantry"), 5, 40, 11)); }
+	Save->Heroes.Add(TEXT("dwarf-hero"), Hero);
+	UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarStartMenu& Menu = Screen.Start();
+		Menu.HeroSlot = Slot;
+		Menu.Ask(TEXT("L_Match"), false, [](const FString&, const FString&) {});
+		Menu.ChangeSetup(20);
+		Menu.OpenSetup(true);
+		const FKey Keys[] = {EKeys::Q, EKeys::W, EKeys::E, EKeys::R, EKeys::T, EKeys::Y, EKeys::U, EKeys::I};
+		for (int32 Index = 0; Index < 8; ++Index)
+		{
+			bKeys ? (void)Screen.PressKey(Keys[Index]) : (void)Menu.Call(Index);
+			TestTrue(FString::Printf(TEXT("member %d comes"), Index), Menu.IsCalled(Index) && Menu.SetupLeft() == 20 - 2 * (Index + 1));
+		}
+		bKeys ? (void)Screen.PressKey(EKeys::I) : (void)Menu.Call(7);
+		TestTrue(TEXT("and stays"), !Menu.IsCalled(7) && Menu.SetupLeft() == 6);
+		bKeys ? (void)Screen.PressKey(EKeys::Delete) : Menu.EmptySetup();
+		TestEqual(TEXT("all at home"), Menu.SetupLeft(), 20);
+	}
+	UGameplayStatics::DeleteGameInSlot(Slot, 0);
+
+	FScreenWorld Test;
+	UWarUnit* One = Test.Unit(TEXT("dwarf-infantry"), 1, 500.f, 0.f);
+	One->OwnName = TEXT("Khor");
+	TestEqual(TEXT("his own name on the panel"), WarHud::NameOf(*One), FString(TEXT("Khor, Dwarf Infantry")));
 	return true;
 }
 

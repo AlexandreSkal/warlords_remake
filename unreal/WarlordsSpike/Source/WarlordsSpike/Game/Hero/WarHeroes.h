@@ -42,6 +42,11 @@ class WARLORDSSPIKE_API UWarHeroes : public UWorldSubsystem
 public:
 	/** Takes up the hero of a type for a side. He is read from Slot and saved there; without a name he is new and not saved. */
 	void Open(int32 Side, FName Type, const FString& Slot);
+	/** Reads the saved hero of a type without taking him up; false when there is none. */
+	static bool Load(const FString& Slot, FName Type, FWarHero& Into);
+	/** Changes what he keeps, and saves it. */
+	void Change(TFunctionRef<void(FWarHero&)> How);
+	int32 Side() const { return Number; }
 	/** Null before Open. */
 	const FWarHero* Own() const { return Type.IsNone() ? nullptr : &Hero; }
 	const FWarUnitType& Base() const;

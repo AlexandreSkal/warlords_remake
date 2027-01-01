@@ -207,11 +207,11 @@
       "name": "Retinue",
       "group": "Leading the army",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
-        "rule": "Units of third level or higher, generals and allies that survive a battle can be kept for the next ones. Command sets how many: 4 at 10. They are bought with set-up points before a match.",
-        "source": "manual p. 31; Command table",
-        "certainty": "manual"
+        "rule": "Units of level 3 or higher with Combat 8 or more that live at the end of a match, won or lost, can stay with the hero; no machines, golems, dragons or Eyes of Oros, and no exception for generals. Eight at most are offered. After five minutes a stranger offers himself too, when no general is among them. Command sets how many: 1 at 0, 4 at 10, 8 from 20. Each costs his set-up points, 1 more from level 5 and 2 more at level 8; he keeps level, experience and name and takes nothing of the army limit. Who falls is lost and goes to the graveyard, who stays at home is safe. A computer has none.",
+        "source": "program 0x43c1d0, 0x418020, 0x517a70, 0x441700, 0x51d140, tables 0x6191e0, 0x61b6f0, 0x61b8d0; the manual, pp. 25 and 31, lets generals and allies in at any level, the program does not",
+        "certainty": "confirmed"
       },
       "links": [
         "production/setup-points",
@@ -219,8 +219,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T732: Hero/WarRetinue; chosen on the end screen, key 8 (Hud/WarRetinuePage), called with set-up points, key P. Members above the places stay, where WBC2 drops them. Not yet: names of your own, units won in the campaign, followers bought from merchants."
       }
     },
     {

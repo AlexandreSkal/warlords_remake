@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Start/WarSetup.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -301,11 +302,13 @@ void UWarStartMenu::Choose(int32 Which)
 void UWarStartMenu::Switch(EWarCheat Cheat)
 {
 	Edited.Cheats ^= 1 << int32(Cheat);
+	ChangeSetup(0); // his retinue comes only to a match
 }
 
 void UWarStartMenu::SwitchUnits()
 {
 	Edited.Units = Edited.Units ? 0 : UnitsOfEach;
+	ChangeSetup(0);
 }
 
 FString UWarStartMenu::MapName() const
@@ -339,6 +342,7 @@ void UWarStartMenu::NextOpponent()
 		Row.Add(Each.Id);
 	}
 	Edited.Opponent = Row[(Row.IndexOfByKey(Edited.Opponent) + 1) % Row.Num()];
+	ChangeSetup(0);
 }
 
 FString UWarStartMenu::Save(const FString& Wanted)
@@ -409,7 +413,8 @@ void UWarStartMenu::Begin()
 	FString Options = Edited.Options();
 	if (Edited.HasBases() && Points > 0)
 	{
-		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
+		const bool bComes = !Called.IsEmpty() && !Retinue().Members.IsEmpty();
+		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [this](int32 Each) { return FString::FromInt(HisRetinue.Members[Each].Id); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
 	}
 	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Options);
 }
@@ -442,15 +447,19 @@ const FWarArmy& UWarStartMenu::SetupArmy() const
 
 int32 UWarStartMenu::SetupLeft() const
 {
-	return Points - WarSetup::Spent(SetupArmy());
+	return Points - WarSetup::Spent(SetupArmy()) - WarRetinue::Spent(Retinue(), Called);
 }
 
 void UWarStartMenu::ChangeSetup(int32 By)
 {
 	Points = FMath::Clamp(Points + By, 0, WarSetup::Most());
+	while (!Called.IsEmpty() && WarRetinue::Spent(Retinue(), Called) > Points)
+	{
+		Called.Pop();
+	}
 	if (FWarArmy* Army = Armies.Find(RaceNow()))
 	{
-		WarSetup::Fit(*Army, Points);
+		WarSetup::Fit(*Army, Points - WarRetinue::Spent(Retinue(), Called));
 	}
 }
 
@@ -483,6 +492,31 @@ bool UWarStartMenu::ChangeTroop(FName Type, int32 By)
 void UWarStartMenu::EmptySetup()
 {
 	Armies.Remove(RaceNow());
+	Called.Reset();
+}
+
+const FWarRetinue& UWarStartMenu::Retinue() const
+{
+	static const FWarRetinue None;
+	return Edited.IsTest() ? None : HisRetinue;
+}
+
+bool UWarStartMenu::Call(int32 Member)
+{
+	if (!Retinue().Members.IsValidIndex(Member))
+	{
+		return false;
+	}
+	if (Called.Remove(Member))
+	{
+		return true;
+	}
+	if (WarRetinue::Price(Retinue().Members[Member]) > SetupLeft())
+	{
+		return false;
+	}
+	Called.Add(Member);
+	return true;
 }
 
 void UWarStartMenu::OpenSetup(bool bOpen)
@@ -494,7 +528,11 @@ void UWarStartMenu::ReadSetup()
 {
 	Points = FMath::RoundToInt32(FWarCatalog::Get().Number(TEXT("setup-points"), TEXT("points")));
 	Armies.Reset();
+	Called.Reset();
 	bSetup = false;
+	FWarHero Hero;
+	UWarHeroes::Load(HeroSlot, TEXT("dwarf-hero"), Hero); // of the only race that is not a test
+	HisRetinue = Hero.Retinue;
 	if (bKeep)
 	{
 		GConfig->GetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
