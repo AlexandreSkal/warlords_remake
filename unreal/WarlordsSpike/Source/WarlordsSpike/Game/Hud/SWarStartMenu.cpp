@@ -86,6 +86,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Choice([Menu] { return TEXT("Race: ") + WarBench::RaceName(Menu->Now().Race.IsNone() ? FName(TEXT("dwarves")) : Menu->Now().Race); }, &WarBench::Races, [Menu](FName Id) { Menu->ChooseRace(Id); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Row([Menu] { return FString::Printf(TEXT("Map: %s (M)"), *Menu->MapName()); }, [Menu] { Menu->NextMap(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[Row([Menu] { return FString::Printf(TEXT("Against: %s (O)"), *Menu->OpponentName()); }, [Menu] { Menu->NextOpponent(); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 3.f)[SetupAmount(nullptr, false)]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 10.f, 0.f, 4.f)[Words(TEXT("Rules of your side"), 17.f, FLook::Dim)];
 	for (int32 Index = 0; Index < int32(EWarCheat::Count); ++Index)
 	{
@@ -113,7 +114,7 @@ TSharedRef<SWidget> SWarScreen::StartMenu()
 			ShownWhen([Menu] { return Menu->Now().bOwn; }, Named(TEXT("start-forget"), SNew(SBox).WidthOverride(130.f).Padding(FMargin(8.f, 0.f, 0.f, 0.f))[Row([] { return FString(TEXT("Delete")); }, [Menu] { Menu->Forget(); })]))
 		];
 
-	return ShownWhen([this, Menu] { return Menu->IsAsking() && !Screen->Campaign().IsOpen(); },
+	return ShownWhen([this, Menu] { return Menu->IsAsking() && !Menu->ShowsSetup() && !Screen->Campaign().IsOpen(); },
 		SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"))).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.75f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[

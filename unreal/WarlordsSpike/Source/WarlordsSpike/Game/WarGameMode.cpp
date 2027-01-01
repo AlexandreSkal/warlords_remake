@@ -14,6 +14,7 @@
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
 #include "Game/Campaign/WarCampaign.h"
+#include "Game/Start/WarSetup.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
@@ -321,6 +322,10 @@ void AWarGameMode::FoundAt(const AWarStart& Place, bool bComputer, FName Level)
 	if (Place.bTowers)
 	{
 		PlaceTowers(Match, Place.Side, At);
+	}
+	if (bComputer || Place.Side == 1) // a side nobody plays stays as it is
+	{
+		WarSetup::Give(Match, Place.Side, OptionsString);
 	}
 	if (Place.Side == 1)
 	{

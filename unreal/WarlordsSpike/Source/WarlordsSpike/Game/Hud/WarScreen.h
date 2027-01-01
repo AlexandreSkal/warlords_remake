@@ -299,7 +299,7 @@ private:
 	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
-	bool PressStartKey(const FKey& Key);
+	bool PressStartKey(const FKey& Key, bool bShift);
 	bool PressCampaignKey(const FKey& Key);
 	bool PressBenchKey(const FKey& Key, bool bCtrl, bool bShift);
 	bool PressSoundKey(const FKey& Key);

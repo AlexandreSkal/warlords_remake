@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Battle/WarBench.h"
 #include "Game/WarTypes.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarStartMenu.generated.h"
@@ -100,6 +101,22 @@ public:
 	FString Save(const FString& Name);
 	/** Drops the chosen layout, if it is an own one. */
 	void Forget();
+
+	// Units bought before the match (T729): the same points for both sides, an army for each race.
+	int32 SetupPoints() const { return Points; }
+	int32 SetupLeft() const;
+	/** Of the race chosen now. */
+	const FWarArmy& SetupArmy() const;
+	/** Fewer points send home what they no longer pay. */
+	void ChangeSetup(int32 By);
+	/** One more (1) or less (-1). False when it cannot be. */
+	bool ChangeTroop(FName Type, int32 By);
+	void EmptySetup();
+	/** The page where they are chosen, over this menu. */
+	void OpenSetup(bool bOpen);
+	bool ShowsSetup() const { return bSetup && IsAsking(); }
+	FName RaceNow() const { return Edited.Race.IsNone() ? FName(TEXT("dwarves")) : Edited.Race; }
+
 	/** Why it cannot begin, or an empty text. */
 	FString WhyNot() const;
 	void Begin();
@@ -108,6 +125,8 @@ public:
 	/** The map of the campaign over this menu; its battle leaves the menu. */
 	void OpenCampaign();
 
+	/** Where in the settings of the player the set-up is kept. */
+	FString SetupSection = TEXT("Warlords");
 	/** Where own layouts are kept. */
 	FString OwnFile;
 
@@ -117,6 +136,8 @@ public:
 private:
 	bool Read(const FString& File, bool bOwn);
 	bool WriteOwn() const;
+	void ReadSetup();
+	void WriteSetup() const;
 
 	TArray<FWarLayout> All;
 	TArray<FWarMapName> Maps;
@@ -125,6 +146,9 @@ private:
 	FString Here;
 	FGo Go;
 	bool bKeep = false;
+	int32 Points = 0;
+	TMap<FName, FWarArmy> Armies;
+	bool bSetup = false;
 	/** The file of own layouts is there but cannot be read: it is not written over. */
 	bool bOwnBroken = false;
 };

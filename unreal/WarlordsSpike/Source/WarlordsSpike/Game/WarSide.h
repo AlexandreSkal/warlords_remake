@@ -27,6 +27,8 @@ public:
 	/** How strong a computer is (content/mechanics/computer-levels.json); none: it plays by the rules of a player. */
 	UPROPERTY(Replicated) FName Level;
 	UPROPERTY(Replicated) bool bLost = false;
+	/** Points for units before the match (Start/WarSetup); for its record. Server only. */
+	int32 SetupPoints = 0;
 
 	UPROPERTY(Replicated) FWarCost Stock;
 	/** Since the match began: what it received, and what found no room. Server only, for the record of the match. */
