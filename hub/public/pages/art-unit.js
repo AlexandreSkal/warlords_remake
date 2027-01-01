@@ -14,6 +14,7 @@ import { flowPanel, showBeside } from '../components/flow-panel.js';
 import { screenOptions } from '../components/screen-options.js';
 import { loadFlow, loadRuns, runButton, startRun } from '../components/runs.js';
 import { sectionToggle, stepChecklist } from '../components/art-steps.js';
+import { motionClips, motionUrl } from '../motion.js';
 import { artName, comparisonUrl, grownLevels, kindOf, slotName, versionName } from '../art-compare.js';
 import { assembledOf, conceptOf, levelOf } from '../building-levels.js';
 import { levelPictures } from '../components/building-levels.js';
@@ -560,7 +561,8 @@ export default async function render({ race, unit }) {
   const warning = await standardWarning(art.race + '/' + art.unit);
   if (warning) main.append(warning);
   main.append(el('p', { class: 'actions' }, isScreen(art) ? link('All screens', '/game/ui') : link('All unit art', '/production/art'), ' ',
-    link('Genealogy of this ' + (isScreen(art) ? 'screen' : 'unit'), treeUrl(art)), ' ', isScreen(art) ? null : [
+    link('Genealogy of this ' + (isScreen(art) ? 'screen' : 'unit'), treeUrl(art)), ' ',
+    motionClips(art).length ? link('Movements, before and after', motionUrl(art)) : null, ' ', isScreen(art) ? null : [
     link('Compare with other units', comparisonUrl([...(wbc2 ? ['wbc2'] : []), 'model'].map(show =>
       ({ race: art.race, kind: kindOf(art), id: art.unit, show })))), ' ', raceStyleLink(art.race)], ' ',
     entry ? link(isBuilding() ? 'Building page' : 'Unit page', '/races/' + art.race + '/' + kindOf(art) + '/' + entry.id) : null, ' ',

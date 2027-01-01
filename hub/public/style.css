@@ -717,3 +717,16 @@ main > details > summary, .panel > details > summary { min-height: 44px; align-c
 .map-pictures { display: grid; gap: 1rem; }
 .map-pictures figure { margin: 0; }
 .map-pictures img { width: 100%; max-height: none; }
+
+/* Movements, before and after (T727) */
+.motion-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0; }
+.motion-side { min-width: 0; margin: 0; }
+.motion-side h2 { margin: 0 0 .3rem; font-size: 1rem; }
+.motion-side select { max-width: 100%; }
+.motion-stage { position: relative; overflow: hidden; height: min(62vh, 40rem); margin-top: .3rem; border-radius: .35rem; background: #141d24; }
+.motion-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.motion-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.motion-controls .actions { gap: .3rem; margin: 0; }
+.motion-controls [aria-pressed=true] { outline: 2px solid var(--accent); }
+.motion-time { width: 100%; }
+@media (max-width: 700px) { .motion-stage { height: 46vh; } }
