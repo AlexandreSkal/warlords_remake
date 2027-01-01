@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "AUBX",
   "tags": [
-    "builder"
+    "builder",
+    "evil"
   ],
   "stats": {
     "hits": 40,

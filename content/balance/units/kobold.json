@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AOBX",
   "tags": [
-    "builder"
+    "builder",
+    "evil"
   ],
   "stats": {
     "hits": 20,

@@ -1674,7 +1674,7 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 		}
 		FVector At = Unit.Place() + Unit.Facing().Vector() * War::Cell;
 		At.Z = GroundOf(Unit);
-		Match->SpawnUnit(Called, Unit.GetSide(), At, Unit.Facing().Yaw);
+		Match->SpawnUnit(Called, Unit.GetSide(), At, Unit.Facing().Yaw)->bSummoned = true;
 		OnCast.Broadcast(Unit, Spell, At, 0.f);
 	}
 	else

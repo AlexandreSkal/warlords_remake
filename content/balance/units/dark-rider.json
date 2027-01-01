@@ -6,7 +6,8 @@
   "race": "dark-elves",
   "reference": "AKCX",
   "tags": [
-    "cavalry"
+    "cavalry",
+    "evil"
   ],
   "stats": {
     "hits": 100,

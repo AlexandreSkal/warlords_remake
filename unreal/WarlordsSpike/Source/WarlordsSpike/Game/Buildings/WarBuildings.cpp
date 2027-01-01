@@ -1338,7 +1338,11 @@ int32 UWarBuildings::Army(int32 Side, bool bQueues) const
 		{
 			continue;
 		}
-		if (const UWarUnit* Unit = Cast<UWarUnit>(Body))
+		if (const UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit->bSummoned)
+		{
+			continue;
+		}
+		else if (Unit)
 		{
 			// The worker of a mine is out of the army; the builder in a site is not.
 			Count.FindOrAdd(Unit->Type) += Unit->IsOnMap() || Cast<UWarBuilding>(Unit->Inside());
@@ -1354,7 +1358,13 @@ int32 UWarBuildings::Army(int32 Side, bool bQueues) const
 	int32 Points = 0;
 	for (const TPair<FName, int32>& Each : Count)
 	{
-		Points += Each.Value ? FMath::CeilToInt32(ArmyPoints(Each.Key) * Each.Value) : 0;
+		const double One = ArmyPoints(Each.Key);
+		const FWarUnitType* Sheet = Catalog.Unit(Each.Key);
+		Parts.FindOrAdd({One, One >= 1.0 || (Sheet && Sheet->Tags.Contains(TEXT("builder"))) ? Each.Key : FName()}) += One * Each.Value;
+	}
+	for (const TPair<TPair<double, FName>, double>& Each : Parts)
+	{
+		Points += FMath::CeilToInt32(Each.Value);
 	}
 	return Points;
 }
@@ -1409,3 +1419,5 @@ void UWarBuildings::SetPace(UWarUnit& Unit) const
 {
 	Unit.AddSpeed(TEXT("research"), Learned(Unit.GetSide(), TEXT("speed"), &Unit));
 }
+	TMap<TPair<double, FName>, double> Parts;
+	const FWarCatalog& Catalog = FWarCatalog::Get();

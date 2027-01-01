@@ -6,7 +6,8 @@
   "race": "daemons",
   "reference": "ATVX",
   "tags": [
-    "titan"
+    "titan",
+    "evil"
   ],
   "stats": {
     "hits": 750,

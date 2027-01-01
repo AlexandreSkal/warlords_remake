@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "AULX",
   "tags": [
-    "infantry"
+    "infantry",
+    "evil"
   ],
   "stats": {
     "hits": 150,

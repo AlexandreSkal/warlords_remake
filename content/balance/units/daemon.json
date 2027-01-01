@@ -5,6 +5,9 @@
   "name": "Daemon",
   "race": "common",
   "reference": "AADE",
+  "tags": [
+    "evil"
+  ],
   "stats": {
     "hits": 240,
     "combat": 15,

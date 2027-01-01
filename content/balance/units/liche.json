@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "AUMX",
   "tags": [
-    "missile"
+    "missile",
+    "evil"
   ],
   "stats": {
     "hits": 100,

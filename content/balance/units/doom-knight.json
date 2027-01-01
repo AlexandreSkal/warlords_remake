@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "AUAX",
   "tags": [
-    "infantry"
+    "infantry",
+    "evil"
   ],
   "stats": {
     "hits": 250,
@@ -16,7 +17,7 @@
     "range": 0,
     "view": "short",
     "setupPoints": 6,
-    "buildTime": 1,
+    "buildTime": 120,
     "armyPoints": 1
   },
   "damageType": "slashing",

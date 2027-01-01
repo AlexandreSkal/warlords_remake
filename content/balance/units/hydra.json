@@ -11,7 +11,10 @@
     "damage": 35,
     "speed": 9,
     "range": 0,
-    "setupPoints": 5
+    "view": "average",
+    "setupPoints": 5,
+    "buildTime": 60,
+    "armyPoints": 2
   },
   "damageType": "fire",
   "armor": {

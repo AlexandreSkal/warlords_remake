@@ -21,7 +21,7 @@
     "range": 2,
     "view": "average",
     "setupPoints": 2,
-    "buildTime": 40,
+    "buildTime": 30,
     "armyPoints": 1
   },
   "damageType": "magic",

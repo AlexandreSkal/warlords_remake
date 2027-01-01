@@ -6,7 +6,8 @@
   "race": "neutral",
   "reference": "AUCX",
   "tags": [
-    "cavalry"
+    "cavalry",
+    "evil"
   ],
   "stats": {
     "hits": 120,
@@ -16,6 +17,7 @@
     "range": 0,
     "view": "average",
     "setupPoints": 3,
+    "buildTime": 50,
     "armyPoints": 2
   },
   "damageType": "slashing",

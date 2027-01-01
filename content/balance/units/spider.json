@@ -17,7 +17,7 @@
     "view": "average",
     "setupPoints": 1,
     "buildTime": 15,
-    "armyPoints": 1
+    "armyPoints": 0.5
   },
   "damageType": "piercing",
   "armor": {
