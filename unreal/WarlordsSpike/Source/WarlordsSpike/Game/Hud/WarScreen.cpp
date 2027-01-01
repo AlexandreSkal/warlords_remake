@@ -725,7 +725,8 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		Press(FName(Button->Id), bShift);
 		return true;
 	}
-	if (NowPanel.bHasStance && !bCtrl) // when their buttons have no room
+	if (Key == EKeys::F && !bCtrl && WarHud::Units(Side(), Selection()).Num() > 1) { Player()->EndMode(); Open(EWarDialog::Formations); return true; } // when its button has no room
+	if (NowPanel.bHasStance && !bCtrl) // the same
 	{
 		if (Key == EKeys::V) { SetStance(EWarStance::Aggressive); return true; }
 		if (Key == EKeys::D) { SetStance(EWarStance::Defensive); return true; }

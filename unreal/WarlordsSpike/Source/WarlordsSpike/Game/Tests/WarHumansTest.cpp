@@ -181,6 +181,11 @@ bool FWarHumansFaithTest::RunTest(const FString&)
 	TestEqual(TEXT("and nobody else does"), Blow(TEXT("pikeman"), TEXT("dwarf-infantry")), Pike);
 	Test.Side.Known.Add(TEXT("grand-paladin"));
 	TestTrue(TEXT("Grand Paladin: three times to the Undead, not six"), FMath::Abs(Blow(TEXT("knight"), TEXT("skeleton")) - 3 * Bones) <= 2);
+	Test.Side.Known.Reset();
+	const int32 Shade = Blow(TEXT("knight"), TEXT("shadow")), Wings = Blow(TEXT("knight"), TEXT("harpy"));
+	Test.Side.Known = {TEXT("paladin"), TEXT("grand-paladin")};
+	TestTrue(TEXT("a Shadow counts as Undead"), FMath::Abs(Blow(TEXT("knight"), TEXT("shadow")) - 3 * Shade) <= 2);
+	TestTrue(TEXT("a Harpy, whom the Undead train, does not"), FMath::Abs(Blow(TEXT("knight"), TEXT("harpy")) - 2 * Wings) <= 2);
 	TestTrue(TEXT("still double to the rest"), FMath::Abs(Blow(TEXT("knight"), TEXT("dwarf-infantry")) - 2 * Knight) <= 1);
 
 	const UWarEconomy& Economy = *Test.World->GetSubsystem<UWarEconomy>();
@@ -242,6 +247,29 @@ bool FWarHumansFireTest::RunTest(const FString&)
 		Fight.Run(4.f);
 		TestTrue(TEXT("and goes out"), Struck->Hits >= Out);
 	}
+
+	// Nobody dies inside a building, nor of that fire once he is out again.
+	FHumanWorld House;
+	UWarUnit* Archer = House.Unit(TEXT("squire"), 1, 0.f, 0.f);
+	UWarUnit* Hidden = House.Unit(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+	Hidden->MaxHits = Hidden->Hits = 1000.f;
+	House.Side.Known = {TEXT("flaming-arrows")};
+	FWarOrder Order;
+	Order.Kind = EWarOrder::Attack;
+	Order.Target = Hidden;
+	House.Match->Order(1, {Archer}, Order, false);
+	const UWarCombat& Fire = *House.World->GetSubsystem<UWarCombat>();
+	TestTrue(TEXT("alight"), House.Until([&] { return Fire.Alight(*Hidden); }, 60.f) >= 0.f);
+	Archer->Hurt(100000.f, nullptr);
+	House.Run(1.f);
+	Hidden->Enter(*House.Building(TEXT("tower"), 2, 3000.f, 0.f));
+	Hidden->Hits = 2.f;
+	House.Run(20.f);
+	TestTrue(TEXT("the fire is out and he lives"), !Fire.Alight(*Hidden) && Hidden->IsAlive());
+	Hidden->Leave(FVector(5000.f, 0.f, 0.f));
+	Hidden->Hits = 2.f;
+	House.Run(3.f);
+	TestTrue(TEXT("outside too"), Hidden->IsAlive());
 	return true;
 }
 

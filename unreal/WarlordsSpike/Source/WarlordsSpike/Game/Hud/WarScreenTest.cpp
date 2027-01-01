@@ -1341,6 +1341,17 @@ bool FWarScreenFormationTest::RunTest(const FString&)
 		Test.Player->Select({Group[0]});
 		Screen.PressKey(EKeys::F);
 		TestTrue(TEXT("one alone has no formation"), Screen.Dialog() == EWarDialog::None);
+		if (bKeys)
+		{
+			// With more to offer than the twelve places the button goes, not its key.
+			Test.Match->Side(1)->Known = {TEXT("dwarven-brew")};
+			TArray<UWarBody*> Mixed;
+			for (const TCHAR* Type : {TEXT("dwarven-smith"), TEXT("dwarf-lord"), TEXT("runelord")}) { Mixed.Add(Test.Unit(Type, 1, 3000.f + 300.f * Mixed.Num(), 0.f)); }
+			Test.Player->Select(Mixed);
+			Screen.PressKey(EKeys::F);
+			TestTrue(TEXT("F for a mixed group that can brew"), Screen.Dialog() == EWarDialog::Formations);
+			Screen.CloseDialog();
+		}
 		const UEnum& Names = *StaticEnum<EWarFormation>();
 		for (int32 Index = int32(EWarFormation::TwoFlanks); Index >= 0; --Index) // the block, which they have, last
 		{

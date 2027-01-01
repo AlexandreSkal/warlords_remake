@@ -563,7 +563,7 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("spells"), TEXT("Spells"), EKeys::S, TEXT("crystal"), TEXT("Choose a spell"));
 		}
-		if (const FName What(TEXT("dwarven-brew")); Match.Side(Side)->Known.Contains(What) && Own.ContainsByPredicate([](const UWarUnit* Unit) { return UWarCombat::Drinks(*Unit); }))
+		if (const FName What(TEXT("dwarven-brew")); (Match.Side(Side)->Known.Contains(What) || Match.Side(Side)->Has(EWarCheat::Unlocked)) && Own.ContainsByPredicate([](const UWarUnit* Unit) { return UWarCombat::Drinks(*Unit); }))
 		{
 			const auto Of = [&](const TCHAR* Name) { return FMath::RoundToInt32(FWarCatalog::Get().Number(What, Name)); };
 			FWarButton& Brew = Add(TEXT("brew"), TEXT("Dwarven Brew"), EKeys::L, TEXT("produce"), TEXT(""));

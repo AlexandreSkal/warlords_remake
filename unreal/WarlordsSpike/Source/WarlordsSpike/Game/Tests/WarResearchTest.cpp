@@ -255,6 +255,12 @@ bool FWarResearchBrewTest::RunTest(const FString&)
 		Test.Side.Stock.Gold = 100;
 		Drink();
 		TestTrue(TEXT("before the research there is none"), Test.Side.Stock.Gold == 100 && Now(Axe) == Sober[Axe]);
+		UWarBody* const Thirsty[] = {Axe};
+		const auto Shows = [&] { return WarHud::Grid(*Test.Match, 1, Thirsty).ContainsByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("brew"); }); };
+		TestFalse(TEXT("nor its button"), Shows());
+		Test.Side.Cheats |= 1 << int32(EWarCheat::Unlocked);
+		TestTrue(TEXT("but with everything unlocked"), Shows());
+		Test.Side.Cheats = 0;
 		Test.Side.Known = {Brew};
 		Test.Side.Stock.Gold = 39;
 		Drink();

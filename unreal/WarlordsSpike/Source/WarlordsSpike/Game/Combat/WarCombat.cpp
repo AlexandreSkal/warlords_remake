@@ -80,21 +80,7 @@ namespace
 		return Names.FindRef(Race);
 	}
 
-	/** Its race for fear, poison and disease; None for monsters, of no race whoever trains them. */
-	FName RaceOf(const UWarUnit& Unit)
-	{
-		static const TMap<FName, FName> Others = []
-		{
-			TMap<FName, FName> Made;
-			if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("unit-race")))
-			{
-				for (const TArray<FString>& Row : Table->Rows) { Made.Add(FName(*Row[0]), Row[1] == TEXT("none") ? FName() : FName(*Row[1])); }
-			}
-			return Made;
-		}();
-		const FName* Other = Others.Find(Unit.Type);
-		return Other ? *Other : Unit.UnitType().Race;
-	}
+	FName RaceOf(const UWarUnit& Unit) { return WarRules::RaceOf(Unit.UnitType()); }
 
 	/** Engines and golems: the mark C in Army.cfg of WBC2. */
 	bool IsMachine(const UWarUnit& Unit) { return Unit.Has(TagSiege) || RaceOf(Unit) == RaceMachines; }
@@ -1325,6 +1311,11 @@ void UWarCombat::Suffer(UWarUnit& Unit, FState& Mine)
 		{
 			Mine.AlightAt = 0.0;
 			break;
+		}
+		if (!Unit.IsOnMap())
+		{
+			Unit.Hits = FMath::Max(Unit.Hits - Costs, FMath::Min(Unit.Hits, 1.f)); // nobody dies inside a building
+			continue;
 		}
 		if (Unit.Hits <= Costs)
 		{

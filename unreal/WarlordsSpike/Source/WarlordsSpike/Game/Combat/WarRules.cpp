@@ -233,10 +233,25 @@ namespace
 			}
 		}
 		Times *= Unit && Against.Arms && Against.Arms->bShoots ? 1.f + By.MoreAgainstShooters : 1.f;
-		Times *= Unit && By.Range <= 0 ? 1.f + By.MoreAgainstUnits + (Unit->Race == TEXT("undead") ? By.MoreAgainstUndead : 0.f) : 1.f;
+		Times *= Unit && By.Range <= 0 ? 1.f + By.MoreAgainstUnits + (By.MoreAgainstUndead > 0.f && WarRules::RaceOf(*Unit) == TEXT("undead") ? By.MoreAgainstUndead : 0.f) : 1.f;
 		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
 	}
 
+}
+
+FName WarRules::RaceOf(const FWarUnitType& Type)
+{
+	static const TMap<FName, FName> Others = []
+	{
+		TMap<FName, FName> Made;
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("unit-race")))
+		{
+			for (const TArray<FString>& Row : Table->Rows) { Made.Add(FName(*Row[0]), Row[1] == TEXT("none") ? FName() : FName(*Row[1])); }
+		}
+		return Made;
+	}();
+	const FName* Other = Others.Find(Type.Id);
+	return Other ? *Other : Type.Race;
 }
 
 const FWarArms& FWarArms::Of(const FWarSheet& Sheet)

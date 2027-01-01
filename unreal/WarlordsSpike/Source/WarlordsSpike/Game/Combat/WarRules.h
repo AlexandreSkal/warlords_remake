@@ -4,6 +4,7 @@
 #include "Game/WarTypes.h"
 
 struct FWarSheet;
+struct FWarUnitType;
 
 /** A kind of missile, from content/mechanics/missile-flight.json. */
 struct FWarMissileKind
@@ -99,6 +100,9 @@ namespace WarRules
 {
 	/** A type as its sheet says it. */
 	WARLORDSSPIKE_API FWarFighter OnPaper(const FWarSheet& Sheet, bool bBuilding = false);
+
+	/** Its race for fear, poison, disease, morale and Grand Paladin; None for monsters, of no race whoever trains them. */
+	WARLORDSSPIKE_API FName RaceOf(const FWarUnitType& Type);
 
 	/** A row of missile-flight.json; null for none. */
 	WARLORDSSPIKE_API const FWarMissileKind* Missile(FName Kind);
