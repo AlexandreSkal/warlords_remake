@@ -5,8 +5,9 @@ Bones, parents and axes come from art/pipeline/skeletons/humanoid.json; joints a
 Cloth below the belt follows both thighs, mixed over the middle. The piece in the right hand has a bone of its own,
 `weapon_r` under `hand_r`: +Y to its head, +Z to its flat side (as the RuneLord, T218). A bow (`bow` in unit.py) is `weapon_l` and has
 two more: `string`, the middle of its string, and `arrow`, which waits in the quiver on `spine_03`. `hang`: an apron with bones of its own (hang.py). --show paints the groups.
+`reshape` in unit.py: function (x, y, z, held) of all points that gives them new places at the very end: longer arms, a smaller belly (T727).
 """
-import json, os, runpy, shutil, sys
+import json, os, runpy, sys
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -183,6 +184,12 @@ if U.get('piece'): extra('weapon_' + MAIN, g['at'], g['up'], g['front'], 'hand_'
 if U.get('other') and 'strap' not in U['other']: q = 'r' if MAIN == 'l' else 'l'; h = json.load(open(os.path.join(src, 'grip.json')))['second']; extra('weapon_' + q, h['at'], h['up'], h['front'], 'hand_' + q)
 if 'bow' in U: extra('string', nock, g['up'], g['front'], 'weapon_' + MAIN); extra('arrow', a, d, side, 'spine_03')
 if 'hang' in U: hang.bones(U, rig)
+hands_ = json.load(open(os.path.join(src, 'grip.json')))
+if 'reshape' in U:                                               # other proportions, once joints and weights are found on the model as it came; bones keep their axes (T727)
+    bend = lambda p, held=False: Vector(U['reshape'](*np.array(p, float).reshape(1, 3).T, np.array([held]))[0])
+    me.vertices.foreach_set('co', U['reshape'](*np.array([v.co for v in me.vertices]).T, part > 0).ravel())
+    for e, to in [(e, bend(e.head, e.name.startswith(('weapon', 'hand'))) - e.head) for e in rig.data.edit_bones]: assert not e.use_connect, e.name; tail = e.tail + to; e.head += to; e.tail = tail
+    for h in hands_.values(): h['at'] = list(bend(h['at'], True))
 bpy.ops.object.mode_set(mode='OBJECT'); o.parent = rig; mod = o.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
 print('sleeves', int(sleeve.sum()), 'legs', int(legs.sum()), 'skirt', int(cloth.sum()))
 if '--show' in sys.argv:
@@ -198,4 +205,4 @@ bpy.ops.export_scene.gltf(filepath=os.path.join(out, unit + '.glb'), export_form
 bpy.ops.export_scene.fbx(filepath=os.path.join(out, f'SK_{N}.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False,
                          use_armature_deform_only=False, mesh_smooth_type='FACE', bake_anim=False, path_mode='COPY', embed_textures=True)
 print('RIGGED', len(rig.data.bones), 'bones')
-if os.path.abspath(src) != os.path.abspath(out): shutil.copy(os.path.join(src, 'grip.json'), out)
+if os.path.abspath(src) != os.path.abspath(out): json.dump(hands_, open(os.path.join(out, 'grip.json'), 'w'), indent=1)

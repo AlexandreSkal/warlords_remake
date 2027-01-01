@@ -34,12 +34,15 @@ the hair beside the straps, pointed fingertips.
 Owner, 2027-01-01: fluid and heavy, not after WBC2. Walk and Attack are new, the others follow once these are approved. To see them:
 `/production/art/orcs/giant/motion` in the Hub.
 
-- Two blows, both with the left hand alone, flat and low, 52 frames that play in 1.1 s, hit at frame 29: Attack (v005) from behind his left
-  shoulder to his right, AttackBack (v001) from over his right shoulder round to his left. The body is a captured swing of a bat, mirrored for the first.
-  The game should take turns with them, so that he does not repeat himself (owner); it plays only Attack so far.
-- The arms of both go from pose to pose by `joints`: solved frame by frame (v004), elbow and wrist flipped up to 68 degrees in one frame, which
-  flickered. `jerk` in `LIMITS` now measures that in `kit/verify.py`. Fewer poses are smoother: a pose between wind-up and blow made the mace stop at the hit.
-- Walk (v004): captured big steps, with the sway of trunk and hips added by `over`. He drags the mace: the word `drag` tips it in the hand until its
+- Two blows with both hands, flat and low, 52 frames that play in 1.1 s, hit at frame 29: Attack (v006) from behind his left shoulder to his right,
+  AttackBack (v002) from over his right shoulder round to his left. The mace stays before his chest and hips and trunk swing it, so the arms hardly
+  move (owner); word `both` of `kit/make_clips.py`. The body is a captured swing of a bat, turned further by `over`. The upper hand is the left one
+  in the first and the right one in the second. The game should take turns with them; it plays only Attack so far.
+- Proportions: his arms were too short to reach round his belly with both hands. `reshape` in `rig/unit.py` makes them a fifth longer and the belly a
+  fifth less deep, after weights and joints are found (owner, rig v004).
+- Tried and left: both hands with the captured arms (v003, into the belly), one hand (v004 flickered, v005 smooth, but not liked). Solved frame by
+  frame, a wrist flips where the shaft lies along the forearm: `both` smooths its roll over the frames, and `jerk` in `LIMITS` measures it.
+- Walk (v005): captured big steps, with the sway of trunk and hips added by `over`. He drags the mace: the word `drag` tips it in the hand until its
   ball lies on the ground. It fits his speed in the match by itself (462 of 465 cm/s).
 - Known: Idle still holds the mace before him, so it goes round to his back when he starts to walk; the next Idle should rest it where the Walk begins.
-- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (newest clips in `v005/`).
+- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (newest clips in `v006/`).
