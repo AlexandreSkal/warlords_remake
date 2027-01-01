@@ -322,6 +322,51 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 		Menu.Begin();
 		TestTrue(TEXT("two armies without bases have none"), Option(Went, TEXT("Setup")).IsEmpty());
 	}
+	{
+		// The retinue of the saved hero: 2 points for an infantryman of level 5, 5 for a RuneLord, 5 for a Dwarf Lord.
+		const FString Slot(TEXT("WarlordsSetupRetinueTest"));
+		UWarHeroSave* Save = NewObject<UWarHeroSave>();
+		FWarHero Hero;
+		for (const TPair<FName, int32>& Each : {TPair<FName, int32>(TEXT("dwarf-infantry"), 5), TPair<FName, int32>(TEXT("runelord"), 3), TPair<FName, int32>(TEXT("dwarf-lord"), 1)})
+		{
+			FWarVeteran& Who = Hero.Retinue.Members.AddDefaulted_GetRef();
+			Who.Type = Each.Key;
+			Who.Level = Each.Value;
+		}
+		Save->Heroes.Add(TEXT("dwarf-hero"), Hero);
+		UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
+		FWarTestWorld Test;
+		UWarStartMenu& Menu = *Test.World->GetSubsystem<UWarStartMenu>();
+		Menu.HeroSlot = Slot;
+		Open(Test, false);
+		Menu.ChangeSetup(9);
+		TestEqual(TEXT("his three"), Menu.Retinue().Members.Num(), 3);
+		TestTrue(TEXT("two are paid"), Menu.Call(2) && Menu.Call(0) && Menu.SetupLeft() == 2 && Menu.IsCalled(2) && Menu.IsCalled(0));
+		TestFalse(TEXT("the third is not, nor one who is not there"), Menu.Call(1) || Menu.Call(5) || Menu.IsCalled(1));
+		TestTrue(TEXT("the army gets what is left"), Menu.ChangeTroop(TEXT("dwarf-infantry"), 1) && Menu.ChangeTroop(TEXT("dwarf-runner"), 1) && !Menu.ChangeTroop(TEXT("dwarf-runner"), 1));
+		Menu.ChangeSetup(-1);
+		TestTrue(TEXT("with fewer points the army goes first"), Menu.SetupArmy().Text() == TEXT("dwarves_dwarf-infantry.1") && Menu.IsCalled(0) && Menu.SetupLeft() == 0);
+		Menu.ChangeSetup(-2);
+		TestTrue(TEXT("then the last who was called"), Menu.IsCalled(2) && !Menu.IsCalled(0) && Menu.SetupArmy().Text() == TEXT("dwarves_dwarf-infantry.1") && Menu.SetupLeft() == 0);
+		Menu.ChangeTroop(TEXT("dwarf-infantry"), -1);
+		Menu.ChangeSetup(1);
+		Menu.Call(0);
+		Menu.Switch(EWarCheat(0));
+		TestTrue(TEXT("his hero stays out of a test, and so do they"), Menu.Retinue().Members.IsEmpty() && Menu.SetupLeft() == 7 && Menu.ChangeTroop(TEXT("dwarf-infantry"), 1));
+		Menu.Switch(EWarCheat(0));
+		TestTrue(TEXT("back, they are called still and the army pays"), Menu.IsCalled(0) && Menu.SetupLeft() == 0 && Menu.SetupArmy().Size() == 0);
+		Menu.Begin();
+		TestTrue(TEXT("the map hears who comes: ") + Went, Option(Went, TEXT("Setup")) == TEXT("7") && Option(Went, TEXT("SetupRetinue")) == TEXT("2.0"));
+		Open(Test, false);
+		TestTrue(TEXT("the next time all are at home"), Menu.Retinue().Members.Num() == 3 && !Menu.IsCalled(0) && !Menu.IsCalled(2));
+		Menu.ChangeSetup(7);
+		Menu.Call(0);
+		TestTrue(TEXT("and home again"), Menu.Call(0) && !Menu.IsCalled(0) && Menu.SetupLeft() == 7);
+		Menu.Call(0);
+		Menu.EmptySetup();
+		TestEqual(TEXT("none at all"), Menu.SetupLeft(), 7);
+		UGameplayStatics::DeleteGameInSlot(Slot, 0);
+	}
 	GConfig->EmptySection(Section, GGameUserSettingsIni);
 	return true;
 }

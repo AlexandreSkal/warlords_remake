@@ -3,6 +3,7 @@
 #include "Game/Buildings/WarWallShooters.h"
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
+#include "Game/Hud/WarRetinuePage.h"
 #include "Game/Music/WarMusic.h"
 #include "Game/Sound/WarVolume.h"
 #include "Game/WarPlayerController.h"
@@ -370,6 +371,7 @@ private:
 	WarHud::FGrowth Grown;
 	/** The page of his magic there, -1 for none. */
 	int32 MagicPage = -1;
+	FWarRetinuePage Comrades;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

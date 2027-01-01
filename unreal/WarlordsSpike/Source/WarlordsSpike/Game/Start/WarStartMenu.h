@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Game/Battle/WarBench.h"
+#include "Game/Hero/WarRetinue.h"
 #include "Game/WarTypes.h"
 #include "Subsystems/WorldSubsystem.h"
 #include "WarStartMenu.generated.h"
@@ -112,6 +113,11 @@ public:
 	/** One more (1) or less (-1). False when it cannot be. */
 	bool ChangeTroop(FName Type, int32 By);
 	void EmptySetup();
+	/** What the saved hero keeps (T732); empty where he does not play, as in a test. */
+	const FWarRetinue& Retinue() const;
+	bool IsCalled(int32 Member) const { return Called.Contains(Member); }
+	/** Brings a member along, or leaves him at home again. False when the points do not pay him. */
+	bool Call(int32 Member);
 	/** The page where they are chosen, over this menu. */
 	void OpenSetup(bool bOpen);
 	bool ShowsSetup() const { return bSetup && IsAsking(); }
@@ -127,6 +133,8 @@ public:
 
 	/** Where in the settings of the player the last layout and the set-up are kept. */
 	FString SettingsSection = TEXT("Warlords");
+	/** The saved heroes. */
+	FString HeroSlot = TEXT("WarlordsHeroes");
 	/** Where own layouts are kept. */
 	FString OwnFile;
 
@@ -148,6 +156,8 @@ private:
 	bool bKeep = false;
 	int32 Points = 0;
 	TMap<FName, FWarArmy> Armies;
+	FWarRetinue HisRetinue;
+	TArray<int32> Called;
 	bool bSetup = false;
 	/** The file of own layouts is there but cannot be read: it is not written over. */
 	bool bOwnBroken = false;

@@ -232,6 +232,7 @@ void AWarScreen::LookAtMatch()
 	if (Ended != WarHud::EEnd::None)
 	{
 		Grown = WarHud::Growth(*GetWorld()->GetSubsystem<UWarHeroes>(), MagicPage);
+		Comrades.Show(Grown, *GetWorld()->GetSubsystem<UWarVeterans>());
 	}
 	if (Ended != WarHud::EEnd::None && !bWatchOn)
 	{
@@ -1436,6 +1437,7 @@ bool AWarScreen::PressStartKey(const FKey& Key, bool bShift)
 	{
 		const TArray<FName> Roster = WarSetup::Roster(Menu.RaceNow());
 		if (Roster.IsValidIndex(Digit)) { Menu.ChangeTroop(Roster[Digit], bShift ? -1 : 1); return true; }
+		if (const int32 Member = MakeArrayView(WarHud::MemberKeys).IndexOfByKey(Key); Menu.Retinue().Members.IsValidIndex(Member)) { Menu.Call(Member); return true; }
 		if (Key == EKeys::Delete) { Menu.EmptySetup(); return true; }
 		if (Key == EKeys::Enter) { Menu.Begin(); return true; }
 		return false; // the rest of the menu is covered
@@ -1930,7 +1932,10 @@ void AWarScreen::Raise(FName What)
 	}
 	MagicPage = What == WarHud::MagicId ? (MagicPage < 0 ? 0 : -1) : What == WarHud::MoreMagicId ? MagicPage + 1 : MagicPage;
 	Heroes.Choose(What);
+	UWarVeterans& Veterans = *GetWorld()->GetSubsystem<UWarVeterans>();
+	Comrades.Press(What, Veterans);
 	Grown = WarHud::Growth(Heroes, MagicPage);
+	Comrades.Show(Grown, Veterans);
 }
 
 void AWarScreen::Restart()

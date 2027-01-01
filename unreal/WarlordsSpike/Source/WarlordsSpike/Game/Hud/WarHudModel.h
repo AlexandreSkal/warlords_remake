@@ -270,6 +270,8 @@ namespace WarHud
 		TArray<FWarButton> Abilities;
 		/** On the page of his magic: what he may learn. Buttons turn the pages there, and Skills are his spheres. */
 		TArray<FWarButton> Spells;
+		/** The button of his retinue, and on its page who belongs to it and who may join (FWarRetinuePage). */
+		TArray<FWarButton> Pages, Members, Recruits;
 
 		const FWarButton* On(const FKey& Key) const;
 	};

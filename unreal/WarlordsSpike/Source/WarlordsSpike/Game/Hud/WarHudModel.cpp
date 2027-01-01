@@ -1141,7 +1141,9 @@ FString WarHud::NameOf(const UWarBody& Body)
 		static const TCHAR* Names[] = {TEXT("Gold Mine"), TEXT("Ore Mine"), TEXT("Crystal Mine"), TEXT("Quarry")};
 		return Names[int32(Mine->Kind)];
 	}
-	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	const FString Type = Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+	return !Unit || Unit->OwnName.IsEmpty() || Unit->OwnName == Type ? Type : Unit->OwnName + TEXT(", ") + Type;
 }
 
 TArray<FWarRoute> WarHud::Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units)
@@ -1386,7 +1388,7 @@ FString WarHud::Rival(const UWarMatch& Match, int32 Side)
 
 const FWarButton* WarHud::FGrowth::On(const FKey& Key) const
 {
-	for (const TArray<FWarButton>* Each : {&Buttons, &Skills, &Abilities, &Spells})
+	for (const TArray<FWarButton>* Each : {&Buttons, &Skills, &Abilities, &Spells, &Pages, &Members, &Recruits})
 	{
 		if (const FWarButton* Found = Each->FindByPredicate([&](const FWarButton& One) { return One.Key == Key; }))
 		{
