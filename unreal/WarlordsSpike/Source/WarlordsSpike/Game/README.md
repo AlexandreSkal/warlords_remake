@@ -53,6 +53,12 @@ The rules of a match. The server decides; clients see what is replicated.
   Over the head of who converts, hero, general or Citadel, stand a bar and a percentage (T610): gold the player's, red a rival's that is seen.
 - F10 opens a panel to try the camera and the size of buildings and mines (T530). `War::BuildCell` can change in play:
   never keep it, or a length worked out from it, in a static or a cache; `UWarBuildings::Resize` tells who must follow.
+- `Magic/`: the magic of the heroes (T730), all from `content/mechanics/hero-magic.json`. `FWarHeroMagic` is what he keeps from match to
+  match (spells bought, points of each sphere, and `Extra` and `Degree` for what abilities give); `WarMagic` has the rules without a world:
+  skill, chance, mana by Magery, and `Lessons` and `Learn` for who sells them (`UWarHeroes::Study` saves). `UWarMagic` is the match: what
+  research taught, Gem of Wisdom, Dig, Freeze Magic. Casting is `UWarCombat::CastLearned` in `WarCombatMagic.cpp`, through the order `Cast`
+  of every caster. A new spell is a row in `spells`, `effects` and `words`, and in `charms` when it lasts; with something under "Waits for"
+  nobody can have it. Console: `warlords.HeroStudy` lists what he may buy, `warlords.HeroStudy gem-of-wisdom` buys it.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
   `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:

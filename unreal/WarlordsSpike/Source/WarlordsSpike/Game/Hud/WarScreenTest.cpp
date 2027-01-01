@@ -89,6 +89,19 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 		{
 			Fits(WarHud::Spells(*Test.Match, {Test.Unit(Mage, 1, 600.f, 0.f)}), Mage);
 		}
+		FWarHero Wise; // every spell of the heroes, without the mana for most
+		Wise.Class = TEXT("archmage");
+		for (const FWarSpell& Each : WarMagic::Spells()) { Wise.Magic.Spells.Add(Each.Id); }
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("human-hero"), 1, FVector(900.f, 0.f, 0.f), 0.f, &Wise);
+		TSet<FName> Shown;
+		for (int32 Page = 0; Page < 5; ++Page)
+		{
+			const TArray<FWarButton> Cards = WarHud::Spells(*Test.Match, {Hero}, Page);
+			Fits(Cards, TEXT("hero"));
+			for (const FWarButton& Each : Cards) { Shown.Add(Each.Id); }
+			TestTrue(TEXT("a page holds 16, each with a key of its own"), Cards.Num() <= 16 && Cards.Num() <= WarHud::MostCards);
+		}
+		TestEqual(TEXT("all in five pages, and the card that turns them"), Shown.Num(), 66);
 	}
 	// Nothing is there and nothing can be paid; then all is there, and still nothing can be paid.
 	for (const bool bAll : {false, true})
