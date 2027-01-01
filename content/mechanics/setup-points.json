@@ -4,7 +4,7 @@
   "id": "setup-points",
   "name": "Set-up points",
   "status": "implemented",
-  "category": "production",
+  "category": "economy",
   "summary": "Before a match each side may have points for units that stand beside its hero when it begins. Each unit costs the set-up points of its sheet.",
   "parameters": [
     {"id": "points", "type": "integer", "default": 0, "description": "Points of each side until the player chooses another amount."},

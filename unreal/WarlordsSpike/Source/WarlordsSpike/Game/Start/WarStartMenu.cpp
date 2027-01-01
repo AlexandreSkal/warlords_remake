@@ -19,7 +19,6 @@
 namespace
 {
 	const TCHAR* LayoutFormat = TEXT("warlords-test-layouts");
-	const TCHAR* StartSection = TEXT("Warlords");
 	const TCHAR* StartSetting = TEXT("StartLayout");
 	const FName Asks(TEXT("ask"));
 	const FName Nobody(TEXT("none"));
@@ -273,7 +272,7 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 	FString Last;
 	if (bKeep)
 	{
-		GConfig->GetString(StartSection, StartSetting, Last, GGameUserSettingsIni);
+		GConfig->GetString(*SettingsSection, StartSetting, Last, GGameUserSettingsIni);
 	}
 	Choose(FMath::Max(All.IndexOfByPredicate([&](const FWarLayout& Each) { return Each.Name == Last; }), 0));
 	ReadSetup();
@@ -403,7 +402,7 @@ void UWarStartMenu::Begin()
 	}
 	if (bKeep)
 	{
-		GConfig->SetString(StartSection, StartSetting, *All[Picked].Name, GGameUserSettingsIni);
+		GConfig->SetString(*SettingsSection, StartSetting, *All[Picked].Name, GGameUserSettingsIni);
 		WriteSetup();
 		GConfig->Flush(false, GGameUserSettingsIni);
 	}
@@ -498,9 +497,9 @@ void UWarStartMenu::ReadSetup()
 	bSetup = false;
 	if (bKeep)
 	{
-		GConfig->GetInt(*SetupSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
+		GConfig->GetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
 		FString Kept;
-		GConfig->GetString(*SetupSection, TEXT("SetupArmies"), Kept, GGameUserSettingsIni);
+		GConfig->GetString(*SettingsSection, TEXT("SetupArmies"), Kept, GGameUserSettingsIni);
 		TArray<FString> Texts;
 		Kept.ParseIntoArray(Texts, TEXT(" "));
 		for (const FString& Text : Texts)
@@ -524,6 +523,6 @@ void UWarStartMenu::WriteSetup() const
 			Texts.Add(Each.Value.Text());
 		}
 	}
-	GConfig->SetInt(*SetupSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
-	GConfig->SetString(*SetupSection, TEXT("SetupArmies"), *FString::Join(Texts, TEXT(" ")), GGameUserSettingsIni);
+	GConfig->SetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
+	GConfig->SetString(*SettingsSection, TEXT("SetupArmies"), *FString::Join(Texts, TEXT(" ")), GGameUserSettingsIni);
 }

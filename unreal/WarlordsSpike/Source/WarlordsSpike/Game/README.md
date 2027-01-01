@@ -202,6 +202,10 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
 `unreal/scripts/play_match.sh --menu <folder>`.
 
+`Start/WarSetup`: units bought with set-up points before a match (T729; `content/mechanics/setup-points.json` has who may buy what,
+the prices are `setupPoints` on the unit sheets). `?Setup=20` gives both sides points, `?SetupArmy=dwarves_runelord.1` is what the player
+bought; the menu (key P, `Hud/SWarSetup.cpp`) writes them and keeps the choice. `WarSetup::PutAround` puts any list of units beside a place.
+
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
 buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`. Armies kept under a name (T720) go to

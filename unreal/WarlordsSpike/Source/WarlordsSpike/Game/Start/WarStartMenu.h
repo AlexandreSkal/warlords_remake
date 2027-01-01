@@ -125,8 +125,8 @@ public:
 	/** The map of the campaign over this menu; its battle leaves the menu. */
 	void OpenCampaign();
 
-	/** Where in the settings of the player the set-up is kept. */
-	FString SetupSection = TEXT("Warlords");
+	/** Where in the settings of the player the last layout and the set-up are kept. */
+	FString SettingsSection = TEXT("Warlords");
 	/** Where own layouts are kept. */
 	FString OwnFile;
 

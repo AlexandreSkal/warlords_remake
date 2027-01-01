@@ -7,7 +7,10 @@
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
+#include "Components/BoxComponent.h"
+#include "Engine/CollisionProfile.h"
 #include "Kismet/GameplayStatics.h"
+#include "NavMesh/NavMeshBoundsVolume.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/Paths.h"
 
@@ -139,6 +142,52 @@ bool FWarSetupPlacesTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarSetupGroundTest, "Setup.Ground")
+bool FWarSetupGroundTest::RunTest(const FString&)
+{
+	// Rocks stand for all that cuts the nav mesh: woods, water, cliffs. Within the closed ring the ground is free but out of reach.
+	FSetupWorld Test;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+	const auto Rock = [&](const FVector& Middle, const FVector& Size)
+	{
+		AStaticMeshActor* Made = Test.World->SpawnActor<AStaticMeshActor>(FVector(Middle.X, Middle.Y, Size.Z * 0.5), FRotator::ZeroRotator);
+		Made->SetMobility(EComponentMobility::Movable);
+		Made->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+		Made->SetActorScale3D(Size / 100.0);
+	};
+	const FBox2D Ring(FVector2D(3500.0, -1000.0), FVector2D(5500.0, 1000.0));
+	for (const double Way : {-1.0, 1.0})
+	{
+		Rock(FVector(4500.0 + Way * 950.0, 0.0, 0.0), FVector(100.0, 2000.0, 600.0));
+		Rock(FVector(4500.0, Way * 950.0, 0.0), FVector(2000.0, 100.0, 600.0));
+	}
+	ANavMeshBoundsVolume* Bounds = Test.World->SpawnActor<ANavMeshBoundsVolume>();
+	UBoxComponent* Box = NewObject<UBoxComponent>(Bounds); // a volume gets its brush only in the editor
+	Box->SetBoxExtent(FVector(9000.f, 5000.f, 1000.f));
+	Box->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Box->RegisterComponent();
+	Nav->OnNavigationBoundsUpdated(Bounds);
+	FNavLocation Inside;
+	const bool bBuilt = Test.Until([&]
+	{
+		FPlatformProcess::Sleep(0.002f);
+		return Test.Match->Seconds() > 1.0 && !Nav->IsNavigationBuildInProgress() && Nav->ProjectPointToNavigation(FVector(4500.f, 0.f, 0.f), Inside, FVector(50.f, 50.f, 200.f));
+	}, 60.f) >= 0.f;
+	if (!TestTrue(TEXT("the nav mesh is there, in the ring too"), bBuilt))
+	{
+		return false;
+	}
+	TArray<FName> Types;
+	Types.Init(TEXT("dwarf-infantry"), 50);
+	const TArray<UWarUnit*> Made = WarSetup::PutAround(*Test.Match, 1, Types, Test.At);
+	TestFalse(TEXT("all find room"), Made.Contains(nullptr));
+	for (const UWarUnit* Each : Made)
+	{
+		TestTrue(TEXT("none on the rocks or behind them"), Each && !Ring.IsInside(FVector2D(Each->Place())) && Each->Place().Z < 300.0);
+	}
+	return true;
+}
+
 WAR_TEST(FWarSetupGiveTest, "Setup.Give")
 bool FWarSetupGiveTest::RunTest(const FString&)
 {
@@ -189,7 +238,7 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 	{
 		UWarStartMenu& Menu = *World.World->GetSubsystem<UWarStartMenu>();
 		Menu.OwnFile = FPaths::ProjectIntermediateDir() / TEXT("NoLayoutsOfTheSetupTest.json");
-		Menu.SetupSection = Section;
+		Menu.SettingsSection = Section;
 		Menu.Ask(TEXT("L_Match"), bRemember, [&](const FString&, const FString& Options) { Went = Options; });
 		return Menu;
 	};
