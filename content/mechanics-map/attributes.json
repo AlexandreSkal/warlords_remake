@@ -234,8 +234,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": "Worked out from the attributes (T266). The hero has no spells yet."
+        "state": "done",
+        "note": "Most mana, its recovery and the chance of every spell (T730), levels 0 to 99 in mechanics/spellcaster."
       }
     },
     {

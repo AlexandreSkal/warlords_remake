@@ -89,6 +89,7 @@ struct FWarFighter
 	bool bResistsMissiles = false;
 	bool bBuilding = false;
 	bool bCannotShoot = false;
+	bool bStrikesAir = false;          // whatever its arms say: a spell gave it missiles
 	bool bUp = false;                  // on a wall, where only missiles and fliers reach it
 };
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Game/Magic/WarHeroMagic.h"
 #include "Game/WarTypes.h"
 #include "WarHero.generated.h"
 
@@ -22,6 +23,8 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() int32 Bought[4] = {};
 	/** Points of each EWarSkill on top of what his attributes give. */
 	UPROPERTY() int32 Extra[10] = {};
+	/** His spells and his skill in the spheres (Game/Magic). */
+	UPROPERTY() FWarHeroMagic Magic;
 
 	/** The body he wears, by its id in `heroBodies` (content/art/<race>/style.json), none for his own: looks only, chosen for the match and not saved. */
 	FName Body;

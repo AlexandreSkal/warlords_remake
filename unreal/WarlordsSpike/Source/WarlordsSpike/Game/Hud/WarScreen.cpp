@@ -276,7 +276,7 @@ void AWarScreen::Refresh()
 			NowCards = WarHud::Trade(Now, *Building, *Trading);
 		}
 		break;
-	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen))); break;
+	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen)), SpellPage); break;
 	case EWarDialog::Formations: NowCards = WarHud::Formations(Side(), Chosen); break;
 	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
@@ -812,7 +812,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	if (Id == TEXT("build")) { Open(EWarDialog::Buildings); }
 	else if (Id == TEXT("walls")) { Open(EWarDialog::Walls); }
 	else if (Id == TEXT("produce")) { Open(EWarDialog::Produce); }
-	else if (Id == TEXT("spells")) { Open(EWarDialog::Spells); }
+	else if (Id == TEXT("spells")) { SpellPage = 0; Open(EWarDialog::Spells); }
 	else if (Id == TEXT("trade")) { Open(EWarDialog::Trade); }
 	else if (Id == TEXT("attitudes")) { Open(EWarDialog::Stances); }
 	else if (Id == TEXT("formation")) { Open(EWarDialog::Formations); }
@@ -903,6 +903,12 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 	}
 	if (NowDialog == EWarDialog::Spells)
 	{
+		if (Id == WarHud::MoreSpells())
+		{
+			++SpellPage;
+			Refresh();
+			return;
+		}
 		FWarOrder Cast;
 		Cast.Kind = EWarOrder::Cast;
 		Cast.What = Id;

@@ -540,8 +540,7 @@
      "cost": {"gold": 0, "metal": 0, "crystal": 250, "stone": 0},
      "seconds": 60,
      "effect": "The hero learns a random spell of level 1 or 2, for this battle only.",
-     "requires": [],
-     "waits": true
+     "requires": []
     },
     {
      "id": "arcane-research",
@@ -550,8 +549,7 @@
      "cost": {"gold": 150, "metal": 150, "crystal": 500, "stone": 0},
      "seconds": 120,
      "effect": "The hero learns a random spell of level 3 or 4, for this battle only.",
-     "requires": [],
-     "waits": true
+     "requires": []
     },
     {
      "id": "mysticism",

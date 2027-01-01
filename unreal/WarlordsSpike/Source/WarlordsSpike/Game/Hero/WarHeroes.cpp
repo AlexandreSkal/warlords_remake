@@ -117,6 +117,16 @@ bool UWarHeroes::Buy(EWarAttribute What)
 	return bDone;
 }
 
+bool UWarHeroes::Study(FName What)
+{
+	const bool bDone = Own() && WarMagic::Learn(Hero, What);
+	if (bDone)
+	{
+		Save();
+	}
+	return bDone;
+}
+
 void UWarHeroes::Learn(int32 Experience)
 {
 	if (Own())
@@ -205,6 +215,20 @@ namespace
 			{
 				Heroes->Learn(Args.IsEmpty() ? 0 : FCString::Atoi(*Args[0]));
 			}
+		}));
+	FAutoConsoleCommandWithWorldAndArgs StudyMagic(TEXT("warlords.HeroStudy"), TEXT("The hero of the player buys a spell or a point of a sphere with his ability points; without a name it lists what he may have"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			UWarHeroes* Heroes = World ? World->GetSubsystem<UWarHeroes>() : nullptr;
+			if (!Heroes || !Heroes->Own())
+			{
+				return;
+			}
+			for (const FWarLesson& Each : Args.IsEmpty() ? WarMagic::Lessons(*Heroes->Own()) : TArray<FWarLesson>())
+			{
+				UE_LOG(LogWar, Display, TEXT("%s: %s, %d points. %s"), *Each.Id.ToString(), *Each.Name, Each.Price, *Each.Why);
+			}
+			UE_CLOG(!Args.IsEmpty(), LogWar, Display, TEXT("%s"), Heroes->Study(FName(*Args[0])) ? TEXT("Learned") : TEXT("He cannot have it"));
 		}));
 	FAutoConsoleCommandWithWorld ForgetHero(TEXT("warlords.HeroForget"), TEXT("The hero of the player is new again, from the next match on"),
 		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)

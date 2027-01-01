@@ -12,6 +12,7 @@
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
+#include "Game/Magic/WarMagic.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -331,7 +332,7 @@ FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
 	const FWarTable* Table = FWarCatalog::Get().Table(Merchant, TEXT("cost"));
 	const UWarUnit* Hero = Match->Hero(Number);
 	const int32 Fixed = FWarComputerLevel::Of(Side).Merchant;
-	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
+	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant) + GetWorld()->GetSubsystem<UWarCombat>()->Charmed(*Hero, TEXT("merchant")))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
 	FWarCost Made;
 	for (int32 Index = 0; Index < War::Resources; ++Index)
 	{
@@ -488,7 +489,7 @@ float UWarBuildings::BuildSeconds(const UWarUnit& Unit, FName Type) const
 		Skill = Row ? FCString::Atod(*(*Row)[1]) : Skill;
 	}
 	const double Share = FMath::Max(1.0 - (Skill - Value(TEXT("skill-base"))) * Value(TEXT("skill-share")), 0.1);
-	return FWarBuildingPlan::Of(Type).At(1).Seconds * Share * (1.0 + Learned(Unit.GetSide(), TEXT("build-time"), nullptr, ForBuildings));
+	return FWarBuildingPlan::Of(Type).At(1).Seconds * Share * GetWorld()->GetSubsystem<UWarMagic>()->BuildTimes(Unit.GetSide()) * (1.0 + Learned(Unit.GetSide(), TEXT("build-time"), nullptr, ForBuildings));
 }
 
 FString UWarBuildings::Place(AWarSide& Side, const FWarCommand& Command)

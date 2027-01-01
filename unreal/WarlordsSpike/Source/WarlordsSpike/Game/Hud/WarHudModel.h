@@ -183,8 +183,9 @@ namespace WarHud
 	TArray<FWarButton> Formations(int32 Side, FBodies Selection);
 	/** Cards of all attitudes. */
 	TArray<FWarButton> Stances(FBodies Selection);
-	/** Cards of what the casters among them know, by the one with the most mana. */
-	TArray<FWarButton> Spells(const UWarMatch& Match, FBodies Selection);
+	/** Cards of what the casters among them know, by the one with the most mana. Of more than 16 a page, and a card for the next one. */
+	TArray<FWarButton> Spells(const UWarMatch& Match, FBodies Selection, int32 Page = 0);
+	inline FName MoreSpells() { static const FName Id(TEXT("more-spells")); return Id; }
 	/** The one with the most mana who knows the spell; null without one. */
 	UWarUnit* Caster(const UWarMatch& Match, FBodies Selection, FName Spell);
 	/** Those whose attitude the player sets: his units, else his building. */

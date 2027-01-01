@@ -9,6 +9,7 @@
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Effects/WarEffects.h"
+#include "Game/Magic/WarMagic.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
@@ -1040,6 +1041,95 @@ bool FWarScreenMagesTest::RunTest(const FString&)
 			Other->Stance = Beast->Stance = EWarStance::StandGround;
 			Test.Until([&] { return !Combat.Dread(*Other).IsNone(); }, 200.f);
 		}, [&](FScreenWorld&, UWarCombat& Combat) { return Combat.Dread(*Other).IsNone(); });
+	}
+	return true;
+}
+
+/** Every spell of a hero that works, by its key and by a click on its card: he casts it and pays for it (T730). */
+WAR_TEST(FWarScreenHeroMagicTest, "Hud.Screen.HeroMagic")
+bool FWarScreenHeroMagicTest::RunTest(const FString&)
+{
+	const struct { const TCHAR* Class; const TCHAR* Sphere; } Schools[] = {{TEXT("healer"), TEXT("healing")}, {TEXT("necromancer"), TEXT("necromancy")}, {TEXT("pyromancer"), TEXT("pyromancy")}, {TEXT("druid"), TEXT("nature")},
+		{TEXT("alchemist"), TEXT("alchemy")}, {TEXT("summoner"), TEXT("summoning")}, {TEXT("illusionist"), TEXT("illusion")}, {TEXT("runemaster"), TEXT("rune")}, {TEXT("ice-mage"), TEXT("ice")}, {TEXT("shaman"), TEXT("chaos")}};
+	TSet<FName> Seen;
+	const auto Learned = [](FName Class, TFunctionRef<bool(const FWarSpell&)> May)
+	{
+		FWarHero Made;
+		Made.Level = 4;
+		Made.Class = Class;
+		Made.Extra[int32(EWarSkill::Magery)] = 60;
+		for (int32& Each : Made.Magic.Bought) { Each = 60; }
+		for (const FWarSpell& Each : WarMagic::Spells()) { if (May(Each)) { Made.Magic.Spells.Add(Each.Id); } }
+		return Made;
+	};
+	const auto Cast = [&](const FWarHero& Who, FName Spell, bool bKeys)
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+		Test.Match->Side(1)->ArmyLimit = 100;
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("human-hero"), 1, FVector::ZeroVector, 0.f, &Who);
+		Hero->Stance = EWarStance::StandGround;
+		Combat.GiveMana(*Hero, 1000.f);
+		Test.Player->Select({Hero});
+		const float Full = Combat.Mana(*Hero);
+		const FString Name = Spell.ToString() + (bKeys ? TEXT(" by key") : TEXT(" by click"));
+		bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Press(TEXT("spells"));
+		const auto Card = [&] { return Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; }); };
+		for (int32 Page = 0; Page < 8 && !Card(); ++Page)
+		{
+			const FWarButton* More = Screen.Cards().FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("more-spells"); });
+			if (!More) { break; }
+			const FKey Key = More->Key;
+			bKeys ? (void)Screen.PressKey(Key) : Screen.Pick(TEXT("more-spells"));
+		}
+		const FWarSpell& Of = *WarMagic::Find(Spell);
+		if (!TestTrue(Name + TEXT(": its card, its price and no more than 16 on a page"), Screen.Dialog() == EWarDialog::Spells && Card() && Card()->Why.IsEmpty() && Card()->OtherPrice == FString::Printf(TEXT("%d mana"), Of.Mana)
+			&& Card()->Text.Contains(TEXT("in 100")) && !Card()->Text.Contains(TEXT("{")) && Screen.Cards().Num() <= 16))
+		{
+			return;
+		}
+		const FKey Letter = Card()->Key;
+		bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(Spell);
+		TestTrue(Name + TEXT(": he is told"), Hero->Doing(EWarOrder::Cast) && Hero->Now()->What == Spell && Screen.Dialog() == EWarDialog::None);
+		Test.Run(0.1f);
+		TestTrue(Name + TEXT(": he has paid just that"), FMath::IsNearlyEqual(Full - Combat.Mana(*Hero), float(Of.Mana), 0.2f));
+		Seen.Add(Spell);
+	};
+	for (const auto& School : Schools)
+	{
+		const FWarHero Who = Learned(School.Class, [&](const FWarSpell& Each) { return WarMagic::SphereName(Each.Sphere) == School.Sphere; });
+		for (const FWarSpell& Each : WarMagic::Spells())
+		{
+			if (Each.Works() && (WarMagic::SphereName(Each.Sphere) == School.Sphere || (Each.Sphere == 0 && School.Sphere == FString(TEXT("healing")))))
+			{
+				for (const bool bKeys : {true, false}) { Cast(Who, Each.Id, bKeys); }
+			}
+		}
+	}
+	int32 Work = 0;
+	for (const FWarSpell& Each : WarMagic::Spells()) { Work += Each.Works(); }
+	TestEqual(TEXT("all that work were cast"), Seen.Num(), Work);
+	// One who knows all: page after page.
+	const FWarHero All = Learned(TEXT("archmage"), [](const FWarSpell&) { return true; });
+	for (const FName Spell : {TEXT("shield"), TEXT("doomstones"), TEXT("chaos-plague")}) { for (const bool bKeys : {true, false}) { Cast(All, Spell, bKeys); } }
+
+	// Without the mana nothing happens, and the card says why.
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		FWarHero Poor;
+		Poor.Level = 4;
+		Poor.Class = TEXT("runemaster");
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, &Poor);
+		Test.Player->Select({Hero});
+		bKeys ? (void)Screen.PressKey(EKeys::S) : Screen.Press(TEXT("spells"));
+		const FWarButton* Card = Screen.Cards().FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("stoneskin"); });
+		if (!TestTrue(TEXT("the card says what he lacks"), Card && Card->Why == TEXT("Needs 8 mana more"))) { continue; }
+		const FKey Letter = Card->Key;
+		bKeys ? (void)Screen.PressKey(Letter) : Screen.Pick(TEXT("stoneskin"));
+		TestFalse(TEXT("and he does not cast"), Hero->Doing(EWarOrder::Cast));
 	}
 	return true;
 }

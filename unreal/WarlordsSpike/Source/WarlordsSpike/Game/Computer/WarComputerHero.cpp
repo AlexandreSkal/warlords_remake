@@ -88,5 +88,6 @@ FWarHero WarComputerHero::Make(const FWarUnitType& Base, FName Race, int32 Level
 			}
 		}
 	}
+	WarMagic::Teach(Hero, Race, Dice);
 	return Hero;
 }

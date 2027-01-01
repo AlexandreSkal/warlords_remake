@@ -341,6 +341,7 @@ private:
 	TArray<FWarButton> NowButtons;
 	TArray<FWarButton> NowCards;
 	EWarDialog NowDialog = EWarDialog::None;
+	int32 SpellPage = 0;
 	/** The building whose products the dialog shows. */
 	TWeakObjectPtr<UWarBuilding> DialogOf;
 	/** Kept from one trade to the next; nothing before the first. */

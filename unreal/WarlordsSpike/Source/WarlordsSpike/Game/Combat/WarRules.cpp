@@ -402,7 +402,7 @@ bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
 	{
 		return false;
 	}
-	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir : By.Arms->bGround;
+	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir || By.bStrikesAir : By.Arms->bGround;
 }
 
 float WarRules::ClipSeconds(float Speed, bool bBuilding)

@@ -12,6 +12,7 @@
 #include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Magic/WarMagic.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -114,9 +115,19 @@ namespace
 		}
 	}
 
+	/** The same for a spell of a hero, as he casts it now; {3} are seconds here. */
+	FString SpellText(const UWarMatch& Match, const UWarUnit& Hero, const FWarSpell& Spell)
+	{
+		const UWarMagic& Magic = *Match.GetWorld()->GetSubsystem<UWarMagic>();
+		const int32 Degree = Magic.Degree(Hero, Spell);
+		return FString::Format(*Spell.Says, {Spell.Points[Degree], FString::Printf(TEXT("%.0f"), Combat(Match).SpellReach(Hero, Spell, Degree) / 100.f), FString(), FString::Printf(TEXT("%.0f"), Spell.Seconds[Degree])})
+			+ FString::Printf(TEXT(". Works %d times in 100"), Magic.Chance(Hero, Spell));
+	}
+
 	bool IsCaster(const UWarBody& Body)
 	{
-		bool bKnows = false;
+		const UWarUnit* Hero = Cast<UWarUnit>(&Body);
+		bool bKnows = Hero && !Body.GetWorld()->GetSubsystem<UWarMagic>()->Known(*Hero).IsEmpty();
 		EachSpell(Body.Type, [&](const TArray<FString>&) { bKnows = true; });
 		return bKnows;
 	}
@@ -876,7 +887,8 @@ UWarUnit* WarHud::Caster(const UWarMatch& Match, FBodies Selection, FName Spell)
 	for (UWarBody* Body : Selection)
 	{
 		UWarUnit* Unit = Cast<UWarUnit>(Body);
-		bool bKnows = false;
+		const FWarSpell* OfHero = Unit ? WarMagic::Find(Spell) : nullptr;
+		bool bKnows = OfHero && Match.GetWorld()->GetSubsystem<UWarMagic>()->Knows(*Unit, *OfHero);
 		EachSpell(Body->Type, [&](const TArray<FString>& Row) { bKnows |= FName(*Row[1]) == Spell; });
 		if (Unit && bKnows && (!Best || Combat(Match).Mana(*Unit) > Combat(Match).Mana(*Best)))
 		{
@@ -886,15 +898,35 @@ UWarUnit* WarHud::Caster(const UWarMatch& Match, FBodies Selection, FName Spell)
 	return Best;
 }
 
-TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
+TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection, int32 Page)
 {
+	const auto SkyIsFixed = [&] { return Match.GetWorld()->GetSubsystem<UWarWeather>()->Time() != EWarTime::Cycle; };
 	TArray<FWarButton> Cards;
 	for (const UWarBody* Body : Selection)
 	{
+		if (const UWarUnit* Hero = Cast<UWarUnit>(Body); Hero && UWarMagic::IsHero(*Hero))
+		{
+			for (const FWarSpell* Spell : Match.GetWorld()->GetSubsystem<UWarMagic>()->Known(*Hero))
+			{
+				if (Caster(Match, Selection, Spell->Id) != Hero)
+				{
+					continue; // a mage with more mana has the card
+				}
+				FWarButton& Card = Cards.AddDefaulted_GetRef();
+				Card.Id = Spell->Id;
+				Card.Name = Spell->Name;
+				Card.OtherPrice = FString::Printf(TEXT("%d mana"), Spell->Mana);
+				Card.Text = SpellText(Match, *Hero, *Spell);
+				const int32 Lacks = FMath::CeilToInt32(Spell->Mana - Combat(Match).Mana(*Hero));
+				Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : Spell->More == TEXT("turn") && SkyIsFixed() ? FString(TEXT("The settings hold the time of day")) : FString();
+			}
+			continue;
+		}
 		EachSpell(Body->Type, [&](const TArray<FString>& Row)
 		{
 			const FName Spell(*Row[1]);
-			if (Cards.ContainsByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; }))
+			const UWarUnit* First = Caster(Match, Selection, Spell);
+			if ((First && UWarMagic::IsHero(*First)) || Cards.ContainsByPredicate([&](const FWarButton& Each) { return Each.Id == Spell; }))
 			{
 				return;
 			}
@@ -906,11 +938,20 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection)
 			const UWarUnit* By = Caster(Match, Selection, Spell);
 			const int32 Lacks = FMath::CeilToInt32(FCString::Atof(*Row[2]) - (By ? Combat(Match).Mana(*By) : 0.f));
 			Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : FString();
-			if (Spell == TEXT("light-darkness") && Match.GetWorld()->GetSubsystem<UWarWeather>()->Time() != EWarTime::Cycle)
+			if (Spell == TEXT("light-darkness") && SkyIsFixed())
 			{
 				Card.Why = TEXT("The settings hold the time of day");
 			}
 		});
+	}
+	if (constexpr int32 Most = 16; Cards.Num() > Most)
+	{
+		const int32 Each = Most - 1, Pages = FMath::DivideAndRoundUp(Cards.Num(), Each), This = Page % Pages, Left = FMath::Min(Each, Cards.Num() - This * Each);
+		Cards = TArray<FWarButton>(Cards.GetData() + This * Each, Left);
+		FWarButton& More = Cards.AddDefaulted_GetRef();
+		More.Id = MoreSpells();
+		More.Name = TEXT("More spells");
+		More.Text = FString::Printf(TEXT("Page %d of %d"), This + 1, Pages);
 	}
 	GiveKeys(Cards);
 	return Cards;

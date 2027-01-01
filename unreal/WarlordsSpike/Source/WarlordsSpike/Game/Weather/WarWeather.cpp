@@ -245,6 +245,20 @@ bool UWarWeather::CanClear() const
 	return (IsNight() && Chosen == EWarTime::Cycle) || (Falls != EWarRain::None && ChosenSky == EWarSky::Turns);
 }
 
+void UWarWeather::Darken(bool bNight)
+{
+	if (bNight && !IsNight())
+	{
+		Turn();
+	}
+	if (ChosenSky == EWarSky::Turns)
+	{
+		Falls = EWarRain::Storm;
+		RollAt = (Match ? Match->Seconds() : 0.0) + RollSeconds;
+		StrikeAt = GetWorld()->GetTimeSeconds() + FirstBolt;
+	}
+}
+
 void UWarWeather::Clear()
 {
 	if (IsNight())
