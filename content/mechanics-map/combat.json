@@ -500,7 +500,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "The race of a side's living hero adds or takes points from the Combat of its units, by their race. The bonus ends when the hero dies.",
+        "rule": "The race of a side's living hero adds or takes points from the Combat of its units, by the race of the side and not of the unit: an Ogre hired by Dwarves counts as a Dwarf. A Dark Dwarf hero gives 1 to every engine and golem instead. Heroes get nothing. The bonus ends when the hero dies.",
         "source": "0x512a20, table 0x620bd8; Race_Bonuses.txt",
         "certainty": "confirmed"
       },
@@ -508,7 +508,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "Without the ** rule of the Dark Dwarves."
+        "note": "By the race of the side, with the engines and golems of the Dark Dwarves (T723); no Dark Dwarf hero can be played yet."
       }
     },
     {
@@ -565,7 +565,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Power and radius of each unit are those of the game record (T666). The Resistance of a unit is known for the Dwarves and the Orcs only."
+        "note": "Power and radius of each unit are those of the game record (T666), the Resistance of every unit too, and golems are immune as machines (T723). Animals are not immune yet; in WBC2 they are (0x51dfe0)."
       }
     },
     {
@@ -583,7 +583,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "Half of its own Speed with morale and disease; what research adds stays whole, as in the program (T723)."
       }
     },
     {
@@ -637,7 +637,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "A bonus only makes up for what a disease took (T723)."
       }
     },
     {
@@ -773,7 +773,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "18 s, or 10 s under the level 1 hero; Trolls four times as fast (T666). Undead and researches are missing."
+        "note": "By the whole Health table, 18 s without a hero; Trolls four times as fast (T666); the Undead only at night and twice as fast (T723). The researches for it belong to races we do not have yet."
       }
     },
     {

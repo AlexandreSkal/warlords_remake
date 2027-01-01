@@ -5,11 +5,19 @@
   "name": "Race bonuses",
   "status": "implemented",
   "category": "combat",
-  "summary": "The hero's race changes the Combat of units of each race in the army (rows: unit race, columns: hero race).",
+  "summary": "The hero's race changes the Combat of his army by the race of the side (rows: race of the side, columns: race of its hero).",
+  "parameters": [
+    {
+      "id": "machines",
+      "type": "number",
+      "default": 1,
+      "description": "Combat a Dark Dwarf hero gives to engines and golems of any side, instead of the table."
+    }
+  ],
   "tables": [
     {
       "id": "combat-by-hero-race",
-      "name": "Combat modifier, unit race by hero race",
+      "name": "Combat modifier, race of the side by race of its hero",
       "columns": [
         "Unit race",
         "Barb.",
@@ -60,7 +68,7 @@
           "D.Dwf.",
           0,
           0,
-          "**",
+          1,
           0,
           0,
           0,
@@ -209,5 +217,5 @@
       ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Race_Bonuses.txt. ** : Dark Dwarf heroes grant +1 to any race's Siege Weapon or Golem. Unreal (T255) reads it, without the ** rule."
+  "notes": "Source: WBC2 manual appendix, Race_Bonuses.txt, and the program (0x512a20, table 0x620bd8). The program asks for the race of the side, not of the unit: an Ogre hired by Dwarves counts as a Dwarf, a neutral dragon too (T723). Heroes themselves get nothing, and it ends with the life of the hero."
 }

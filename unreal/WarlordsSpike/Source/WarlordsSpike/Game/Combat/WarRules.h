@@ -58,6 +58,7 @@ struct FWarArms
 	FName Rider;             // its missile is a creature that may live where it lands,
 	int32 RiderOneIn = 0;    // one in so many
 	float KillMana = 0.f;    // for each enemy unit it kills
+	int32 HeroMorale = 0;    // the Morale of the hero of its side grows by this while it lives
 	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
 
 	/** From a unit's or a building's sheet; kept by its id. */

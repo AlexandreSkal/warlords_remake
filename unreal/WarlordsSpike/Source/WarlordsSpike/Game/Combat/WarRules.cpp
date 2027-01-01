@@ -189,6 +189,12 @@ namespace
 			else if (Mechanic == TEXT("poison")) { Arms.Poison = Param(TEXT("power")); }
 			else if (Mechanic == TEXT("disease")) { Arms.Disease = Param(TEXT("power")); }
 			else if (Mechanic == TEXT("petrify")) { Arms.Stone = Param(TEXT("stone")); }
+			else if (Mechanic == TEXT("morale-aura"))
+			{
+				FString Target, Stat;
+				const bool bHero = Params->TryGetStringField(TEXT("target"), Target) && Target == TEXT("hero") && Params->TryGetStringField(TEXT("stat"), Stat) && Stat == TEXT("morale");
+				Arms.HeroMorale = bHero ? Param(TEXT("bonus")) : 0.0;
+			}
 			else if (Mechanic == TEXT("regeneration")) { Arms.RestTimes = Param(TEXT("times")); }
 			else if (Mechanic == TEXT("missile-survivor"))
 			{
