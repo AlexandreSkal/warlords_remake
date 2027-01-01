@@ -575,7 +575,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (ShowsEnd())
 	{
-		if (const FWarButton* Button = Grown.Buttons.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }))
+		if (const FWarButton* Button = Grown.On(Key))
 		{
 			Raise(Button->Id);
 			return true;
@@ -1888,6 +1888,17 @@ void AWarScreen::Raise(FName What)
 		{
 			Heroes.Buy(EWarAttribute(Index));
 		}
+	}
+	for (int32 Index = 0; Index < War::Skills; ++Index)
+	{
+		if (What == FName(WarHud::SkillId + War::Name(EWarSkill(Index))))
+		{
+			Heroes.Buy(EWarSkill(Index));
+		}
+	}
+	if (FString Ability = What.ToString(); Ability.RemoveFromStart(WarHud::AbilityId))
+	{
+		Heroes.BuyAbility(FName(*Ability));
 	}
 	Heroes.Choose(What);
 	Grown = WarHud::Growth(Heroes);

@@ -1208,6 +1208,94 @@ bool FWarScreenHeroTest::RunTest(const FString&)
 	return true;
 }
 
+/** Abilities and single skills beside the attributes, by key and by button (T728). */
+WAR_TEST(FWarScreenAbilitiesTest, "Hud.Screen.HeroAbilities")
+bool FWarScreenAbilitiesTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Heroes.Open(1, TEXT("dwarf-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		TestTrue(TEXT("nothing to buy before he has a class"), Screen.Growth().Abilities.IsEmpty() && Screen.Growth().Skills.IsEmpty());
+		Pick(EKeys::One, TEXT("warrior"));
+		Pick(EKeys::One, TEXT("fighter"));
+		const WarHud::FGrowth& Shown = Screen.Growth();
+		if (!TestTrue(TEXT("ten skills and seven abilities"), Shown.Skills.Num() == 10 && Shown.Abilities.Num() == 7))
+		{
+			return false;
+		}
+		TestTrue(TEXT("a skill with its price"), Shown.Skills[0].Name == TEXT("Combat 14") && Shown.Skills[0].Text == TEXT("+1 for 1 point") && Shown.Skills[0].Key == EKeys::Q);
+		TestTrue(TEXT("one that waits is shown"), Shown.Abilities[0].Name == TEXT("Rune Lore") && Shown.Abilities[0].Why == TEXT("Waits for magic") && Shown.Abilities[0].Key == EKeys::A);
+		TestTrue(TEXT("one on sale, with what it gives"), Shown.Abilities[1].Name == TEXT("Dwarven Armor") && Shown.Abilities[1].Why.IsEmpty() && Shown.Abilities[1].Text == TEXT("4 points: +1 armor against everything"));
+		TestEqual(TEXT("11 points"), Heroes.Own()->Points, 11);
+		Pick(EKeys::A, TEXT("ability-rune-lore"));
+		TestTrue(TEXT("what waits is not sold"), Heroes.Own()->Points == 11 && Heroes.Own()->Abilities.IsEmpty());
+		Pick(EKeys::S, TEXT("ability-dwarven-armor"));
+		TestTrue(TEXT("Dwarven Armor for 4"), Heroes.Own()->Points == 7 && Heroes.Own()->Abilities == TArray<FName>({TEXT("dwarven-armor")}));
+		TestTrue(TEXT("which he has now"), Shown.Abilities[1].bOn && Shown.Abilities[1].Why == TEXT("He has it"));
+		Pick(EKeys::S, TEXT("ability-dwarven-armor"));
+		TestEqual(TEXT("not twice"), Heroes.Own()->Points, 7);
+		const FKey Keys[] = {EKeys::Q, EKeys::W, EKeys::E, EKeys::R, EKeys::T, EKeys::Y, EKeys::U, EKeys::I, EKeys::O, EKeys::P};
+		for (const int32 Index : {0, 9, 0})
+		{
+			Pick(Keys[Index], FName(FString(TEXT("skill-")) + War::Name(EWarSkill(Index))));
+		}
+		TestTrue(TEXT("two of Combat for 1 and 2, one of the last skill for 1"), Heroes.Own()->Points == 3 && Heroes.Own()->Extra[0] == 2 && Heroes.Own()->Extra[9] == 1);
+		TestTrue(TEXT("the third costs 3"), Shown.Skills[0].Name == TEXT("Combat 16") && Shown.Skills[0].Text == TEXT("+1 for 3 points"));
+		Pick(EKeys::G, TEXT("ability-arms-lore"));
+		TestEqual(TEXT("nothing without the points"), Heroes.Own()->Points, 3);
+
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, Heroes.Own());
+		TestTrue(TEXT("his sheet tells what he has"), WarHud::Hero(*Test.Match, *Hero).Abilities == TArray<FString>({TEXT("Dwarven Armor")}));
+	}
+
+	// Every ability of every class of the three races, by its key and by its button.
+	struct FRace { const TCHAR* Race; const TCHAR* Type; };
+	int32 Sold = 0;
+	for (const FRace& Each : {FRace{TEXT("dwarves"), TEXT("dwarf-hero")}, FRace{TEXT("humans"), TEXT("human-hero")}, FRace{TEXT("orcs"), TEXT("orc-hero")}})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		Test.Match->Side(1)->Race = Each.Race;
+		Heroes.Open(1, Each.Type, FString());
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		FWarHero Any;
+		Any.Level = 3;
+		for (const FName Profession : Any.Choices(Each.Race))
+		{
+			FWarHero Called = Any;
+			Called.Choose(Each.Race, Profession);
+			for (const FName Class : Called.Choices(Each.Race))
+			{
+				for (const bool bKeys : {true, false})
+				{
+					Heroes.Forget();
+					Heroes.Learn(1000000);
+					Screen.Raise(Profession);
+					Screen.Raise(Class);
+					for (const FWarButton& Button : TArray<FWarButton>(Screen.Growth().Abilities))
+					{
+						bKeys ? (void)Screen.PressKey(Button.Key) : Screen.Raise(Button.Id);
+						const FName Ability(*Button.Id.ToString().RightChop(8));
+						TestEqual(FString::Printf(TEXT("%s, %s: %s"), Each.Race, *Class.ToString(), *Button.Name), Heroes.Own()->Abilities.Contains(Ability), Button.Why.IsEmpty());
+						Sold += Button.Why.IsEmpty();
+					}
+				}
+			}
+		}
+	}
+	TestTrue(FString::Printf(TEXT("all were bought: %d"), Sold), Sold > 2 * 40);
+	return true;
+}
+
 WAR_TEST(FWarScreenSheetTest, "Hud.Screen.HeroSheet")
 bool FWarScreenSheetTest::RunTest(const FString&)
 {

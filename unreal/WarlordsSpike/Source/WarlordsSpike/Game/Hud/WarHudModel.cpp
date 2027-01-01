@@ -11,6 +11,7 @@
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Economy/WarTrade.h"
+#include "Game/Hero/WarAbility.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
@@ -1223,6 +1224,8 @@ namespace
 	const FKey LevelKeys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	const TCHAR* AttributeNames[War::Attributes] = {TEXT("Strength"), TEXT("Dexterity"), TEXT("Intelligence"), TEXT("Charisma")};
 	const FKey GrowthKeys[WarHud::GrowthButtons] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven};
+	const FKey SkillKeys[War::Skills] = {EKeys::Q, EKeys::W, EKeys::E, EKeys::R, EKeys::T, EKeys::Y, EKeys::U, EKeys::I, EKeys::O, EKeys::P};
+	const FKey AbilityKeys[WarHud::AbilityButtons] = {EKeys::A, EKeys::S, EKeys::D, EKeys::F, EKeys::G, EKeys::H, EKeys::J};
 
 	FString Capital(FName Id)
 	{
@@ -1288,6 +1291,11 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 		const int32 Skill = Sheet.Skills[Index];
 		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill)});
 	}
+	for (const FName Each : Learned.Abilities)
+	{
+		const FWarAbility* Known = FWarAbility::Find(Each);
+		Made.Abilities.Add(Known ? Known->Name : Each.ToString());
+	}
 	return Made;
 }
 
@@ -1327,6 +1335,18 @@ FString WarHud::Rival(const UWarMatch& Match, int32 Side)
 	return Name.IsEmpty() ? FString(TEXT("The enemy")) : FString::Printf(TEXT("The computer (%s)"), *Name);
 }
 
+const FWarButton* WarHud::FGrowth::On(const FKey& Key) const
+{
+	for (const TArray<FWarButton>* Each : {&Buttons, &Skills, &Abilities})
+	{
+		if (const FWarButton* Found = Each->FindByPredicate([&](const FWarButton& One) { return One.Key == Key; }))
+		{
+			return Found;
+		}
+	}
+	return nullptr;
+}
+
 WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)
 {
 	FGrowth Made;
@@ -1344,23 +1364,28 @@ WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)
 
 	const FWarUnitType Now = Hero->Grown(Heroes.Base());
 	const TArray<FName> Choices = Hero->Choices(Heroes.Race());
-	const auto Add = [&](FName Id, const FString& Name, const FString& Text, const FString& Why)
+	const auto Put = [](TArray<FWarButton>& Into, TConstArrayView<FKey> Keys, FName Id, const FString& Name, const FString& Text, const FString& Why)
 	{
-		if (Made.Buttons.Num() < GrowthButtons)
+		if (Into.Num() < Keys.Num())
 		{
-			FWarButton& Button = Made.Buttons.AddDefaulted_GetRef();
-			Button.Key = GrowthKeys[Made.Buttons.Num() - 1];
+			FWarButton& Button = Into.AddDefaulted_GetRef();
+			Button.Key = Keys[Into.Num() - 1];
 			Button.Id = Id;
 			Button.Name = Name;
 			Button.Text = Text;
 			Button.Why = Why;
 		}
 	};
+	const auto PutPriced = [&](TArray<FWarButton>& Into, TConstArrayView<FKey> Keys, FName Id, const FString& Name, int32 Price)
+	{
+		Put(Into, Keys, Id, Name, Price ? FString::Printf(TEXT("+1 for %d point%s"), Price, Price == 1 ? TEXT("") : TEXT("s")) : TEXT("at its most"),
+			!Price ? TEXT("At its most") : Price > Hero->Points ? TEXT("Not enough ability points") : TEXT(""));
+	};
 	for (const FName Choice : Choices)
 	{
 		FWarHero After = *Hero;
 		After.Choose(Heroes.Race(), Choice);
-		Add(Choice, Capital(Choice), Difference(Now, After.Grown(Heroes.Base())), FString());
+		Put(Made.Buttons, GrowthKeys, Choice, Capital(Choice), Difference(Now, After.Grown(Heroes.Base())), FString());
 	}
 	if (!Choices.IsEmpty())
 	{
@@ -1371,10 +1396,17 @@ WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)
 		Made.Lines.Add(FString::Printf(TEXT("Ability points: %d"), Hero->Points));
 		for (int32 Index = 0; Index < War::Attributes; ++Index)
 		{
-			const int32 Price = Hero->Price(Heroes.Base(), EWarAttribute(Index));
-			Add(War::Name(EWarAttribute(Index)), FString::Printf(TEXT("%s %d"), AttributeNames[Index], Now.Attributes[Index]),
-				Price ? FString::Printf(TEXT("+1 for %d points"), Price) : TEXT("at its most"),
-				!Price ? TEXT("At its most") : Price > Hero->Points ? TEXT("Not enough ability points") : TEXT(""));
+			PutPriced(Made.Buttons, GrowthKeys, War::Name(EWarAttribute(Index)), FString::Printf(TEXT("%s %d"), AttributeNames[Index], Now.Attributes[Index]), Hero->Price(Heroes.Base(), EWarAttribute(Index)));
+		}
+		for (int32 Index = 0; Index < War::Skills; ++Index)
+		{
+			const FString Name = War::Name(EWarSkill(Index));
+			PutPriced(Made.Skills, SkillKeys, FName(SkillId + Name), FString::Printf(TEXT("%s %d"), *Capital(FName(*Name)), Now.Skills[Index]), Hero->Price(Heroes.Base(), EWarSkill(Index)));
+		}
+		for (const FWarAbility* Each : Hero->Offered(Heroes.Race()))
+		{
+			Put(Made.Abilities, AbilityKeys, FName(AbilityId + Each->Id.ToString()), Each->Name, FString::Printf(TEXT("%d points: %s"), Each->Price, *Each->Text), Hero->WhyNot(Heroes.Race(), Each->Id));
+			Made.Abilities.Last().bOn = Hero->Abilities.Contains(Each->Id);
 		}
 	}
 	return Made;

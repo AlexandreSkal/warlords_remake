@@ -121,6 +121,7 @@ struct FWarHeroPanel
 	TArray<TPair<FString, FString>> Lines;
 	TArray<TPair<FString, FString>> Attributes;
 	TArray<TPair<FString, FString>> Skills;
+	TArray<FString> Abilities;
 };
 
 /** A saved group, for its picture at the left. */
@@ -262,8 +263,16 @@ namespace WarHud
 		TArray<FString> Lines;
 		/** What he may choose now: professions, classes or attributes; at most GrowthButtons. */
 		TArray<FWarButton> Buttons;
+		/** And beside attributes, by EWarSkill: one more of a skill. Their ids begin with "skill-", as an ability may have the same name. */
+		TArray<FWarButton> Skills;
+		/** What his race and class offer; their ids begin with "ability-". bOn: he has it. */
+		TArray<FWarButton> Abilities;
+
+		const FWarButton* On(const FKey& Key) const;
 	};
-	constexpr int32 GrowthButtons = 7;
+	constexpr int32 GrowthButtons = 7, AbilityButtons = 7;
+	/** What their ids begin with. */
+	const FString SkillId = TEXT("skill-"), AbilityId = TEXT("ability-");
 	FGrowth Growth(const UWarHeroes& Heroes);
 }
 
