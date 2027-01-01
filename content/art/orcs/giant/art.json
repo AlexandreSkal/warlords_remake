@@ -2309,8 +2309,8 @@
       ]
     },
     "animation/convert": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

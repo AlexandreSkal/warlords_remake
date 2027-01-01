@@ -13,6 +13,8 @@ of its clips, which says the `flySpeed` of each. `walk_speeds` does the same wit
 without the bones ball_l and ball_r; it is made smaller or larger with `size` (T571).
 `lift` (cm, T719) lets a flier hang that much higher than its clips do; its capsule grows as much, so that clicks, arrows and
 the life bar follow.
+`attack_back` (T727) names the clip of the blow that follows `attack` in a row, each beginning where the other ends; `blow_blend` is
+how many seconds such a unit takes from standing into a blow and out of it.
 The units are those of unreal/units/*.json, made by import_light_unit.py; files named after the script do only those."""
 import glob
 import json
@@ -48,8 +50,9 @@ for file in [os.path.join(REPO, "unreal", f) for f in sys.argv[1:]] or sorted(gl
             "lies": u.get("lies", ()),
             "forward": u.get("capsule", {}).get("forward", 0),
             "lift": u.get("lift", 0),
+            "blow_blend": u.get("blow_blend", 0.2),
             "half": u.get("capsule", {}).get("half_height"),
-            "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "idle_extra", "convert", "death", "get_up") if k in u},
+            "others": {k: f"{u['folder']}/A_{u['name']}_{u[k]}" for k in ("attack", "attack_back", "idle_extra", "convert", "death", "get_up") if k in u},
         }
 materials = unreal.MaterialEditingLibrary
 USAGE = unreal.MaterialUsage.MATUSAGE_INSTANCED_SKINNED_MESH
@@ -147,6 +150,7 @@ def add_clips(path, spec):
                                          for front, side in (spec["wheel"] or {}).get("at", ()) for way in (1, -1)])
     clips.set_editor_property("lies", [unreal.Vector2D(front, right) for front, right in spec["lies"]])
     clips.set_editor_property("lift", spec["lift"])
+    clips.set_editor_property("blow_blend", spec["blow_blend"])
     for name, clip in spec["others"].items():
         clips.set_editor_property(name, eal.load_asset(clip))
     if spec["lift"]:  # from the size in its file, so that a second run changes nothing

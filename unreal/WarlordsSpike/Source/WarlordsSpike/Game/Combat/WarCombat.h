@@ -148,6 +148,7 @@ private:
 		bool bMurders = false;        // this blow kills a unit outright
 		int32 MissedBy = 0;           // points above the chance of the shot; 0 or less is a hit
 		bool bSwinging = false, bClip = false, bLanded = false;
+		bool bBack = true;            // the blow in hand is the one that follows another (URTSUnitClips::AttackBack); so the next is not
 
 		// Standing by itself
 		FVector Post = FVector::ZeroVector;

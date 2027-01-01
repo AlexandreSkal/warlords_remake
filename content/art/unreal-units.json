@@ -1,7 +1,7 @@
 {
   "format": "warlords-unreal-units",
   "version": 1,
-  "audited": "2026-12-31T16:44:32Z",
+  "audited": "2027-01-01T16:06:53Z",
   "units": [
     {
       "blueprint": "/Game/Warlords/AxeWoman/BP_AxeWomanUnit",
@@ -471,7 +471,7 @@
       "topBone": "root",
       "triangles": 5970,
       "vertices": 5476,
-      "farVertices": 467,
+      "farVertices": 464,
       "versions": 4,
       "colorTexture": 2048,
       "otherTexture": 1024,
@@ -480,11 +480,11 @@
       "gaits": [
         {
           "clip": "Walk",
-          "speed": 176
+          "speed": 461
         },
         {
           "clip": "Run",
-          "speed": 451
+          "speed": 640
         }
       ],
       "movingClips": []

@@ -90,6 +90,16 @@ RTSUnitAnimation::FPlay RTSUnitAnimation::Choose(const URTSUnitClips& Clips, flo
 	return {Clips.Idle, 1.f, true};
 }
 
+float RTSUnitAnimation::BlendSeconds(const URTSUnitClips& Clips, const UAnimSequence* Was, const UAnimSequence* Next)
+{
+	const bool bWas = Clips.Strikes(Was), bIs = Clips.Strikes(Next);
+	if (bWas && bIs && Was != Next)
+	{
+		return 0.f;
+	}
+	return bWas || bIs ? Clips.BlowBlend : BlendTime;
+}
+
 /** A clip the unit's Blueprint plays by itself (BP_StrategyUnit: when it interacts). */
 static UAnimSequence* ActionOf(USkeletalMeshComponent& Body)
 {
@@ -239,7 +249,7 @@ void URTSUnitRenderer::Show(FUnit& Unit)
 	Unit.Clip = nullptr;
 	Unit.ToExtra = FMath::FRandRange(LeastStand, MostStand);
 	Dye(Unit);
-	Animate(Unit, 0.f, 0.f);
+	Animate(Unit, false, 0.f);
 }
 
 void URTSUnitRenderer::Hide(FUnit& Unit)
@@ -263,7 +273,7 @@ void URTSUnitRenderer::Hide(FUnit& Unit)
 	Unit.Clip = nullptr;
 }
 
-void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
+void URTSUnitRenderer::Animate(FUnit& Unit, bool bBlend, float DeltaTime)
 {
 	const URTSUnitClips& Clips = *Unit.Clips;
 	RTSUnitAnimation::FPlay Play = RTSUnitAnimation::Choose(Clips, (Unit.Legs ? Unit.Legs->Velocity : Unit.Owner->GetVelocity()).Size2D(),
@@ -302,7 +312,7 @@ void URTSUnitRenderer::Animate(FUnit& Unit, float Blend, float DeltaTime)
 		Data.SequenceIndex = *Known;
 		Data.Position = Start;
 		Data.PlayRate = Play.Rate;
-		Data.BlendTime = Blend;
+		Data.BlendTime = bBlend ? RTSUnitAnimation::BlendSeconds(Clips, Unit.Clip.Get(), Play.Clip) : 0.f;
 		Data.LoopMode = Play.bLoop ? EAnimSequenceTrackLoopMode::Loop : EAnimSequenceTrackLoopMode::Clamp;
 		Batch.Animation->SetAutoPlayData(Piece.Track, 0, Data);
 	}
@@ -371,7 +381,7 @@ float URTSUnitRenderer::LiftOf(const FUnit& Unit) const
 	{
 		return 0.f;
 	}
-	if (!Clip || Clip != Clips.Attack)
+	if (!Clips.Strikes(Clip))
 	{
 		return Clips.Lift * Unit.High;
 	}
@@ -461,7 +471,7 @@ void URTSUnitRenderer::Tick(float DeltaTime)
 		}
 		if (Unit.Pieces[0].Track != INDEX_NONE)
 		{
-			Animate(Unit, BlendTime, DeltaTime);
+			Animate(Unit, true, DeltaTime);
 			Move(Unit, Army, (uint32(Index) + Turn) % LookEvery == 0);
 		}
 	}
@@ -526,23 +536,36 @@ bool URTSUnitRenderer::Chest(const AActor& Owner, FVector& Place) const
 {
 	const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Owner == &Owner; });
 	const UAnimSequence* Clip = Unit ? Unit->Clip.Get() : nullptr;
-	const USkeletalMeshComponent* Own = Clip && !Unit->Pieces.IsEmpty() ? Unit->Pieces[0].Own.Get() : nullptr;
-	if (!Own || !Clip->GetSkeleton())
+	if (!Clip || !Clip->GetSkeleton())
+	{
+		return false;
+	}
+	int32 Bone = INDEX_NONE;
+	for (const TCHAR* Name : {TEXT("spine_02"), TEXT("spine_01"), TEXT("pelvis")})
+	{
+		Bone = Bone == INDEX_NONE ? Clip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(Name) : Bone;
+	}
+	return PoseOf(*Unit, Bone, FVector::ZeroVector, Place);
+}
+
+bool URTSUnitRenderer::OnBone(const AActor& Owner, FName Bone, const FVector& Off, FVector& Place) const
+{
+	const FUnit* Unit = Units.FindByPredicate([&](const FUnit& Each) { return Each.Owner == &Owner; });
+	const UAnimSequence* Clip = Unit ? Unit->Clip.Get() : nullptr;
+	return Clip && Clip->GetSkeleton() && PoseOf(*Unit, Clip->GetSkeleton()->GetReferenceSkeleton().FindBoneIndex(Bone), Off, Place);
+}
+
+bool URTSUnitRenderer::PoseOf(const FUnit& Unit, int32 Bone, const FVector& Off, FVector& Place) const
+{
+	const UAnimSequence* Clip = Unit.Clip.Get();
+	const USkeletalMeshComponent* Own = Unit.Pieces.IsEmpty() ? nullptr : Unit.Pieces[0].Own.Get();
+	if (!Own || Bone == INDEX_NONE)
 	{
 		return false;
 	}
 	const FReferenceSkeleton& Bones = Clip->GetSkeleton()->GetReferenceSkeleton();
-	int32 Bone = INDEX_NONE;
-	for (const TCHAR* Name : {TEXT("spine_02"), TEXT("spine_01"), TEXT("pelvis")})
-	{
-		Bone = Bone == INDEX_NONE ? Bones.FindBoneIndex(Name) : Bone;
-	}
-	if (Bone == INDEX_NONE)
-	{
-		return false;
-	}
-	const double Long = FMath::Max(double(Clip->GetPlayLength()), 0.001), Played = Unit->RateFrom + (GetWorld()->GetTimeSeconds() - Unit->RateSince) * Unit->Rate;
-	const FAnimExtractContext When(Unit->bLoops ? FMath::Fmod(Played, Long) : FMath::Min(Played, Long));
+	const double Long = FMath::Max(double(Clip->GetPlayLength()), 0.001), Played = Unit.RateFrom + (GetWorld()->GetTimeSeconds() - Unit.RateSince) * Unit.Rate;
+	const FAnimExtractContext When(Unit.bLoops ? FMath::Fmod(Played, Long) : FMath::Min(Played, Long));
 	FTransform Pose = FTransform::Identity;
 	for (; Bone != INDEX_NONE; Bone = Bones.GetParentIndex(Bone))
 	{
@@ -550,8 +573,8 @@ bool URTSUnitRenderer::Chest(const AActor& Owner, FVector& Place) const
 		Clip->GetBoneTransform(Each, FSkeletonPoseBoneIndex(Bone), When, false);
 		Pose = Pose * Each;
 	}
-	Place = PlaceOf(*Unit) + Own->GetComponentTransform().TransformPosition(Pose.GetLocation()) - Unit->Root->GetComponentLocation()
-		+ FVector(0.0, 0.0, Unit->Lifted * Unit->Root->GetComponentScale().Z);
+	Place = PlaceOf(Unit) + Own->GetComponentTransform().TransformPosition(Pose.TransformPosition(Off)) - Unit.Root->GetComponentLocation()
+		+ FVector(0.0, 0.0, Unit.Lifted * Unit.Root->GetComponentScale().Z);
 	return true;
 }
 
