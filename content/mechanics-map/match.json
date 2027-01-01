@@ -113,11 +113,11 @@
       "name": "Starting army by unit points",
       "group": "Set-up",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
         "rule": "With 1 to 50 unit set-up points, each side buys units from the hero's retinue and the basic units of its race before the match. Handicapping (multiplayer only) gives extra points to the side with the weaker hero.",
-        "source": "manual pp. 10-11, 31",
-        "certainty": "manual"
+        "source": "program 0x43d8d0; manual pp. 10-11, 31",
+        "certainty": "confirmed"
       },
       "values": "attributes/setup-points",
       "links": [
@@ -126,8 +126,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Basic units: see production/setup-points (T729). Not yet: the retinue; handicapping is for several players."
       }
     },
     {

@@ -5,6 +5,7 @@
 # FIRST_SEED (1): each match has its own seed, from this one on.
 # LONGEST (5400): seconds of play after which a match ends without a winner.
 # LEVELS ("emperor squire"): the levels of both sides; without it they have none.
+# SETUP (0): set-up points of both sides, 0 to 50 (T729).
 # JOBS (1): matches at the same time; each takes about 4 GB of memory.
 # MATCH_MAP (L_Match): the map, such as L_Westeros.
 # MATCHES_DIR: where the records go (warlords-media/matches beside the checkout).
@@ -27,7 +28,7 @@ out="$(realpath "$out")"
 build="$(git -C "$here" rev-parse --short HEAD)"
 git -C "$here" diff --quiet HEAD -- ../WarlordsSpike/Source ../../content || build="$build+"
 read -r one two <<< "${LEVELS:-}" || true
-levels="${one:+?Level1=$one}${two:+?Level2=$two}"
+levels="${one:+?Level1=$one}${two:+?Level2=$two}${SETUP:+?Setup=$SETUP}"
 export engine project map out batch build here levels
 one() {
   seed="$1"; log="$out/logs/$batch-$seed.log"

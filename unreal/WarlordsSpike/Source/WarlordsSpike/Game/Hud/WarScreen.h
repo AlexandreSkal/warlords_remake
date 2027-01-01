@@ -299,7 +299,7 @@ private:
 	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
-	bool PressStartKey(const FKey& Key);
+	bool PressStartKey(const FKey& Key, bool bShift);
 	bool PressCampaignKey(const FKey& Key);
 	bool PressBenchKey(const FKey& Key, bool bCtrl, bool bShift);
 	bool PressSoundKey(const FKey& Key);
@@ -341,6 +341,7 @@ private:
 	TArray<FWarButton> NowButtons;
 	TArray<FWarButton> NowCards;
 	EWarDialog NowDialog = EWarDialog::None;
+	int32 SpellPage = 0;
 	/** The building whose products the dialog shows. */
 	TWeakObjectPtr<UWarBuilding> DialogOf;
 	/** Kept from one trade to the next; nothing before the first. */
@@ -367,6 +368,8 @@ private:
 	TWeakObjectPtr<UWarBody> LastIdle;
 	TWeakObjectPtr<UWarBody> LastProducer;
 	WarHud::FGrowth Grown;
+	/** The page of his magic there, -1 for none. */
+	int32 MagicPage = -1;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

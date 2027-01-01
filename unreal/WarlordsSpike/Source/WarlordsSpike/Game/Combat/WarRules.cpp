@@ -388,7 +388,7 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 
 float WarRules::LeastReach(const FWarFighter& By)
 {
-	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
+	const FWarTable* Table = By.Arms->bLeastRange && !By.bStrikesAir ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
 	return Table ? Table->At(By.Range) * War::ShotCell() : 0.f;
 }
 
@@ -402,7 +402,7 @@ bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
 	{
 		return false;
 	}
-	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir : By.Arms->bGround;
+	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir || By.bStrikesAir : By.Arms->bGround;
 }
 
 float WarRules::ClipSeconds(float Speed, bool bBuilding)

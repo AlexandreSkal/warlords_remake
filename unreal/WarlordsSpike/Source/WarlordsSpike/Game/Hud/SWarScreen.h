@@ -92,6 +92,9 @@ private:
 	TSharedRef<SWidget> LevelChoice();
 	/** In SWarStartMenu.cpp. */
 	TSharedRef<SWidget> StartMenu();
+	/** The units bought before the match (T729). In SWarSetup.cpp. */
+	TSharedRef<SWidget> SetupPage();
+	TSharedRef<SWidget> SetupAmount(FWords Text, bool bSmallSteps);
 	TSharedRef<SWidget> TestTools();
 	TSharedRef<SWidget> Choice(FWords Label, TFunction<TArray<FName>()> Items, TFunction<void(FName)> Pick, TFunction<FString(FName)> Name = nullptr);
 	/** A line to write a name in. Enter: when Enter is pressed; Changed: at each letter. */

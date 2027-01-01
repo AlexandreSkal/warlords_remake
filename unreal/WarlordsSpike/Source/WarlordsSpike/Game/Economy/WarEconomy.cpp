@@ -286,6 +286,15 @@ void UWarEconomy::Pay()
 		}
 		Side->Receive(Mine->Kind, Whole + FMath::RoundToInt32(Learned(*Mine))); // what a research adds is not taken out of the mine
 	}
+	for (AWarSide* Side : Match->Sides())
+	{
+		const UWarUnit* Hero = Match->Hero(Side->Number);
+		for (int32 Index = 0; Hero && Index < War::Resources; ++Index)
+		{
+			const FWarHero& He = Hero->Learned();
+			Side->Receive(EWarResource(Index), He.Gift(TEXT("income"), War::Name(EWarResource(Index))) + He.Gift(TEXT("income"), TEXT("all")));
+		}
+	}
 }
 
 void UWarEconomy::Razed(UWarMine& Mine, const UWarBody* By)

@@ -23,8 +23,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "By the Magery of the hero (T730); he begins with a point for each of his levels, as in the program. The start options of a battle that give more are not there."
       }
     },
     {
@@ -45,8 +45,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Magery, Meditation and Freeze Magic (T730); no race of ours has Summon Mana for heroes."
       }
     },
     {
@@ -56,7 +56,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "The mana is spent whether the spell works or not. Casting = sphere skill + Magery bonus + spell modifier + items + research (2 a level). Chance: 0% at 0, 10% at 1, 20% at 2, 40% at 5, 60% at 10, 90% at 20, 100% at 30. Gem of Wisdom adds 20 to 40 points to the next one.",
+        "rule": "The mana is spent whether the spell works or not. Casting = sphere skill + Magery bonus + spell modifier + items + research (2 a level). Chance: 10% at 0, below it and at 1, 20% at 2, 40% at 5, 60% at 10, 90% at 20, 100% at 30. Gem of Wisdom adds 20 to 40 points to the next one.",
         "source": "0x565110, 0x406ae0, table 0x619210",
         "certainty": "confirmed"
       },
@@ -66,8 +66,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T730, mechanics/hero-magic, table chance. Items are not in the game."
       }
     },
     {
@@ -86,8 +86,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "The order works at the next step; he then makes the gesture of his attack, which costs the time of one blow (T730)."
       }
     },
     {
@@ -106,8 +106,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": "Height does not change magic, as in T248, 8."
+        "state": "done",
+        "note": "For heroes (T730): Command and Heroism, at most 19, times the Mastery. Height does not change magic, as in T248, 8."
       }
     },
     {
@@ -126,8 +126,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "The three strengths of every spell work (T730). Heroes of computers have Mastery from level 9 and Grand Mastery from 16, as in the program; a player buys them as abilities (T728)."
       }
     },
     {
@@ -148,8 +148,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Class, prices 1 1 1 1 2 2 2 4 4 6, a point of sphere skill for 1 more each time, saved with the hero (T730, WarMagic::Lessons and Learn). On the end screen: button Magic, key 5, with pages of six spells. Rune Lore, Chanting, Herbalism, Disguise and Fires of Hades open a second sphere (T728)."
       }
     },
     {
@@ -170,8 +170,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Armor counts against every damage spell (T730). Scare, Awe, Poison Cloud and Chaos Plague throw no dice in the program: only who is immune is spared. Mutate waits."
       }
     },
     {
@@ -191,8 +191,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "T730. Ours: a spell cast again begins anew and does not add up with itself."
       }
     },
     {
@@ -213,8 +213,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Stonecall and Daemongate of heroes: army limit, exactly the experience of the spell (T730). Most other creatures have no model yet; no portals, guardians or illusions."
       }
     },
     {
@@ -407,8 +407,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "All work (T730). Silver Arrow pierces like an arrow."
       }
     },
     {
@@ -429,8 +429,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Heal Self, Cure, Blessing, White Ward, Heal Group, Invigorate, Sunshine, Major Healing, Life Ward. Wait: Resurrection."
       }
     },
     {
@@ -451,8 +451,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Poison Cloud, Vampirism, Darkstorm, Ring of Ice. Wait: Raise Skeleton, Raise Zombie, Black Portal, Raise Wight, Call the Dead, Raise Champion."
       }
     },
     {
@@ -472,8 +472,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Hand of Flame, Soul Flame, Cauterize, Resist Fire, Ring of Fire, Firebreath, Berserker, Pillar of Fire, Armageddon. Wait: Fire Elemental. Hand of Flame lands at once, without the flight of its flames."
       }
     },
     {
@@ -494,8 +494,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Gemberry, Entangle, Shillelagh, Call Lightning. Wait: Summon Sprite, Summon Unicorn, Wall of Thorns, Summon Treant, Change Weather, Elementalism."
       }
     },
     {
@@ -516,8 +516,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Charm, Acquire. Wait: Lesser Item, Transmute, Stone Golem, Minor Item, Summon Guardian, Major Item, Bronze Golem, Create Artifact."
       }
     },
     {
@@ -538,8 +538,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Phantom Steed, Blink, Home Portal, Daemongate. Wait: Summon Quasit, Circle of Power, Summon Imp, Eye of Oros, Soulharvest, Banish."
       }
     },
     {
@@ -560,8 +560,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Shadowform, Scare, Light/Darkness, Awe. Wait: Spectral Horde, Dragonfear, Invisibility, Call Shadow, Mutate, Transform."
       }
     },
     {
@@ -582,8 +582,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Stoneskin, Gem of Wisdom, Dig, Earthpower, Resist Magic, Doomstones, Resist Missile, Stonecall. Wait: Summon Guardian, Rune Item. Doomstones of a hero strikes all at once; that of the RuneLord stays ours (T656)."
       }
     },
     {
@@ -593,7 +593,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "Level 1: Hand of Ice (10 mana, +4): 20/30/40. Storm (8, 0). Ice Armor (14, 0): armor +1/2/3 for 1/2/2 min. Calm (10, 0): removes all effects, radius x1/2/3. Freeze (25, -2): Speed -6/8/10. Wall of Ice (4, 0): 10/20/30 min. Level 2: Ring of Ice (30, -2): 80/160/320 within 7. Freeze Magic (40, -4): stops all mana for 2/4/6 min and gives Ice casters +6/8/10. Level 3: Ice Floe (30, -3): 40/60/60 at range 12. Level 4: Ice Storm (65, -6): 100/200/300 to units and buildings.",
+        "rule": "Level 1: Hand of Ice (10 mana, +4): 20/30/40. Storm (8, 0). Ice Armor (14, 0): armor +2/3/4 for 1/2/2 min. Calm (10, 0): removes all effects, radius x1/2/4. Freeze (25, -2): Speed -6/8/10. Wall of Ice (4, 0): 10/20/30 min. Level 2: Ring of Ice (30, -2): 80/160/320 within 7. Freeze Magic (40, -4): stops all mana for 2/4/6 min and gives Ice casters +6/8/10. Level 3: Ice Floe (30, -3): 40/60/60 at range 12. Level 4: Ice Storm (65, -6): 100/200/300 to units and buildings.",
         "source": "cost and modifier table 0x6271c0; spells.json; 0x56fc50. In the program Calm grows x1/2/4, not x1/2/3",
         "certainty": "confirmed"
       },
@@ -604,8 +604,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Hand of Ice, Storm, Ice Armor, Calm, Ring of Ice, Freeze, Ice Floe, Freeze Magic, Ice Storm. Wait: Wall of Ice. Hand of Ice is the one of the Black Mage: each shard strikes the first on its way."
       }
     },
     {
@@ -625,8 +625,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Work (T730): Morph Combat, Morph Speed, Morph Health, Morph Damage, Morph Tower, Drain Mana, Learn Spell, Wildfire, Chaos Plague. Wait: Morph Resources."
       }
     }
   ]

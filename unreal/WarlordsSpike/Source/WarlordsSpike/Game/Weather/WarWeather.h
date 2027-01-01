@@ -77,6 +77,8 @@ public:
 	/** A whole new day begins if it is night, and rain ends (Rites of Dawn); not what the player fixed. */
 	void Clear();
 	bool CanClear() const;
+	/** A storm begins, by night with Darkstorm; not what the player fixed. */
+	void Darken(bool bNight);
 	EWarRain Rain() const { return Falls; }
 	/** What a race gains or loses now. */
 	int32 CombatOf(FName Race) const;

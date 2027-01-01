@@ -979,6 +979,9 @@ def tick(_):
         got = s["house"].get_component_by_class(unreal.StaticMeshComponent).get_editor_property("static_mesh").get_name()
         print("HUD ok   stands" if got == step[7:] else "HUD FAIL stands", got, "" if got == step[7:] else f"and not {step[7:]}")
         return
+    if step.startswith("console "):  # any other command of the game, as "console warlords.HeroExperience 200"
+        unreal.SystemLibrary.execute_console_command(world(), step[8:])
+        return
     if step.startswith("name "):  # of the pictures of the next film
         s["name"], s["frame"] = step[5:], 0
         return

@@ -193,6 +193,7 @@ void FWarCatalog::ReadUnit(const FString& File)
 	{
 		(*Stats)->TryGetNumberField(TEXT("speed"), Type.Speed);
 		(*Stats)->TryGetNumberField(TEXT("armyPoints"), Type.ArmyPoints);
+		(*Stats)->TryGetNumberField(TEXT("setupPoints"), Type.SetupPoints);
 		(*Stats)->TryGetNumberField(TEXT("buildTime"), Type.BuildSeconds);
 		FString View;
 		(*Stats)->TryGetStringField(TEXT("view"), View);

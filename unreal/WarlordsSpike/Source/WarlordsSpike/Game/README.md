@@ -40,6 +40,10 @@ The rules of a match. The server decides; clients see what is replicated.
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
   `FWarHero::Body` is the body he wears, looks only: `?Body=axe-woman`, an id of `heroBodies` in
   `content/art/<race>/style.json` (T616). It is not saved, and a body not in Unreal yet falls back to his own.
+- `Hero/WarAbility`: the abilities he buys with ability points, and what each changes, read from
+  `content/mechanics/hero-abilities.json` (T728). Ask `FWarHero::Gift(Stat, For)` for what is added and `Share` for what is left
+  of a price or a time. One with "Waits for" is shown on the end screen and not sold: make its `Stat` count, take the word
+  away, and `Hero.Abilities.All` proves that it changes something.
 - `Computer/WarComputerLevel` holds the six levels of the computer
   (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
   research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
@@ -53,6 +57,12 @@ The rules of a match. The server decides; clients see what is replicated.
   Over the head of who converts, hero, general or Citadel, stand a bar and a percentage (T610): gold the player's, red a rival's that is seen.
 - F10 opens a panel to try the camera and the size of buildings and mines (T530). `War::BuildCell` can change in play:
   never keep it, or a length worked out from it, in a static or a cache; `UWarBuildings::Resize` tells who must follow.
+- `Magic/`: the magic of the heroes (T730), all from `content/mechanics/hero-magic.json`. `FWarHeroMagic` is what he keeps from match to
+  match (spells bought, points of each sphere); what his abilities give comes from `FWarHero::Gift`. `WarMagic` has the rules without a world:
+  skill, chance, mana by Magery, and `Lessons` and `Learn` for who sells them (`UWarHeroes::Study` saves), the page Magic of the end screen. `UWarMagic` is the match: what
+  research taught, Gem of Wisdom, Dig, Freeze Magic. Casting is `UWarCombat::CastLearned` in `WarCombatMagic.cpp`, through the order `Cast`
+  of every caster. A new spell is a row in `spells`, `effects` and `words`, and in `charms` when it lasts; with something under "Waits for"
+  nobody can have it. Console: `warlords.HeroStudy`.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
   `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
@@ -149,8 +159,9 @@ A system may take over a verb for some subjects only (`TeachCommand` with
 `Takes`): Economy does `raze` for mines, and refuses `train`, `research` and
 `upgrade` for a building that converts.
 
-Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost)`,
-which counts the Merchant skill of its hero.
+Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost, What)`,
+which counts the Merchant skill of its hero and, for a unit or a research, his
+abilities. Its seconds: `Takes(Side, Offer)`.
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison`, `Climb` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
@@ -201,6 +212,10 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `Side->Has(EWarCheat::Free)` where a new price, time, requirement or limit is worked out.
 `cheat` (What: the option, Number: 1 or 0) switches one, in a test only. Look at it with
 `unreal/scripts/play_match.sh --menu <folder>`.
+
+`Start/WarSetup`: units bought with set-up points before a match (T729; `content/mechanics/setup-points.json` has who may buy what,
+the prices are `setupPoints` on the unit sheets). `?Setup=20` gives both sides points, `?SetupArmy=dwarves_runelord.1` is what the player
+bought; the menu (key P, `Hud/SWarSetup.cpp`) writes them and keeps the choice. `WarSetup::PutAround` puts any list of units beside a place.
 
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and

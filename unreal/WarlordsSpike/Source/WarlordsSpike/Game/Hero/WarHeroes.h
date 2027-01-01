@@ -53,6 +53,10 @@ public:
 	void Wear(FName Body) { Hero.Body = Body; }
 	bool Choose(FName What);
 	bool Buy(EWarAttribute What);
+	/** A spell or a point of skill of a sphere (WarMagic::Lessons says what he may have). */
+	bool Study(FName What);
+	bool Buy(EWarSkill What);
+	bool BuyAbility(FName What);
 	/** Outside a match, for trying things out. */
 	void Learn(int32 Experience);
 	void Forget();

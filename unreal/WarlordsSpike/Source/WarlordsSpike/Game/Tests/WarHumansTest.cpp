@@ -146,7 +146,7 @@ bool FWarHumansResearchTest::RunTest(const FString&)
 	TestEqual(TEXT("Warhorse: a rider +2"), Now(TEXT("mercenary")).Combat, Horse.Combat + 2);
 	TestTrue(TEXT("Knightly Order: Knights +2 more"), Now(TEXT("knight")).Combat == Knight.Combat + 4 && Now(TEXT("knight-lord")).Combat == Lord.Combat + 4);
 	TestEqual(TEXT("and 2 faster"), Test.Works.Learned(1, TEXT("speed"), Test.Unit(TEXT("knight"), 1, 0.f, 0.f)), 2.0);
-	TestNull(TEXT("what has no effect yet is not sold"), FWarBuildingPlan::Of(TEXT("library")).Research(TEXT("arcane-research")));
+	TestTrue(TEXT("both researches of magic are sold"), FWarBuildingPlan::Of(TEXT("library")).Research(TEXT("spell-research")) && FWarBuildingPlan::Of(TEXT("library")).Research(TEXT("arcane-research")));
 
 	const UWarTrade& Trade = *Test.World->GetSubsystem<UWarTrade>();
 	const UWarBuilding& Market = *Test.Building(TEXT("market"), 1, 9000.f, 0.f);
