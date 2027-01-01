@@ -1370,6 +1370,51 @@
           "sources": [
             "rig/body@v003"
           ]
+        },
+        {
+          "id": "v004",
+          "created": "2027-01-01T13:45:53.970Z",
+          "author": "claude",
+          "note": "Drags the mace behind him, leaning into long strides; owner, 2027-01-01",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 567956,
+              "sha256": "1869a8434447e5b645fc7f21298403b1460485bf8214a7142ff21542cf23f515"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 612704,
+              "sha256": "c93fc43406fbd59d7726bd94a5532971272a90b684370930f6a8ff49d6a94efa"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 210604,
+              "sha256": "04f3427dd676ae424b5c9a91e82123a5aac0af16fe910686d7729f8f5c0668c5"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 0.958,
+              "stride": 2.16
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; ball stays on the ground behind him in all 24 frames"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -1740,6 +1785,51 @@
           "verdict": {
             "result": "pass",
             "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
+        },
+        {
+          "id": "v004",
+          "created": "2027-01-01T13:45:54.119Z",
+          "author": "claude",
+          "note": "Left hand alone: wound up behind the left shoulder, then a low, flat sweep from left to right; owner, 2027-01-01",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 408395,
+              "sha256": "43556128eb30a97faf8dea8f9c47f01072a446e4a5b2cebfd7ffeacc204a558f"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 622968,
+              "sha256": "aff5237308b50afe8a71533532eaf26cba45afeb39a56d5fd446b093982559ac"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 262844,
+              "sha256": "bb701601bd7b60b509b087a40f53c169fc1d82a3d3b67c344d49a79b7e8f0a19"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; the mace no longer touches the body, no bone spins"
           },
           "sources": [
             "rig/body@v003"

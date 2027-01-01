@@ -34,8 +34,10 @@ the hair beside the straps, pointed fingertips.
 Owner, 2027-01-01: fluid and heavy, not after WBC2. Walk and Attack are new, the others follow once these are approved. To see them:
 `/production/art/orcs/giant/motion` in the Hub.
 
-- Attack: a captured swing of a bat. `trace` takes the left hand along the captured way, `left` puts the right one on the shaft, and the new words
-  `easy`, `slip` and `clear` of `kit/make_clips.py` keep the wrists straight, the shaft long and the arms off his belly. 52 frames that play in 1.1 s.
-- Walk: captured big steps, with the sway of trunk and hips added by `over`. It fits his speed in the match by itself (462 of 465 cm/s).
-- Known: the end of the shaft touches his belly between his hands (`cross` in `LIMITS`), and the left plate creases when he winds up.
-- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/`.
+- Attack (v004): a captured swing of a bat, mirrored, struck with the left hand alone: wound up behind his left shoulder, a low, flat sweep to his right.
+  The free arm reaches ahead, then goes back. The first try with both hands (v003) put the shaft into his belly (owner). 52 frames that play in 1.1 s.
+  The words `easy` and `slip` of `kit/make_clips.py` keep the wrist straight and the shaft long.
+- Walk (v004): captured big steps, with the sway of trunk and hips added by `over`. He drags the mace: the word `drag` tips it in the hand until its
+  ball lies on the ground. It fits his speed in the match by itself (462 of 465 cm/s).
+- Known: Idle still holds the mace before him, so it goes round to his back when he starts to walk; the next Idle should rest it where the Walk begins.
+- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (clips of v004 in `v004/`).
