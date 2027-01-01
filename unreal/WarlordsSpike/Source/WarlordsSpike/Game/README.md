@@ -87,6 +87,10 @@ The rules of a match. The server decides; clients see what is replicated.
   or in a table: poison, disease, fear by power and radius, stone for a kill, a missile that lives (`UWarCombat::Follow`, `Suffer`), many units
   at once (command `power`, `mechanics/instant-summons.json`), reward for razing, races that never repair, researches for sight, experience and
   missiles. Tests: `Tests/WarOrcsTest.cpp`.
+- Researches (T725): `UWarBuildings::Learned` adds up the rows of `mechanics/research.json`; `UWarCombat::LearnedBy` keeps them for a fight.
+  Those that open an action have a file of their own: Dwarven Brew (command `brew`, key L, `UWarCombat::Drink`), the powers of the Cathedral
+  (`power` too, `mechanics/building-powers.json`: Holy Word `Smite`, Rites of Dawn `UWarWeather::Clear`). One without an effect has `waits` on its
+  sheet and is not sold; `Research.All` in `Tests/WarResearchTest.cpp` walks every other one and fails if it changes nothing.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of

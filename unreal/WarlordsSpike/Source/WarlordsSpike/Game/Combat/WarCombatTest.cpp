@@ -941,12 +941,12 @@ bool FWarCombatSpellTest::RunTest(const FString&)
 	Test.Run(0.2f);
 	TestEqual(TEXT("no room in the army, no Elemental"), Elementals(), 0);
 	Test.Match->Side(1)->ArmyLimit = 10;
+	const int32 Used = Test.Match->Side(1)->ArmyUsed;
 	Test.Match->Order(1, {Caster}, Cast, false);
 	Test.Run(0.2f);
 	TestEqual(TEXT("with room it comes"), Elementals(), 1);
-	const int32 Used = Test.Match->Side(1)->ArmyUsed;
-	Test.Run(1.5f);
-	TestEqual(TEXT("once there it takes none of the army"), Test.Match->Side(1)->ArmyUsed, Used);
+	Test.Run(1.5f); // it is counted again
+	TestEqual(TEXT("and takes none of it"), Test.Match->Side(1)->ArmyUsed, Used);
 
 	FCombatWorld Alone;
 	UWarUnit* Wise = Alone.Unit(TEXT("runelord"), 1, 0.f, 0.f);
