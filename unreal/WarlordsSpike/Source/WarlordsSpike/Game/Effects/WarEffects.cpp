@@ -30,6 +30,7 @@
 #include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
+#include "RTSUnitClips.h"
 #include "RTSUnitRenderer.h"
 
 static TAutoConsoleVariable<int32> CVarBlood(TEXT("warlords.Blood"), 1, TEXT("How much blood is shown: 0 none, 1 some, 2 much"));
@@ -165,6 +166,19 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	{
 		Blows.Add(FName(*FString(Id)), float(Size->AsNumber()));
 	}
+	for (const auto& [Id, Size] : Json->GetObjectField(TEXT("sweeps"))->Values)
+	{
+		const TArray<TSharedPtr<FJsonValue>>& End = Json->GetObjectField(TEXT("heads"))->GetArrayField(FString(Id));
+		Sweepers.Add(FName(*FString(Id)), {float(Size->AsNumber()), FName(*End[0]->AsString()), FVector(End[1]->AsNumber(), End[2]->AsNumber(), End[3]->AsNumber())});
+	}
+	for (const auto& [Id, Parts] : Json->GetObjectField(TEXT("falls"))->Values)
+	{
+		for (const TSharedPtr<FJsonValue>& Each : Parts->AsArray())
+		{
+			const TArray<TSharedPtr<FJsonValue>>& Part = Each->AsArray();
+			FallsOf.FindOrAdd(FName(*FString(Id))).Add({float(Part[0]->AsNumber()), float(Part[1]->AsNumber()), float(Part[2]->AsNumber()), float(Part[3]->AsNumber())});
+		}
+	}
 	int32 Chosen = 0;
 	if (GConfig->GetInt(TEXT("Warlords"), TEXT("Blood"), Chosen, GGameUserSettingsIni))
 	{
@@ -188,6 +202,7 @@ void UWarEffects::Initialize(FSubsystemCollectionBase& Collection)
 	if (UWarCombat* Combat = Collection.InitializeDependency<UWarCombat>())
 	{
 		Combat->OnBlow.AddUObject(this, &UWarEffects::Pound);
+		Combat->OnWindUp.AddUObject(this, &UWarEffects::WindUp);
 	}
 	Match->OnHurt.AddUObject(this, &UWarEffects::Hurt);
 	Match->OnDeath.AddUObject(this, &UWarEffects::Died);
@@ -382,6 +397,14 @@ void UWarEffects::Died(UWarBody& Body, UWarBody* By)
 	{
 		return; // stone does not bleed
 	}
+	if (const TArray<FPart>* Parts = FallsOf.Find(Unit->Type))
+	{
+		const FQuat Faces = Unit->GetOwner()->GetActorQuat();
+		for (const FPart& Part : *Parts)
+		{
+			Falling.Add({Ground + Faces.RotateVector(FVector(Part.Ahead, Part.Right, 0.f)), Now() + Part.Seconds, Part.Size});
+		}
+	}
 	// How he died is how he lies: fire leaves ashes, a blade leaves blood.
 	if (ByFire(By) || Fires.ContainsByPredicate([&](const FBurning& Each) { return Each.Body == &Body; }))
 	{
@@ -520,6 +543,104 @@ void UWarEffects::Thud(const FVector& At, float Size)
 		Puff(New);
 	}
 	Stain(EWarStain::Dent, At, 95.f * Size, 0.85f);
+}
+
+void UWarEffects::Scrape(const FVector& From, const FVector& To, float Seconds, float Size, float& Owed)
+{
+	constexpr float EachMetre = 17.f;
+	const FVector Went = (To - From) * FVector(1.0, 1.0, 0.0);
+	const float Long = Went.Size2D(), Speed = Long / FMath::Max(Seconds, 0.001f);
+	const FVector Way = Went.GetSafeNormal2D(), Side(-Way.Y, Way.X, 0.0);
+	Owed += Long / 100.f * EachMetre;
+	for (; Owed >= 1.f; Owed -= 1.f, ++ScrapedOff)
+	{
+		const float Back = FMath::FRand(), Push = FMath::FRandRange(0.1f, 0.35f) * FMath::Min(Speed, 2600.f) * Size, Aside = FMath::FRandRange(-1.f, 1.f);
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = FMath::Lerp(From, To, Back) + Side * Aside * 22.f * Size;
+		if (FMath::FRand() < 0.55f)
+		{
+			New.At.Z += 14.f;
+			New.Speed = Way * Push + Side * Aside * 150.f * Size + FVector(0.f, 0.f, FMath::FRandRange(40.f, 240.f) * Size);
+			New.Seconds = FMath::FRandRange(0.7f, 1.3f);
+			New.Size = 48.f * Size;
+			New.Grown = FMath::FRandRange(120.f, 210.f) * Size;
+			New.Strength = 1.f;
+			New.Age = (1.f - Back) * Seconds;
+		}
+		else
+		{
+			New.Speed = Way * Push * 0.9f + Side * Aside * 160.f * Size + FVector(0.f, 0.f, FMath::FRandRange(260.f, 680.f) * Size);
+			New.Falls = 980.f;
+			New.Seconds = FMath::FRandRange(0.5f, 0.95f);
+			New.Size = New.Grown = FMath::FRandRange(10.f, 26.f) * Size;
+			New.Strength = 2.f; // earth
+		}
+		Puff(New);
+	}
+}
+
+void UWarEffects::Slump(const FVector& Ground, float Size)
+{
+	constexpr int32 Round = 20;
+	for (int32 Index = 0; Index < Round; ++Index)
+	{
+		const float Turn = (Index + FMath::FRand() * 0.7f) * UE_TWO_PI / Round;
+		const FVector Out(FMath::Cos(Turn), FMath::Sin(Turn), 0.f);
+		FWarPuff New;
+		New.Kind = EWarPuff::Dust;
+		New.At = Ground + Out * FMath::FRandRange(40.f, 90.f) * Size + FVector(0.f, 0.f, 14.f);
+		New.Speed = Out * FMath::FRandRange(140.f, 300.f) * Size + FVector(0.f, 0.f, FMath::FRandRange(15.f, 90.f));
+		New.Seconds = FMath::FRandRange(0.9f, 1.6f);
+		New.Size = 50.f * Size;
+		New.Grown = FMath::FRandRange(130.f, 210.f) * Size;
+		New.Strength = 0.9f;
+		Puff(New);
+	}
+}
+
+void UWarEffects::WindUp(const UWarBody& By, const UWarBody& Target, float Seconds)
+{
+	if (!Sweepers.Contains(By.Type))
+	{
+		return;
+	}
+	FSweep* Each = Sweeps.FindByPredicate([&](const FSweep& One) { return One.By == &By; });
+	FSweep& Mine = Each ? *Each : Sweeps.AddDefaulted_GetRef();
+	Mine.By = &By;
+	Mine.Ends = Now() + Seconds + 0.45;
+}
+
+bool UWarEffects::Swept(const UWarBody& Body, FVector& Ball) const
+{
+	const FSweeper* Mine = Sweepers.Find(Body.Type);
+	const URTSUnitRenderer* Renderer = GetWorld()->GetSubsystem<URTSUnitRenderer>();
+	return Mine && Renderer && Body.GetOwner() && Renderer->OnBone(*Body.GetOwner(), Mine->Bone, Mine->Off, Ball);
+}
+
+bool UWarEffects::Sweep(FSweep& Each, float DeltaTime)
+{
+	constexpr float Low = 85.f, Fast = 1000.f; // cm of the middle of the ball over the ground, cm/s: higher or slower it raises nothing
+	const UWarUnit* By = Cast<UWarUnit>(Each.By.Get());
+	const URTSUnitClips* Clips = By ? By->Clips() : nullptr;
+	FVector Ball;
+	if (!Clips || Now() > Each.Ends || !Clips->Strikes(Clips->Action) || !Swept(*By, Ball))
+	{
+		// The clip begins a moment after the wind-up is told.
+		Each.bKnown = false;
+		return By && Now() <= Each.Ends;
+	}
+	const FVector Was = Each.Was;
+	const bool bKnown = Each.bKnown;
+	Each.Was = Ball;
+	Each.bKnown = true;
+	const float Ground = UWarCombat::GroundOf(*By);
+	if (!bKnown || DeltaTime <= 0.f || Ball.Z - Ground > Low || FVector::Dist2D(Ball, Was) / DeltaTime < Fast)
+	{
+		return true;
+	}
+	Scrape(FVector(Was.X, Was.Y, Ground), FVector(Ball.X, Ball.Y, Ground), DeltaTime, Sweepers[By->Type].Size, Each.Owed);
+	return true;
 }
 
 void UWarEffects::Crumble(const FVector& At, float Radius, float Seconds)
@@ -1326,6 +1447,13 @@ void UWarEffects::Tick(float DeltaTime)
 		return;
 	}
 	Hold();
+	Sweeps.RemoveAll([&](FSweep& Each) { return !Sweep(Each, DeltaTime); });
+	Falling.RemoveAll([&](const FFall& Each)
+	{
+		const bool bDown = Now() >= Each.When;
+		if (bDown) { Slump(Each.At, Each.Size); }
+		return bDown;
+	});
 	const auto Due = [DeltaTime](float& Owed, float Rate) { return DueNow(Owed, Rate, DeltaTime); };
 	for (const FWarShot& Shot : Missiles->InTheAir())
 	{

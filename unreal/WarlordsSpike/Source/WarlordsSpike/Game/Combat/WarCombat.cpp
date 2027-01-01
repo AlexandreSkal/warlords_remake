@@ -1091,7 +1091,9 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	}
 	const FWarFighter By = Fighter(Body), Against = Fighter(Target);
 	// Blow follows blow without losing the rest of a step.
-	const double Start = Match->Seconds() - Mine.EndsAt < War::StepSeconds ? Mine.EndsAt : Match->Seconds();
+	const bool bFollows = Match->Seconds() - Mine.EndsAt < War::StepSeconds;
+	const double Start = bFollows ? Mine.EndsAt : Match->Seconds();
+	Mine.bBack = bFollows && !Mine.bBack;
 	Mine.ClipSeconds = WarRules::ClipSeconds(By.Speed, By.bBuilding);
 	Mine.ClipAt = Start + By.Arms->Delay;
 	Mine.LandsAt = Mine.ClipAt + (By.bBuilding ? 0.f : By.Arms->Contact * Mine.ClipSeconds); // a building has no clip to wait for: it shoots, then loads
@@ -1145,7 +1147,8 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 		Mine.bClip = true;
 		if (Clips && Clips->Attack)
 		{
-			Unit->Act(Clips->Attack, false, Clips->Attack->GetPlayLength() / FMath::Max(Mine.ClipSeconds, 0.01f));
+			UAnimSequence* Blow = Mine.bBack && Clips->AttackBack ? Clips->AttackBack : Clips->Attack;
+			Unit->Act(Blow, false, Blow->GetPlayLength() / FMath::Max(Mine.ClipSeconds, 0.01f));
 		}
 	}
 	if (!Mine.bLanded && Now() >= Mine.LandsAt)
@@ -1159,7 +1162,7 @@ bool UWarCombat::Swing(UWarBody& Body, FState& Mine)
 	}
 	SetRoom(Body, false);
 	Mine.bSwinging = false;
-	if (Clips && Clips->Attack && Clips->Action == Clips->Attack)
+	if (Clips && Clips->Strikes(Clips->Action))
 	{
 		Unit->Act(nullptr);
 	}
@@ -1176,13 +1179,14 @@ void UWarCombat::Drop(UWarBody& Body, FState& Mine)
 	}
 	SetRoom(Body, false);
 	Mine.bSwinging = false;
+	Mine.bBack = true; // his arms come to rest: the next blow is a first one
 	if (!Mine.bLanded)
 	{
 		Mine.EndsAt = 0.0;
 	}
 	UWarUnit* Unit = Cast<UWarUnit>(&Body);
 	const URTSUnitClips* Clips = Unit ? Unit->Clips() : nullptr;
-	if (Clips && Clips->Attack && Clips->Action == Clips->Attack)
+	if (Clips && Clips->Strikes(Clips->Action))
 	{
 		Unit->Act(nullptr);
 	}
@@ -1806,7 +1810,7 @@ bool UWarCombat::Cast(UWarUnit& Unit, FState& Mine, FName Spell)
 		Mine.EndsAt = FMath::Max(Mine.EndsAt, Own->NextAt + Own->Gap * Own->Places.Num()); // he stands until the last has left
 	}
 	Mine.bSwinging = Mine.bLanded = true;
-	Mine.bClip = false;
+	Mine.bClip = Mine.bBack = false;
 	return true;
 }
 

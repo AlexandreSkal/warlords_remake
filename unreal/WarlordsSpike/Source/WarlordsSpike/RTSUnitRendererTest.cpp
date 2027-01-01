@@ -33,6 +33,16 @@ bool FRTSUnitChoiceTest::RunTest(const FString&)
 	Clips->MoveSpeed = 200.f;
 	UAnimSequence* Attack = NewObject<UAnimSequence>();
 
+	// Two blows that follow each other are one movement (T727).
+	Clips->Attack = NewObject<UAnimSequence>();
+	Clips->AttackBack = NewObject<UAnimSequence>();
+	Clips->BlowBlend = 0.4f;
+	TestEqual(TEXT("a blow goes straight into the next"), BlendSeconds(*Clips, Clips->Attack, Clips->AttackBack), 0.f);
+	TestEqual(TEXT("and back"), BlendSeconds(*Clips, Clips->AttackBack, Clips->Attack), 0.f);
+	TestEqual(TEXT("the first comes from standing"), BlendSeconds(*Clips, Clips->Idle, Clips->Attack), 0.4f);
+	TestEqual(TEXT("the last goes back to it"), BlendSeconds(*Clips, Clips->AttackBack, Clips->Idle), 0.4f);
+	TestEqual(TEXT("a walk begins as always"), BlendSeconds(*Clips, Clips->Idle, Clips->Move), 0.2f);
+
 	TestTrue(TEXT("stands"), Choose(*Clips, 0.f, nullptr, nullptr).Clip == Clips->Idle);
 	const FPlay Walk = Choose(*Clips, 200.f, nullptr, nullptr);
 	TestTrue(TEXT("walks"), Walk.Clip == Clips->Move && Walk.bLoop);

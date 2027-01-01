@@ -62,6 +62,7 @@ namespace WarLab
 		if (Name == TEXT("line")) { Rank(1,20,10,25,Axe); Rank(2,20,10,25,Orc); }
 		else if (Name == TEXT("ranks")) { Rank(1,50,10,10,Axe); Rank(2,50,5,10,Orc); }
 		else if (Name == TEXT("giant")) { Rank(1,12,6,9,Axe); Rank(2,1,1,6,TEXT("giant")); }
+		else if (Name == TEXT("felled")) { Rank(1,3,3,6,TEXT("giant")); Rank(2,1,1,6,TEXT("giant")); } // he goes down (T727)
 		else if (Name == TEXT("flank"))
 		{
 			Rank(1,12,6,10,Axe);
@@ -115,7 +116,7 @@ namespace WarLab
 				int32(Target && Combat.InReach(*Unit, *Target)), int32(Target != nullptr), Aim.X, Aim.Y, Points.Num(), *Path);
 		}
 	}
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Lab"), TEXT("line, ranks, giant, flank, siege, retreat or withdraw"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Lab"), TEXT("line, ranks, giant, felled, flank, siege, retreat or withdraw"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 #endif

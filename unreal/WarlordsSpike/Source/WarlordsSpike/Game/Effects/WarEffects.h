@@ -139,6 +139,16 @@ public:
 	void Thud(const FVector& At, float Size = 1.f);
 	/** The weapon of a giant comes down on somebody: dust and a dent where he stands, for those named in `blows` of the settings (T674). */
 	void Pound(const UWarBody& By, const UWarBody& Target);
+	/** A heavy thing is dragged over the ground from From to To: dust fans out behind it and earth flies ahead. Owed: what was not due yet. */
+	void Scrape(const FVector& From, const FVector& To, float Seconds, float Size, float& Owed);
+	/** A large body strikes the ground there: dust rolls out flat, without a dent. */
+	void Slump(const FVector& Ground, float Size);
+	/** The middle of the heavy end of his weapon as it is drawn now, for those named in `sweeps` of the settings (T727). */
+	bool Swept(const UWarBody& Body, FVector& Ball) const;
+	/** Puffs that weapons have scraped off the ground so far. */
+	int32 Scraped() const { return ScrapedOff; }
+	/** Parts of dead bodies that have not struck the ground yet. */
+	int32 Falls() const { return Falling.Num(); }
 	/** A building breaks down there: dust rolls out from all round its foot, Radius cm wide, for Seconds. */
 	void Crumble(const FVector& At, float Radius, float Seconds);
 	/** Fire poured from a mouth onto the ground, which goes from To to End; it ends with the life of By. Only to be seen. */
@@ -158,6 +168,12 @@ private:
 	struct FCrumbling { FVector At; float Radius = 0.f; double Ends = 0.0; float Owed = 0.f; };
 	struct FBurning { TWeakObjectPtr<UWarBody> Body; double Ends = 0.0; float Owed = 0.f; FVector Was, Going = FVector::ZeroVector; };
 	struct FOverload { FVector At, Ground; double Born = 0.0; float Seconds = 0.f, Owed = 0.f; int32 Stage = 0; };
+	/** A weapon that sweeps over the ground: where it was in the last frame. */
+	struct FSweep { TWeakObjectPtr<const UWarBody> By; FVector Was = FVector::ZeroVector; double Ends = 0.0; float Owed = 0.f; bool bKnown = false; };
+	/** What `sweeps` and `falls` in the settings say of a type. */
+	struct FSweeper { float Size = 1.f; FName Bone; FVector Off = FVector::ZeroVector; };
+	struct FPart { float Seconds = 0.f, Ahead = 0.f, Right = 0.f, Size = 1.f; };
+	struct FFall { FVector At; double When = 0.0; float Size = 1.f; };
 	/** A light that goes out by itself. */
 	struct FFlash { FVector At; double Born = 0.0; float Seconds = 0.f, Strength = 0.f; FLinearColor Colour = FLinearColor(0.22f, 0.5f, 1.f); TWeakObjectPtr<const UWarUnit> On; };
 	/** A beam on a flier: the places of its line and of the glow at its end in the pool, and when those were born. */
@@ -178,6 +194,9 @@ private:
 
 	void Hurt(UWarBody& Body, float Amount, UWarBody* By);
 	void Died(UWarBody& Body, UWarBody* By);
+	void WindUp(const UWarBody& By, const UWarBody& Target, float Seconds);
+	/** False when the sweep is over. */
+	bool Sweep(FSweep& Each, float DeltaTime);
 	void Started(const FWarShot& Shot);
 	void Pour(FBreath& Each, float DeltaTime);
 	void Ended(const FWarShot& Shot, const FVector& At);
@@ -208,6 +227,11 @@ private:
 	TMap<FName, FVector2f> Staffs; // cm ahead of him and over the ground
 	TMap<FName, FWarGazer> Gazers;
 	TMap<FName, float> Blows; // how large the dust is, 1 as under a stone of the Catapult
+	TMap<FName, FSweeper> Sweepers;
+	TMap<FName, TArray<FPart>> FallsOf;
+	TArray<FSweep> Sweeps;
+	TArray<FFall> Falling;
+	int32 ScrapedOff = 0;
 	TArray<FBreath> Breaths;
 	TArray<FBurning> Fires;
 	TArray<FCrumbling> Crumbles;
