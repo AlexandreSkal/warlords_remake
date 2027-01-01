@@ -72,6 +72,26 @@ void UWarHeroes::Open(int32 Side, FName InType, const FString& InSlot)
 	}
 }
 
+bool UWarHeroes::Load(const FString& Slot, FName Type, FWarHero& Into)
+{
+	const UWarHeroSave* Saved = UGameplayStatics::DoesSaveGameExist(Slot, 0) ? Cast<UWarHeroSave>(UGameplayStatics::LoadGameFromSlot(Slot, 0)) : nullptr;
+	const FWarHero* Known = Saved ? Saved->Heroes.Find(Type) : nullptr;
+	if (Known)
+	{
+		Into = *Known;
+	}
+	return Known != nullptr;
+}
+
+void UWarHeroes::Change(TFunctionRef<void(FWarHero&)> How)
+{
+	if (Own())
+	{
+		How(Hero);
+		Save();
+	}
+}
+
 void UWarHeroes::Save() const
 {
 	if (Slot.IsEmpty() || Type.IsNone())

@@ -29,6 +29,8 @@ public:
 	/** Its units vanish and what it owns belongs to nobody. Also for a player who resigns. */
 	void Defeat(AWarSide& Side);
 
+	/** It has lost, and its units still stand. */
+	FWarOnLost OnLosing;
 	FWarOnLost OnLost;
 	FWarOnWon OnWon;
 

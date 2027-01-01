@@ -3,6 +3,7 @@
 #include "Game/Battle/WarBench.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "Game/WarCatalog.h"
@@ -217,13 +218,52 @@ bool FWarSetupGiveTest::RunTest(const FString&)
 	TestTrue(TEXT("written down"), Test.Match->Side(1)->SetupPoints == 20 && Test.Match->Side(2)->SetupPoints == 20);
 
 	Test.Run(1.f);
-	TestTrue(TEXT("they count for the army"), Test.Match->Side(1)->ArmyUsed >= 7);
+	TestTrue(TEXT("they take nothing of the army limit, nor do those of a computer"), Test.Match->Side(1)->ArmyUsed == 1 && Test.Match->Side(2)->ArmyUsed == 1); // the first builder
 
 	AddExpectedError(TEXT("cannot buy"), EAutomationExpectedErrorFlags::Contains, 1);
 	FSetupWorld Other;
 	AWarGameMode::Found(*Other.Match, 1, Other.At, false, nullptr, NAME_None, TEXT("humans"));
 	WarSetup::Give(*Other.Match, 1, Options);
 	TestEqual(TEXT("an army of another race stays at home"), Other.Units(1).Num(), 2);
+	return true;
+}
+
+WAR_TEST(FWarSetupRetinueTest, "Setup.Retinue")
+bool FWarSetupRetinueTest::RunTest(const FString&)
+{
+	FSetupWorld Test;
+	UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+	Heroes.Open(1, TEXT("dwarf-hero"), FString());
+	Heroes.Change([](FWarHero& Hero)
+	{
+		const auto Add = [&](const TCHAR* Type, int32 Level, int32 Experience)
+		{
+			FWarVeteran& Who = Hero.Retinue.Members.AddDefaulted_GetRef();
+			Who.Type = Type;
+			Who.Name = FString::Printf(TEXT("Khor %d"), Level);
+			Who.Level = Level;
+			Who.Experience = Experience;
+		};
+		Add(TEXT("dwarf-infantry"), 5, 45); // 2 points
+		Add(TEXT("runelord"), 3, 12);       // 5
+		Add(TEXT("dwarf-lord"), 1, 1);      // 5
+	});
+	AWarGameMode::Found(*Test.Match, 1, Test.At, false, Heroes.Own());
+	AWarGameMode::Found(*Test.Match, 2, -Test.At, true, nullptr, TEXT("lord"));
+	// 2 + 5, and of the army what the other 2 points pay; nobody twice, and nobody who is not there.
+	const FString Options = TEXT("?Setup=9?SetupRetinue=0.2.0.7?SetupArmy=dwarves_dwarf-infantry.3_ballista.1");
+	WarSetup::Give(*Test.Match, 1, Options);
+	WarSetup::Give(*Test.Match, 2, Options);
+	const auto Named = [&](const TCHAR* Name) { UWarUnit** Found = Test.Units(1).FindByPredicate([&](const UWarUnit* Each) { return Each->OwnName == Name; }); return Found ? *Found : nullptr; };
+	const UWarUnit* First = Named(TEXT("Khor 5"));
+	const UWarUnit* Lord = Named(TEXT("Khor 1"));
+	TestTrue(TEXT("he comes as he left"), First && First->Veteran == 0 && First->Type == TEXT("dwarf-infantry") && First->Level == 5 && First->Experience == 45);
+	TestTrue(TEXT("no Training for who has learned"), Lord && Lord->Veteran == 2 && Lord->Experience == 1);
+	TestTrue(TEXT("who was not called stays at home"), Test.Count(1, TEXT("runelord")) == 0);
+	TestTrue(TEXT("the army has the two points that are left"), Test.Count(1, TEXT("ballista")) == 0 && Test.Count(1, TEXT("dwarf-infantry")) == 3 && Test.Units(1).Num() == 6);
+	TestFalse(TEXT("a computer has none"), Test.Units(2).ContainsByPredicate([](const UWarUnit* Each) { return Each->Veteran != INDEX_NONE; }));
+	Test.Run(1.f);
+	TestEqual(TEXT("they take nothing of the army limit"), Test.Match->Side(1)->ArmyUsed, 1);
 	return true;
 }
 

@@ -50,6 +50,7 @@ void UWarVictory::Defeat(AWarSide& Side)
 	}
 	Side.bLost = true;
 	UE_LOG(LogWar, Display, TEXT("Side %d has been defeated after %.0f s"), Side.Number, Match->Seconds());
+	OnLosing.Broadcast(Side);
 	const TArray<TObjectPtr<UWarBody>> Now = Match->Bodies(); // the units leave the list as they vanish
 	for (UWarBody* Body : Now)
 	{
