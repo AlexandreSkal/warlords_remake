@@ -1222,7 +1222,7 @@ namespace
 {
 	const FKey LevelKeys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
 	const TCHAR* AttributeNames[War::Attributes] = {TEXT("Strength"), TEXT("Dexterity"), TEXT("Intelligence"), TEXT("Charisma")};
-	const FKey GrowthKeys[WarHud::GrowthButtons] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four};
+	const FKey GrowthKeys[WarHud::GrowthButtons] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven};
 
 	FString Capital(FName Id)
 	{

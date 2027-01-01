@@ -263,7 +263,7 @@ namespace WarHud
 		/** What he may choose now: professions, classes or attributes; at most GrowthButtons. */
 		TArray<FWarButton> Buttons;
 	};
-	constexpr int32 GrowthButtons = 4;
+	constexpr int32 GrowthButtons = 7;
 	FGrowth Growth(const UWarHeroes& Heroes);
 }
 

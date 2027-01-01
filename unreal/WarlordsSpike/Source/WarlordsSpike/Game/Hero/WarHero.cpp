@@ -31,6 +31,14 @@ namespace
 		}
 	}
 
+	/** A cell may name more than one race. */
+	bool Names(const FString& Cell, FName What)
+	{
+		TArray<FString> Each;
+		Cell.ParseIntoArrayWS(Each);
+		return Each.ContainsByPredicate([&](const FString& One) { return FName(*One) == What; });
+	}
+
 	// Columns of the table of classes.
 	constexpr int32 OfProfession = 1, OfRace = 2, ClassAttributes = 3, ClassArmor = ClassAttributes + War::Attributes;
 }
@@ -66,7 +74,7 @@ TArray<FName> FWarHero::Choices(FName Race) const
 	for (const TArray<FString>& Row : LevelTable(TEXT("classes")).Rows)
 	{
 		const FName Of(*Row[OfProfession]);
-		if (FName(*Row[OfRace]) == Race && (Profession.IsNone() || Of == Profession))
+		if (Names(Row[OfRace], Race) && (Profession.IsNone() || Of == Profession))
 		{
 			Open.AddUnique(Profession.IsNone() ? Of : FName(*Row[0]));
 		}

@@ -1189,6 +1189,22 @@ bool FWarScreenHeroTest::RunTest(const FString&)
 		Pick(EKeys::One, TEXT("str"));
 		TestEqual(TEXT("so nothing happens"), Heroes.Own()->Points, 1);
 	}
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Test.Match->Side(1)->Race = TEXT("humans");
+		Heroes.Open(1, TEXT("human-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		Pick(EKeys::Four, TEXT("wizard"));
+		TestEqual(TEXT("a Human Wizard has seven classes, each with its button"), Screen.Growth().Buttons.Num(), 7);
+		Pick(EKeys::Seven, TEXT("ice-mage"));
+		TestEqual(TEXT("the last of them"), Heroes.Own()->Class, FName(TEXT("ice-mage")));
+	}
 	return true;
 }
 
