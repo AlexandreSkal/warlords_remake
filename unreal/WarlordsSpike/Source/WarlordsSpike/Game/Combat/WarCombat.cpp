@@ -661,7 +661,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	static const int32 Passes = Number(TEXT("disease"), TEXT("passed-on"));
 	Made.Disease = FMath::Max(Made.Disease, Mine && Mine->Ill == Diseased ? Passes : 0);
 	const FWarHero& He = Unit->Learned();
-	static const FName HisOwn(TEXT("own"));
+	static const FName HisOwn(TEXT("own")), AgainstUndead(TEXT("against-undead"));
 	if (!He.Abilities.IsEmpty())
 	{
 		Made.Assassin = He.Gift(TEXT("assassin"), HisOwn);
@@ -689,7 +689,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		return Made;
 	}
 	Equip(Made, Has);
-	Made.MoreAgainstUndead += He.Gift(TEXT("against-undead"), HisOwn);
+	Made.MoreAgainstUndead += He.Gift(AgainstUndead, HisOwn);
 	if (bFireproof)
 	{
 		Made.Armor[int32(EWarDamage::Fire)] = Immune;
