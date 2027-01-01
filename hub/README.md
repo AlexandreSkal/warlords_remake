@@ -465,6 +465,13 @@ shown. Unit pages link to it from the Art pipeline panel.
   in-game picture. The cards with dropdown and buttons are in Concept and
   Model. Compare offers the WBC2 portrait as a side.
 
+### Movements, before and after
+
+`/production/art/<race>/<unit>/motion` (T727) plays two versions of a movement side by side in 3D, without Unreal: the approved one and
+the newest, at the speed of the match, half or a quarter, from the camera of the game or any side. The address keeps clip and versions.
+It needs the `<Clip>.glb` of each version. Give the time of the match with `--tool '{"provider":"blender","clip":{"seconds":1.1}}'`; a walk
+also has `stride`, metres in one loop, and the floor goes by under it. Logic in `public/motion.js`, page in `public/pages/motion.js`.
+
 ## Shared parts
 
 `/production/shared-parts` shows `content/art/shared-parts.json` (T645): each group with its base and state, who shares it and

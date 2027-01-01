@@ -33,7 +33,7 @@ export function modelDetails(loaded) {
   return { triangles, clips: loaded.animations.map(clip => clip.name) };
 }
 
-export function mountModel(container, loaded, { label = 'Interactive 3D model' } = {}) {
+export function mountModel(container, loaded, { label = 'Interactive 3D model', room = 1 } = {}) {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('webgl2', { antialias: true });
   if (!context) return null;
@@ -60,7 +60,7 @@ export function mountModel(container, loaded, { label = 'Interactive 3D model' }
   controls.minDistance = radius * 0.2;
   controls.maxDistance = radius * 20;
   const presets = {
-    Front: [0, 0, 1], Side: [1, 0, 0], Back: [0, 0, -1], '3/4': [1, 0.65, 1], Top: [0, 1, 0.001],
+    Front: [0, 0, 1], Side: [1, 0, 0], Back: [0, 0, -1], '3/4': [1, 0.65, 1], Top: [0, 1, 0.001], Game: [-0.45, 0.95, 1],
   };
   function preset(view) {
     const direction = new THREE.Vector3(...presets[view]).normalize();
@@ -98,7 +98,7 @@ export function mountModel(container, loaded, { label = 'Interactive 3D model' }
     const wide = Math.hypot(size.x, size.z) / 2;
     const high = Math.max(size.y / 2 * 0.9 + wide * 0.42, wide);
     const seen = radius * 3 * Math.tan(Math.PI / 8);
-    camera.zoom = seen / (1.1 * Math.max(high, wide / camera.aspect) || seen);
+    camera.zoom = seen / (1.1 * room * Math.max(high, wide / camera.aspect) || seen);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     draw();
@@ -106,6 +106,8 @@ export function mountModel(container, loaded, { label = 'Interactive 3D model' }
   observer.observe(container);
   return {
     preset,
+    // For what moves (T727): it changes the scene and then asks for a picture.
+    scene, draw,
     // Where the camera is, in model sizes, so models of any scale can share it.
     pose: () => ({ offset: camera.position.clone().sub(controls.target).divideScalar(radius),
       pan: controls.target.clone().sub(sphere.center).divideScalar(radius) }),
