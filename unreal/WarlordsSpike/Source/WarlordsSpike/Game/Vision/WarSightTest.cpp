@@ -7,6 +7,9 @@
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/WarPlayerController.h"
+#include "Game/WarSide.h"
+#include "RTSCameraComponent.h"
+#include "RTSSelectionRings.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -46,6 +49,33 @@ namespace
 		Body.GetOwner()->ForEachComponent<UMeshComponent>(false, [&](const UMeshComponent* Part) { bAny |= !Part->bHiddenInGame; });
 		return !bAny;
 	}
+}
+
+WAR_TEST(FWarTeamMarksTest, "Vision.TeamMarks")
+bool FWarTeamMarksTest::RunTest(const FString&)
+{
+	FSightWorld Test;
+	UWarUnit* Mine = Test.Unit(TEXT("dwarf-infantry"), 1, 100.f, 100.f);
+	UWarUnit* Near = Test.Unit(TEXT("dwarf-infantry"), 2, 900.f, 100.f);
+	UWarUnit* Far = Test.Unit(TEXT("dwarf-infantry"), 2, 9000.f, 100.f);
+	Test.Begin();
+	AWarPlayerController* Player = Test.World->SpawnActor<AWarPlayerController>();
+	const auto MarkOf = [&](const UWarUnit* Unit) -> TOptional<RTSSelection::FMark>
+	{
+		for (const RTSSelection::FMark& Each : URTSCameraComponent::Marks(*Player))
+		{
+			if (Each.Body == Unit->GetOwner()) { return Each; }
+		}
+		return {};
+	};
+	TestTrue(TEXT("its own in its colour"), MarkOf(Mine) && MarkOf(Mine)->Colour.Equals(Test.Match->Side(1)->Colour) && !MarkOf(Mine)->bSelected);
+	TestTrue(TEXT("the enemy in his"), MarkOf(Near) && MarkOf(Near)->Colour.Equals(Test.Match->Side(2)->Colour));
+	TestFalse(TEXT("nothing tells of an enemy in the fog"), MarkOf(Far).IsSet());
+	Player->Select({Mine});
+	TestTrue(TEXT("selected"), MarkOf(Mine) && MarkOf(Mine)->bSelected && !MarkOf(Near)->bSelected);
+	Near->Hurt(10000.f, nullptr);
+	TestFalse(TEXT("the dead have none"), MarkOf(Near).IsSet());
+	return true;
 }
 
 WAR_TEST(FWarSightRadiusTest, "Vision.Radius")

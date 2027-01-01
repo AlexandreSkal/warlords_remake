@@ -7,8 +7,13 @@
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Game/WarBody.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCameraPawn.h"
+#include "Game/WarCatalog.h"
+#include "Game/WarMatch.h"
 #include "Game/WarPlayerController.h"
+#include "Game/WarSide.h"
+#include "Game/WarUnit.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
@@ -57,6 +62,10 @@ void URTSCameraComponent::PrepareUnits()
 	UnitLight = RTSUnitLight::Create(*GetOwner(), UnitLightIntensity);
 	UnitLight->RegisterComponent();
 	SelectionRings = Camera ? URTSSelectionRings::Create(*Camera) : nullptr;
+	if (SelectionRings)
+	{
+		SelectionRings->MarkStrength = float(FWarCatalog::Get().Number(TEXT("team-marks"), TEXT("strength")));
+	}
 	const auto Prepare = [](AActor* Actor)
 	{
 		if (Actor && Actor->IsA<APawn>())
@@ -100,10 +109,45 @@ TArray<AActor*> URTSCameraComponent::SelectedUnits(const APlayerController& Play
 	return Units;
 }
 
+TArray<RTSSelection::FMark> URTSCameraComponent::Marks(const APlayerController& Player)
+{
+	TArray<RTSSelection::FMark> Found;
+	TSet<const AActor*> Chosen;
+	for (const AActor* Each : SelectedUnits(Player))
+	{
+		Chosen.Add(Each);
+	}
+	const UWarMatch* Match = Player.GetWorld()->GetSubsystem<UWarMatch>();
+	const UWarSight* Sight = Player.GetWorld()->GetSubsystem<UWarSight>();
+	const AWarPlayerController* War = Cast<AWarPlayerController>(&Player);
+	if (War && Match && Sight)
+	{
+		for (const UWarBody* Body : Match->Bodies())
+		{
+			if (!IsValid(Body) || !Body->IsAlive() || !Body->IsOnMap())
+			{
+				continue;
+			}
+			const bool bSelected = Chosen.Contains(Body->GetOwner());
+			const AWarSide* Side = Match->Side(Body->GetSide());
+			if (bSelected || (Side && Body->IsA<UWarUnit>() && Sight->Sees(War->Side, *Body)))
+			{
+				Found.Add({Body->GetOwner(), Side ? Side->Colour : FLinearColor::Transparent, bSelected});
+				Chosen.Remove(Body->GetOwner());
+			}
+		}
+	}
+	for (const AActor* Each : Chosen) // those of the Strategy sample have no side
+	{
+		Found.Add({Each, FLinearColor::Transparent, true});
+	}
+	return Found;
+}
+
 void URTSCameraComponent::ShowSelection(const APlayerController& Player, const FVector& Focus)
 {
 	// At 38 degrees the far corners of the view are just over one Width away.
-	SelectionRings->Show(SelectedUnits(Player), Focus, Width * 2.2f);
+	SelectionRings->Show(Marks(Player), Focus, Width * 2.2f);
 }
 
 void URTSCameraComponent::EndPlay(const EEndPlayReason::Type Reason)

@@ -15,7 +15,21 @@ namespace RTSSelection
 		/** Where the unit's feet are. */
 		FVector At;
 		float Radius;
+		/** Of its side; clear for a body that gets no mark. */
+		FColor Colour = FColor::Transparent;
+		bool bSelected = true;
 	};
+
+	/** A body to draw on the ground. */
+	struct FMark
+	{
+		const AActor* Body = nullptr;
+		FLinearColor Colour = FLinearColor::Transparent;
+		bool bSelected = true;
+	};
+
+	/** The colour of a side as a thin line on dark ground, grass and snow: its hue, never as dark as its flags (T722). */
+	WARLORDSSPIKE_API FLinearColor Bright(const FLinearColor& Colour);
 
 	/** Cells along each side of the field. */
 	inline constexpr int32 Cells = 1024;
@@ -32,14 +46,16 @@ namespace RTSSelection
 	 * the outline, more inside, less outside. Rings that overlap become one
 	 * shape, so no line crosses a neighbour. Heights gets the feet of the
 	 * nearest ring. Both are Cells x Cells and cover a square Width cm wide
-	 * around Centre.
+	 * around Centre. Field holds the selected ones. Marks holds all that have a
+	 * colour: that of the nearest, with the same distance as its alpha.
 	 */
-	WARLORDSSPIKE_API void Stamp(TArrayView<uint8> Field, TArrayView<uint16> Heights, const FVector& Centre, float Width,
+	WARLORDSSPIKE_API void Stamp(TArrayView<uint8> Field, TArrayView<uint16> Heights, TArrayView<FColor> Marks, const FVector& Centre, float Width,
 		TConstArrayView<FRing> Rings);
 }
 
 /**
- * Selected units stand on a thin white ring; the rings of neighbours join
+ * Every unit stands on a faint mark in the colour of its side (T722), so that
+ * armies in a melee can be told apart. Selected ones stand on a bright ring; the rings of neighbours join
  * into one outline (as in War for Westeros, T156). One screen pass draws them
  * all. It runs after temporal smoothing, which wipes out thin marks that move
  * over still ground (a decal broke up under every walking unit).
@@ -52,12 +68,15 @@ class WARLORDSSPIKE_API URTSSelectionRings : public UObject
 public:
 	/** Null when the material is missing. */
 	static URTSSelectionRings* Create(UCameraComponent& Camera);
-	/** Draws a ring under each unit; Width is the side of the area covered. */
-	void Show(TConstArrayView<AActor*> Units, const FVector& Centre, float Width);
+	/** Draws the marks and rings; Width is the side of the area covered. */
+	void Show(TConstArrayView<RTSSelection::FMark> Bodies, const FVector& Centre, float Width);
+	/** How strong the marks of those not selected are, 0 to 1. */
+	float MarkStrength = 0.f;
 
 private:
 	UPROPERTY() TObjectPtr<UCameraComponent> View;
 	UPROPERTY() TObjectPtr<UTexture2D> Field;
 	UPROPERTY() TObjectPtr<UTexture2D> Heights;
+	UPROPERTY() TObjectPtr<UTexture2D> Marks;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> Look;
 };

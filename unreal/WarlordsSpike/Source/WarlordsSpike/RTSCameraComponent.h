@@ -9,6 +9,7 @@ class SWidget;
 class UCameraComponent;
 class UDirectionalLightComponent;
 class URTSSelectionRings;
+namespace RTSSelection { struct FMark; }
 
 /** One way to look at the battlefield. */
 USTRUCT(BlueprintType)
@@ -60,6 +61,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void Turn(int32 Direction);
 	UFUNCTION(BlueprintCallable, Category = "RTS Camera") void ResetTurn();
 	static TArray<AActor*> SelectedUnits(const APlayerController& Player);
+	/** What to draw on the ground: the units the player sees, each with the colour of its side, and all that is selected (T722). */
+	static TArray<RTSSelection::FMark> Marks(const APlayerController& Player);
 
 	UFUNCTION(BlueprintPure, Category = "RTS Camera") int32 GetPreset() const { return Preset; }
 	UFUNCTION(BlueprintPure, Category = "RTS Camera") float GetYaw() const { return Yaw; }

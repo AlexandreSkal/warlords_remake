@@ -1,0 +1,18 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "team-marks",
+  "name": "Team marks on the ground",
+  "status": "implemented",
+  "category": "interface",
+  "summary": "Every unit the player sees stands on a faint mark in the colour of its side, so that armies can be told apart in a melee. A selected unit has a bright ring in the same colour.",
+  "parameters": [
+    {
+      "id": "strength",
+      "type": "number",
+      "default": 0.35,
+      "description": "How strong the mark of a unit that is not selected is, from 0 (none) to 1."
+    }
+  ],
+  "notes": "Owner request, 2027-01-01 (T722)."
+}

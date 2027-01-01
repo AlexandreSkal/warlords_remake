@@ -39,7 +39,7 @@ GEAR = SPEC.get("gear", [])
 NAME, ROOT = SPEC["name"], SPEC["folder"]
 SRC = os.path.join(UNREAL, "WarlordsSpike", "SourceArt", NAME)
 MASTER = "/Game/Warlords/Units/M_LightUnit"
-TEAM = (0.017, 0.030, 0.054)  # linear; a dark steel blue, about #243142; the first cloth of WarSide.cpp
+TEAM = (0.027, 0.058, 0.115)  # linear; a steel blue; the first cloth of WarSide.cpp
 PARENT = "/Game/Variant_Strategy/Blueprints/BP_StrategyUnit"
 eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -62,8 +62,10 @@ def master():
     g.link(own, "", team, "DefaultValue")
     cloth = g.hlsl(open(os.path.join(HERE, "light_unit_color.ush")).read(),
                    {"Paint": (color, "RGB"), "Team": (team, ""), "Bump": (normal, "RGB"),
-                    "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), "")}, {"return": 3})
-    g.out(cloth, P.MP_BASE_COLOR)
+                    "Facing": (g.node(unreal.MaterialExpressionVertexNormalWS), ""),
+                    "Eye": (g.node(unreal.MaterialExpressionCameraVectorWS), "")}, {"return": 3, "Rim": 3})
+    g.out(cloth, P.MP_BASE_COLOR, "return")
+    g.out(cloth, P.MP_EMISSIVE_COLOR, "Rim")
     g.out(normal, P.MP_NORMAL, "RGB")
     for pin, prop in (("R", P.MP_AMBIENT_OCCLUSION), ("G", P.MP_ROUGHNESS), ("B", P.MP_METALLIC)):
         g.out(orm, prop, pin)

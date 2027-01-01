@@ -12,4 +12,8 @@ float3 rest = lerp(light.xxx, Paint, 0.74) * 0.70 / (1 + 2.2 * light);
 // The pictures hold no shade: folds from the bumps, and less light from below.
 float fold = lerp(0.55, 1, pow(saturate(Bump.z), 3));
 float below = lerp(0.50, 1.05, smoothstep(-0.7, 0.7, Facing.z));
+// A breath of the team colour along the outline, for who wears little cloth (T722).
+float3 hue = Team / max(Team.r, max(Team.g, Team.b));
+float edge = 1 - saturate(dot(normalize(Facing), normalize(Eye)));
+Rim = hue * edge * edge * 0.08;
 return lerp(rest, dyed, cloth) * fold * below;
