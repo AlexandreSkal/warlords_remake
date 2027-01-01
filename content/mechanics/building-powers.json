@@ -1,0 +1,22 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "building-powers",
+  "name": "Powers of buildings",
+  "status": "implemented",
+  "category": "buildings",
+  "summary": "A research gives a building something to do by itself, for crystal, as often as the side can pay.",
+  "parameters": [],
+  "tables": [
+    {
+      "id": "powers",
+      "name": "Powers",
+      "columns": ["Research", "Building", "Key", "Crystal", "Cells", "Damage", "What it does"],
+      "rows": [
+        ["holy-word", "cathedral", "L", 200, 15, 50, "Lightning strikes every evil enemy within 15 cells for 50 magic damage"],
+        ["rites-of-dawn", "cathedral", "N", 40, 0, 0, "A new day begins and rain ends"]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: 0x4ca250; Help.cfg. Holy Word is refused when no evil enemy is near; evil is the second letter of STATUS in Army.cfg, the tag evil of our sheets. Rites of Dawn is refused on a fine day, and when the settings of the match hold the sky. The Merchant skill does not lower these prices. Calls of units are in instant-summons."
+}

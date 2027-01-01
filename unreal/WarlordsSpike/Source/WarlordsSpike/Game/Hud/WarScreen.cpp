@@ -817,7 +817,7 @@ void AWarScreen::Press(FName Id, bool bQueue)
 	else if (Id == TEXT("formation")) { Open(EWarDialog::Formations); }
 	else if (Id == TEXT("hold")) { Order(EWarOrder::Hold, nullptr, WarHud::Units(Side(), Selection())[0]->Place(), bQueue); }
 	else if (Building && (Id == TEXT("convert") || Id == TEXT("stop-converting") || Id == TEXT("leave") || Id == TEXT("unload") || Id == TEXT("lock"))) { Ask(Id, Building); }
-	else if (Building && Id == UWarBuildings::CallOf(Building->Type)) { Ask(TEXT("power"), Building, Id); }
+	else if (Building && UWarBuildings::CallsOf(Building->Type).Contains(Id)) { Ask(TEXT("power"), Building, Id); }
 	else if (Id == TEXT("repair-building") || Id == TEXT("repair-fast")) { Ask(TEXT("repair"), Building, NAME_None, FVector::ZeroVector, Id == TEXT("repair-fast")); }
 	else if (Id == TEXT("convert"))
 	{
@@ -833,10 +833,10 @@ void AWarScreen::Press(FName Id, bool bQueue)
 			Player()->Order(Takers, Wanted, bQueue);
 		}
 	}
-	else if (Id == TEXT("stop"))
+	else if (Id == TEXT("stop") || Id == TEXT("brew"))
 	{
 		FWarCommand Command;
-		Command.Verb = TEXT("stop");
+		Command.Verb = Id;
 		Command.Units.Append(Player()->SelectedUnits());
 		Player()->Command(Command);
 	}

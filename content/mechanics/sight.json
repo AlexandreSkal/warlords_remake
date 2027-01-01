@@ -8,42 +8,8 @@
   "summary": "How far a unit sees through the fog of war, by its View class, in world units (cells). A unit without a View sees as far as average.",
   "tables": [
     {
-      "id": "view-range",
-      "name": "Sight by View",
-      "columns": [
-        "View",
-        "Cells"
-      ],
-      "rows": [
-        [
-          "very-short",
-          8
-        ],
-        [
-          "short",
-          9
-        ],
-        [
-          "average",
-          10
-        ],
-        [
-          "long",
-          12
-        ],
-        [
-          "very-long",
-          14
-        ],
-        [
-          "extreme",
-          16
-        ]
-      ]
-    },
-    {
       "id": "sight-class",
-      "name": "Sight by View in Unreal, as in WBC2",
+      "name": "Sight by View",
       "columns": [
         "View",
         "Cells"
@@ -184,5 +150,5 @@
       ]
     }
   ],
-  "notes": "Prototype distances (godot-final:simulation/README.md, Vision). Buildings see 12 cells, fixed in the simulation. Unreal reads the two tables of WBC2 (owner, 2026-12-24, T248 items 30 and 31). A research adds to the View number (T666); a unit without a row in unit-view gains none."
+  "notes": "The numbers of WBC2 (owner, 2026-12-24, T248 items 30 and 31). A mine sees as far as average. The computer player uses the same (T725). A research adds to the View number (T666); a unit without a row in unit-view gains none."
 }

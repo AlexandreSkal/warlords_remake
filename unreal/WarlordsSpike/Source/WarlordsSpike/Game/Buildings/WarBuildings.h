@@ -51,12 +51,18 @@ public:
 	FWarCost RepairPrice(const UWarBuilding& Building, bool bFast) const;
 	/** Why this race never repairs; empty for all but the Orcs. */
 	static FString NeverRepairs(FName Race);
-	/** The research that lets a building of this type call units at once, or None (content/mechanics/instant-summons.json). */
-	static FName CallOf(FName Building);
+	/** The researches that give a building of this type something to do itself: units at once (content/mechanics/instant-summons.json), or a power of the Cathedral (building-powers.json). */
+	static TArray<FName> CallsOf(FName Building);
+	/** The row of a power: Research, Building, Key, Crystal, Cells, Damage; null for what calls units. */
+	static const TArray<FString>* PowerRow(FName What);
 	FString WhyNotCall(const UWarBuilding& Building, FName What) const;
 	/** How many would come now, for how much. */
 	int32 CallCount(const UWarBuilding& Building, FName What) const;
 	FWarCost CallPrice(const UWarBuilding& Building, FName What) const;
+
+	/** Dwarven Brew: the gold all who can drink want, drunk or not, and why they may not; no price when nobody can. */
+	FWarCost BrewPrice(int32 Side, TConstArrayView<TObjectPtr<UWarBody>> Units) const;
+	FString WhyNotBrew(int32 Side, TConstArrayView<TObjectPtr<UWarBody>> Units) const;
 
 	// The side
 	/** What the side pays for something with this price on its sheet: its hero's Merchant skill counts. */
@@ -102,6 +108,9 @@ private:
 	FString StartRepair(AWarSide& Side, UWarBuilding& Building, bool bFast);
 	/** Many units at once, for nothing but gold. */
 	FString Call(AWarSide& Side, UWarBuilding& Building, FName What);
+	FString Brew(AWarSide& Side, TConstArrayView<TObjectPtr<UWarBody>> Units);
+	/** Some things cost a side just this, whatever its hero knows of trade. */
+	FWarCost Flat(int32 Side, EWarResource Kind, int32 Amount) const;
 	/** A new unit comes out and goes where the building sends it. */
 	UWarUnit* Release(AWarSide& Side, UWarBuilding& Building, FName What);
 	/** What some races get for a building brought down (content/mechanics/raze-reward.json). */

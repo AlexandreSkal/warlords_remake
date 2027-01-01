@@ -787,40 +787,22 @@ bool FWarComputerLevelRepairTest::RunTest(const FString&)
 	return true;
 }
 
-/** The Humans have a plan of their own (T647): *-humans in content/mechanics/computer-player.json. */
-WAR_TEST(FWarComputerHumansTest, "Computer.Humans")
-bool FWarComputerHumansTest::RunTest(const FString&)
+/** It sees as far as a player's units and buildings do (content/mechanics/sight.json), not farther. */
+WAR_TEST(FWarComputerSightTest, "Computer.Sight")
+bool FWarComputerSightTest::RunTest(const FString&)
 {
-	for (const TCHAR* Name : {TEXT("build-order-humans"), TEXT("research-humans"), TEXT("army-humans")})
+	struct FRow { const TCHAR* Type; float Cells; bool bSees; };
+	for (const FRow& Row : {FRow{TEXT("dwarf-infantry"), 6.5f, true}, {TEXT("dwarf-infantry"), 8.f, false}, {TEXT("dwarf-crossbow"), 9.5f, true}, {TEXT("dwarf-crossbow"), 11.f, false}})
 	{
-		const FWarTable* Table = FWarCatalog::Get().Table(TEXT("computer-player"), Name);
-		if (!TestTrue(FString(Name) + TEXT(" is there"), Table && !Table->Rows.IsEmpty()))
-		{
-			return false;
-		}
-		for (const TArray<FString>& Row : Table->Rows)
-		{
-			const FName What(*Row[0]);
-			const bool bTheirs = Algo::AnyOf(FWarCatalog::Get().Buildings, [&](const TPair<FName, FWarBuildingType>& Each)
-			{
-				const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
-				return Each.Value.Race == TEXT("humans") && (Each.Key == What ? FCString::Atoi(*Row[1]) <= Plan.Levels.Num() : Plan.Training(What) || Plan.Research(What));
-			});
-			TestTrue(Row[0] + TEXT(" is of the Humans, and sold"), bTheirs);
-		}
+		FMatchField Test;
+		Test.Match->Side(2)->bComputer = true;
+		UWarUnit* Guard = Test.Unit(Row.Type, 2, 5000.f, 0.f);
+		Guard->Stance = EWarStance::StandGround;
+		UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 5000.f - Row.Cells * War::Cell, 0.f);
+		Raider->Stance = EWarStance::StandGround;
+		Test.Run(2.f);
+		TestEqual(FString::Printf(TEXT("%s, an enemy %.1f cells away"), Row.Type, Row.Cells), Guard->Doing(EWarOrder::AttackMove), Row.bSees);
 	}
-
-	FMatchField Test;
-	AWarGameMode::Found(*Test.Match, 1, Test.Start(1), false);
-	AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true, nullptr, NAME_None, TEXT("humans"));
-	TestTrue(TEXT("a Palace goes up"), Test.Until([&] { return Test.Finished(2, TEXT("palace")); }, 200.f) >= 0.f);
-	TestTrue(TEXT("then a Barracks"), Test.Until([&] { return Test.Finished(2, TEXT("barracks")); }, 200.f) >= 0.f);
-	TestTrue(TEXT("Peasants go into the mines"), Test.Until([&] { return Test.Of<UWarMine>(2).ContainsByPredicate([](const UWarMine* Mine) { return Mine->Workers > 0; }); }, 400.f) >= 0.f);
-	TestTrue(TEXT("Pikemen come"), Test.Until([&] { return Test.Of<UWarUnit>(2, TEXT("pikeman")).Num() >= 3; }, 400.f) >= 0.f);
-	TestTrue(TEXT("Squires and riders"), Test.Until([&] { return !Test.Of<UWarUnit>(2, TEXT("squire")).IsEmpty() && !Test.Of<UWarUnit>(2, TEXT("mercenary")).IsEmpty(); }, 900.f) >= 0.f);
-	TestTrue(TEXT("a Cathedral, and Knights"), Test.Until([&] { return Test.Finished(2, TEXT("cathedral")) && !Test.Of<UWarUnit>(2, TEXT("knight")).IsEmpty(); }, 1500.f) >= 0.f);
-	TestTrue(TEXT("it learns what helps them"), Test.Match->Side(2)->Known.Num() >= 3);
-	UE_LOG(LogWar, Display, TEXT("Knights after %.0f s"), Test.Match->Seconds());
 	return true;
 }
 

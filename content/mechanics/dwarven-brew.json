@@ -1,0 +1,16 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "dwarven-brew",
+  "name": "Dwarven Brew",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "After its research the Dwarves selected can drink: more Combat and Speed for a while, and no fear. Who is drunk cannot drink again until it is over.",
+  "parameters": [
+    {"id": "gold", "type": "integer", "default": 20, "description": "Gold for each who drinks. The stock must hold it for all who can drink in the selection, also those drunk already."},
+    {"id": "combat", "type": "integer", "default": 4, "description": "More Combat."},
+    {"id": "speed", "type": "integer", "default": 4, "description": "More Speed."},
+    {"id": "seconds", "type": "number", "default": 120, "description": "How long it lasts."}
+  ],
+  "notes": "WBC2 program: 0x4c8b60 (the button), 0x51e2e0 (units of a computer: by themselves when they fight or are hit, while it has the gold, which they do not pay). Drinkers are units of the Dwarves, not heroes, titans, fliers or engines; in WBC2 Minotaurs too. The Merchant skill does not lower the price."
+}

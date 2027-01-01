@@ -621,7 +621,7 @@
      "id": "siegecraft",
      "name": "Siegecraft",
      "code": "PSIE",
-     "cost": {"gold": 300, "metal": 200, "crystal": 0, "stone": 200},
+     "cost": {"gold": 300, "metal": 200, "crystal": 0, "stone": 300},
      "seconds": 60,
      "effect": "Range +4 for Ballista and Catapult.",
      "requires": []

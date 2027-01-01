@@ -74,6 +74,9 @@ public:
 	bool IsNight() const;
 	/** A whole new night begins by day, a day by night (Light/Darkness). False when the player fixed the time. */
 	bool Turn();
+	/** A whole new day begins if it is night, and rain ends (Rites of Dawn); not what the player fixed. */
+	void Clear();
+	bool CanClear() const;
 	EWarRain Rain() const { return Falls; }
 	/** What a race gains or loses now. */
 	int32 CombatOf(FName Race) const;

@@ -25,7 +25,7 @@ namespace
 	constexpr int32 FloorTurns = 16, FloorRings = 3;
 	constexpr float FireGap = 58.f;     // cm between two flames of the ring
 	const FName Heal(TEXT("heal-group")), Cure(TEXT("cure")), Ring(TEXT("ring-of-fire")), Resist(TEXT("resist-fire")), Drain(TEXT("drain-mana")), HandOfIce(TEXT("hand-of-ice")),
-		Lightning(TEXT("lightning")), Berserker(TEXT("berserker")), LightDarkness(TEXT("light-darkness"));
+		Lightning(TEXT("lightning")), Brewed(TEXT("dwarven-brew")), Alight(TEXT("alight")), Berserker(TEXT("berserker")), LightDarkness(TEXT("light-darkness"));
 	const FLinearColor Gold(1.f, 0.82f, 0.5f), Warmth(1.f, 0.42f, 0.12f), Violet(0.5f, 0.16f, 1.f), Cold(0.35f, 0.66f, 1.f), Rage(1.f, 0.2f, 0.06f);
 
 	/** FMath and not the dice of the match: effects must not change what the rules throw. */
@@ -452,6 +452,11 @@ void UWarSpells::Touch(const UWarBody* By, FName Spell, UWarBody& Body)
 		Smite(Body);
 		return;
 	}
+	if (Spell == Brewed || Spell == Alight)
+	{
+		Enrage(Body); // the embers stay as long as it lasts
+		return;
+	}
 	FThread New;
 	New.Spell = Spell;
 	New.To = &Body;
@@ -732,7 +737,7 @@ void UWarSpells::Tick(float DeltaTime)
 	Wards.RemoveAll([&](FWard& Each)
 	{
 		const UWarBody* Body = Each.Body.Get();
-		if (!Body || !Body->IsAlive() || !(Each.bRage ? Combat->Berserk(*Body) : Combat->Fireproof(*Body)))
+		if (!Body || !Body->IsAlive() || !(Each.bRage ? Combat->Berserk(*Body) || Combat->Drunk(*Body) || Combat->Alight(*Body) : Combat->Fireproof(*Body)))
 		{
 			return true;
 		}

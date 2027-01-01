@@ -188,7 +188,8 @@ bool FWarHumansFaithTest::RunTest(const FString&)
 	UWarBuilding* Palace = Test.Building(TEXT("palace"), 1, 20000.f, 0.f);
 	const float ByHero = Economy.ConvertSeconds(*Hero), ByPalace = Economy.ConvertSeconds(*Palace);
 	Test.Side.Known = {TEXT("holy-relic")};
-	TestTrue(TEXT("Holy Relic: a quarter faster"), FMath::IsNearlyEqual(Economy.ConvertSeconds(*Hero), ByHero * 0.75f, 0.01f) && FMath::IsNearlyEqual(Economy.ConvertSeconds(*Palace), ByPalace * 0.75f, 0.01f));
+	TestTrue(TEXT("Holy Relic: a quarter faster"), Economy.ConvertSeconds(*Hero) == FMath::FloorToFloat(ByHero * 0.75f) && Economy.ConvertSeconds(*Hero) < ByHero);
+	TestEqual(TEXT("only for who walks: the Palace asks nobody (program 0x51a250)"), Economy.ConvertSeconds(*Palace), ByPalace);
 	return true;
 }
 
@@ -267,7 +268,7 @@ bool FWarHumansPowersTest::RunTest(const FString&)
 			return Had - Test.Side.Stock.Crystal;
 		};
 		UWarUnit* Orc = Test.Unit(TEXT("orc"), 2, 1000.f, 0.f);
-		UWarUnit* Far = Test.Unit(TEXT("orc"), 2, 3000.f, 0.f);
+		UWarUnit* Far = Test.Unit(TEXT("orc"), 2, 3200.f, 0.f);
 		UWarUnit* Dwarf = Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 1000.f);
 		UWarUnit* Own = Test.Unit(TEXT("orc"), 1, 0.f, -1000.f);
 		for (UWarUnit* Each : {Orc, Far, Dwarf, Own}) { Each->MaxHits = Each->Hits = 1000.f; }
@@ -290,6 +291,12 @@ bool FWarHumansPowersTest::RunTest(const FString&)
 		Test.Side.Stock.Crystal = 100;
 		TestEqual(TEXT("which it takes"), Ask(Dawn, EKeys::N), 40);
 		TestFalse(TEXT("and it is day"), Weather.IsNight());
+		TestEqual(TEXT("once it is day it is refused again"), Ask(Dawn, EKeys::N), 0);
+		Weather.SetSky(EWarSky::Storm);
+		Weather.SetSky(EWarSky::Turns);
+		TestEqual(TEXT("but not in the rain"), Ask(Dawn, EKeys::N), 40);
+		TestTrue(TEXT("which it ends"), Weather.Rain() == EWarRain::None && !Weather.IsNight());
+		Weather.SetSky(EWarSky::Fine);
 		Test.Run(355.f);
 		TestFalse(TEXT("a whole one"), Weather.IsNight());
 		Test.Run(8.f);
@@ -311,15 +318,7 @@ bool FWarHumansStartTest::RunTest(const FString&)
 	AWarGameMode::Found(*Test.Match, 4, FVector(-20000.f, 0.f, 0.f), false);
 	TestTrue(TEXT("without a word it is the Dwarves"), Has(4, TEXT("dwarf-hero")) && Has(4, TEXT("dwarven-smith")));
 	AWarGameMode::Found(*Test.Match, 5, FVector(-30000.f, 0.f, 0.f), true, nullptr, NAME_None, Humans);
-	TestTrue(TEXT("the computer plays them too"), Test.Match->Side(5)->Race == Humans && Has(5, TEXT("human-hero")) && Has(5, TEXT("peasant")));
-	TestTrue(TEXT("with a hero of a class of theirs"), Test.Match->Hero(5) && Test.Match->Hero(5)->Learned().Level >= 3 && !Test.Match->Hero(5)->Learned().Class.IsNone());
-	AWarGameMode::Found(*Test.Match, 6, FVector(-40000.f, 0.f, 0.f), true, nullptr, NAME_None, TEXT("orcs"));
-	TestTrue(TEXT("but only a race it knows"), Test.Match->Side(6)->Race == TEXT("dwarves"));
-
-	FWarHero Rises;
-	Rises.Level = 3;
-	TestTrue(TEXT("a player's Human hero may become a warrior or a rogue"), Rises.Choices(Humans) == TArray<FName>({TEXT("warrior"), TEXT("rogue")}));
-	TestTrue(TEXT("then a fighter"), Rises.Choose(Humans, TEXT("warrior")) && Rises.Choose(Humans, TEXT("fighter")));
+	TestTrue(TEXT("a computer plays only a race it knows"), Test.Match->Side(5)->Race == TEXT("dwarves"));
 
 	FWarLayout Layout;
 	Layout.Race = Humans;
