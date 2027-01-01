@@ -3,7 +3,11 @@
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerHero.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Hud/WarHudModel.h"
 #include "Kismet/GameplayStatics.h"
+#include "Components/BoxComponent.h"
+#include "Engine/CollisionProfile.h"
+#include "NavMesh/NavMeshBoundsVolume.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -573,6 +577,97 @@ bool FWarMagicFoesTest::RunTest(const FString&)
 		const bool bTold = Test.Told.ContainsByPredicate([](const FString& Each) { return Each.Contains(TEXT("in this battle")) || Each.Contains(TEXT("for this battle")); });
 		TestTrue(TEXT("Learn Spell: one more, or one better"), bTold && Test.Magic.Known(*Hero).Num() >= Knew);
 	}
+	return true;
+}
+
+/** What a spell may not do by the way (review of 2027-01-01). */
+WAR_TEST(FWarMagicLimitsTest, "Magic.Limits")
+bool FWarMagicLimitsTest::RunTest(const FString&)
+{
+	for (const TCHAR* Engine : {TEXT("ballista"), TEXT("catapult")})
+	{
+		FMagicWorld Test;
+		UWarUnit* Hero = Test.Hero(FMagicWorld::Master(TEXT("pyromancy")));
+		const UWarUnit* Made = Test.Stander(Engine, 1, 300.f);
+		Test.Cast(*Hero, TEXT("firebreath"));
+		const FWarFighter Now = Test.Combat.Fighter(*Made);
+		TestTrue(FString::Printf(TEXT("Firebreath: a %s can strike within its 5 cells"), Engine), Now.Range == 5 && Now.DamageType == EWarDamage::Fire && WarRules::LeastReach(Now) == 0.f);
+		Test.Run(61.f);
+		TestTrue(FString::Printf(TEXT("afterwards a %s needs its distance again"), Engine), WarRules::LeastReach(Test.Combat.Fighter(*Made)) > 0.f);
+	}
+	{
+		FMagicWorld Test;
+		UWarUnit* Hero = Test.Hero(FMagicWorld::Master(TEXT("chaos")));
+		UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, -700.f, 0.f);
+		const float Hits = Tower->MaxHits;
+		for (int32 Try = 0; Try < 60 && Tower->MaxHits == Hits; ++Try) { Test.Cast(*Hero, TEXT("morph-tower")); }
+		const float More = Tower->MaxHits - Hits;
+		TestTrue(TEXT("Morph Tower changes the hits at some time"), More != 0.f);
+		Test.World->GetSubsystem<UWarBuildings>()->SetKnown(*Test.Match->Side(1), {TEXT("masonry")});
+		const UWarBuilding* Other = Test.Building(TEXT("tower"), 1, -700.f, 1500.f);
+		TestEqual(TEXT("they stay when a research ends"), Tower->MaxHits, Other->MaxHits + More);
+	}
+	{
+		FMagicWorld Test;
+		UWarUnit* Hero = Test.Hero(FMagicWorld::Master(TEXT("rune")));
+		Test.Run(1.1f);
+		Test.Match->Side(1)->ArmyLimit = 0;
+		Test.Combat.GiveMana(*Hero, 1000.f);
+		const float Mana = Test.Combat.Mana(*Hero);
+		const TArray<FWarButton> Cards = WarHud::Spells(*Test.Match, {Hero});
+		const FWarButton* Card = Cards.FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("stonecall"); });
+		TestTrue(TEXT("the card of Stonecall says that there is no room"), Card && Card->Why.Contains(TEXT("no room")));
+		Test.Cast(*Hero, TEXT("stonecall"), 0.05f);
+		TestTrue(TEXT("without room it costs no mana"), Test.Combat.Mana(*Hero) >= Mana && Test.Told.Contains(TEXT("You have no room for new units")));
+	}
+	return true;
+}
+
+/** Blink never puts him where he cannot walk out. */
+WAR_TEST(FWarMagicBlinkTest, "Magic.Blink")
+bool FWarMagicBlinkTest::RunTest(const FString&)
+{
+	FMagicWorld Test;
+	UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Test.World);
+	// A court of 8 m without a gate, 2 m from him.
+	for (const double Way : {-1.0, 1.0})
+	{
+		for (const bool bAcross : {false, true})
+		{
+			const FVector Middle(600.0 + (bAcross ? 0.0 : Way * 400.0), bAcross ? Way * 400.0 : 0.0, 300.0);
+			AStaticMeshActor* Made = Test.World->SpawnActor<AStaticMeshActor>(Middle, FRotator::ZeroRotator);
+			Made->SetMobility(EComponentMobility::Movable);
+			Made->GetStaticMeshComponent()->SetStaticMesh(WarStandIn::Shape(TEXT("Cube")));
+			Made->SetActorScale3D(bAcross ? FVector(9.0, 1.0, 6.0) : FVector(1.0, 9.0, 6.0));
+		}
+	}
+	ANavMeshBoundsVolume* Bounds = Test.World->SpawnActor<ANavMeshBoundsVolume>();
+	UBoxComponent* Box = NewObject<UBoxComponent>(Bounds); // a volume gets its brush only in the editor
+	Box->SetBoxExtent(FVector(4000.f, 4000.f, 1000.f));
+	Box->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Box->RegisterComponent();
+	Nav->OnNavigationBoundsUpdated(Bounds);
+	FNavLocation Inside;
+	if (!TestTrue(TEXT("the nav mesh is there, in the court too"), Test.Until([&]
+		{
+			FPlatformProcess::Sleep(0.002f);
+			return Test.Match->Seconds() > 1.0 && !Nav->IsNavigationBuildInProgress() && Nav->ProjectPointToNavigation(FVector(600.f, 0.f, 0.f), Inside, FVector(50.f, 50.f, 200.f));
+		}, 60.f) >= 0.f))
+	{
+		return false;
+	}
+	UWarUnit* Hero = Test.Hero(FMagicWorld::Master(TEXT("summoning"), 1));
+	int32 Shut = 0, Gone = 0;
+	for (int32 Try = 0; Try < 40; ++Try)
+	{
+		Hero->Leave(FVector(0.f, 0.f, 0.f));
+		Test.Cast(*Hero, TEXT("blink"));
+		const FVector At = Hero->Place();
+		Shut += FMath::Abs(At.X - 600.0) < 400.0 && FMath::Abs(At.Y) < 400.0;
+		Gone += At.Size2D() > 50.0;
+	}
+	TestEqual(TEXT("never in the court"), Shut, 0);
+	TestTrue(FString::Printf(TEXT("he still goes: %d of 40"), Gone), Gone >= 38);
 	return true;
 }
 

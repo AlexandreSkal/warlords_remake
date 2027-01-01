@@ -92,3 +92,11 @@ Not tested: a real window, and a hero saved before this task.
 ## Review
 
 (Reviewer and critic findings, decision.)
+
+## Review of T728 to T730 together (2027-01-01, `game-critic`), all in `Magic.Limits` and `Magic.Blink`
+
+- Fixed: Firebreath left a Ballista or Catapult unable to strike (its least distance now only counts with its own weapon); the hits of Morph Tower
+  were lost at the next research; a spell that cannot work (no room in the army, on a wall) took the mana and its card did not say why; the cards of
+  Daemongate and Stonecall said that the unit takes room; Blink could put the hero in a place without a way out (2 of 40 in the test).
+- Not a defect: "a builder in a mine holds back the first attack". A builder that goes into a mine is spent and leaves the map.
+- `Computer.FirstAttack` failed now and then by its own fault: it kept a plain pointer to a soldier who had been cleared away.

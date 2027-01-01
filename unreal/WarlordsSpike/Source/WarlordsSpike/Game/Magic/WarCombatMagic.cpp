@@ -5,6 +5,7 @@
 #include "Engine/World.h"
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Combat/WarExperience.h"
+#include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
 #include "Game/Magic/WarMagic.h"
 #include "Game/WarCatalog.h"
@@ -189,6 +190,18 @@ TArray<UWarBody*> UWarCombat::Struck(UWarUnit& Unit, const FWarSpell& Spell, int
 	});
 }
 
+FString UWarCombat::WhyNotCast(const UWarUnit& Hero, const FWarSpell& Spell) const
+{
+	if (Spell.Does == TEXT("summon"))
+	{
+		const AWarSide* Side = Match->Side(Hero.GetSide());
+		const FWarUnitType* Type = FWarCatalog::Get().Unit(Spell.More);
+		return Side && Type && Side->ArmyUsed + Type->ArmyPoints <= Side->ArmyLimit ? FString() : FString(TEXT("You have no room for new units"));
+	}
+	// The wall would not know that he has left.
+	return Hero.Upon() && (Spell.Does == TEXT("home") || Spell.Does == TEXT("blink")) ? FString(TEXT("He has to come down from the wall first")) : FString();
+}
+
 bool UWarCombat::CastLearned(UWarUnit& Unit, FState& Mine, FName Id)
 {
 	UWarMagic& Rules = *GetWorld()->GetSubsystem<UWarMagic>();
@@ -200,6 +213,11 @@ bool UWarCombat::CastLearned(UWarUnit& Unit, FState& Mine, FName Id)
 	if (Mine.Mana < Spell->Mana)
 	{
 		Rules.Tell(Unit.GetSide(), FString::Printf(TEXT("%s: needs %d mana more"), *Spell->Name, FMath::CeilToInt32(Spell->Mana - Mine.Mana)));
+		return false;
+	}
+	if (const FString Why = WhyNotCast(Unit, *Spell); !Why.IsEmpty())
+	{
+		Rules.Tell(Unit.GetSide(), Why);
 		return false;
 	}
 	Mine.Mana -= Spell->Mana; // gone whether it works or not
@@ -232,13 +250,6 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 	const FName Look = Spell.Look == OnlyTouch ? Fire : Spell.Look;
 	if (Does == TEXT("summon"))
 	{
-		const AWarSide* Side = Match->Side(Unit.GetSide());
-		const FWarUnitType* Type = FWarCatalog::Get().Unit(Spell.More);
-		if (!Side || !Type || Side->ArmyUsed + Type->ArmyPoints > Side->ArmyLimit)
-		{
-			Rules.Tell(Unit.GetSide(), TEXT("You have no room for new units"));
-			return;
-		}
 		const FVector At = Ground + Unit.Facing().Vector() * FVector(War::Cell, War::Cell, 0.f);
 		UWarUnit* Called = Match->SpawnUnit(Spell.More, Unit.GetSide(), At, Unit.Facing().Yaw);
 		Called->bSummoned = true;
@@ -286,8 +297,13 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 		FVector To = Side ? Side->StartPoint : Unit.Place();
 		if (Does == TEXT("blink"))
 		{
-			const float Turn = Match->Dice.FRandRange(0.f, 2.f * UE_PI), Far = Reach * FMath::Sqrt(Match->Dice.FRandRange(0.05f, 1.f)); // as likely everywhere
-			To = Unit.Place() + FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * Far;
+			To = Unit.Place(); // stays when all the tries are shut in
+			for (int32 Left = 12; Left > 0; --Left)
+			{
+				const float Turn = Match->Dice.FRandRange(0.f, 2.f * UE_PI), Far = Reach * FMath::Sqrt(Match->Dice.FRandRange(0.05f, 1.f)); // as likely everywhere
+				const FVector At = Unit.Place() + FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * Far;
+				if (WarLinks::Reaches(Unit, At)) { To = At; break; }
+			}
 		}
 		Jump(Unit, Mine, To);
 		OnTouch.Broadcast(&Unit, Look, Unit);
@@ -370,7 +386,9 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 		else if (Does == TEXT("morph"))
 		{
 			if (Stat < 3) { Theirs.Morphed[Stat] += By; continue; }
-			Body->MaxHits = FMath::Max(Body->MaxHits + By, 1.f);
+			const float Had = Body->MaxHits;
+			Body->MaxHits = FMath::Max(Had + By, 1.f);
+			if (UWarBuilding* House = ::Cast<UWarBuilding>(Body)) { House->MorphedHits += Body->MaxHits - Had; }
 			Body->Hits = FMath::Clamp(Body->Hits + FMath::Max(By, 0), 1.f, Body->MaxHits);
 		}
 	}
@@ -378,10 +396,6 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 
 void UWarCombat::Jump(UWarUnit& Unit, FState& Mine, const FVector& To)
 {
-	if (Unit.Upon())
-	{
-		return; // the wall would not know that he has left
-	}
 	Unit.Halt();
 	FVector At = URTSUnitOrders::WalkableGoal(Unit.GetOwner(), To);
 	FHitResult Hit;
@@ -427,8 +441,7 @@ void UWarCombat::HeroesCast()
 			bool bCast = false;
 			if (Spell.Computer == TEXT("fight"))
 			{
-				const FWarUnitType* Calls = Spell.Does == TEXT("summon") ? FWarCatalog::Get().Unit(Spell.More) : nullptr;
-				bCast = Enemies() > 0 && (Calls ? Side->ArmyUsed + Calls->ArmyPoints <= Side->ArmyLimit : Of([&](const UWarBody& Body) -> bool { return !IsCharmed(Body, Spell.Id); }) > 0);
+				bCast = Enemies() > 0 && (Spell.Does == TEXT("summon") ? WhyNotCast(*Hero, Spell).IsEmpty() : Of([&](const UWarBody& Body) -> bool { return !IsCharmed(Body, Spell.Id); }) > 0);
 			}
 			else if (Spell.Computer == TEXT("hurt")) { bCast = Of([&](const UWarBody& Body) -> bool { return Body.Hits < Body.MaxHits * Hurt; }) >= (Spell.Whom == TEXT("self") ? 1 : 2); }
 			else if (Spell.Computer == TEXT("ill")) { bCast = Of([&](const UWarBody& Body) -> bool { return !Illness(Body).IsNone(); }) > 0; }

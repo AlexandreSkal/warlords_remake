@@ -1539,7 +1539,7 @@ void UWarBuildings::CountArmy(AWarSide& Side) const
 void UWarBuildings::Refit(UWarBuilding& Building) const
 {
 	const float Share = Building.Hits / Building.MaxHits;
-	Building.MaxHits = Building.Plan().At(Building.Level).Hits * (1.0 + Learned(Building.GetSide(), TEXT("hits"), nullptr, ForBuildings));
+	Building.MaxHits = FMath::Max(Building.Plan().At(Building.Level).Hits * (1.0 + Learned(Building.GetSide(), TEXT("hits"), nullptr, ForBuildings)) + Building.MorphedHits, 1.0);
 	Building.Hits = Building.MaxHits * Share;
 }
 

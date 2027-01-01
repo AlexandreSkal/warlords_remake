@@ -388,7 +388,7 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 
 float WarRules::LeastReach(const FWarFighter& By)
 {
-	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
+	const FWarTable* Table = By.Arms->bLeastRange && !By.bStrikesAir ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
 	return Table ? Table->At(By.Range) * War::ShotCell() : 0.f;
 }
 

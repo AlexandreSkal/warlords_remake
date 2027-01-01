@@ -455,21 +455,23 @@ bool FWarComputerBaseFirstTest::RunTest(const FString&)
 		Test.PassFirstMinutes();
 		AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 		Army(Test);
-		UWarUnit* Raider = nullptr;
+		TWeakObjectPtr<UWarUnit> Raider; // the dead are cleared away
+		bool bCame = false;
 		bool bEarly = false;
 		const double Began = Test.Match->Seconds();
 		const float Stands = Test.Until([&]
 		{
-			if (!Raider && Test.Match->Seconds() > Began + 10.0)
+			if (!bCame && Test.Match->Seconds() > Began + 10.0)
 			{
 				Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 1300.f);
+				bCame = true;
 			}
 			bEarly |= Marches(Test);
 			return Test.Finished(2, TEXT("citadel"));
 		}, 200.f);
 		TestTrue(TEXT("a Citadel goes up"), Stands > 20.f);
 		TestFalse(TEXT("no soldier sets out before it stands"), bEarly);
-		TestTrue(TEXT("who comes to the base falls before that"), Raider && !Raider->IsAlive());
+		TestTrue(TEXT("who comes to the base falls before that"), bCame && !(Raider.IsValid() && Raider->IsAlive()));
 		TestTrue(TEXT("the hero converts mines before that"), Test.Of<UWarMine>(2).Num() > 0);
 		TestTrue(TEXT("then they set out at the next look"), Test.Until([&] { return Marches(Test); }, 17.f) >= 0.f);
 	}
@@ -536,18 +538,20 @@ bool FWarComputerFirstAttackTest::RunTest(const FString&)
 			Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3));
 		}
 		Test.Match->Side(2)->bComputer = true;
-		UWarUnit* Raider = nullptr;
+		TWeakObjectPtr<UWarUnit> Raider; // the dead are cleared away
+		bool bCame = false;
 		Test.Until([&]
 		{
-			if (!Raider && Test.Match->Seconds() > 20.0)
+			if (!bCame && Test.Match->Seconds() > 20.0)
 			{
 				Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 1300.f);
+				bCame = true;
 			}
 			return Test.Of<UWarUnit>(2).ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::AttackMove) && Each->Now()->Place.X < 0.0; });
 		}, 200.f);
 		const double At = Test.Match->Seconds();
 		TestTrue(Say(*FString::Printf(TEXT("it sets out at the first look after 120 s, at %.0f s"), At)), At >= 120.0 && At < 137.0);
-		TestTrue(Say(TEXT("who comes to the base falls before that")), Raider && !Raider->IsAlive());
+		TestTrue(Say(TEXT("who comes to the base falls before that")), bCame && !(Raider.IsValid() && Raider->IsAlive()));
 	}
 	return true;
 }

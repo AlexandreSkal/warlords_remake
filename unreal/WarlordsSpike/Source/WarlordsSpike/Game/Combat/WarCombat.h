@@ -74,6 +74,8 @@ public:
 	/** How far a spell of his reaches, in cm; 0 for himself. */
 	float SpellReach(const UWarUnit& Hero, const FWarSpell& Spell, int32 Degree) const;
 	static float SpellReach(int32 Command, const FWarSpell& Spell, int32 Degree);
+	/** Why a hero cannot cast it where he is, whatever his mana; empty when he can. */
+	FString WhyNotCast(const UWarUnit& Hero, const FWarSpell& Spell) const;
 	/** A Goblin Shaman drove it wild. */
 	bool Berserk(const UWarBody& Body) const;
 	/** Burning arrows set it alight. */

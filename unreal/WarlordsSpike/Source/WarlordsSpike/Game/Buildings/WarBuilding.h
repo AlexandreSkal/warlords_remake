@@ -45,6 +45,8 @@ public:
 
 	/** 0 to 1; at 1 it works. */
 	UPROPERTY(Replicated) float Built = 0.f;
+	/** What the spell Morph Tower added to its most hits, or took, for good. */
+	float MorphedHits = 0.f;
 	UPROPERTY(Replicated) int32 Level = 1;
 	/** The first is in work, the others wait. All are paid. */
 	UPROPERTY(Replicated) TArray<FWarWork> Queue;

@@ -925,7 +925,7 @@ TArray<FWarButton> WarHud::Spells(const UWarMatch& Match, FBodies Selection, int
 				Card.OtherPrice = FString::Printf(TEXT("%d mana"), Spell->Mana);
 				Card.Text = SpellText(Match, *Hero, *Spell);
 				const int32 Lacks = FMath::CeilToInt32(Spell->Mana - Combat(Match).Mana(*Hero));
-				Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : Spell->More == TEXT("turn") && SkyIsFixed() ? FString(TEXT("The settings hold the time of day")) : FString();
+				Card.Why = Lacks > 0 ? FString::Printf(TEXT("Needs %d mana more"), Lacks) : Spell->More == TEXT("turn") && SkyIsFixed() ? FString(TEXT("The settings hold the time of day")) : Combat(Match).WhyNotCast(*Hero, *Spell);
 			}
 			continue;
 		}
