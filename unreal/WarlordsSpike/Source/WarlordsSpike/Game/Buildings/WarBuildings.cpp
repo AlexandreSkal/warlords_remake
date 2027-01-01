@@ -1180,7 +1180,16 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 		++Given.FindOrAdd({Side.Number, Done.What});
 		return true;
 	}
-	Side.Known.AddUnique(Done.What);
+	TArray<FName> Known = Side.Known;
+	Known.AddUnique(Done.What);
+	SetKnown(Side, Known);
+	return true;
+}
+
+void UWarBuildings::SetKnown(AWarSide& Side, const TArray<FName>& Known) const
+{
+	Side.Known = Known;
+	++Side.Relearned;
 	for (UWarBody* Body : Match->Bodies())
 	{
 		if (Body->GetSide() != Side.Number || !Body->IsAlive())
@@ -1196,7 +1205,6 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 			Refit(*Own);
 		}
 	}
-	return true;
 }
 
 UWarUnit* UWarBuildings::Release(AWarSide& Side, UWarBuilding& Building, FName What)
@@ -1281,6 +1289,11 @@ bool UWarBuildings::HasFinished(int32 Side, FName Type) const
 
 double UWarBuildings::Learned(int32 Number, FName Stat, const UWarUnit* Unit, FName For) const
 {
+	return LearnedFor(Number, Stat, Unit ? &Unit->UnitType() : nullptr, For);
+}
+
+double UWarBuildings::LearnedFor(int32 Number, FName Stat, const FWarUnitType* Type, FName For) const
+{
 	const AWarSide* Side = Match->Side(Number);
 	const FWarTable* Effects = FWarCatalog::Get().Table(TEXT("research"), TEXT("effects"));
 	if (!Side || !Effects || Side->Known.IsEmpty())
@@ -1295,7 +1308,7 @@ double UWarBuildings::Learned(int32 Number, FName Stat, const UWarUnit* Unit, FN
 			continue;
 		}
 		const FName Whom(*Row[2]);
-		const bool bHis = Unit ? Whom == Unit->Type || Unit->Has(Whom) || Whom == TEXT("all") || (Whom == TEXT("melee") && Unit->UnitType().Range == 0) : Whom == For;
+		const bool bHis = Type ? Whom == Type->Id || Type->Tags.Contains(Whom) || Whom == TEXT("all") || (Whom == TEXT("melee") && Type->Range == 0) : Whom == For;
 		Sum += bHis ? FCString::Atod(*Row[3]) : 0.0;
 	}
 	return Sum;
@@ -1309,10 +1322,10 @@ int32 UWarBuildings::LearnedView(int32 Number, bool bUnits) const
 		return 0;
 	}
 	FView& Mine = Views.FindOrAdd(Number);
-	if (Mine.Count != Side->Known.Num())
+	if (Mine.Count != Side->KnownStamp())
 	{
 		const FName View(TEXT("view"));
-		Mine = {Side->Known.Num(), int32(Learned(Number, View, nullptr, TEXT("all"))), int32(Learned(Number, View, nullptr, ForBuildings))};
+		Mine = {Side->KnownStamp(), int32(Learned(Number, View, nullptr, TEXT("all"))), int32(Learned(Number, View, nullptr, ForBuildings))};
 	}
 	return bUnits ? Mine.Units : Mine.Buildings;
 }

@@ -9,6 +9,7 @@
 class UWarBody;
 class UWarMissiles;
 enum class EWarWalk : uint8;
+struct FWarUnitType;
 class UWarUnit;
 
 /** A blow arrives, well aimed or not, before it hurts. */
@@ -35,6 +36,10 @@ class WARLORDSSPIKE_API UWarCombat : public UWorldSubsystem
 public:
 	/** All that counts about a body in a fight now: research, hero, fear, the ground. */
 	FWarFighter Fighter(const UWarBody& Body) const;
+	/** What a new unit of a type would be: its sheet and the researches of the side. */
+	FWarFighter Newcomer(const FWarUnitType& Type, int32 Side) const;
+	/** The Morale of a hero with what research adds: what those around him fight by. */
+	int32 MoraleOf(const UWarUnit& Hero) const;
 	/** Whether an order to attack makes sense: not its own side, and within what it can strike. */
 	bool CanAttack(const UWarBody& By, const UWarBody& Target) const;
 	/** Expected hits a second of one against the other as they stand; the distance does not count. */
@@ -241,6 +246,9 @@ private:
 	bool Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	float NearCells(const FWarFighter& Mine) const;
 	const FLearned& LearnedBy(const UWarUnit& Unit) const;
+	const FLearned& LearnedBy(const FWarUnitType& Type, int32 Side) const;
+	/** All but Combat and Speed, which hero, sky and illness change too. */
+	static void Equip(FWarFighter& Made, const FLearned& Has);
 	/** Combat and Speed from the hero; both 0 without one. */
 	FIntPoint Morale(const UWarBody& Body, const FState* Mine) const;
 

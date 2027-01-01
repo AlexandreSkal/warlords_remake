@@ -1,8 +1,10 @@
 #include "Game/Battle/WarBench.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Tests/WarTestWorld.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/ScopeExit.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -135,6 +137,83 @@ bool FWarBenchSavedTest::RunTest(const FString&)
 	FString Text;
 	TestTrue(TEXT("a broken file is left alone"), !Bench.Save(1, TEXT("New")) && !Bench.News().IsEmpty() && FFileHelper::LoadFileToString(Text, *File) && Text == TEXT("{ broken"));
 	IFileManager::Get().Delete(*File);
+	return true;
+}
+
+WAR_TEST(FWarBenchResearchesTest, "Battle.Bench.Researches")
+bool FWarBenchResearchesTest::RunTest(const FString&)
+{
+	const FString File = FPaths::ProjectIntermediateDir() / TEXT("BenchArmiesOfTheResearches.json");
+	// A file of before the researches, as T720 wrote it.
+	FFileHelper::SaveStringToFile(TEXT("{\"format\":\"warlords-bench-armies\",\"version\":1,\"armies\":[{\"name\":\"Old\",\"army\":\"dwarves_dwarf-infantry.3\"}]}"), *File);
+	ON_SCOPE_EXIT { IFileManager::Get().Delete(*File); };
+
+	FWarArmy Read;
+	AddExpectedError(TEXT("leaves out 'known.thump'"), EAutomationExpectedErrorFlags::Contains, 1);
+	TestTrue(TEXT("read with its researches, without one of another race"), FWarArmy::Read(TEXT("dwarves_dwarf-infantry.4_known.bowyer_known.weaponsmith-1_known.thump"), Read)
+		&& Read.Size() == 4 && Read.Known.Num() == 2);
+	TestEqual(TEXT("written in the order of the buildings"), Read.Text(), FString(TEXT("dwarves_dwarf-infantry.4_known.weaponsmith-1_known.bowyer")));
+	TestTrue(TEXT("what waits for its rules is not offered"), WarBench::Researches(TEXT("humans")).Contains(TEXT("warhorse")) && !WarBench::Researches(TEXT("humans")).Contains(TEXT("paladin")));
+	TestEqual(TEXT("a race without buildings has none"), WarBench::Researches(TEXT("undead")).Num(), 0);
+
+	FWarTestWorld Test;
+	const UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	UWarBench& Bench = *Test.World->GetSubsystem<UWarBench>();
+	Bench.SavedFile = File;
+	Bench.Open(TEXT("?Bench=1?Army1=dwarves_dwarf-infantry.2_dwarf-crossbow.2?Army2=orcs_wolfrider.2_ogre.2"), false);
+	const auto One = [&](int32 Side, FName Type) -> UWarUnit&
+	{
+		return **Bench.Alive(Side).FindByPredicate([&](const UWarUnit* Each) { return Each->Type == Type; });
+	};
+	const auto Is = [&](int32 Side, FName Type, int32 Damage, int32 Range, int32 Piercing)
+	{
+		const FWarFighter Now = Combat.Fighter(One(Side, Type));
+		return Now.Damage == Damage && Now.Range == Range && Now.Armor[int32(EWarDamage::Piercing)] == Piercing;
+	};
+	const FName Infantry(TEXT("dwarf-infantry")), Crossbow(TEXT("dwarf-crossbow")), Ogre(TEXT("ogre")), Wolfrider(TEXT("wolfrider"));
+	TestTrue(TEXT("as on their sheets"), Is(1, Infantry, 10, 0, 2) && Is(1, Crossbow, 15, 10, 0) && Is(2, Ogre, 30, 0, 2));
+
+	UWarUnit* Before = &One(1, Infantry);
+	Bench.Learn(1, TEXT("weaponsmith-1"), true);
+	TestTrue(TEXT("who lives gains at once"), Before == &One(1, Infantry) && Is(1, Infantry, 15, 0, 2) && Is(1, Crossbow, 15, 10, 0) && Is(2, Ogre, 30, 0, 2));
+	Bench.Place();
+	TestTrue(TEXT("and who is placed anew"), Is(1, Infantry, 15, 0, 2));
+	Bench.Learn(1, TEXT("weaponsmith-1"), false);
+	Bench.Learn(1, TEXT("bowyer"), true);
+	TestTrue(TEXT("one in place of another"), Is(1, Infantry, 10, 0, 2) && Is(1, Crossbow, 15, 12, 0));
+	Bench.Learn(1, TEXT("mithril"), true);
+	TestTrue(TEXT("the last of a row brings those before it"), Bench.Army(1).Known.Num() == 6 && Is(1, Infantry, 25, 0, 5));
+	Bench.Learn(1, TEXT("weaponsmith-1"), false);
+	TestTrue(TEXT("and the first takes those after it along"), Bench.Army(1).Known.Num() == 3 && Is(1, Infantry, 10, 0, 4));
+
+	// In the middle of a fight, without placing anybody.
+	Test.Run(1.f);
+	Bench.Order(2, EWarBenchOrder::Attack);
+	Test.Run(0.5f);
+	Before = &One(2, Wolfrider);
+	const float Pace = Before->SpeedPoints();
+	Bench.Learn(2, TEXT("wolfpack-1"), true);
+	TestEqual(TEXT("faster in the fight"), Before->SpeedPoints(), Pace + 2.f);
+	TestFalse(TEXT("without placing them again"), Bench.IsWaiting());
+	Bench.Learn(2, TEXT("wolfpack-1"), false);
+	TestTrue(TEXT("and no more"), Before->SpeedPoints() == Pace);
+
+	Bench.LearnAll(2, true);
+	TestTrue(TEXT("all"), Bench.Lore(2).Num() > 10 && Bench.Army(2).Known == Bench.Lore(2) && Test.Match->Side(2)->Known.Num() == Bench.Lore(2).Num() && Is(2, Ogre, 40, 0, 2));
+	Bench.Place();
+	TestEqual(TEXT("Training: new ones begin with 10 points"), One(2, Ogre).Experience, 10);
+	Bench.LearnAll(2, false);
+	TestTrue(TEXT("none"), Bench.Army(2).Known.IsEmpty() && Test.Match->Side(2)->Known.IsEmpty() && Is(2, Ogre, 30, 0, 2));
+
+	// Saved with the army.
+	TestTrue(TEXT("saved"), Bench.Save(1, TEXT("Hard")) && !Bench.DiffersFromSaved(1));
+	Bench.LearnAll(1, false);
+	TestTrue(TEXT("it is no longer as saved"), Bench.DiffersFromSaved(1));
+	TestTrue(TEXT("taken by the other side with what it knows"), Bench.Take(2, TEXT("Hard")) && Bench.Knows(2, TEXT("bowyer")) && Is(2, Crossbow, 15, 12, 2) && Is(1, Crossbow, 15, 10, 0));
+	TestTrue(TEXT("an army saved before there were any"), Bench.Take(2, TEXT("Old")) && Bench.Alive(2).Num() == 3 && Bench.Army(2).Known.IsEmpty() && Is(2, Infantry, 10, 0, 2));
+	Bench.LearnAll(2, true);
+	Bench.SetRace(2, TEXT("orcs"));
+	TestTrue(TEXT("another race begins without"), Bench.Army(2).Known.IsEmpty() && Test.Match->Side(2)->Known.IsEmpty() && Bench.Lore(2).Contains(TEXT("thump")));
 	return true;
 }
 

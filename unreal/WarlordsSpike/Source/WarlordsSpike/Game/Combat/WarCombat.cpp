@@ -503,18 +503,23 @@ float UWarCombat::Reach(const UWarBody& Body)
 
 const UWarCombat::FLearned& UWarCombat::LearnedBy(const UWarUnit& Unit) const
 {
+	return LearnedBy(Unit.UnitType(), Unit.GetSide());
+}
+
+const UWarCombat::FLearned& UWarCombat::LearnedBy(const FWarUnitType& Type, int32 Number) const
+{
 	static const FLearned Nothing;
-	const AWarSide* Side = Match->Side(Unit.GetSide());
+	const AWarSide* Side = Match->Side(Number);
 	if (!Side || Side->Known.IsEmpty())
 	{
 		return Nothing;
 	}
-	FLearned& Mine = Learned.FindOrAdd({Side->Number, Unit.Type});
-	if (Mine.Count != Side->Known.Num())
+	FLearned& Mine = Learned.FindOrAdd({Side->Number, Type.Id});
+	if (Mine.Count != Side->KnownStamp())
 	{
 		const UWarBuildings& Rules = *GetWorld()->GetSubsystem<UWarBuildings>();
-		const auto Get = [&](const TCHAR* Stat) { return FMath::RoundToInt32(Rules.Learned(Side->Number, Stat, &Unit)); };
-		Mine = {Side->Known.Num(), Get(TEXT("damage")), Get(TEXT("range")), Get(TEXT("armor")), Get(TEXT("speed")), Get(TEXT("morale")), Get(TEXT("combat")),
+		const auto Get = [&](const TCHAR* Stat) { return FMath::RoundToInt32(Rules.LearnedFor(Side->Number, Stat, &Type)); };
+		Mine = {Side->KnownStamp(), Get(TEXT("damage")), Get(TEXT("range")), Get(TEXT("armor")), Get(TEXT("speed")), Get(TEXT("morale")), Get(TEXT("combat")),
 			Get(TEXT("missile-resistance")), Get(TEXT("against-missile-units")), Get(TEXT("disease"))};
 	}
 	return Mine;
@@ -544,6 +549,35 @@ FIntPoint UWarCombat::Morale(const UWarBody& Body, const FState* Mine) const
 		Bonus.X += Column != INDEX_NONE && !Row.IsEmpty() ? int32(Table->At(Row, Column)) : 0;
 	}
 	return Bonus;
+}
+
+void UWarCombat::Equip(FWarFighter& Made, const FLearned& Has)
+{
+	static const int32 MostArmor = Number(TEXT("research"), TEXT("armor-most"));
+	Made.bResistsMissiles |= Has.ResistsMissiles > 0;
+	Made.MoreAgainstShooters = Has.AgainstShooters;
+	Made.Disease = FMath::Max(Made.Disease, Has.Disease);
+	Made.Damage += Made.Damage > 0 ? Has.Damage : 0;
+	Made.Range += Made.Range > 0 ? Has.Range : 0;
+	for (int32& Each : Made.Armor)
+	{
+		Each = FMath::Max(Each, FMath::Min(Each + Has.Armor, MostArmor));
+	}
+}
+
+FWarFighter UWarCombat::Newcomer(const FWarUnitType& Type, int32 Side) const
+{
+	FWarFighter Made = WarRules::OnPaper(Type);
+	const FLearned& Has = LearnedBy(Type, Side);
+	Made.Combat += Has.Combat;
+	Made.Speed += Made.Speed > 0.f ? Has.Speed : 0;
+	Equip(Made, Has);
+	return Made;
+}
+
+int32 UWarCombat::MoraleOf(const UWarUnit& Hero) const
+{
+	return Hero.UnitType().Skill(EWarSkill::Morale) + LearnedBy(Hero).Morale;
 }
 
 FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
@@ -594,18 +628,9 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		return Made;
 	}
 	Made.Combat = FMath::Max(Made.Combat + Morale(Body, Mine).X + GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Body), 1);
-	static const int32 MostArmor = Number(TEXT("research"), TEXT("armor-most"));
 	const FLearned& Has = LearnedBy(*Unit);
 	Made.Combat = FMath::Max(Made.Combat + Has.Combat - Weaker, 1);
-	Made.bResistsMissiles |= Has.ResistsMissiles > 0;
-	Made.MoreAgainstShooters = Has.AgainstShooters;
-	Made.Disease = FMath::Max(Made.Disease, Has.Disease);
-	Made.Damage += Made.Damage > 0 ? Has.Damage : 0;
-	Made.Range += Made.Range > 0 ? Has.Range : 0;
-	for (int32& Each : Made.Armor)
-	{
-		Each = FMath::Max(Each, FMath::Min(Each + Has.Armor, MostArmor));
-	}
+	Equip(Made, Has);
 	if (bFireproof)
 	{
 		Made.Armor[int32(EWarDamage::Fire)] = Immune;

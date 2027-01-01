@@ -203,6 +203,25 @@ bool FWarScreenBenchTest::RunTest(const FString&)
 		Do(EKeys::BackSpace, [&] { Bench.Place(); });
 		TestEqual(TEXT("placed at once"), Bench.Alive(2).Num(), 10);
 
+		// What each side has learned (T726): the same rows and keys, another list.
+		Do(EKeys::F7, [&] { Screen.ShowBenchLore(true); });
+		TestTrue(TEXT("the researches are shown"), Screen.IsBenchLore());
+		while (Screen.BenchSide() == 2) { Screen.PressKey(EKeys::PageUp); }
+		TestEqual(TEXT("up into the last research of the other side"), Screen.BenchRow(), Bench.Lore(1).Num() - 1);
+		const FName Last = Bench.Lore(1).IsEmpty() ? FName() : Bench.Lore(1).Last();
+		Do(EKeys::Equals, [&] { Bench.Learn(1, Last, true); });
+		TestTrue(TEXT("learned"), Test.Match->Side(1)->Known.Contains(Last));
+		Do(EKeys::Hyphen, [&] { Bench.Learn(1, Last, false); });
+		TestTrue(TEXT("and not"), Bench.Army(1).Known.IsEmpty() && Test.Match->Side(1)->Known.IsEmpty());
+		Do(EKeys::Equals, [&] { Bench.LearnAll(1, true); }, false, true);
+		TestTrue(TEXT("all of them"), Bench.Lore(1).Num() > 10 && Test.Match->Side(1)->Known.Num() == Bench.Lore(1).Num());
+		const int32 Units = Bench.Army(1).Size();
+		Do(EKeys::Delete, [&] { Bench.LearnAll(1, false); });
+		TestTrue(TEXT("none, and the army stays"), Test.Match->Side(1)->Known.IsEmpty() && Bench.Army(1).Size() == Units);
+		Do(EKeys::F7, [&] { Screen.ShowBenchLore(false); });
+		TestTrue(TEXT("the units again"), !Screen.IsBenchLore());
+		Bench.Place();
+
 		for (const TPair<FKey, int32>& Each : {TPair<FKey, int32>(EKeys::F2, 2), {EKeys::F3, 1}, {EKeys::F4, 0}})
 		{
 			const auto Is = [&](bool bOn) { return Bench.IsAttacking(1) == (bOn && Each.Value != 2) && Bench.IsAttacking(2) == (bOn && Each.Value != 1); };

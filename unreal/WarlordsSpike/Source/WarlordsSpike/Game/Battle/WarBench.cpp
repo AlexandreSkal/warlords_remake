@@ -3,6 +3,9 @@
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "Game/Battle/WarBigBattle.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/WarCameraPawn.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarFormation.h"
@@ -26,6 +29,7 @@ namespace
 	const TCHAR* ApartKey = TEXT("BenchApart");
 	const TCHAR* ArmiesFormat = TEXT("warlords-bench-armies");
 	constexpr int32 NameMost = 40;
+	const TCHAR* KnownKey = TEXT("known"); // where a unit has its name: what follows is a research
 	const FName FirstRaces[] = {TEXT("dwarves"), TEXT("orcs")};
 	constexpr int32 Distances[] = {20, 40, 60, 80};
 	constexpr int32 FirstCount = 10;
@@ -39,6 +43,21 @@ namespace
 
 	/** To the right of the screen, as the camera first looks: side 1 stands at the left and faces this way. */
 	const FVector Right = FVector(-1.f, -1.f, 0.f).GetSafeNormal();
+
+	/** What else a side must know first. */
+	TArray<FName> Before(FName Race, FName Research)
+	{
+		TArray<FName> Found;
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			const FWarOffer* Offer = Each.Value.Race == Race ? FWarBuildingPlan::Of(Each.Key).Research(Research) : nullptr;
+			if (Offer)
+			{
+				Found = Offer->Requires.FilterByPredicate([](FName Need) { return !FWarCatalog::Get().Building(Need); });
+			}
+		}
+		return Found;
+	}
 }
 
 // ---------------------------------------------------------------- Races and armies
@@ -95,6 +114,22 @@ TArray<FName> WarBench::Units(FName Race)
 	return Found;
 }
 
+TArray<FName> WarBench::Researches(FName Race)
+{
+	TArray<FName> Found;
+	for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+	{
+		if (Each.Value.Race == Race)
+		{
+			for (const FWarOffer& Offer : FWarBuildingPlan::Of(Each.Key).Researches)
+			{
+				Found.AddUnique(Offer.Id);
+			}
+		}
+	}
+	return Found;
+}
+
 int32 FWarArmy::Count(FName Type) const
 {
 	const TPair<FName, int32>* Found = Troops.FindByPredicate([&](const TPair<FName, int32>& Each) { return Each.Key == Type; });
@@ -118,6 +153,10 @@ FString FWarArmy::Text() const
 	{
 		Made += FString::Printf(TEXT("_%s.%d"), *Each.Key.ToString(), Each.Value);
 	}
+	for (const FName Each : Known)
+	{
+		Made += FString::Printf(TEXT("_%s.%s"), KnownKey, *Each.ToString());
+	}
 	return Made;
 }
 
@@ -131,10 +170,17 @@ bool FWarArmy::Read(const FString& Text, FWarArmy& Out)
 	}
 	Out = FWarArmy();
 	Out.Race = FName(*Parts[0]);
+	const TArray<FName> Lore = WarBench::Researches(Out.Race);
 	for (int32 Index = 1; Index < Parts.Num(); ++Index)
 	{
 		FString Type, Number;
-		const int32 Count = Parts[Index].Split(TEXT("."), &Type, &Number) ? FMath::Min(FCString::Atoi(*Number), UWarBench::MostUnits - Out.Size()) : 0;
+		const bool bSplit = Parts[Index].Split(TEXT("."), &Type, &Number);
+		if (Type == KnownKey && Lore.Contains(FName(*Number)))
+		{
+			Out.Known.AddUnique(FName(*Number));
+			continue;
+		}
+		const int32 Count = bSplit ? FMath::Min(FCString::Atoi(*Number), UWarBench::MostUnits - Out.Size()) : 0;
 		if (Count > 0 && FWarCatalog::Get().Unit(FName(*Type)) && !Out.Count(FName(*Type)))
 		{
 			Out.Troops.Emplace(FName(*Type), Count);
@@ -144,6 +190,8 @@ bool FWarArmy::Read(const FString& Text, FWarArmy& Out)
 			UE_LOG(LogWar, Warning, TEXT("The bench leaves out '%s'"), *Parts[Index]);
 		}
 	}
+	// In one order, so that the same army is always the same text.
+	Out.Known = Lore.FilterByPredicate([&](FName Each) { return Out.Known.Contains(Each); });
 	return true;
 }
 
@@ -213,6 +261,8 @@ void UWarBench::SetRace(int32 Side, FName Race)
 	Army.Race = Race;
 	Names[Side - 1].Reset();
 	Match->Side(Side)->Race = Race;
+	Lores[Side - 1] = WarBench::Researches(Race);
+	Teach(Side);
 	TArray<FName>& Roster = Rosters[Side - 1];
 	Roster = WarBench::Units(Race);
 	for (const FName Each : Roster)
@@ -276,6 +326,57 @@ void UWarBench::Empty(int32 Side)
 	Armies[Side - 1].Troops.Reset();
 	Names[Side - 1].Reset();
 	Touch();
+}
+
+void UWarBench::Learn(int32 Side, FName Research, bool bKnown)
+{
+	if (!Lore(Side).Contains(Research))
+	{
+		return;
+	}
+	FWarArmy& Army = Armies[Side - 1];
+	TSet<FName> Has(Army.Known);
+	bKnown ? (void)Has.Add(Research) : (void)Has.Remove(Research);
+	for (bool bMore = true; bMore;)
+	{
+		bMore = false;
+		for (const FName Each : Lore(Side))
+		{
+			for (const FName Need : Has.Contains(Each) ? Before(Army.Race, Each) : TArray<FName>())
+			{
+				if (!Has.Contains(Need))
+				{
+					bKnown ? (void)Has.Add(Need) : (void)Has.Remove(Each);
+					bMore = true;
+				}
+			}
+		}
+	}
+	Army.Known = Lore(Side).FilterByPredicate([&](FName Each) { return Has.Contains(Each); });
+	Taught(Side);
+}
+
+void UWarBench::LearnAll(int32 Side, bool bKnown)
+{
+	Armies[Side - 1].Known = bKnown ? Lore(Side) : TArray<FName>();
+	Taught(Side);
+}
+
+void UWarBench::Teach(int32 Side)
+{
+	GetWorld()->GetSubsystem<UWarBuildings>()->SetKnown(*Match->Side(Side), Army(Side).Known);
+}
+
+void UWarBench::Taught(int32 Side)
+{
+	Teach(Side);
+	if (!bSent)
+	{
+		Touch(); // some researches count for new units only
+		return;
+	}
+	Told.Reset();
+	Keep();
 }
 
 void UWarBench::Clear()
@@ -347,6 +448,10 @@ FString UWarBench::NameFor(const FWarArmy& Army) const
 	if (Army.Troops.Num() > Named)
 	{
 		Made += FString::Printf(TEXT(" and %d more"), Army.Troops.Num() - Named);
+	}
+	if (!Army.Known.IsEmpty())
+	{
+		Made += FString::Printf(TEXT(", %d researches"), Army.Known.Num());
 	}
 	// Another army may have this name already; only a name written by hand takes the place of one.
 	FString Free = Made;
@@ -615,6 +720,13 @@ int32 UWarBench::Place()
 	{
 		Centre = FindRoom();
 	}
+	const UWarExperience& School = *GetWorld()->GetSubsystem<UWarExperience>();
+	int32 Begins[2] = {0, 0}; // experience
+	for (int32 Side = 1; Side <= 2; ++Side)
+	{
+		Teach(Side);
+		Begins[Side - 1] = School.Start(Side);
+	}
 	int32 Stand[2] = {0, 0};
 	int32 Missing = 0;
 	FVector Sum[2] = {FVector::ZeroVector, FVector::ZeroVector};
@@ -625,6 +737,7 @@ int32 UWarBench::Place()
 		if (UWarUnit* Made = ToGround(At) ? Match->SpawnUnit(Each.Type, Each.Side, At, Ahead.Rotation().Yaw) : nullptr)
 		{
 			Made->Formation = Shapes[Each.Side - 1];
+			School.Give(*Made, Begins[Each.Side - 1]);
 			++Stand[Each.Side - 1];
 			Sum[Each.Side - 1] += At;
 		}
