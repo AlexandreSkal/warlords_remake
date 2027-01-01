@@ -245,13 +245,13 @@ TSharedRef<SWidget> SWarScreen::BenchArmy(int32 Side)
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 6.f, 0.f, 0.f)
 			[
-				Words([Bench, Side, IsLore, IsMarked, Lore, this]
+				SNew(SBox).WidthOverride(360.f)[Words([Bench, Side, IsLore, Lore, this]
 				{
 					const FName Marked = IsLore() && Screen->BenchSide() == Side ? Lore(Screen->BenchRow()) : FName();
 					return !Marked.IsNone() ? EffectOf(Bench->Army(Side).Race, Marked)
 						: FString(IsLore() ? TEXT("Page Up, Page Down, =: learn, -: take away")
 							: Side == 1 ? TEXT("Grey: no model yet, a plain figure. *: changed since saved") : TEXT("Page Up, Page Down, -, = (Shift: 10). Ctrl+F6: forget"));
-				}, 14.f, FLook::Dim, true)
+				}, 14.f, FLook::Dim, true)]
 			]
 	];
 }
