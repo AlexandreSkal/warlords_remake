@@ -432,6 +432,89 @@ bool FWarComputerPatienceTest::RunTest(const FString&)
 	return true;
 }
 
+/** Units bought with set-up points make an army from the first second: it still waits for the Citadel (owner, 2027-01-01). */
+WAR_TEST(FWarComputerBaseFirstTest, "Computer.BaseFirst")
+bool FWarComputerBaseFirstTest::RunTest(const FString&)
+{
+	const auto Army = [](FMatchField& Test)
+	{
+		for (int32 Index = 0; Index < 12; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3));
+		}
+	};
+	const auto Marches = [](const FMatchField& Test)
+	{
+		return Test.Of<UWarUnit>(2).ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::AttackMove) && Each->Now()->Place.X < 0.0; });
+	};
+	{
+		FMatchField Test;
+		Test.Run(3.f); // the nav mesh
+		AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+		Army(Test);
+		UWarUnit* Raider = nullptr;
+		bool bEarly = false;
+		const float Stands = Test.Until([&]
+		{
+			if (!Raider && Test.Match->Seconds() > 10.0)
+			{
+				Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 1300.f);
+			}
+			bEarly |= Marches(Test);
+			return Test.Finished(2, TEXT("citadel"));
+		}, 200.f);
+		TestTrue(TEXT("a Citadel goes up"), Stands > 20.f);
+		TestFalse(TEXT("no soldier sets out before it stands"), bEarly);
+		TestTrue(TEXT("who comes to the base falls before that"), Raider && !Raider->IsAlive());
+		TestTrue(TEXT("the hero converts mines before that"), Test.Of<UWarMine>(2).Num() > 0);
+		TestTrue(TEXT("then they set out at the next look"), Test.Until([&] { return Marches(Test); }, 17.f) >= 0.f);
+	}
+
+	struct FCase
+	{
+		const TCHAR* What;
+		TFunction<void(FMatchField&)> Do;
+		bool bGoes;
+	};
+	const auto Kill = [](FMatchField& Test, FName Type)
+	{
+		for (UWarBody* Each : Test.Of<UWarBody>(2, Type))
+		{
+			Each->Hurt(100000.f, nullptr);
+		}
+	};
+	const FCase Cases[] = {
+		{TEXT("with a builder and the price it waits"), [](FMatchField&) {}, false},
+		{TEXT("without a builder the hero builds: it waits"), [&](FMatchField& Test) { Kill(Test, TEXT("dwarven-smith")); }, false},
+		{TEXT("nobody left who builds"), [&](FMatchField& Test) { Kill(Test, TEXT("dwarven-smith")); Kill(Test, TEXT("dwarf-hero")); }, true},
+		{TEXT("no price and no mine"), [&](FMatchField& Test) { Kill(Test, TEXT("dwarf-hero")); Test.Match->Side(2)->Stock = {}; }, true},
+		{TEXT("no price, but mines that give it"), [&](FMatchField& Test)
+		{
+			Kill(Test, TEXT("dwarf-hero"));
+			Test.Match->Side(2)->Stock = {};
+			for (UWarMine* Mine : Test.Of<UWarMine>(War::Neutral))
+			{
+				if (Mine->Place().X > 0.0) { Mine->SetSide(2); }
+			}
+		}, false},
+		{TEXT("a site that nobody can finish"), [&](FMatchField& Test) { Test.Building(TEXT("citadel"), 2, Test.Start(2) + FVector(1500.f, 0.f, 0.f), 0.f); Kill(Test, TEXT("dwarven-smith")); }, true},
+		{TEXT("a Citadel that stood and fell"), [&](FMatchField& Test) { Test.Building(TEXT("citadel"), 2, Test.Start(2) + FVector(1500.f, 0.f, 0.f)); Test.Run(1.f); Kill(Test, TEXT("citadel")); }, true},
+	};
+	for (const FCase& Case : Cases)
+	{
+		FMatchField Test;
+		Test.Run(3.f); // the nav mesh
+		AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
+		Army(Test);
+		Case.Do(Test);
+		bool bGoes = false;
+		Test.Until([&] { bGoes |= Marches(Test); return bGoes; }, 20.f); // it looks after 15 s
+		TestFalse(FString::Printf(TEXT("no Citadel yet: %s"), Case.What), Test.Finished(2, TEXT("citadel")));
+		TestEqual(FString::Printf(TEXT("it attacks: %s"), Case.What), bGoes, Case.bGoes);
+	}
+	return true;
+}
+
 WAR_TEST(FWarComputerCallBackTest, "Computer.CallBack")
 bool FWarComputerCallBackTest::RunTest(const FString&)
 {
