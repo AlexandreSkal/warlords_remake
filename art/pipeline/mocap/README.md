@@ -30,6 +30,8 @@ on `skeletons/humanoid.json` can use them (see the Dwarf Infantry's
 | `sword-combo.json` | Quaternius Universal Animation Library 2, `Sword_Regular_Combo`: thrust, cut across, step and chop (T668) | CC0 1.0 |
 | `fall-on-face.json` | CMU 90_16, frames 260 to 500, rears up and falls on his face; `ground=1 cut=26,52,14 straight=1`, because the actor leapt (T668) | CMU, see below |
 | `bat-swing.json` | CMU 124_07, swing of a baseball bat with both hands, frames 960 to 1220, `face=70`; the blow lands near row 14 (T727) | CMU, see below |
+| `knees-then-face.json` | CMU 77_16, frames 440 to 100 backwards (`back=1`): a man who gets up from his belly, so he drops to his knees and goes over on his face (T727) | CMU, see below |
+| `beast-roar.json` | CMU 55_28, frames 5500 to 6400, sinks and roars with both arms up, as a gorilla (T727) | CMU, see below |
 | `big-steps-walk.json` | 100STYLE, `BigSteps_FW`, frames 311-5603, straightened (`mocap.py run`) (T727) | CC BY 4.0 |
 
 **The game credits must name** "The 100STYLE Dataset - Ian Mason"

@@ -5,27 +5,26 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 from captured import Mocap, Take
 
 FOOT_OUT, ANKLE, LEG = 9, .100, .800
-DROPS = 17                                                       # Death: from this frame the mace is out of his hand
+DROPS = 14                                                       # Death: from this frame the mace is out of his hand
 SWINGS = True                                                    # the mace comes down over his head instead of thrusting
 # Walk: strides so long and quick that a foot stands a third of the time; Attack: 48 frames a second, and the shaft slides through the fist
 BLOW = dict(jerk=20, slip=.28, stretch=.33, arm=.62, trunk=.25)
 LIMITS = {'Walk': dict(ground=.33, slip=.22), 'AttackChain': BLOW, 'Attack': BLOW, 'AttackBack': BLOW, 'AttackShow': dict(BLOW, cross=35),          # the butt of the mace brushes his thigh as he lifts it out of Idle
-          'Death': dict(arm=.45, trunk=.35, spin=55), 'Convert': dict(arm=.32)}
+          'Death': dict(arm=.45, trunk=.35, spin=55, stretch=.33, inside=.4), 'Convert': dict(arm=.32, slip=.25), 'Run': dict(slip=.23)}
 BOTH = {'AttackChain': (1, 105), 'Attack': (1, 53), 'AttackBack': (1, 53)}              # the other hand is on the shaft
 
 # Stand: the mace hangs in his left hand, ball low before him, as on the WBC2 sheet
 REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), foot_l=(0, .28, ANKLE, 0), foot_r=(0, -.28, ANKLE, 0),
             hold=(.140, .580, .900), up=(.74, -.10, -.62), rune=(-.55, .10, -.82), er=(-.7, .75, -.2), loose=(0,), floor=(0,), ride=(1,),
             left=(0,), slide=(0,), palm=(0, 0, -1), el=(-.6, -.9, -.3), lu=(.05, -.40, -.92), lf=(.40, -.10, -.90), lt=(1, 0, .3), ru=(.05, .40, -.92), rf=(.40, .10, -.90), rt=(1, 0, .3), shoulders=(0, 0, 0, 0))
-STAND = Mocap(LEG, 'brute-stand', frames=60, reach=.8, side=.8, head=2, upright=32, open=14, up=.05); STAND.press = True
+STAND = Mocap(LEG, 'brute-stand', frames=96, reach=.8, side=.8, head=2, upright=32, open=14, up=.05); STAND.press = True
 WALK = Mocap(LEG, 'big-steps-walk', frames=23, reach=1.15, head=4, open=14, upright=2)
-RUN = Mocap(LEG, 'swing-shoulders-run', frames=19, reach=1.14, head=6, open=14)
+RUN = Mocap(LEG, 'angry-run', frames=18, reach=1.35, head=6, open=14)
 PLANTED = Mocap(LEG, 'brute-stand', times=[(1, 0), (105, 0)], reach=.8, side=.8, head=2, upright=32, open=14, up=.05); PLANTED.press = True          # the first moment of STAND, for what begins and ends there
-ROAR = Take(LEG, STAND, 'lean-back', [(1, 22), (12, 18), (22, 12), (28, 10), (34, 11.6), (40, 10), (46, 11.6), (52, 10), (62, 15), (76, 22)], into=(1, 14), out=(58, 76), head=-10, open=6, mirror=True)
-FALL = Take(LEG, STAND, 'fall-back', [(1, 0), (8, 6), (16, 14), (22, 19.5), (30, 26), (38, 34), (44, 42), (54, 42)], into=(1, 8), open=18, upright=27, mirror=True)
+ROAR = Take(LEG, STAND, 'beast-roar', [(1, 6), (8, 14), (15, 28), (22, 44), (29, 62), (37, 76), (48, 97), (62, 122), (78, 150)], into=(1, 12), out=(53, 76), open=6, head=-4, mirror=True)
+FALL = Take(LEG, STAND, 'knees-then-face', [(1, 6), (10, 8), (22, 24), (36, 36), (44, 48), (50, 60), (55, 66), (60, 72), (68, 72)], into=(3, 16), at=(0, .24))
 on = lambda c, **k: {1: k, c.frames + 1: k}
-BACK = dict(hold=(-.500, .420, 1.690), up=(-.04, -.98, .13), rune=(-.45, .13, .88), er=(.4, 1, .2))      # across his shoulders, behind the head
-DOWN = dict(spread=(0, 12), loose=(1,), ride=(0,), hold=(-.850, 1.150, .080), up=(.98, .16, .08), rune=(-.08, 0, 1), floor=(1,))
+DOWN = dict(loose=(1,), ride=(0,), floor=(1,))
 G = dict(ride=(0,), easy=(1,), slip=(.22,), er=(-.5, .9, -.3), ru=(.05, .40, -.92))          # one hand, near the end of the shaft
 H2 = dict(turn=(1,), easy=(1,), left=(1,), slip=(.20,), slide=(-.15,), er=(-.2, .6, -.75), el=(-.2, -.6, -.75))          # both hands on the shaft all the time, the left one above; seen from his chest
 
@@ -44,6 +43,9 @@ RIGHT = [((.52, .12, 1.22), (.10, .80, .55)), ((.50, .10, 1.26), (-.40, .52, .76
 LEFT = [((.52, -.06, 1.24), (.10, -.72, .68)), ((.50, -.08, 1.28), (-.35, -.58, .74)), ((.52, -.06, 1.24), (-.05, -.82, .56)), ((.58, .02, 1.13), (.72, -.36, -.67)), ((.60, .10, 1.14), (.55, .70, -.39)), ((.56, .12, 1.20), (.35, .85, .35))]
 CHAIN = {**blow(1, 1, RIGHT), **blow(53, -1, LEFT)}; CHAIN[105] = CHAIN[1]
 T = dict(hold=(-.16, .62, .80), slip=(.22,), drag=(1,), easy=(1,), er=(-.9, .5, 0))                       # the mace behind him, its ball on the ground
+C_ = dict(hold=(-.10, .68, .92), up=(-.80, .25, -.35), slip=(.22,), easy=(1,), er=(-.9, .5, 0))          # the charge
+PROP = dict(ride=(0,), drag=(1,), easy=(1,), hold=(.16, .62, .88))          # he leans on the mace: its ball on the ground, his hand stays where it is while he breathes
+M1 = dict(easy=(1,), slip=(.22,), er=(-.5, .9, -.2))          # heaved with one hand, seen from his chest
 CLIPS = {
     # Long, heavy strides, the way to move in the match; he leans into them and drags the mace behind him over the ground.
     'Walk': dict(loop=True, source='own', mocap=WALK, drop=.02, swing=.25, grip=.45, lock=True, over=True, keys={f: dict(T, **k) for f, k in {
@@ -51,21 +53,28 @@ CLIPS = {
         8: dict(up=(-.76, .15, -.6), pelvis=(0, .030, -.035), hips=(3, 4, 2), chest=(20, 16, 4)), 12: dict(up=(-.76, .18, -.6), pelvis=(0, .035, .01), hips=(3, 2, 2), chest=(14, 11, 5)),
         16: dict(up=(-.76, .24, -.6), pelvis=(0, -.005, .01), hips=(3, 2, -1), chest=(7, 11, 0)), 20: dict(up=(-.76, .26, -.6), pelvis=(0, -.030, -.035), hips=(3, 4, -2), chest=(4, 16, -4)),
         24: dict(up=(-.76, .22, -.6), pelvis=(0, -.010, .01), hips=(3, 2, 0), chest=(9, 11, -3))}.items()}),
-    # The way to move at his balance speed: a lumbering jog
-    'Run': dict(loop=True, source='own', mocap=RUN, drop=.015, swing=.40, grip=.25, lock=True, keys=on(RUN, hold=(.150, .700, .900))),
-    'Idle': dict(loop=True, source='stand', mocap=STAND, keys=on(STAND)),
+    # A charge: trunk far forward, the mace trails off the ground behind him and swings with his strides.
+    'Run': dict(loop=True, source='own', mocap=RUN, drop=.03, swing=.35, grip=.25, lock=True, over=True, flow=True, keys={f: dict(C_, **k) for f, k in {
+        1: dict(up=(-.80, .27, -.32), chest=(6, 14, -3)), 5: dict(up=(-.80, .20, -.42), chest=(12, 18, 0)), 10: dict(up=(-.80, .30, -.30), chest=(6, 14, 3)), 14: dict(up=(-.80, .36, -.42), chest=(0, 18, 0)), 19: dict(up=(-.80, .27, -.32), chest=(6, 14, -3))}.items()}),
+    'Idle': dict(loop=True, source='stand', mocap=STAND, over=True, flow=True, keys={
+        1: PROP, 25: dict(PROP, pelvis=(0, -.03, -.01), hips=(0, 0, 1.5), chest=(4, -5, 1), head=(10, -3, 2)), 49: dict(PROP, pelvis=(0, -.01, 0), chest=(2, 1, 0), head=(18, 2, 3)),
+        73: dict(PROP, pelvis=(.01, .03, -.015), hips=(0, 0, -1.5), chest=(-4, 4, -1), head=(-14, 3, -2)), 97: PROP}),
     # Blow after blow with both hands, flat and low over the ground, 48 frames a second: from behind his left shoulder to his right (hit at 29), and back from there
     # to his left (hit at 81). The way on after a blow lifts the mace for the next one. His feet stay where they are when he stands. Hips go first, then chest, mace and head.
     'AttackChain': dict(loop=True, source='own', mocap=PLANTED, both=True, over=True, calm=5, keys=CHAIN),
     'Attack': dict(loop=False, source='own', hit=29, part=('AttackChain', 1, 53)),
     'AttackBack': dict(loop=False, source='own', hit=29, part=('AttackChain', 53, 105)),
     'AttackShow': dict(loop=False, source='own', row=[('Idle', 0), ('Attack', 10), ('AttackBack', 0), ('Attack', 0), ('AttackBack', 0), ('Idle', 10)]),
-    # Sheet c: takes a building: lifts the mace, lays it across his shoulders behind his head and roars, chest out. Plays over and over.
-    'Convert': dict(loop=False, source='c', mocap=ROAR, keys={
-        1: {}, 9: dict(hold=(.420, .680, 1.250), up=(.55, .25, .80), rune=(.60, .30, -.50), er=(-.4, .9, -.3)), 17: dict(hold=(-.050, .520, 1.900), up=(-.40, -.35, .84), rune=(.40, .45, .50), er=(.4, 1, 0)), 25: BACK, 54: BACK, 58: dict(hold=(-.400, .480, 1.960), up=(-.30, -.72, .62), rune=(.05, .60, .72), er=(.3, 1, 0)),
-        61: dict(hold=(-.050, .520, 1.900), up=(-.40, -.35, .84), rune=(.40, .45, .50), er=(.4, 1, 0)), 68: dict(hold=(.420, .680, 1.250), up=(.55, .25, .80), rune=(.60, .30, -.50), er=(-.4, .9, -.3)), 76: {}}),
-    # Sheet d: doubles over the blow in his belly, then goes over backwards; the mace drops beside him.
-    'Death': dict(loop=False, source='d', settle=38, mocap=FALL, keys={
-        1: {}, 9: dict(hold=(.240, .600, .880)), 16: dict(hold=(.260, .640, .860), up=(.90, .10, -.35), spread=(0, 14)), 20: dict(spread=(0, 16), loose=(.8,), ride=(0,), hold=(-.060, .860, .560), up=(.95, .15, -.10), rune=(-.05, .1, 1)),
-        27: DOWN, 54: DOWN}),
+    # Takes a building: sinks, heaves the mace from the ground over his head in one sweep and roars with both arms up, then its weight brings him down again. Plays over and over.
+    'Convert': dict(loop=False, source='own', mocap=ROAR, over=True, flow=True, keys={
+        1: PROP, 9: dict(M1, arms=(0, .5), lu=(-.25, -.60, -.75), lf=(.25, -.55, -.75), hold=(.24, .76, .88), up=(.76, .30, -.58), pelvis=(0, 0, -.05), chest=(0, 8, 0), head=(0, 10, 0)), 17: dict(M1, arms=(0, 1), lu=(.05, -.85, -.50), lf=(.45, -.80, -.10), hold=(.55, .78, 1.12), up=(.95, .25, .05), pelvis=(0, 0, -.02), chest=(8, 2, 0), head=(0, 4, 0)),
+        25: dict(M1, arms=(0, .6), lu=(.05, -.95, .10), lf=(.25, -.65, .70), hold=(.34, .80, 1.84), up=(.35, .25, .90), chest=(6, -8, 0), head=(6, -8, 0)), 32: dict(M1, hold=(.10, .82, 1.96), up=(-.35, .10, .93), pelvis=(0, .01, -.05), hips=(-3, 0, 0), chest=(-10, -6, -4), head=(-16, -10, -6)),
+        39: dict(M1, hold=(.24, .80, 2.08), up=(.15, .22, .96), pelvis=(.01, -.01, -.01), hips=(3, 0, 0), chest=(8, -12, 4), head=(14, -14, 6)), 46: dict(M1, hold=(.12, .84, 1.92), up=(-.32, .14, .94), pelvis=(0, .01, -.055), hips=(-3, 0, 0), chest=(-8, -5, -3), head=(-12, -8, -5)),
+        52: dict(M1, hold=(.22, .80, 2.06), up=(.05, .20, .97), pelvis=(0, 0, -.01), chest=(4, -8, 1), head=(4, -6, 2)), 59: dict(M1, hold=(.55, .78, 1.62), up=(.85, .22, .45), chest=(0, 6, 0), head=(0, 2, 0)),
+        67: dict(M1, hold=(.40, .74, .98), up=(.80, .15, -.58), pelvis=(0, 0, -.06), chest=(0, 11, 0), head=(0, 8, 0)), 78: PROP}),
+    # Reels back from the blow, lets go of the mace, drops to his knees, sways there and goes over on his face.
+    'Death': dict(loop=False, source='own', settle=56, lay=(36, 46, 0, .03), thick=(.13, .10, .10), mocap=FALL, over=True, flow=True, keys={
+        1: PROP, 7: dict(PROP, ride=(1,), pelvis=(-.10, 0, 0), chest=(-10, -16, -4), head=(-10, -20, -6)), 13: dict(M1, slip=(0,), hold=(.20, .75, .85), chest=(0, -6, 0)),
+        17: dict(DOWN, loose=(.7,), hold=(.25, .95, .60), up=(.90, .10, -.35)), 22: dict(DOWN, hold=(.10, 1.15, .10), up=(.95, .30, .11), hips=(0, -8, 0), chest=(4, -22, 0), head=(0, 10, 0)), 31: dict(DOWN, hold=(.10, 1.25, .08), up=(.90, .42, .11), hips=(0, -22, 0), chest=(-6, -34, 5), head=(0, -24, 8)),
+        40: dict(DOWN, hold=(.10, 1.25, .08), up=(.90, .42, .11), hips=(0, -10, 0), chest=(4, -20, -3), head=(6, 0, -5)), 52: dict(DOWN, spread=(0, 38), hold=(.10, 1.25, .08), up=(.90, .42, .11)), 59: dict(DOWN, spread=(0, 38), hold=(.10, 1.25, .08), up=(.90, .42, .11)), 68: dict(DOWN, spread=(0, 38), hold=(.10, 1.25, .08), up=(.90, .42, .11))}),
 }
