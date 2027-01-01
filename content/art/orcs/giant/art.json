@@ -1046,8 +1046,8 @@
       ]
     },
     "rig/body": {
-      "approved": "v004",
-      "status": "review",
+      "approved": "v005",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1318,8 +1318,8 @@
       ]
     },
     "animation/walk": {
-      "approved": "v005",
-      "status": "review",
+      "approved": "v006",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1619,7 +1619,7 @@
     },
     "animation/run": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1719,12 +1719,58 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T15:16:09.104Z",
+          "author": "claude",
+          "note": "A charge, faster than the stride: trunk far forward, the free arm swings wide, the mace trails behind him off the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Run-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 249947,
+              "sha256": "f593f9aacc8a67fd3e86b42df91c5d3bb4de05dec2ffceea23ba2ff3507c0354"
+            },
+            {
+              "name": "Run.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 933764,
+              "sha256": "ccee52fc070de3ca9cee810332b5884cf404fc7a474fd10bcc13b57a481ecd31"
+            },
+            {
+              "name": "A_Giant_Run.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 198444,
+              "sha256": "5c9641aa1ac1dbb5e0babeea8c04ee515f908ad47e3cb293e090b3a98a225a42"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 0.75,
+              "stride": 2.339
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/idle": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1824,12 +1870,57 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T15:16:09.289Z",
+          "author": "claude",
+          "note": "Leans on the mace, breathes, shifts his weight from foot to foot and looks about",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Idle-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 309647,
+              "sha256": "1e11f4a00b591ef5cbcbb25814312f696635140d4efeafeb7296cc2bc263b9b0"
+            },
+            {
+              "name": "Idle.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 957912,
+              "sha256": "6e387f8aefe6a656906f2a0f23c5e9438109ad340fbcddf915433d6ea031eae6"
+            },
+            {
+              "name": "A_Giant_Idle.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 354636,
+              "sha256": "e3f63e52f8b65f8277a620e91e7edd4afe109ca6f605dc5b36afbcd1c2aaa51d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 4
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/attack": {
-      "approved": "v007",
-      "status": "review",
+      "approved": "v008",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2219,7 +2310,7 @@
     },
     "animation/convert": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2333,12 +2424,57 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T15:16:09.473Z",
+          "author": "claude",
+          "note": "One sweep without a stop: sinks, heaves the mace over his head, roars with both arms up and trunk rocking, and its weight brings him down again",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 127391,
+              "sha256": "1488f6930876905b9afa0ecb942f65f44d10897a5415d07bf65d12d329494ba6"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 956660,
+              "sha256": "b224ecbaed85f3d581fa1b76ed6a702f6e1fbda3f55490e404373307b622ee17"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 316764,
+              "sha256": "ac59aa261b5669593f7ae735fbde441899ec449e1a28fac389cf672ec72f4d8a"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 3.208
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/death": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -2452,6 +2588,51 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T15:16:09.657Z",
+          "author": "claude",
+          "note": "Reels back, lets go of the mace, drops to his knees, sways and goes over on his face",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Death-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 119732,
+              "sha256": "decc6fc971774e1a2dda49a93e2e73d6d8d1b533ceebf869962ce0b444a46153"
+            },
+            {
+              "name": "Death.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 954224,
+              "sha256": "8dcfd9ed3f1ef5bc410c93dc0873d3297a0b6647b84267274c4e2cecb8dac32e"
+            },
+            {
+              "name": "A_Giant_Death.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 293084,
+              "sha256": "c2637574bfa8df6fb1496b04bee6f173ea2a07ad44c91a74eb5af6f9abc0687e"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 2.792
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2533,8 +2714,8 @@
       ]
     },
     "animation/attack-back": {
-      "approved": "v003",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2722,8 +2903,8 @@
       "title": "Attack, the other way"
     },
     "animation/attack-show": {
-      "approved": "v001",
-      "status": "review",
+      "approved": "v002",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

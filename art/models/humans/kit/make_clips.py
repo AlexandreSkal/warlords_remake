@@ -59,6 +59,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             (er, el) turn with the chest like hold and up do by `turn`, `shoulders` are added to the captured ones, and nothing stops at a key on its way.
             With `loop` the hands stay on it and the curves go on over the seam: blow after blow.
             From the first to the second frame the other hand is on the piece; before and after it comes and goes. calm: frames over which the roll of the hands is smoothed
+  flow      (clip) the curves go on through every key instead of stopping where they turn, and over the seam of a loop (T727)
   part      (clip) (clip, from, to): a part of another clip as a clip of its own
   row       (clip) [(clip, fade), ...]: clips one after the other, each faded in over the last frames of the one before, to look at what the game does (T727)
   clear     (clip) with `easy`: metres that hand and forearm keep from the middle of his trunk, for a belly as broad as a barrel (T727)
@@ -139,7 +140,7 @@ def main():
     def body():
         m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
 
-    twist, kept, ring = None, {}, False
+    twist, kept, ring, lap = None, {}, False, False
 
     def limb(a, target, la, lb, pole):
         """Two bones from a to the target, bending towards pole: middle joint, end, hinge."""
@@ -157,7 +158,7 @@ def main():
         k, e, _ = limb(P[u], to, a.length, b.length, pole); du, df = k - P[u], e - k; hinge = du.cross(df).normalized(); s0 = Vector((0, 0, 1 if s == '_r' else -1))
         fore = basis(df, hinge) @ basis(b, s0).inverted(); q = (hand @ fore.inverted()).to_quaternion(); x = df.normalized(); tw = 2 * math.atan2(Vector((q.x, q.y, q.z)).dot(x), q.w); tw = (tw + math.pi) % (2 * math.pi) - math.pi
         if twist is not None: tw += 2 * math.pi * round((twist.get(s, tw) - tw) / (2 * math.pi)); twist[s] = tw          # goes on past half a turn, does not jump to the other side
-        up_, low_ = (.15 * math.sin(tw), tw - .4 * math.sin(tw)) if ring else (tw * .15, tw * .6)          # blow after blow: after a whole turn nothing is left of it in the wrist and the shoulder
+        up_, low_ = (.15 * math.sin(tw), tw - .4 * math.sin(tw)) if lap else (tw * .15, tw * .6)          # blow after blow: after a whole turn nothing is left of it in the wrist and the shoulder
         R[u] = Matrix.Rotation(up_, 3, du.normalized()) @ basis(du, hinge) @ basis(a, s0).inverted(); R[f] = Matrix.Rotation(low_, 3, x) @ fore; R[h] = hand
         return (to - e).length, math.degrees((hand @ b).angle(df))
 
@@ -187,8 +188,9 @@ def main():
             made(name, row, clip); continue
         keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; keys2 = {k: {**REST, **v} for k, v in clip.get('other', clip['keys']).items()}; xs2 = sorted(keys2); source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
-        ring = clip.get('both') and clip['loop']                                  # blow after blow without an end: the curves go on over the seam
-        def flow(x_, y_, x, run=through if clip.get('both') else curve):
+        ring = (clip.get('both') or clip.get('flow')) and clip['loop']                                  # blow after blow without an end: the curves go on over the seam
+        lap = ring and clip.get('both')
+        def flow(x_, y_, x, run=through if clip.get('both') or clip.get('flow') else curve):
             if not ring: return run(x_, y_, x)
             n_ = x_[-1] - x_[0]; return run([v - n_ for v in x_[:-1]] + list(x_) + [v + n_ for v in x_[1:]], list(y_[:-1]) + list(y_) + list(y_[1:]), x)
         near, raw, shafts = {}, {}, {}          # which side of a hand looks along its forearm, as wished and smoothed over the frames
@@ -215,7 +217,7 @@ def main():
 
         def solve(f, lift=0):
             nonlocal twist
-            if f == 1: twist = {} if isinstance(source, Take) or clip.get('both') else None
+            if f == 1: twist = {} if isinstance(source, Take) or clip.get('both') or clip.get('flow') else None
             k = {c: [flow(x_, [k_[x][c][i] for x in x_], f) for i in range(len(REST[c]))] for c in REST for x_, k_ in [(xs2, keys2) if c in SECOND else (xs, keys)]}; m, move = source(f) if source else ({}, {})
             have = 1 if m else 0
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
@@ -258,6 +260,7 @@ def main():
             for (s, o), a in zip(SIDES, k['spread'] if m else ()):
                 if a: away = Quaternion(R['spine_03'] @ W(1, 0, 0), math.radians(o * a)); m.update({b + s: away @ m[b + s] for b in ('upperarm', 'lowerarm', 'hand')})
             for (s, _), a in zip(SIDES, k['arms'] if m else ()):
+                a = min(max(a, 0), 1)                                            # a flowing curve goes a little beyond its keys
                 if a: ways = free if s == F else fallen; m.update({b + s: m[b + s].slerp(ways[b + s](f).to_quaternion(), a) for b in ('upperarm', 'lowerarm')}); m['hand' + s] = m['hand' + s].slerp(m['lowerarm' + s], a)
             # right arm: the hand is fixed to the staff
             hold, piece = W(*k['hold']), aimed(f)

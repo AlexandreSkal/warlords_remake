@@ -52,5 +52,8 @@ Owner, 2027-01-01: fluid and heavy, not after WBC2. Walk and Attack are new, the
   The forearm, not the wrist, takes the turn of a hand in a chain; `verify.py` measures how far a wrist is wound up (138 degrees before, 45 allowed).
 - Walk (v006): captured big steps, with the sway of trunk and hips added by `over`. He drags the mace: the word `drag` tips it in the hand until its
   ball lies on the ground. It fits his speed in the match by itself (462 of 465 cm/s).
-- Known: Idle still holds the mace before him, so it goes round to his back when he starts to walk; the next Idle should rest it where the Walk begins.
+- Run (v003): a charge, captured angry run, 0.75 s a cycle; the mace trails behind him off the ground. Idle (v003): he leans on the mace, `ride=0` keeps his hand in place while he breathes.
+- Convert (v003): captured roar, the mace keyed from his chest; `flow` lets every curve go on through its keys, so nothing stops on the way.
+- Death (v003): `knees-then-face`; the mace leaves his hand at frame 14. `LIMITS` allow a third of a forearm under his chest as he lies.
+- Known: Idle rests the mace before him and the Walk drags it behind, so it goes round when he sets off; seen only in the fade of the game.
 - Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (newest clips in `v008/`).

@@ -2,9 +2,10 @@
 
 python3 mocap.py bvh <file.bvh> <first> <last> <out.json> "<credit>"      one averaged walk cycle (100STYLE files)
 python3 mocap.py run <file.bvh> <first> <last> <out.json> "<credit>"      the same for a run captured in curves
-python3 mocap.py part <file.bvh> <first> <last> <out.json> "<credit>" [face=<degrees>] [loop=<frames>] [mirror=1] [ground=1 [cut=a,b,k] [straight=1]]   that part as it is, 30 a second (T648)
+python3 mocap.py part <file.bvh> <first> <last> <out.json> "<credit>" [face=<degrees>] [loop=<frames>] [mirror=1] [back=1] [ground=1 [cut=a,b,k] [straight=1]]   that part as it is, 30 a second (T648)
     face: which way is ahead, in degrees from where his hips look at the first frame, + = to his left; loop: how many frames
     before <first> are melted into the end, so that it closes; mirror: left and right change places;
+    back: played from its last frame to its first, so that a man who gets up goes down (T727);
     ground: a leap without its flight: every frame comes down until some joint touches the floor, and that joint does not slide (T668);
     cut: (with ground) frames a to b of the piece, as when he flies, become k frames in which he goes straight from one pose to the other, faster and faster;
     straight: (with ground) his turns to the left and right are taken out, he goes down the way he looked
@@ -142,14 +143,14 @@ def walk_cycle(path, first, last, steps=48):
     return dict(loop=True, seconds=round(float(np.mean(time)), 3), stride=round(float(np.mean(stride)), 4), cycles=len(turns)), q, m
 
 
-def part(path, first, last, face=0, loop=0, mirror=0, fps=30, ground=0, cut=None, straight=0):
+def part(path, first, last, face=0, loop=0, mirror=0, fps=30, ground=0, cut=None, straight=0, back=0):
     """A piece of a capture as it is, turned so that he looks ahead; it begins over the origin."""
-    R, P, rest, dt = read_bvh(path, 0, last + 2); n = round((last - first) * dt * fps); x = first + np.arange(n + 1) / fps / dt
-    leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle']); hips = R['Hips'][first]
+    R, P, rest, dt = read_bvh(path, 0, last + 2); n = round((last - first) * dt * fps); x = first + np.arange(n + 1) / fps / dt; x = x[::-1] if back else x; begin = round(x[0])
+    leg = np.linalg.norm(rest['LeftHip'] - rest['LeftKnee']) + np.linalg.norm(rest['LeftKnee'] - rest['LeftAnkle']); hips = R['Hips'][begin]
     yaw = np.arctan2(-hips[0, 1], hips[1, 1]) + np.radians(face); back = about('Z', np.array([-np.degrees(yaw)]))[0]; floor = min(np.percentile(P[a + 'Ankle'][first:last, 2], 5) for _, a, _ in SIDES)
     at = lambda v, x: (lambda i: v[i] + (v[i + 1] - v[i]) * (x - i)[:, None])(np.minimum(x.astype(int), len(v) - 2))
     def take(x):
-        q = np.stack([smooth(quat(back @ R[BVH[b]][np.round(x).astype(int)])) for b in BVH], 1); home = [*P['Hips'][first, :2], 0]
+        q = np.stack([smooth(quat(back @ R[BVH[b]][np.round(x).astype(int)])) for b in BVH], 1); home = [*P['Hips'][begin, :2], 0]
         m = np.stack([(at(P[j], x) - home) @ back.T for j in ('Hips', 'LeftAnkle', 'RightAnkle')], 1); m[:, 0, 2] -= rest['Hips'][2] - rest['LeftAnkle'][2]; m[:, :, 2] -= floor
         for i, j in ((1, 'LeftAnkle'), (2, 'RightAnkle')): m[:, i, :2] -= (rest[j] - rest['Hips'])[:2]
         return q, m / leg
