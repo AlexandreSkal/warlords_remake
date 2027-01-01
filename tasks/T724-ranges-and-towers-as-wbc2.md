@@ -65,8 +65,9 @@ Differences that stay:
 Tests: the first version was written whole and seen to fail before the code, in one build and not slice by slice. The first shot
 and the bolt at full reach were seen to fail on their own. On the final code, no failures in: Combat,
 Battle, Buildings, Computer, Effects, Orcs, Humans, Troll, Gobshooter, Vision, Campaign, Base, Record, Economy, Hero, Start,
-Sound, Voice, Hud.Cards, Hud.Panel, Hud.Routes and every Hud.Screen but the Upgrade tests. Before the last two fixes only: Giant,
-Goblin, Ogre, Orc, Wolfrider, Barbarians, Weather and the other Hud models. Not run: Hud.Screen *Upgrade (27 GB), Music, RTS*, Hub.
+Sound, Voice, Music, Weather, the other unit tests (Giant to Barbarians), RTSUnits, Hud.Cards, Panel, Routes, Stances, Groups,
+Words and every Hud.Screen but the Upgrade tests. Before the last two fixes only: Hud.Cells, Grid, Hero, Map, News, Next.
+Not run: Hud.Screen *Upgrade (27 GB), the other RTS tests, Hub.
 
 Dragon: filmed by the rules (`film_effects.sh <out> dragon`). It hangs off the edge of the group, the jet goes from the mouth down to
 the first rank and the clip is whole. Not filmed: a target right under it.
