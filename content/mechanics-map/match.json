@@ -142,8 +142,8 @@
         "certainty": "confirmed"
       },
       "ours": {
-        "rule": "Double every part of the WBC2 limit and keep unit costs: Citadel 10, 20, 30, 40, 60, other buildings 4, hero equal to his Command up to 20.",
-        "decided": "owner, 2026-12-24 (T248, 27)"
+        "rule": "For the time being 1.5 times the WBC2 limit: its parts are summed, the total is multiplied once and rounded down. Unit costs and the cap of 250 stay. It was twice until then.",
+        "decided": "owner, 2027-01-01 (T725)"
       },
       "values": "mechanics/army-limit",
       "links": [
@@ -153,7 +153,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "As recommended: twice the WBC2 formula (mechanics/army-limit), with the Command of the hero (T266)."
+        "note": "mechanics/army-limit, scale 1.5, with the Command of the hero (T266, T725): a Citadel alone gives 7, 15, 22, 30, 45, two other buildings 6. The levels of the computer add 1.5 times theirs."
       }
     },
     {
@@ -174,7 +174,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Heroes and workers in a mine take none, builders in a site count. Summoned units and retinue do not exist yet."
+        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). No retinue yet."
       }
     },
     {
@@ -531,7 +531,7 @@
       "origin": "wbc2",
       "decision": "changed",
       "wbc2": {
-        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. Building damage changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up. Its hero is as high as the best hero of the players, 2 more or less and at least level 3; a Squire's has a third of that and a Knight's two thirds. Its groups go with 40, 60, 80, 100, 130 and 160% of their soldiers. Every 20 s a Knight looks for damaged buildings with a chance of 1 in 10, a Lord 1 in 4, the others always. It builds at most 3, 7, 13, 20, 30 and 45 towers. Beating it gives the hero 1, 1, 2, 3, 4 and 5 experience. The set-up offers Knight first.",
+        "rule": "Six levels: Squire, Knight, Lord, Prince, Warlord, Emperor. Income and starting resources are the same as a player's. Each level adds 2 to the army limit. Prices follow a fixed Merchant skill: Squire 150%, Knight 100%, Lord and Prince 83%, Warlord 78%. Research takes 90, 80 and 70% of the time from Prince up. The Combat of its buildings, which is what they hit with, changes by -2, 0, 1, 2, 3 and 5, and mana returns faster from Lord up. Its hero is as high as the best hero of the players, 2 more or less and at least level 3; a Squire's has a third of that and a Knight's two thirds. Its groups go with 40, 60, 80, 100, 130 and 160% of their soldiers. Every 20 s a Knight looks for damaged buildings with a chance of 1 in 10, a Lord 1 in 4, the others always. It builds at most 3, 7, 13, 20, 30 and 45 towers. Beating it gives the hero 1, 1, 2, 3, 4 and 5 experience. The set-up offers Knight first.",
         "source": "program 0x528f80, 0x407740, 0x5237c0, 0x520520, 0x511fc0; hero 0x424e80; groups 0x4eada0, 0x4ec430; repairs 0x4f7470; towers 0x4f0660; experience 0x4502f0; first offer 0x4d7fa0",
         "certainty": "confirmed"
       },

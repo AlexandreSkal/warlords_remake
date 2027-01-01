@@ -168,7 +168,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Worked out from the attributes (T266). It sets his hits and how fast his army recovers."
+        "note": "Worked out from the attributes (T266). It sets his hits and how fast his army recovers, by the whole table of the program (T723)."
       }
     },
     {
@@ -200,7 +200,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "While the hero lives each unit uses his Resistance if it is better than its own. It lowers the chance of fear, awe, terror and chaos by 5% a point and slows poison. It does not reduce magic damage; armor does.",
+        "rule": "While the hero lives each unit uses his Resistance if it is better than its own. It lowers the chance of fear, awe, terror and chaos by 5% a point and slows poison. It does not reduce magic damage; armor does. In Chaos only its own counts.",
         "source": "0x51d3b0, 0x512360",
         "certainty": "confirmed"
       },
@@ -212,7 +212,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268), and against poison and disease (T666)."
+        "note": "Units use it against fear, awe, terror and chaos while the hero lives (T268), and against poison and disease (T666). Every unit has its own from the game record, and in Chaos only that (T723)."
       }
     },
     {
@@ -245,8 +245,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Its value is the command radius in cells, no limit for morale but at most 19 for spells and conversion. Half of it goes to the army limit, or Command minus 10 above 20. It also sets the retinue size and how long morale stays on units that walk away (half of it plus 1 s).",
-        "source": "0x51d070, 0x51d190, 0x527d60",
+        "rule": "Its value is the command radius in cells, at most 19 for morale, spells and conversion. Half of it goes to the army limit, or Command minus 10 above 20. It also sets the retinue size and how long morale stays on units that walk away (half of it plus 1 s).",
+        "source": "0x51d070, 0x51d190, 0x527d60, 0x5285b0",
         "certainty": "confirmed"
       },
       "values": "attributes/command-skill",
@@ -260,7 +260,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Worked out from the attributes (T266). Morale radius and time, conversion radius and army limit; no retinue or spells yet."
+        "note": "Worked out from the attributes (T266). Morale radius, at most 19 cells (T723), and time, conversion radius and army limit; no retinue or spells yet."
       }
     },
     {
@@ -282,7 +282,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Worked out from the attributes (T266). The Morale research adds to it."
+        "note": "Worked out from the attributes (T266). The Morale research and each living Knight Lord add to it; the whole table, inside and outside the radius (T723)."
       }
     },
     {
@@ -292,7 +292,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Seconds for the hero to convert: 45 up to skill 6, 42 at 7, 33 at 10, 32 at 11, 22 at 20, 12 at 30. The Conversion research cuts a quarter. Generals gain 1 s per point above 10 while he lives, not his own time as the game text says.",
+        "rule": "Seconds for the hero to convert: 45 up to skill 6, 42 at 7, 33 at 10, 32 at 11, 22 at 20, 12 at 30, then a second less at 40, 50 and so on, 6 from 90. The Conversion research cuts a quarter. Generals gain 1 s per point above 10 while he lives, not his own time as the game text says.",
         "source": "0x51a250, 0x406d70, table 0x619a40",
         "certainty": "confirmed"
       },
@@ -304,7 +304,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "Worked out from the attributes (T266). The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
+        "note": "Worked out from the attributes (T266), above 30 by the program (T723). The printed 80 to 48 s for skills 1 to 5 are in the table but the program never uses them."
       }
     },
     {
@@ -326,7 +326,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "New units start with its experience (T268); it changes the hero's own and adds ability points (T273)."
+        "note": "New units start with its experience (T268); it changes the hero's own and adds ability points (T273). Every point up to 99 has its row (T723)."
       }
     },
     {
@@ -514,7 +514,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Heroes and workers in a mine take none. Summoned units and retinue do not exist yet."
+        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). No retinue yet."
       }
     },
     {
@@ -557,7 +557,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Seconds of the sheet; no hero abilities."
+        "note": "Seconds of the sheet, checked against the records (T725); no hero abilities."
       }
     },
     {

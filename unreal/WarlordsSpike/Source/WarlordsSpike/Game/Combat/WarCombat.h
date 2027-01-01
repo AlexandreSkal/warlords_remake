@@ -9,6 +9,7 @@
 class UWarBody;
 class UWarMissiles;
 enum class EWarWalk : uint8;
+struct FWarUnitType;
 class UWarUnit;
 
 /** A blow arrives, well aimed or not, before it hurts. */
@@ -35,6 +36,10 @@ class WARLORDSSPIKE_API UWarCombat : public UWorldSubsystem
 public:
 	/** All that counts about a body in a fight now: research, hero, fear, the ground. */
 	FWarFighter Fighter(const UWarBody& Body) const;
+	/** What a new unit of a type would be: its sheet and the researches of the side. */
+	FWarFighter Newcomer(const FWarUnitType& Type, int32 Side) const;
+	/** The Morale of a hero with what research adds: what those around him fight by. */
+	int32 MoraleOf(const UWarUnit& Hero) const;
 	/** Whether an order to attack makes sense: not its own side, and within what it can strike. */
 	bool CanAttack(const UWarBody& By, const UWarBody& Target) const;
 	/** Expected hits a second of one against the other as they stand; the distance does not count. */
@@ -50,16 +55,31 @@ public:
 	FName Dread(const UWarBody& Body) const;
 	/** What it sets against fear: its own, with its levels, or that of its living hero if better. */
 	float Resistance(const UWarUnit& Unit) const;
+	/** Combat that a living hero of a race gives to, or takes from, the units of a side; bMachine: an engine or a golem. */
+	static int32 RaceCombat(FName SideRace, FName HeroRace, bool bMachine);
 	/** Mana of a unit that casts; 0 for others. */
 	float Mana(const UWarBody& Body) const;
 	/** Up to the most it can hold. */
 	void GiveMana(const UWarBody& Body, float Points);
+	/** The most it can hold, with what its side learned; 0 for who does not cast. */
+	float MostMana(const UWarBody& Body) const;
 	/** poison or disease; None when it is well. */
 	FName Illness(const UWarBody& Body) const;
 	/** Points of Combat and of Speed a disease has taken so far. */
 	int32 Weakened(const UWarBody& Body) const;
 	/** A Goblin Shaman drove it wild. */
 	bool Berserk(const UWarBody& Body) const;
+	/** Burning arrows set it alight. */
+	bool Alight(const UWarBody& Body) const;
+	/** Dwarven Brew (T725): of the race of the Dwarves, no hero, titan, flier or engine. */
+	static bool Drinks(const UWarUnit& Unit);
+	bool Drunk(const UWarBody& Body) const;
+	/** False for who does not drink, or is drunk already. */
+	bool Drink(UWarUnit& Unit);
+	/** The evil units of enemies within Reach of a building, the nearest first. */
+	TArray<UWarBody*> Evil(const UWarBody& By, float Reach) const;
+	/** Lightning on each of them (Holy Word). */
+	void Smite(UWarBody& By, float Reach, int32 Damage);
 	/** What a blow or shot of By brings besides the damage, once it hurt: poison, disease, stone. Side is that of By, who may have fallen. */
 	void Follow(const FWarFighter& By, int32 Side, UWarBody& Body);
 	/** Resist Fire is on it. */
@@ -138,8 +158,10 @@ private:
 		float IllEvery = 1.f;
 		int32 IllPoints = 0;          // of Combat and Speed
 		double BerserkUntil = 0.0, BerserkAt = 0.0; // ends; costs the next hits
-		double MoraleUntil = 0.0;
-		int32 MoraleSkill = 0;        // of the hero who gave it; it outlives him
+		double AlightUntil = 0.0, AlightAt = 0.0;   // burns; the next hits it loses
+		double DrunkUntil = 0.0;
+		int32 MoreMana = 0;           // of a research, given already
+		double MoraleUntil = 0.0;     // counts as near the hero
 		float Rest = 0.f;             // part of the next hit recovered
 		float Mana = 0.f;
 		float Pace = 0.f, Slope = 1.f, Group = 1.f; // set on the unit
@@ -150,13 +172,15 @@ private:
 	struct FLead
 	{
 		TWeakObjectPtr<UWarBody> Hero;
-		FName Race;
 		float RestSeconds = 0.f;      // for one hit of his army, by his Health
 		int32 Resistance = 0;
+		FIntPoint Inside = FIntPoint::ZeroValue, Outside = FIntPoint::ZeroValue; // Combat and Speed of his Morale, near him and elsewhere
+		int32 RaceCombat = 0, MachineCombat = 0;
+		int32 Lords = 0;              // Morale of his Knight Lords
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */
-	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0, ResistsMissiles = 0, AgainstShooters = 0, Disease = 0; };
+	struct FLearned { int32 Count = 0, Damage = 0, Range = 0, Armor = 0, Speed = 0, Morale = 0, Combat = 0, ResistsMissiles = 0, AgainstShooters = 0, Disease = 0, AgainstUnits = 0, AgainstUndead = 0, Flaming = 0, Mana = 0; };
 	/** Whom a unit counts before it casts by itself. */
 	enum class EWhom : uint8 { Enemies, Hurt, Afraid, Fire, Mana, Both };
 	/** When it casts one of its spells: with so many of them within reach (cm), or any when it is weak itself. */
@@ -175,8 +199,10 @@ private:
 	void Tower(UWarBody& Body, FState& Mine);
 	void Flee(UWarUnit& Unit, FState& Mine, const FVector& From);
 	void Wander(UWarUnit& Unit, FState& Mine);
-	/** Poison and disease go on; Berserk costs its hits. */
+	/** Poison and disease go on; Berserk and fire cost their hits. */
 	void Suffer(UWarUnit& Unit, FState& Mine);
+	/** The units of a computer see to their Brew themselves, as in WBC2. */
+	void DrinkAlone(UWarUnit& Unit);
 	void BackToPost(UWarUnit& Unit, FState& Mine);
 	void Condition(UWarUnit& Unit, FState& Mine, float Seconds);
 	/** An enemy is near, or was a moment ago: it no longer keeps the speed of its group (T721). */
@@ -241,6 +267,9 @@ private:
 	bool Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const;
 	float NearCells(const FWarFighter& Mine) const;
 	const FLearned& LearnedBy(const UWarUnit& Unit) const;
+	const FLearned& LearnedBy(const FWarUnitType& Type, int32 Side) const;
+	/** All but Combat and Speed, which hero, sky and illness change too. */
+	static void Equip(FWarFighter& Made, const FLearned& Has);
 	/** Combat and Speed from the hero; both 0 without one. */
 	FIntPoint Morale(const UWarBody& Body, const FState* Mine) const;
 

@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "ASGS",
   "tags": [
-    "siege"
+    "siege",
+    "evil"
   ],
   "stats": {
     "hits": 80,

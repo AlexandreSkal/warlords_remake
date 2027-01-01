@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "ATOX",
   "tags": [
-    "titan"
+    "titan",
+    "evil"
   ],
   "stats": {
     "hits": 820,

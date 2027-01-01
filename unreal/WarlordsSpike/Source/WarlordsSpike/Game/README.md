@@ -87,6 +87,10 @@ The rules of a match. The server decides; clients see what is replicated.
   or in a table: poison, disease, fear by power and radius, stone for a kill, a missile that lives (`UWarCombat::Follow`, `Suffer`), many units
   at once (command `power`, `mechanics/instant-summons.json`), reward for razing, races that never repair, researches for sight, experience and
   missiles. Tests: `Tests/WarOrcsTest.cpp`.
+- Researches (T725): `UWarBuildings::Learned` adds up the rows of `mechanics/research.json`; `UWarCombat::LearnedBy` keeps them for a fight.
+  Those that open an action have a file of their own: Dwarven Brew (command `brew`, key L, `UWarCombat::Drink`), the powers of the Cathedral
+  (`power` too, `mechanics/building-powers.json`: Holy Word `Smite`, Rites of Dawn `UWarWeather::Clear`). One without an effect has `waits` on its
+  sheet and is not sold; `Research.All` in `Tests/WarResearchTest.cpp` walks every other one and fails if it changes nothing.
 
 - `Voice/`: `UWarVoices` says the lines of the player's own units (T282). It only
   listens, to the controller (`OnPicked`, `OnOrdered`, `OnAsked`) and the news of
@@ -201,7 +205,11 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
 buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`. Armies kept under a name (T720) go to
-`Saved/BenchArmies.json`, and any of them can stand on either side: `tasks/T720-bench-saved-armies.md`.
+`Saved/BenchArmies.json`, and any of them can stand on either side: `tasks/T720-bench-saved-armies.md`. Each army chooses its
+researches (T726): `_known.armorer-1` in the same text, given by `UWarBuildings::SetKnown`, where a finished research goes too.
+
+The unit panel writes each value as WBC2 does (T726): the own one, then all that research, hero, spells, illness, sky and garrison
+add or take in one number, "10 +5". `Beside` in `Hud/WarHudModel.cpp`; the numbers are those of `UWarCombat::Fighter`.
 `?Shape1=TwoFlanks` and `?Shape2=` give each side its formation. `Battle.Ranks` (`Battle/WarRanksTest.cpp`) plays three fights of Dwarves
 and Orcs and measures who fights and who is stuck; with `-RanksTrace`, `unreal/scripts/draw_ranks.py` draws them from above.
 

@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AOGX",
   "tags": [
-    "general"
+    "general",
+    "evil"
   ],
   "stats": {
     "hits": 260,

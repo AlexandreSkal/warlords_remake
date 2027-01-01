@@ -6,7 +6,8 @@
   "race": "daemons",
   "reference": "AVCX",
   "tags": [
-    "cavalry"
+    "cavalry",
+    "evil"
   ],
   "stats": {
     "hits": 120,

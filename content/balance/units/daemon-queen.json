@@ -5,13 +5,19 @@
   "name": "Daemon Queen",
   "race": "daemons",
   "reference": "AVIX",
+  "tags": [
+    "evil"
+  ],
   "stats": {
     "hits": 100,
     "combat": 8,
     "damage": 20,
     "speed": 12,
     "range": 0,
-    "setupPoints": 4
+    "view": "very-long",
+    "setupPoints": 4,
+    "buildTime": 45,
+    "armyPoints": 2
   },
   "damageType": "slashing",
   "armor": {

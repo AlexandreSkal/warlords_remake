@@ -6,7 +6,8 @@
   "race": "dark-elves",
   "reference": "AKJX",
   "tags": [
-    "infantry"
+    "infantry",
+    "evil"
   ],
   "stats": {
     "hits": 100,

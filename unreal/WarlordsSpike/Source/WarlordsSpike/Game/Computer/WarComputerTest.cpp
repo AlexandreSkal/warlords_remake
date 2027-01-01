@@ -9,6 +9,7 @@
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
 #include "Game/WarSide.h"
+#include "Algo/AnyOf.h"
 #include "Components/BoxComponent.h"
 #include "EngineUtils.h"
 #include "Engine/CollisionProfile.h"
@@ -783,6 +784,26 @@ bool FWarComputerLevelRepairTest::RunTest(const FString&)
 		}
 	}
 	TestTrue(FString::Printf(TEXT("an Emperor repairs at once, a Squire seldom: %d and %d of 8"), Looks[1], Looks[0]), Looks[1] == 8 && Looks[0] <= 3);
+	return true;
+}
+
+/** It sees as far as a player's units and buildings do (content/mechanics/sight.json), not farther. */
+WAR_TEST(FWarComputerSightTest, "Computer.Sight")
+bool FWarComputerSightTest::RunTest(const FString&)
+{
+	struct FRow { const TCHAR* Type; float Cells; bool bSees; };
+	for (const FRow& Row : {FRow{TEXT("dwarf-infantry"), 6.5f, true}, {TEXT("dwarf-infantry"), 8.f, false}, {TEXT("dwarf-crossbow"), 9.5f, true}, {TEXT("dwarf-crossbow"), 11.f, false}})
+	{
+		FMatchField Test;
+		Test.Match->Side(2)->bComputer = true;
+		UWarUnit* Guard = Test.Unit(Row.Type, 2, 5000.f, 0.f);
+		Guard->Stance = EWarStance::StandGround;
+		UWarUnit* Raider = Test.Unit(TEXT("dwarf-runner"), 1, 5000.f - Row.Cells * War::Cell, 0.f);
+		Raider->Stance = EWarStance::StandGround;
+		// Who stands by the enemy fights by himself; the computer sends this one, who is too far to see it.
+		UWarUnit* Sent = Test.Unit(TEXT("dwarf-infantry"), 2, 5000.f - (Row.Cells - 15.f) * War::Cell, 0.f);
+		TestEqual(FString::Printf(TEXT("%s, an enemy %.1f cells away"), Row.Type, Row.Cells), Test.Until([&] { return Sent->Doing(EWarOrder::AttackMove); }, 2.f) >= 0.f, Row.bSees);
+	}
 	return true;
 }
 

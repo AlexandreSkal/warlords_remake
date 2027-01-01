@@ -240,6 +240,24 @@ bool UWarWeather::IsNight() const
 	return Match && NightSeconds > 0.f && FMath::Fmod(Match->Seconds() + Shift + 0.001, Whole) >= DaySeconds;
 }
 
+bool UWarWeather::CanClear() const
+{
+	return (IsNight() && Chosen == EWarTime::Cycle) || (Falls != EWarRain::None && ChosenSky == EWarSky::Turns);
+}
+
+void UWarWeather::Clear()
+{
+	if (IsNight())
+	{
+		Turn();
+	}
+	if (ChosenSky == EWarSky::Turns)
+	{
+		Falls = EWarRain::None;
+		RollAt = (Match ? Match->Seconds() : 0.0) + RollSeconds;
+	}
+}
+
 bool UWarWeather::Turn()
 {
 	const double Whole = DaySeconds + NightSeconds;

@@ -35,6 +35,10 @@ public:
 	UPROPERTY(Replicated) int32 StockLimit = 1000;
 	/** Researches finished, by id. */
 	UPROPERTY(Replicated) TArray<FName> Known;
+	/** Grows when researches are replaced, which a real match never does: their number alone may stay the same. */
+	int32 Relearned = 0;
+	/** Another number whenever Known is another; for who keeps what the researches add up to. */
+	int32 KnownStamp() const { return Known.Num() + Relearned * 1000; }
 
 	/** Points of the army on the map and in the queues, and the most it may have. */
 	UPROPERTY(Replicated) int32 ArmyUsed = 0;

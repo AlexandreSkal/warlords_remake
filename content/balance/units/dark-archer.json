@@ -6,7 +6,8 @@
   "race": "dark-elves",
   "reference": "AKMX",
   "tags": [
-    "archer"
+    "archer",
+    "evil"
   ],
   "stats": {
     "hits": 25,

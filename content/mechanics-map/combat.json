@@ -12,8 +12,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "One blow or shot takes one attack animation, and the next starts as soon as it ends. Its length depends only on the unit's Speed now, the same stat that moves it: Speed 0 3.0 s, 4 1.9 s, 6 1.5 s, 10 1.1 s, 15 0.8 s, 20 0.55 s, 30 0.43 s. A slowed unit therefore also strikes slower. Full table in notes/combat.md.",
-        "source": "0x52bc70, table 0x621348; measured in play: Speed 10, 16 blows in 17.6 s",
+        "rule": "One blow or shot takes one attack animation, and the next starts as soon as it ends. Its length depends only on the unit's Speed now, the same stat that moves it: Speed 0 3.0 s, 4 1.9 s, 6 1.5 s, 10 1.1 s, 15 0.8 s, 20 0.55 s, 30 0.43 s. A slowed unit therefore also strikes slower. Full table in notes/combat.md. A building that shoots has a table of its own: Speed 0 6.0 s, 1 3.0 s, 4 1.6 s, 8 0.9 s, 16 and more 0.3 s. Its first shot leaves at once.",
+        "source": "0x52bc70, table 0x621348; buildings 0x5208b0, 0x521b6d, table 0x620ec8; measured in play: Speed 10, 16 blows in 17.6 s; empty tower 3.000 s, at Speed 2 2.400 s",
         "certainty": "confirmed"
       },
       "values": "mechanics/attack-rate",
@@ -144,8 +144,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "mechanics/flaming-arrows (T725): units whose missile is an arrow, so neither engines nor axes."
       }
     },
     {
@@ -173,8 +173,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "The chance to hit comes from the shooter's Combat less one sixth of the target's Speed now, held to 0 to 25, by the missile table (Combat 5 35%, 10 60%, 20 94%). Fear, Terror and Awe on the shooter take 20 points each. The final chance stays between 1 and 99%. A shot that lands always does normal damage, never critical.",
-        "source": "0x51a670 (units), 0x522fa0 (buildings), table 0x620d18",
+        "rule": "The chance to hit comes from the shooter's Combat less one sixth of the target's Speed now, held to 0 to 25, by the missile table (Combat 5 35%, 10 60%, 20 94%). Buildings have the same table one step on (13 78%), and at a building neither its Speed nor point blank counts. Fear, Terror and Awe on the shooter take 20 points each. The final chance stays between 1 and 99%. A shot that lands always does normal damage, never critical.",
+        "source": "0x51a670 (units), 0x522fa0 (buildings), tables 0x620d18 and 0x620eec",
         "certainty": "confirmed"
       },
       "values": "mechanics/missile-hit-table",
@@ -196,7 +196,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "A shooter whose target is in the next cell uses half its Combat for the missile roll. Dwarf Crossbows and other archers still shoot at that distance; only the Catapult and the Ballista may not.",
+        "rule": "A shooter whose target is in the next cell uses half its Combat for the missile roll, but not at a building. Dwarf Crossbows and other archers still shoot at that distance; only the Catapult and the Ballista may not.",
         "source": "0x51a670",
         "certainty": "confirmed"
       },
@@ -206,7 +206,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "The next cell is nearer than 1.4 m from edge to edge, a cell of range."
       }
     },
     {
@@ -301,11 +301,15 @@
       "name": "Range",
       "group": "Range and siege",
       "origin": "wbc2",
-      "decision": "open",
+      "decision": "changed",
       "wbc2": {
-        "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Sight does not limit the shot: any target its side sees will do.",
-        "source": "0x5156d0, 0x516630, 0x527a10",
+        "rule": "Distance is counted in cells to the nearest cell of the target, a diagonal counting as one. A unit may strike at up to its range plus 1 cell, and melee is range 0, so it must stand in the next cell. A unit too far away walks closer first. Its own sight does not limit the shot: any target its side sees will do. A computer needs no sight to choose a target.",
+        "source": "0x5156d0, 0x516630, 0x527a10; choice and sight 0x5287c0, 0x479b20",
         "certainty": "confirmed"
+      },
+      "ours": {
+        "rule": "The ranges are those of WBC2, but a cell of range is 1.4 m, 30% less than a cell of ground. Computers need sight as players do.",
+        "decided": "owner, 2027-01-01 (T724)"
       },
       "values": "attributes/range",
       "links": [
@@ -313,12 +317,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Cells became centimetres from edge to edge; melee reaches 80 cm. Sight does not count until there is a fog of war."
-      },
-      "question": {
-        "text": "Tower, Crossbow and above all the Ballista reach too far (owner, 2026-12-24): a Ballista strikes from 30 m and the view starts 35 m wide. The values are those of WBC2. In Age of Empires II and IV a bolt thrower does not outrange a tower. Study: content/knowledge/attack-range.md (T270). Which of the three changes?",
-        "recommendation": "All three. 1: a cell of range is 1.4 m instead of 2 m for all who shoot. 2: Ballista 14 to 11, just under the Tower; Catapult and Mortar still outrange it. 3: nobody shoots at what his side does not see, even before the fog is drawn. Damage of the Tower stays."
+        "state": "done",
+        "note": "From edge to edge, from the middle of a building; range-cell-cm in content/mechanics/missile-flight.json. Melee reaches 80 cm. Sight counts where the fog is on. Who is sent at something out of sight goes nearer until his side sees it. The Dragon is back at 2."
       }
     },
     {
@@ -338,7 +338,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "A Catapult ordered at a target too near stands and waits."
+        "note": "In cells of range: 8.4 and 11.2 m. A Catapult ordered at a target too near stands and waits."
       }
     },
     {
@@ -500,7 +500,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "The race of a side's living hero adds or takes points from the Combat of its units, by their race. The bonus ends when the hero dies.",
+        "rule": "The race of a side's living hero adds or takes points from the Combat of its units, by the race of the side and not of the unit: an Ogre hired by Dwarves counts as a Dwarf. A Dark Dwarf hero gives 1 to every engine and golem instead. Heroes get nothing. The bonus ends when the hero dies.",
         "source": "0x512a20, table 0x620bd8; Race_Bonuses.txt",
         "certainty": "confirmed"
       },
@@ -508,7 +508,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": "Without the ** rule of the Dark Dwarves."
+        "note": "By the race of the side, with the engines and golems of the Dark Dwarves (T723); no Dark Dwarf hero can be played yet."
       }
     },
     {
@@ -565,7 +565,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Power and radius of each unit are those of the game record (T666). The Resistance of a unit is known for the Dwarves and the Orcs only."
+        "note": "Power and radius of each unit are those of the game record (T666), the Resistance of every unit too, and golems are immune as machines (T723). Animals are not immune yet; in WBC2 they are (0x51dfe0)."
       }
     },
     {
@@ -583,7 +583,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "Half of its own Speed with morale and disease; what research adds stays whole, as in the program (T723)."
       }
     },
     {
@@ -637,7 +637,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "A bonus only makes up for what a disease took (T723)."
       }
     },
     {
@@ -694,8 +694,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "By flaming arrows (T725): 2 hits a second for 15 s, and it can kill. Fire Elementals, Salamanders and heroes do not set alight yet."
       }
     },
     {
@@ -732,7 +732,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Berserker of the Goblin Shaman (T666); the unit is left with 1 hit (guessed). No Dwarven Brew."
+        "note": "Berserker of the Goblin Shaman (T666); the unit is left with 1 hit, in WBC2 it dies (0x5194f0). Fire ends it. Dwarven Brew works (T725)."
       }
     },
     {
@@ -790,7 +790,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "18 s, or 10 s under the level 1 hero; Trolls four times as fast (T666). Undead and researches are missing."
+        "note": "By the whole Health table, 18 s without a hero; Trolls four times as fast (T666); the Undead only at night and twice as fast (T723). The researches for it belong to races we do not have yet."
       }
     },
     {

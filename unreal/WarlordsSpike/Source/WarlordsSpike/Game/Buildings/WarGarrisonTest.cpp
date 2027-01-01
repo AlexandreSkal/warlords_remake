@@ -121,7 +121,18 @@ bool FWarGarrisonBonusTest::RunTest(const FString&)
 		FTowerWorld Test;
 		Test.Goes(TEXT("dwarf-hero"));
 		Check(Test, TEXT("a hero: 2, 6, 20 and 2"), 3, 19, 50, 14);
-		TestEqual(TEXT("it shoots as fast as its Speed says"), WarRules::ClipSeconds(Test.Now().Speed) < WarRules::ClipSeconds(1.f), true);
+		TestEqual(TEXT("at Speed 3 it shoots every 1.9 s"), WarRules::BlowSeconds(Test.Now()), 1.9f);
+	}
+	{
+		// On the side of a computer each who fights by hand gives 1 Combat more (0x520520).
+		FTowerWorld Test;
+		Test.Match->Side(1)->bComputer = true;
+		Test.Goes(TEXT("dwarf-infantry"));
+		Check(Test, TEXT("infantry of a computer"), 2, 17, 30, 12);
+		Test.Goes(TEXT("dwarf-berserker"));
+		Check(Test, TEXT("and advanced"), 4, 24, 30, 12);
+		Test.Goes(TEXT("dwarf-crossbow"));
+		Check(Test, TEXT("but no shooter"), 4, 24, 50, 13);
 	}
 	return true;
 }

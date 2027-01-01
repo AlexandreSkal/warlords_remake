@@ -7,6 +7,7 @@
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarWalls.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarMine.h"
@@ -16,6 +17,7 @@
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
+#include "Game/Weather/WarWeather.h"
 #include "GameFramework/Actor.h"
 #include "NavigationData.h"
 #include "NavMesh/RecastNavMesh.h"
@@ -197,6 +199,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 	Teach(TEXT("cancel"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command) { return Cancel(Side, Building, Command.Number); });
 	Teach(TEXT("repair"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command) { return StartRepair(Side, Building, Command.Number == 1); });
 	Teach(TEXT("power"), [this](AWarSide& Side, UWarBuilding& Building, const FWarCommand& Command) { return Call(Side, Building, Command.What); });
+	Match->TeachCommand(TEXT("brew"), [this](AWarSide& Side, const FWarCommand& Command) { return Brew(Side, Command.Units); });
 	Teach(TEXT("rally"), [](AWarSide&, UWarBuilding& Building, const FWarCommand& Command)
 	{
 		Building.bHasRally = true;
@@ -944,11 +947,31 @@ void UWarBuildings::Reward(int32 Side, const UWarBuilding& Razed) const
 
 // ---------------------------------------------------------------- Many units at once
 
-FName UWarBuildings::CallOf(FName Building)
+TArray<FName> UWarBuildings::CallsOf(FName Building)
 {
-	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("instant-summons"), TEXT("calls"));
-	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[1]) == Building; }) : nullptr;
-	return Row ? FName(*(*Row)[0]) : FName();
+	TArray<FName> Found;
+	for (const FWarTable* Table : {FWarCatalog::Get().Table(TEXT("instant-summons"), TEXT("calls")), FWarCatalog::Get().Table(TEXT("building-powers"), TEXT("powers"))})
+	{
+		for (int32 Index = 0; Table && Index < Table->Rows.Num(); ++Index)
+		{
+			if (FName(*Table->Rows[Index][1]) == Building) { Found.Add(FName(*Table->Rows[Index][0])); }
+		}
+	}
+	return Found;
+}
+
+const TArray<FString>* UWarBuildings::PowerRow(FName What)
+{
+	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("building-powers"), TEXT("powers"));
+	return Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == What; }) : nullptr;
+}
+
+FWarCost UWarBuildings::Flat(int32 Number, EWarResource Kind, int32 Amount) const
+{
+	const AWarSide* Side = Match->Side(Number);
+	FWarCost Made;
+	Made[Kind] = Side && Side->Has(EWarCheat::Free) ? 0 : Amount;
+	return Made;
 }
 
 int32 UWarBuildings::CallCount(const UWarBuilding& Building, FName What) const
@@ -961,12 +984,12 @@ int32 UWarBuildings::CallCount(const UWarBuilding& Building, FName What) const
 
 FWarCost UWarBuildings::CallPrice(const UWarBuilding& Building, FName What) const
 {
-	FWarCost Sheet;
-	if (const TArray<FString>* Row = CallRow(What))
+	if (const TArray<FString>* Power = PowerRow(What))
 	{
-		Sheet[EWarResource::Gold] = FCString::Atoi(*(*Row)[4]) * CallCount(Building, What);
+		return Flat(Building.GetSide(), EWarResource::Crystal, FCString::Atoi(*(*Power)[3]));
 	}
-	return Price(Building.GetSide(), Sheet);
+	const TArray<FString>* Row = CallRow(What);
+	return Flat(Building.GetSide(), EWarResource::Gold, Row ? FCString::Atoi(*(*Row)[4]) * CallCount(Building, What) : 0);
 }
 
 FString UWarBuildings::WhyNotCall(const UWarBuilding& Building, FName What) const
@@ -976,13 +999,26 @@ FString UWarBuildings::WhyNotCall(const UWarBuilding& Building, FName What) cons
 	{
 		return TEXT("The building is not finished");
 	}
-	if (What.IsNone() || CallOf(Building.Type) != What)
+	if (!CallsOf(Building.Type).Contains(What))
 	{
 		return TEXT("This building cannot do that");
 	}
 	if (!Side->Known.Contains(What) && !Side->Has(EWarCheat::Unlocked))
 	{
 		return TEXT("Needs ") + NameOf(What);
+	}
+	if (const TArray<FString>* Power = PowerRow(What))
+	{
+		const float Cells = FCString::Atof(*(*Power)[4]);
+		if (Cells > 0.f && GetWorld()->GetSubsystem<UWarCombat>()->Evil(Building, Cells * War::Cell).IsEmpty())
+		{
+			return TEXT("No evil enemy is near");
+		}
+		if (Cells <= 0.f && !GetWorld()->GetSubsystem<UWarWeather>()->CanClear())
+		{
+			return TEXT("It is a fine day already, or the settings hold the sky");
+		}
+		return Lacks(*Side, CallPrice(Building, What));
 	}
 	if (CallCount(Building, What) <= 0)
 	{
@@ -998,6 +1034,20 @@ FString UWarBuildings::Call(AWarSide& Side, UWarBuilding& Building, FName What)
 	{
 		return Why;
 	}
+	if (const TArray<FString>* Power = PowerRow(What))
+	{
+		Side.Pay(CallPrice(Building, What));
+		const float Cells = FCString::Atof(*(*Power)[4]);
+		if (Cells > 0.f)
+		{
+			GetWorld()->GetSubsystem<UWarCombat>()->Smite(Building, Cells * War::Cell, FCString::Atoi(*(*Power)[5]));
+		}
+		else
+		{
+			GetWorld()->GetSubsystem<UWarWeather>()->Clear();
+		}
+		return FString();
+	}
 	const TArray<FString>& Row = *CallRow(What);
 	const int32 Count = CallCount(Building, What);
 	Side.Pay(CallPrice(Building, What));
@@ -1007,6 +1057,52 @@ FString UWarBuildings::Call(AWarSide& Side, UWarBuilding& Building, FName What)
 		Release(Side, Building, FName(*Row[2]));
 	}
 	return FString();
+}
+
+FWarCost UWarBuildings::BrewPrice(int32 Number, TConstArrayView<TObjectPtr<UWarBody>> Units) const
+{
+	int32 Drinkers = 0;
+	for (const UWarBody* Body : Units)
+	{
+		const UWarUnit* Unit = Cast<UWarUnit>(Body);
+		Drinkers += Unit && Unit->GetSide() == Number && UWarCombat::Drinks(*Unit);
+	}
+	return Flat(Number, EWarResource::Gold, Drinkers * FMath::RoundToInt32(FWarCatalog::Get().Number(TEXT("dwarven-brew"), TEXT("gold"))));
+}
+
+FString UWarBuildings::WhyNotBrew(int32 Number, TConstArrayView<TObjectPtr<UWarBody>> Units) const
+{
+	const FName What(TEXT("dwarven-brew"));
+	const AWarSide* Side = Match->Side(Number);
+	const UWarCombat& Combat = *GetWorld()->GetSubsystem<UWarCombat>();
+	if (!Side || !Units.ContainsByPredicate([&](const UWarBody* Body) { const UWarUnit* Unit = Cast<UWarUnit>(Body); return Unit && Unit->GetSide() == Number && UWarCombat::Drinks(*Unit); }))
+	{
+		return TEXT("Nobody here drinks");
+	}
+	if (!Side->Known.Contains(What) && !Side->Has(EWarCheat::Unlocked))
+	{
+		return TEXT("Needs ") + NameOf(What);
+	}
+	if (!Units.ContainsByPredicate([&](const UWarBody* Body) { const UWarUnit* Unit = Cast<UWarUnit>(Body); return Unit && Unit->GetSide() == Number && UWarCombat::Drinks(*Unit) && !Combat.Drunk(*Unit); }))
+	{
+		return TEXT("All are drunk already");
+	}
+	return Lacks(*Side, BrewPrice(Number, Units)); // for all of them, though who is drunk does not pay again
+}
+
+FString UWarBuildings::Brew(AWarSide& Side, TConstArrayView<TObjectPtr<UWarBody>> Units)
+{
+	const FString Why = WhyNotBrew(Side.Number, Units);
+	UWarCombat& Combat = *GetWorld()->GetSubsystem<UWarCombat>();
+	for (UWarBody* Body : Units)
+	{
+		UWarUnit* Unit = Cast<UWarUnit>(Body);
+		if (Why.IsEmpty() && Unit && Unit->GetSide() == Side.Number && Combat.Drink(*Unit))
+		{
+			Side.Pay(Flat(Side.Number, EWarResource::Gold, FMath::RoundToInt32(FWarCatalog::Get().Number(TEXT("dwarven-brew"), TEXT("gold")))));
+		}
+	}
+	return Why;
 }
 
 FString UWarBuildings::StartRepair(AWarSide& Side, UWarBuilding& Building, bool bFast)
@@ -1180,7 +1276,16 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 		++Given.FindOrAdd({Side.Number, Done.What});
 		return true;
 	}
-	Side.Known.AddUnique(Done.What);
+	TArray<FName> Known = Side.Known;
+	Known.AddUnique(Done.What);
+	SetKnown(Side, Known);
+	return true;
+}
+
+void UWarBuildings::SetKnown(AWarSide& Side, const TArray<FName>& Known) const
+{
+	Side.Known = Known;
+	++Side.Relearned;
 	for (UWarBody* Body : Match->Bodies())
 	{
 		if (Body->GetSide() != Side.Number || !Body->IsAlive())
@@ -1196,7 +1301,6 @@ bool UWarBuildings::Complete(AWarSide& Side, UWarBuilding& Building, const FWarW
 			Refit(*Own);
 		}
 	}
-	return true;
 }
 
 UWarUnit* UWarBuildings::Release(AWarSide& Side, UWarBuilding& Building, FName What)
@@ -1281,12 +1385,24 @@ bool UWarBuildings::HasFinished(int32 Side, FName Type) const
 
 double UWarBuildings::Learned(int32 Number, FName Stat, const UWarUnit* Unit, FName For) const
 {
+	return LearnedFor(Number, Stat, Unit ? &Unit->UnitType() : nullptr, For);
+}
+
+double UWarBuildings::LearnedFor(int32 Number, FName Stat, const FWarUnitType* Type, FName For) const
+{
 	const AWarSide* Side = Match->Side(Number);
 	const FWarTable* Effects = FWarCatalog::Get().Table(TEXT("research"), TEXT("effects"));
 	if (!Side || !Effects || Side->Known.IsEmpty())
 	{
 		return 0.0;
 	}
+	// Heroes gain armor and sight by research, nothing of their own fighting (0x51cd20, 0x512a20).
+	static const TSet<FName> NotForHeroes = {TEXT("damage"), TEXT("combat"), TEXT("speed"), TEXT("range"), TEXT("mana")};
+	if (Type && Type->Tags.Contains(TEXT("hero")) && NotForHeroes.Contains(Stat))
+	{
+		return 0.0;
+	}
+	const FWarArms* Arms = Type ? &FWarArms::Of(*Type) : nullptr;
 	double Sum = 0.0;
 	for (const TArray<FString>& Row : Effects->Rows)
 	{
@@ -1295,7 +1411,8 @@ double UWarBuildings::Learned(int32 Number, FName Stat, const UWarUnit* Unit, FN
 			continue;
 		}
 		const FName Whom(*Row[2]);
-		const bool bHis = Unit ? Whom == Unit->Type || Unit->Has(Whom) || Whom == TEXT("all") || (Whom == TEXT("melee") && Unit->UnitType().Range == 0) : Whom == For;
+		const bool bHis = Type ? Whom == Type->Id || Type->Tags.Contains(Whom) || Whom == TEXT("all") || (Whom == TEXT("melee") && !Arms->bShoots && !Arms->bFlies)
+			|| (Whom == TEXT("arrows") && Arms->Missile && Arms->Missile->Id == TEXT("arrow") && Type->DamageType == EWarDamage::Piercing) : Whom == For;
 		Sum += bHis ? FCString::Atod(*Row[3]) : 0.0;
 	}
 	return Sum;
@@ -1309,10 +1426,10 @@ int32 UWarBuildings::LearnedView(int32 Number, bool bUnits) const
 		return 0;
 	}
 	FView& Mine = Views.FindOrAdd(Number);
-	if (Mine.Count != Side->Known.Num())
+	if (Mine.Count != Side->KnownStamp())
 	{
 		const FName View(TEXT("view"));
-		Mine = {Side->Known.Num(), int32(Learned(Number, View, nullptr, TEXT("all"))), int32(Learned(Number, View, nullptr, ForBuildings))};
+		Mine = {Side->KnownStamp(), int32(Learned(Number, View, nullptr, TEXT("all"))), int32(Learned(Number, View, nullptr, ForBuildings))};
 	}
 	return bUnits ? Mine.Units : Mine.Buildings;
 }
@@ -1332,13 +1449,18 @@ double UWarBuildings::ArmyPoints(FName Unit)
 int32 UWarBuildings::Army(int32 Side, bool bQueues) const
 {
 	TMap<FName, int32> Count;
+	const FWarCatalog& Catalog = FWarCatalog::Get();
 	for (const UWarBody* Body : Match->Bodies())
 	{
 		if (Body->GetSide() != Side || !Body->IsAlive())
 		{
 			continue;
 		}
-		if (const UWarUnit* Unit = Cast<UWarUnit>(Body))
+		if (const UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit->bSummoned)
+		{
+			continue;
+		}
+		else if (Unit)
 		{
 			// The worker of a mine is out of the army; the builder in a site is not.
 			Count.FindOrAdd(Unit->Type) += Unit->IsOnMap() || Cast<UWarBuilding>(Unit->Inside());
@@ -1351,10 +1473,18 @@ int32 UWarBuildings::Army(int32 Side, bool bQueues) const
 			}
 		}
 	}
+	// Those of less than a point are put together before the rounding: bats with spiders, all animals, but builders by themselves (0x528f80).
 	int32 Points = 0;
+	TMap<TPair<double, FName>, double> Parts;
 	for (const TPair<FName, int32>& Each : Count)
 	{
-		Points += Each.Value ? FMath::CeilToInt32(ArmyPoints(Each.Key) * Each.Value) : 0;
+		const double One = ArmyPoints(Each.Key);
+		const FWarUnitType* Sheet = Catalog.Unit(Each.Key);
+		Parts.FindOrAdd({One, One >= 1.0 || (Sheet && Sheet->Tags.Contains(TEXT("builder"))) ? Each.Key : FName()}) += One * Each.Value;
+	}
+	for (const TPair<TPair<double, FName>, double>& Each : Parts)
+	{
+		Points += FMath::CeilToInt32(Each.Value);
 	}
 	return Points;
 }

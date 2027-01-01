@@ -19,7 +19,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Click, box, double click for a kind, Shift, enemies one at a time; . idle builder, H hero, Tab producer; a click on a type in the panel keeps it, Shift drops it. Missing: Alt or Ctrl with the box, Ctrl+T, all combat units."
+        "note": "Click, box, double click for a kind, Shift, enemies one at a time; . idle builder, H hero, Tab producer; a click on a type in the panel keeps it, Shift drops it. The values are those of the fight, the own one and then the bonus, \"10 +5\" (T726). Missing: Alt or Ctrl with the box, Ctrl+T, all combat units."
       }
     },
     {

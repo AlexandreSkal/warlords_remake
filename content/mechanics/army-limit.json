@@ -10,8 +10,8 @@
     {
       "id": "scale",
       "type": "number",
-      "default": 2,
-      "description": "Our limit is this many times that of WBC2 (T248, 21)."
+      "default": 1.5,
+      "description": "Our limit is this many times that of WBC2: half more, for the time being (owner, 2027-01-01, T725; it was 2 from T248, 21). The parts are summed first and the total is rounded down once."
     },
     {
       "id": "most",
@@ -26,5 +26,5 @@
       "description": "Up to this Command half of it counts; above, Command minus half of this."
     }
   ],
-  "notes": "Source: mechanics-map match/army-limit (recommendation), program 0x528f80. The parts of buildings are in balance/buildings (armyLimit, armyLimitOther), in WBC2 numbers. A level 5 Citadel, Command 10 and ten buildings give 110."
+  "notes": "Source: mechanics-map match/army-limit, program 0x528f80. The parts of buildings are in balance/buildings (armyLimit, armyLimitOther), in WBC2 numbers. A level 5 Citadel, Command 10 and ten buildings give 82. Units that count less than one are put together before the rounding, except builders; what a spell summons counts nothing."
 }

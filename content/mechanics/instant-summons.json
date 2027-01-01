@@ -17,5 +17,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program: 0x4c9d30; Help.cfg. It fails when the gold is not enough for all it would bring, or without room in the army. The wait is of the side, not of the building. With us the Merchant skill of the hero lowers the price, as every other one; WBC2 always takes all of it."
+  "notes": "WBC2 program: 0x4c9d30; Help.cfg. It fails when the gold is not enough for all it would bring, or without room in the army. The wait is of the side, not of the building. The Merchant skill of the hero does not lower the price (T725)."
 }

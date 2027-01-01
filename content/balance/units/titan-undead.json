@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "ATUX",
   "tags": [
-    "titan"
+    "titan",
+    "evil"
   ],
   "stats": {
     "hits": 750,

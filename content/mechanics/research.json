@@ -71,7 +71,15 @@
         ["wolfpack-3", "speed", "wolfrider", 2],
         ["rabies", "disease", "wolfrider", 5],
         ["shaman", "damage", "goblin-shaman", 10],
-        ["harpy-hag", "combat", "harpy", 3]
+        ["harpy-hag", "combat", "harpy", 3],
+        ["holy-relic", "conversion-time", "side", -0.25],
+        ["paladin", "against-units", "knight", 1],
+        ["paladin", "against-units", "knight-lord", 1],
+        ["grand-paladin", "against-undead", "knight", 1],
+        ["grand-paladin", "against-undead", "knight-lord", 1],
+        ["flaming-arrows", "flaming", "arrows", 1],
+        ["mysticism", "mana", "all", 15],
+        ["advanced-mysticism", "mana", "all", 15]
       ]
     },
     {
@@ -81,5 +89,5 @@
       "rows": [["giant", 1], ["titan-undead", 1], ["titan-barbarian", 1], ["titan-minotaur", 1], ["titan-dark-elf", 1]]
     }
   ],
-  "notes": "Source: Help.cfg, program 0x431700 and 0x51ca20; texts, prices and times are in balance/buildings. For: a unit id, a unit tag, all, melee (units without a missile attack), buildings, mines or side. Amounts are what this research adds to the one before. Income is per mine each 4 seconds. build-time, hits and repair-price are shares. Trade and Dwarven Brew open an action and add nothing here. Humans (T607): a research of theirs without a row has \"waits\" in balance/buildings/humans.json and is not offered. Orcs (T666): missile-resistance is the rule of mechanics/missile-resistance; against-missile-units adds so many times the damage to units with the mark M in Army.cfg: those that shoot, Giants, and of the titans only those of the Undead, Barbarians, Minotaurs and Dark Elves; experience is what new units begin with; disease is the power of mechanics/disease; view is the View number of mechanics/sight."
+  "notes": "Source: Help.cfg, program 0x431700 and 0x51ca20; texts, prices and times are in balance/buildings. For: a unit id, a unit tag, all, melee (units that neither fly nor carry the mark M of Army.cfg, so a Titan that throws counts and a Giant does not), arrows (units whose missile is an arrow with piercing damage, so neither engines nor axes), buildings, mines or side. Amounts are what this research adds to the one before. Heroes gain only armor, view and morale (T725: 0x51cd20, 0x512a20). Income is per mine each 4 seconds, also of a dry mine, and is not taken from what the mine holds. build-time, hits and repair-price are shares. Trade, Dwarven Brew, Slavehorde, Holy Word and Rites of Dawn open an action and add nothing here (mechanics/dwarven-brew, instant-summons, building-powers). conversion-time is a share, for the hero and generals, not for the Palace. against-units and against-undead are so many times the damage of a blow by hand, added to one (0x429180). flaming is the rule of mechanics/flaming-arrows. mana is for units with a row in spellcaster. A research that does nothing yet has \"waits\" in balance/buildings and is not offered; the test Research.All walks all the others. Orcs (T666): missile-resistance is the rule of mechanics/missile-resistance; against-missile-units adds so many times the damage to units with the mark M in Army.cfg: those that shoot, Giants, and of the titans only those of the Undead, Barbarians, Minotaurs and Dark Elves; experience is what new units begin with; disease is the power of mechanics/disease; view is the View number of mechanics/sight."
 }

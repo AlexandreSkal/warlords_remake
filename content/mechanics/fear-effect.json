@@ -53,10 +53,10 @@
       "id": "resistance",
       "type": "number",
       "default": 10,
-      "description": "Resistance of units without a row in the table."
+      "description": "Resistance of a new unit that has no row in the table yet."
     }
   ],
-  "notes": "Unreal (T255) reads the tables: Terror makes a unit flee, Awe stops shooting, Chaos takes armor to 0 and all bonuses away. Heroes, titans, machines and Undead are immune. Resistance: word 5 of the unit records (T255), the hero from heroes.json. A unit uses the Resistance of its living hero if that is better (T268). Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled there. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not. Power and radius of each unit (T666): the two bytes beside its effect in the game record, 0x5a and 0x5c; in params of the rule. Races: 0x51e3d0, 0x527d60. unit-race: the race letter of Army.cfg (T666); a Harpy, a Giant Bat and a Basilisk are monsters, of no race, whoever trains them.",
+  "notes": "Unreal (T255) reads the tables: Terror makes a unit flee, Awe stops shooting, Chaos takes armor to 0 and all bonuses away. Heroes, titans, machines and Undead are immune. Resistance: the word at 0x22 of the unit records, for all (T723); a hero has his skill. In Chaos a unit has no more than its own (0x51d3b0). Machines: mark C in Army.cfg, so golems too. A unit uses the Resistance of its living hero if that is better (T268). Simulation today: Terror only (Sirian, Dragon, elementals), 15 s at -2 speed (human_buildings.hpp). Awe and Chaos are not modelled there. Since T101 units with effect terror cause it and the duration default is read; speed-penalty is not. Power and radius of each unit (T666): the two bytes beside its effect in the game record, 0x5a and 0x5c; in params of the rule. Races: 0x51e3d0, 0x527d60. unit-race: the race letter of Army.cfg (T666); a Harpy, a Giant Bat and a Basilisk are monsters, of no race, whoever trains them.",
   "tables": [
     {
       "id": "effects",
@@ -108,20 +108,136 @@
       ],
       "rows": [
         [
-          "dwarf-hero",
-          9
+          "air-elemental",
+          16
         ],
         [
-          "dwarf-infantry",
+          "ancient-wisp",
+          5
+        ],
+        [
+          "ancienttreant",
+          16
+        ],
+        [
+          "archon",
+          16
+        ],
+        [
+          "assassin",
+          16
+        ],
+        [
+          "ballista",
+          6
+        ],
+        [
+          "banshee",
+          20
+        ],
+        [
+          "barbarian",
+          12
+        ],
+        [
+          "basilisk",
           15
+        ],
+        [
+          "battering-ram",
+          1
+        ],
+        [
+          "black-mage",
+          18
+        ],
+        [
+          "blackguard",
+          15
+        ],
+        [
+          "bone-catapult",
+          8
+        ],
+        [
+          "bronze-golem",
+          15
+        ],
+        [
+          "camel",
+          1
+        ],
+        [
+          "catapult",
+          8
+        ],
+        [
+          "cow",
+          1
+        ],
+        [
+          "cruiser",
+          8
+        ],
+        [
+          "daemon-queen",
+          18
+        ],
+        [
+          "daemon",
+          12
+        ],
+        [
+          "dark-archer",
+          13
+        ],
+        [
+          "dark-infantry",
+          13
+        ],
+        [
+          "dark-rider",
+          13
+        ],
+        [
+          "destroyer",
+          16
+        ],
+        [
+          "doom-knight",
+          25
+        ],
+        [
+          "dragon-knight",
+          18
+        ],
+        [
+          "dragon",
+          16
+        ],
+        [
+          "dragonliche",
+          18
+        ],
+        [
+          "druid",
+          16
+        ],
+        [
+          "dryad",
+          10
+        ],
+        [
+          "dwarf-berserker",
+          20
         ],
         [
           "dwarf-crossbow",
           15
         ],
         [
-          "dwarf-berserker",
-          20
+          "dwarf-infantry",
+          15
         ],
         [
           "dwarf-lord",
@@ -132,8 +248,76 @@
           14
         ],
         [
-          "kobold",
-          4
+          "dwarven-smith",
+          15
+        ],
+        [
+          "eagle",
+          9
+        ],
+        [
+          "earth-elemental",
+          16
+        ],
+        [
+          "elven-galleon",
+          8
+        ],
+        [
+          "elvenhunter",
+          12
+        ],
+        [
+          "engineer",
+          15
+        ],
+        [
+          "eye-of-oros",
+          10
+        ],
+        [
+          "faerie-dragon",
+          5
+        ],
+        [
+          "ferry",
+          2
+        ],
+        [
+          "fire-elemental",
+          10
+        ],
+        [
+          "firebat",
+          2
+        ],
+        [
+          "firebomb",
+          15
+        ],
+        [
+          "flame-cannon",
+          6
+        ],
+        [
+          "forestguard",
+          11
+        ],
+        [
+          "giant-bat",
+          2
+        ],
+        [
+          "giant",
+          16
+        ],
+        [
+          "gladewarden",
+          6
+        ],
+        [
+          "goblin-shaman",
+          12
         ],
         [
           "goblin",
@@ -144,15 +328,271 @@
           6
         ],
         [
-          "orc",
-          7
+          "goose",
+          1
+        ],
+        [
+          "griffon",
+          10
+        ],
+        [
+          "harpy",
+          8
+        ],
+        [
+          "hellbore",
+          14
+        ],
+        [
+          "horned-skull",
+          12
+        ],
+        [
+          "hydra",
+          16
+        ],
+        [
+          "iceguard",
+          12
+        ],
+        [
+          "imp",
+          4
+        ],
+        [
+          "knight-ahjx",
+          12
+        ],
+        [
+          "knight-lord",
+          24
+        ],
+        [
+          "knight",
+          20
+        ],
+        [
+          "kobold",
+          4
+        ],
+        [
+          "koboldsniper",
+          4
+        ],
+        [
+          "liche",
+          14
+        ],
+        [
+          "lightning-hawk",
+          9
+        ],
+        [
+          "longbow",
+          12
+        ],
+        [
+          "mercenary",
+          10
+        ],
+        [
+          "minotaur-king",
+          20
+        ],
+        [
+          "minotaur",
+          10
+        ],
+        [
+          "moonguard",
+          16
+        ],
+        [
+          "mystic",
+          16
+        ],
+        [
+          "nightmare",
+          13
+        ],
+        [
+          "oakman",
+          15
         ],
         [
           "ogre",
           12
         ],
         [
-          "giant",
+          "orc",
+          7
+        ],
+        [
+          "peasant",
+          6
+        ],
+        [
+          "pegasus",
+          9
+        ],
+        [
+          "penguin",
+          15
+        ],
+        [
+          "phoenix",
+          5
+        ],
+        [
+          "pikeman",
+          10
+        ],
+        [
+          "pixie",
+          2
+        ],
+        [
+          "quasit",
+          7
+        ],
+        [
+          "queen-spider",
+          15
+        ],
+        [
+          "reaver",
+          18
+        ],
+        [
+          "red-mage",
+          18
+        ],
+        [
+          "rider",
+          12
+        ],
+        [
+          "runelord",
+          12
+        ],
+        [
+          "scorpion",
+          6
+        ],
+        [
+          "scoutship",
+          6
+        ],
+        [
+          "shadow",
+          14
+        ],
+        [
+          "sheep",
+          1
+        ],
+        [
+          "skeleton",
+          8
+        ],
+        [
+          "skeletoncavalry",
+          13
+        ],
+        [
+          "slayer-knight",
+          15
+        ],
+        [
+          "sorceror",
+          20
+        ],
+        [
+          "soul",
+          1
+        ],
+        [
+          "spider",
+          15
+        ],
+        [
+          "spriggan",
+          11
+        ],
+        [
+          "sprite",
+          7
+        ],
+        [
+          "squire",
+          10
+        ],
+        [
+          "stone-golem",
+          9
+        ],
+        [
+          "summoner",
+          16
+        ],
+        [
+          "sylph",
+          7
+        ],
+        [
+          "thrall",
+          6
+        ],
+        [
+          "titan-barbarian",
+          15
+        ],
+        [
+          "titan-d-dwarf",
+          15
+        ],
+        [
+          "titan-daemon",
+          15
+        ],
+        [
+          "titan-dark-elf",
+          15
+        ],
+        [
+          "titan-dwarf",
+          15
+        ],
+        [
+          "titan-fey",
+          15
+        ],
+        [
+          "titan-high-elf",
+          15
+        ],
+        [
+          "titan-human",
+          20
+        ],
+        [
+          "titan-minotaur",
+          15
+        ],
+        [
+          "titan-orc",
+          15
+        ],
+        [
+          "titan-undead",
+          15
+        ],
+        [
+          "titan-wood-elf",
+          15
+        ],
+        [
+          "treant",
           16
         ],
         [
@@ -160,32 +600,56 @@
           9
         ],
         [
+          "unicorn",
+          20
+        ],
+        [
+          "vampire",
+          20
+        ],
+        [
+          "war-dog",
+          12
+        ],
+        [
+          "warship",
+          10
+        ],
+        [
+          "water-elemental",
+          10
+        ],
+        [
+          "white-mage",
+          20
+        ],
+        [
+          "wight",
+          9
+        ],
+        [
+          "wisp",
+          12
+        ],
+        [
           "wolfrider",
           7
         ],
         [
-          "basilisk",
-          15
-        ],
-        [
-          "harpy",
-          8
-        ],
-        [
-          "dragon",
-          16
-        ],
-        [
-          "thrall",
-          6
-        ],
-        [
-          "goblin-shaman",
+          "woodrider",
           12
         ],
         [
-          "giant-bat",
-          2
+          "wraith",
+          10
+        ],
+        [
+          "wyvern",
+          10
+        ],
+        [
+          "zombie",
+          8
         ]
       ]
     },
@@ -269,7 +733,7 @@
     },
     {
       "id": "unit-race",
-      "name": "Units that WBC2 counts to another race than their sheet, or to none, for fear, poison and disease",
+      "name": "Units that WBC2 counts to another race than their sheet, to none, or as machines, for fear, poison and disease",
       "columns": [
         "Unit",
         "Race"
@@ -293,7 +757,7 @@
         ],
         [
           "bronze-golem",
-          "none"
+          "machines"
         ],
         [
           "camel",
@@ -449,7 +913,7 @@
         ],
         [
           "stone-golem",
-          "none"
+          "machines"
         ],
         [
           "undead-hero",

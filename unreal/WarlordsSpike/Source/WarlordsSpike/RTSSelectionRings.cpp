@@ -77,6 +77,11 @@ static UTexture2D* MakeTexture(EPixelFormat Format, TextureFilter Filter)
 static void Upload(UTexture2D& Texture, uint8* Data, int32 CellBytes)
 {
 	constexpr int32 Cells = RTSSelection::Cells;
+	if (!Texture.GetResource()) // without a screen (-nullrhi) the engine drops the call and never frees Data: 3 MB a frame
+	{
+		FMemory::Free(Data);
+		return;
+	}
 	Texture.UpdateTextureRegions(0, 1, new FUpdateTextureRegion2D(0, 0, 0, 0, Cells, Cells), Cells * CellBytes, CellBytes, Data,
 		[](uint8* Old, const FUpdateTextureRegion2D* Region) { FMemory::Free(Old); delete Region; });
 }

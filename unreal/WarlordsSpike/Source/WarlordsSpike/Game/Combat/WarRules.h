@@ -4,6 +4,7 @@
 #include "Game/WarTypes.h"
 
 struct FWarSheet;
+struct FWarUnitType;
 
 /** A kind of missile, from content/mechanics/missile-flight.json. */
 struct FWarMissileKind
@@ -58,6 +59,7 @@ struct FWarArms
 	FName Rider;             // its missile is a creature that may live where it lands,
 	int32 RiderOneIn = 0;    // one in so many
 	float KillMana = 0.f;    // for each enemy unit it kills
+	int32 HeroMorale = 0;    // the Morale of the hero of its side grows by this while it lives
 	TArray<TPair<FName, float>> Bonuses; // damage times this against a tag, a race or "building"
 
 	/** From a unit's or a building's sheet; kept by its id. */
@@ -80,6 +82,9 @@ struct FWarFighter
 	float DamageShare = 1.f;
 	float HitLoss = 0.f;               // points off the chance of its shots
 	float MoreAgainstShooters = 0.f;   // so many times its damage on top against units that shoot
+	float MoreAgainstUnits = 0.f;      // the same of its blows by hand against any unit,
+	float MoreAgainstUndead = 0.f;     // and on top of that against the Undead
+	bool bFlaming = false;             // its arrows burn: half the fire armor counts beside the piercing one, and they set alight
 	int32 Disease = 0;                 // power of the disease its blows pass on
 	bool bResistsMissiles = false;
 	bool bBuilding = false;
@@ -96,6 +101,9 @@ namespace WarRules
 	/** A type as its sheet says it. */
 	WARLORDSSPIKE_API FWarFighter OnPaper(const FWarSheet& Sheet, bool bBuilding = false);
 
+	/** Its race for fear, poison, disease, morale and Grand Paladin; None for monsters, of no race whoever trains them. */
+	WARLORDSSPIKE_API FName RaceOf(const FWarUnitType& Type);
+
 	/** A row of missile-flight.json; null for none. */
 	WARLORDSSPIKE_API const FWarMissileKind* Missile(FName Kind);
 
@@ -106,7 +114,7 @@ namespace WarRules
 	WARLORDSSPIKE_API EWarBlow Blow(const FWarFighter& By, const FWarFighter& Against, int32 Roll);
 	WARLORDSSPIKE_API int32 BlowDamage(const FWarFighter& By, const FWarFighter& Against, EWarBlow How);
 	/** Percent, 1 to 99. */
-	WARLORDSSPIKE_API int32 ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo);
+	WARLORDSSPIKE_API int32 ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo); // at a building neither its Speed nor bNextTo counts
 	WARLORDSSPIKE_API int32 ShotDamage(const FWarFighter& By, const FWarFighter& Against);
 
 	/** -1 below, 0 level, 1 above: By's ground as seen from Against. */
@@ -118,7 +126,7 @@ namespace WarRules
 	WARLORDSSPIKE_API bool CanStrike(const FWarFighter& By, const FWarFighter& Against);
 
 	/** One attack without the delay of the shot. */
-	WARLORDSSPIKE_API float ClipSeconds(float Speed);
+	WARLORDSSPIKE_API float ClipSeconds(float Speed, bool bBuilding = false);
 	WARLORDSSPIKE_API float BlowSeconds(const FWarFighter& By);
 	/** Expected hits a second in a long fight at a usual distance; 0 when it cannot strike it. */
 	WARLORDSSPIKE_API float DamagePerSecond(const FWarFighter& By, const FWarFighter& Against);

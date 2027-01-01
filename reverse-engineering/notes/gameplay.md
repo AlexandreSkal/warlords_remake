@@ -172,7 +172,7 @@ play). The rules in plain words are in `content/mechanics-map/economy.json` and
 - **Computer sides** by level (Squire to Emperor): Merchant skill `0x60e530` =
   0, 10, 20, 20, 25, -1 (the price function reads -1 as skill 0, so 150% for an
   Emperor, probably a mistake); research time `0x5237c0` = 100, 100, 100, 90,
-  80, 70%; building damage `0x520520` = -2, 0, 1, 2, 3, 5; enemy choice
+  80, 70%; Combat of buildings `0x520520` = -2, 0, 1, 2, 3, 5; enemy choice
   `0x4f1c00`. No income bonus was found. `0x5237c0` skips the "can pay" test for
   them and `0x43b910` stops at 0, so they may start work they cannot fully pay;
   whether the planner prevents it was not checked.

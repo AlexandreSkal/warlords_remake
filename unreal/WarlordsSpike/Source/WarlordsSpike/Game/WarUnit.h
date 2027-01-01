@@ -58,6 +58,9 @@ public:
 	UPROPERTY(Replicated) int32 MoreSpeed = 0;
 	UPROPERTY(Replicated) int32 MoreResistance = 0;
 
+	/** A spell brought it: it takes nothing of the army limit. */
+	bool bSummoned = false;
+
 	/** Off the map, into a building; it keeps its orders and is safe there. */
 	void Enter(UWarBody& Building);
 	/** Up on a wall, seen, with its feet at At. It leaves with Leave; ComeDown is called when an order sends it elsewhere. */

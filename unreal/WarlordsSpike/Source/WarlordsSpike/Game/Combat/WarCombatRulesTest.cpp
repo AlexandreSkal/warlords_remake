@@ -98,32 +98,36 @@ bool FWarRulesMissileTest::RunTest(const FString&)
 WAR_TEST(FWarRulesHeightTest, "Combat.Rules.Height")
 bool FWarRulesHeightTest::RunTest(const FString&)
 {
-	// T248, 8. A cell is 200 cm; a unit strikes at its range and one cell more.
+	// T248, 8. A cell of a shot is 140 cm (T724); a unit strikes at its range and one cell more.
 	const FWarFighter Bow = Unit(TEXT("dwarf-crossbow")), Infantry = Unit(TEXT("dwarf-infantry"));
 	FWarFighter High = Bow, Low = Infantry, Mound = Bow;
 	High.Height = 300.f;
 	Mound.Height = 250.f;
-	TestEqual(TEXT("level: 11 cells"), WarRules::Reach(Bow, Infantry), 2200.f);
-	TestEqual(TEXT("from above: 12"), WarRules::Reach(High, Infantry), 2400.f);
+	TestEqual(TEXT("level: 11 cells"), WarRules::Reach(Bow, Infantry), 1540.f);
+	TestEqual(TEXT("from above: 12"), WarRules::Reach(High, Infantry), 1680.f);
 	TestEqual(TEXT("+20% damage"), WarRules::ShotDamage(High, Infantry), 18);
 	Low.Height = 300.f;
-	TestEqual(TEXT("from below: 10"), WarRules::Reach(Bow, Low), 2000.f);
+	TestEqual(TEXT("from below: 10"), WarRules::Reach(Bow, Low), 1400.f);
 	TestEqual(TEXT("-10% damage: 13.5"), WarRules::ShotDamage(Bow, Low), 13);
 	TestEqual(TEXT("less than a level is level"), WarRules::ShotDamage(Mound, Infantry), 15);
 
 	FWarFighter Catapult = Unit(TEXT("catapult")), Mage = Unit(TEXT("runelord"));
 	Catapult.Height = Mage.Height = 300.f;
-	TestEqual(TEXT("a stone flies farther: 14 + 1 + 1"), WarRules::Reach(Catapult, Infantry), 3200.f);
+	TestEqual(TEXT("a stone flies farther: 14 + 1 + 1"), WarRules::Reach(Catapult, Infantry), 2240.f);
 	TestEqual(TEXT("but hurts the same"), WarRules::ShotDamage(Catapult, Infantry), 60);
-	TestEqual(TEXT("fire does neither"), WarRules::Reach(Mage, Infantry), 1800.f);
+	TestEqual(TEXT("fire does neither"), WarRules::Reach(Mage, Infantry), 1260.f);
 	TestEqual(TEXT("fire: 30"), WarRules::ShotDamage(Mage, Infantry), 30);
-	TestEqual(TEXT("a tower counts from its middle, 12 cells: as far from its wall as a Crossbow"), WarRules::Reach(Building(TEXT("tower")), Infantry), 2400.f);
+	TestEqual(TEXT("a tower counts from its middle, 12 cells: as far from its wall as a Crossbow"), WarRules::Reach(Building(TEXT("tower")), Infantry), 1680.f);
+	TestEqual(TEXT("a Ballista: 15 cells"), WarRules::Reach(Unit(TEXT("ballista")), Infantry), 2100.f);
+	TestEqual(TEXT("a Dragon: 3, as in WBC2"), WarRules::Reach(Unit(TEXT("dragon")), Infantry), 420.f);
+	TestEqual(TEXT("an axe still 80 cm"), WarRules::Reach(Infantry, Infantry), 80.f);
 	TestEqual(TEXT("a tower shoots from above"), WarRules::ShotDamage(Building(TEXT("tower")), Infantry), 36);
 
-	TestEqual(TEXT("a Catapult needs 6 cells"), WarRules::LeastReach(Catapult), 1200.f);
+	TestEqual(TEXT("a Catapult needs 6 cells"), WarRules::LeastReach(Catapult), 840.f);
 	Catapult.Range = 18;
-	TestEqual(TEXT("and 8 from range 15"), WarRules::LeastReach(Catapult), 1600.f);
+	TestEqual(TEXT("and 8 from range 15"), WarRules::LeastReach(Catapult), 1120.f);
 	TestEqual(TEXT("others need none"), WarRules::LeastReach(Bow), 0.f);
+	TestEqual(TEXT("nor does a Gobshooter: only ASCA and ADNX in WBC2"), WarRules::LeastReach(Unit(TEXT("gobshooter"))), 0.f);
 	const FWarFighter Griffon = Unit(TEXT("griffon"));
 	TestTrue(TEXT("axes do not reach fliers"), !WarRules::CanStrike(Infantry, Griffon));
 	TestTrue(TEXT("nor do stones"), !WarRules::CanStrike(Unit(TEXT("catapult")), Griffon));
@@ -143,6 +147,35 @@ bool FWarRulesRateTest::RunTest(const FString&)
 	// Combat 3 less 4/6: 25% of 15 every 2.7 s.
 	TestTrue(TEXT("a Crossbow"), FMath::IsNearlyEqual(WarRules::DamagePerSecond(Unit(TEXT("dwarf-crossbow")), Infantry), 0.25f * 15.f / 2.7f, 0.001f));
 	TestEqual(TEXT("nothing to a flier"), WarRules::DamagePerSecond(Infantry, Unit(TEXT("griffon"))), 0.f);
+	return true;
+}
+
+WAR_TEST(FWarRulesBuildingTest, "Combat.Rules.Building")
+bool FWarRulesBuildingTest::RunTest(const FString&)
+{
+	// Buildings have tables of their own in WBC2: 0x620ec8 for the time between two shots, 0x620eec for the chance (T724).
+	FWarFighter Tower = Building(TEXT("tower")), Still = Unit(TEXT("dwarf-infantry"));
+	Still.Speed = 0.f;
+	TestEqual(TEXT("an empty tower shoots every 3 s"), WarRules::BlowSeconds(Tower), 3.f);
+	for (const TPair<float, float>& Each : TArray<TPair<float, float>>{{0.f, 6.f}, {2.f, 2.4f}, {4.f, 1.6f}, {7.f, 1.f}, {12.f, 0.5f}, {16.f, 0.3f}, {20.f, 0.3f}})
+	{
+		Tower.Speed = Each.Key;
+		TestEqual(FString::Printf(TEXT("seconds at Speed %.0f"), Each.Key), WarRules::BlowSeconds(Tower), Each.Value);
+	}
+	TestEqual(TEXT("Combat 13 hits 78%"), WarRules::ShotChance(Tower, Still, false), 78);
+	TestEqual(TEXT("half of it, 6, next to it"), WarRules::ShotChance(Tower, Still, true), 45);
+	for (const TPair<int32, int32>& Each : TArray<TPair<int32, int32>>{{-2, 10}, {0, 10}, {1, 20}, {10, 65}, {19, 94}, {24, 99}, {40, 99}})
+	{
+		Tower.Combat = Each.Key;
+		TestEqual(FString::Printf(TEXT("percent at Combat %d"), Each.Key), WarRules::ShotChance(Tower, Still, false), Each.Value);
+	}
+
+	// Neither its Speed nor standing next to it makes a building harder to hit (0x51a670 asks it of units only).
+	FWarFighter Archer = Unit(TEXT("dwarf-crossbow")), Target = Building(TEXT("tower"));
+	Archer.Combat = 10;
+	Target.Speed = 12.f;
+	TestEqual(TEXT("Combat 10 at a building: 60%"), WarRules::ShotChance(Archer, Target, false), 60);
+	TestEqual(TEXT("also right before its wall"), WarRules::ShotChance(Archer, Target, true), 60);
 	return true;
 }
 

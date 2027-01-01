@@ -6,7 +6,8 @@
   "race": "daemons",
   "reference": "AVBX",
   "tags": [
-    "builder"
+    "builder",
+    "evil"
   ],
   "stats": {
     "hits": 30,

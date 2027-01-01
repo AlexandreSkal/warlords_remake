@@ -9,9 +9,9 @@ namespace
 	struct FTables
 	{
 		int32 Melee[41][4] = {}; // by Combat difference -20 to 20: death, critical, good, marginal
-		int32 Shot[26] = {};
+		int32 Shot[26] = {}, BuildingShot[26] = {};
 		int32 Armor[10] = {};
-		float Seconds[31] = {};
+		float Seconds[31] = {}, BuildingSeconds[17] = {};
 		TArray<FWarMissileKind> Kinds;
 		float Above, Below, RangeCells, Level;
 		float Resist, BuildingShare;
@@ -38,9 +38,14 @@ namespace
 					Melee[Row][Column] = Read(TEXT("melee-hit-table"), TEXT("hit-chance"), Row - 20, Column + 1);
 				}
 			}
-			for (int32 Row = 0; Row <= 25; ++Row) { Shot[Row] = Read(TEXT("missile-hit-table"), TEXT("hit-chance"), Row); }
+			for (int32 Row = 0; Row <= 25; ++Row) 
+			{
+				Shot[Row] = Read(TEXT("missile-hit-table"), TEXT("hit-chance"), Row);
+				BuildingShot[Row] = Read(TEXT("missile-hit-table"), TEXT("building-hit-chance"), Row);
+			}
 			for (int32 Row = 0; Row <= 9; ++Row) { Armor[Row] = Read(TEXT("armor"), TEXT("damage-taken"), Row); }
 			for (int32 Row = 0; Row <= 30; ++Row) { Seconds[Row] = Read(TEXT("attack-rate"), TEXT("blow-seconds"), Row); }
+			for (int32 Row = 0; Row <= 16; ++Row) { BuildingSeconds[Row] = Read(TEXT("attack-rate"), TEXT("building-seconds"), Row); }
 			if (const FWarTable* Table = Values.Table(TEXT("missile-flight"), TEXT("kinds")))
 			{
 				for (const TArray<FString>& Row : Table->Rows)
@@ -189,6 +194,12 @@ namespace
 			else if (Mechanic == TEXT("poison")) { Arms.Poison = Param(TEXT("power")); }
 			else if (Mechanic == TEXT("disease")) { Arms.Disease = Param(TEXT("power")); }
 			else if (Mechanic == TEXT("petrify")) { Arms.Stone = Param(TEXT("stone")); }
+			else if (Mechanic == TEXT("morale-aura"))
+			{
+				FString Target, Stat;
+				const bool bHero = Params->TryGetStringField(TEXT("target"), Target) && Target == TEXT("hero") && Params->TryGetStringField(TEXT("stat"), Stat) && Stat == TEXT("morale");
+				Arms.HeroMorale = bHero ? Param(TEXT("bonus")) : 0.0;
+			}
 			else if (Mechanic == TEXT("regeneration")) { Arms.RestTimes = Param(TEXT("times")); }
 			else if (Mechanic == TEXT("missile-survivor"))
 			{
@@ -222,9 +233,25 @@ namespace
 			}
 		}
 		Times *= Unit && Against.Arms && Against.Arms->bShoots ? 1.f + By.MoreAgainstShooters : 1.f;
+		Times *= Unit && By.Range <= 0 ? 1.f + By.MoreAgainstUnits + (By.MoreAgainstUndead > 0.f && WarRules::RaceOf(*Unit) == TEXT("undead") ? By.MoreAgainstUndead : 0.f) : 1.f;
 		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
 	}
 
+}
+
+FName WarRules::RaceOf(const FWarUnitType& Type)
+{
+	static const TMap<FName, FName> Others = []
+	{
+		TMap<FName, FName> Made;
+		if (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("fear-effect"), TEXT("unit-race")))
+		{
+			for (const TArray<FString>& Row : Table->Rows) { Made.Add(FName(*Row[0]), Row[1] == TEXT("none") ? FName() : FName(*Row[1])); }
+		}
+		return Made;
+	}();
+	const FName* Other = Others.Find(Type.Id);
+	return Other ? *Other : Type.Race;
 }
 
 const FWarArms& FWarArms::Of(const FWarSheet& Sheet)
@@ -306,8 +333,9 @@ int32 WarRules::BlowDamage(const FWarFighter& By, const FWarFighter& Against, EW
 
 int32 WarRules::ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo)
 {
-	const int32 Combat = (bNextTo ? By.Combat / 2 : By.Combat) - FMath::FloorToInt32(Against.Speed) / 6;
-	return FMath::Clamp(FTables::Get().Shot[FMath::Clamp(Combat, 0, 25)] - FMath::RoundToInt32(By.HitLoss), 1, 99);
+	const int32 Combat = Against.bBuilding ? By.Combat : (bNextTo ? By.Combat / 2 : By.Combat) - FMath::FloorToInt32(Against.Speed) / 6;
+	const FTables& Tables = FTables::Get();
+	return FMath::Clamp((By.bBuilding ? Tables.BuildingShot : Tables.Shot)[FMath::Clamp(Combat, 0, 25)] - FMath::RoundToInt32(By.HitLoss), 1, 99);
 }
 
 int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
@@ -324,8 +352,17 @@ int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
 	{
 		return Damage;
 	}
-	Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
-	const bool bWeapon = By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
+	if (By.bFlaming)
+	{
+		const int32 Piercing = FMath::Clamp(Against.Armor[int32(EWarDamage::Piercing)], 0, 9), Fire = Against.Armor[int32(EWarDamage::Fire)];
+		static const int32 More = FWarCatalog::Get().Number(TEXT("flaming-arrows"), TEXT("damage"));
+		Damage = Piercing >= 9 && Fire >= 9 ? 0 : FMath::Max(Damage * Tables.Armor[Piercing] / 100 - (Fire + 1) / 2 + More, 1);
+	}
+	else
+	{
+		Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
+	}
+	const bool bWeapon = !By.bFlaming && By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
 	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.bResistsMissiles ? Tables.Resist : 1.f);
 	return Damage > 0 ? FMath::Max(FMath::FloorToInt32(Damage * Share), 1) : 0;
 }
@@ -346,13 +383,13 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 	// The higher place of a tower is in its range already.
 	const int32 High = By.Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
 	// A building looks from its middle and not from its edge, so it has not the cell more of a unit (0x5226c0 in WBC2).
-	return FMath::Max(By.Range + !By.bBuilding + High * FTables::Get().RangeCells, 1.f) * War::Cell;
+	return FMath::Max(By.Range + !By.bBuilding + High * FTables::Get().RangeCells, 1.f) * War::ShotCell();
 }
 
 float WarRules::LeastReach(const FWarFighter& By)
 {
 	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
-	return Table ? Table->At(By.Range) * War::Cell : 0.f;
+	return Table ? Table->At(By.Range) * War::ShotCell() : 0.f;
 }
 
 bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
@@ -368,14 +405,15 @@ bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
 	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir : By.Arms->bGround;
 }
 
-float WarRules::ClipSeconds(float Speed)
+float WarRules::ClipSeconds(float Speed, bool bBuilding)
 {
-	return FTables::Get().Seconds[FMath::Clamp(FMath::FloorToInt32(Speed + 0.01f), 0, 30)];
+	const int32 Points = FMath::FloorToInt32(Speed + 0.01f);
+	return bBuilding ? FTables::Get().BuildingSeconds[FMath::Clamp(Points, 0, 16)] : FTables::Get().Seconds[FMath::Clamp(Points, 0, 30)];
 }
 
 float WarRules::BlowSeconds(const FWarFighter& By)
 {
-	return ClipSeconds(By.Speed) + (By.Arms ? By.Arms->Delay : 0.f);
+	return ClipSeconds(By.Speed, By.bBuilding) + (By.Arms ? By.Arms->Delay : 0.f);
 }
 
 float WarRules::DamagePerSecond(const FWarFighter& By, const FWarFighter& Against)

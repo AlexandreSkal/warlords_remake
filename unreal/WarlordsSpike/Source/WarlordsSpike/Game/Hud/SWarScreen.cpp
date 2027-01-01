@@ -32,7 +32,7 @@ namespace
 	constexpr int32 QueueShown = 6;
 	constexpr int32 CrewShown = 5;
 	constexpr int32 TilesShown = 12;
-	constexpr int32 LinesShown = 7;
+	constexpr int32 LinesShown = 8;
 	constexpr double NewsLast = 8.0;  // seconds until the news step back
 	constexpr double DotsEvery = 0.1; // seconds between two looks at where the bodies are on the map
 

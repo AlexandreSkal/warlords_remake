@@ -193,10 +193,16 @@ UWarMine* UWarEconomy::SpawnMine(EWarResource Kind, int32 Level, const FVector& 
 
 float UWarEconomy::IncomePerSecond(const UWarMine& Mine) const
 {
-	if (!Mine.IsAlive())
-	{
-		return 0.f;
-	}
+	return Mine.IsAlive() ? FromMine(Mine) + Learned(Mine) / Number(MineFile, TEXT("pay-every")) : 0.f;
+}
+
+float UWarEconomy::Learned(const UWarMine& Mine) const
+{
+	return GetWorld()->GetSubsystem<UWarBuildings>()->Learned(Mine.GetSide(), TEXT("income"), nullptr, TEXT("mines"));
+}
+
+float UWarEconomy::FromMine(const UWarMine& Mine) const
+{
 	const double Pays = Table(MineFile, TEXT("by-level"), Mine.Level, 3);
 	const double Payment = Mine.IsDry() ? Pays * Number(MineFile, TEXT("dry-share")) : Pays + Mine.Workers * Number(MineFile, TEXT("worker-pay"));
 	return Payment / Number(MineFile, TEXT("pay-every"));
@@ -265,11 +271,11 @@ void UWarEconomy::Pay()
 	{
 		UWarMine* Mine = Cast<UWarMine>(Body);
 		AWarSide* Side = Mine ? Match->Side(Mine->GetSide()) : nullptr;
-		if (!Side || Side->Stock[Mine->Kind] >= Side->StockLimit)
+		if (!Side || !Mine->IsAlive() || Side->Stock[Mine->Kind] >= Side->StockLimit)
 		{
 			continue; // at the limit the mine keeps what it has
 		}
-		Mine->Owed += IncomePerSecond(*Mine) * Every;
+		Mine->Owed += FromMine(*Mine) * Every;
 		int32 Whole = FMath::FloorToInt32(Mine->Owed + UE_KINDA_SMALL_NUMBER);
 		Mine->Owed -= Whole;
 		if (!Mine->IsDry())
@@ -278,7 +284,7 @@ void UWarEconomy::Pay()
 			Mine->Stock -= Whole;
 			Mine->Show();
 		}
-		Side->Receive(Mine->Kind, Whole);
+		Side->Receive(Mine->Kind, Whole + FMath::RoundToInt32(Learned(*Mine))); // what a research adds is not taken out of the mine
 	}
 }
 
@@ -346,9 +352,12 @@ float UWarEconomy::ConvertSeconds(const UWarBody& Converter) const
 	{
 		return Number(ConvertFile, TEXT("palace-time"));
 	}
+	// Holy Relic; in WBC2 a building that converts does not ask for it (0x51a250).
+	const double Share = 1.0 + GetWorld()->GetSubsystem<UWarBuildings>()->Learned(Converter.GetSide(), TEXT("conversion-time"), nullptr, TEXT("side"));
+	const auto Blessed = [Share](double Plain) { return Share < 1.0 ? float(FMath::Max(FMath::FloorToDouble(Plain * Share), 1.0)) : float(Plain); };
 	if (Unit->Has(TEXT("hero")))
 	{
-		return FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Unit->UnitType().Skill(EWarSkill::Conversion)), Number(ConvertFile, TEXT("longest-time")));
+		return Blessed(FMath::Min(Table(ConvertFile, TEXT("time-to-convert"), Unit->UnitType().Skill(EWarSkill::Conversion)), Number(ConvertFile, TEXT("longest-time"))));
 	}
 	double Above = 0.0;
 	for (const UWarBody* Body : Match->Bodies())
@@ -359,7 +368,7 @@ float UWarEconomy::ConvertSeconds(const UWarBody& Converter) const
 			Above = FMath::Max(Above, Hero->UnitType().Skill(EWarSkill::Conversion) - Number(ConvertFile, TEXT("general-skill-from")));
 		}
 	}
-	return FMath::Max(Number(ConvertFile, TEXT("general-time")) - Above, Number(ConvertFile, TEXT("general-shortest")));
+	return Blessed(FMath::Max(Number(ConvertFile, TEXT("general-time")) - Above, Number(ConvertFile, TEXT("general-shortest"))));
 }
 
 TArray<UWarBody*> UWarEconomy::InReach(const UWarBody& Converter) const

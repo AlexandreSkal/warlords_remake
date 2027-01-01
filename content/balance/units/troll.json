@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AOMX",
   "tags": [
-    "missile"
+    "missile",
+    "evil"
   ],
   "stats": {
     "hits": 150,

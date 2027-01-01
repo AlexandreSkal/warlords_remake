@@ -14,7 +14,10 @@
     "damage": 30,
     "speed": 14,
     "range": 8,
-    "setupPoints": 1
+    "view": "long",
+    "setupPoints": 1,
+    "buildTime": 80,
+    "armyPoints": 2
   },
   "damageType": "magic",
   "armor": {

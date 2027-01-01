@@ -10,6 +10,7 @@
 #include "Game/WarCameraPawn.h"
 #include "Game/WarGameMode.h"
 #include "Game/WarPlayerController.h"
+#include "Game/Weather/WarWeather.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -145,7 +146,7 @@ bool FWarHumansResearchTest::RunTest(const FString&)
 	TestEqual(TEXT("Warhorse: a rider +2"), Now(TEXT("mercenary")).Combat, Horse.Combat + 2);
 	TestTrue(TEXT("Knightly Order: Knights +2 more"), Now(TEXT("knight")).Combat == Knight.Combat + 4 && Now(TEXT("knight-lord")).Combat == Lord.Combat + 4);
 	TestEqual(TEXT("and 2 faster"), Test.Works.Learned(1, TEXT("speed"), Test.Unit(TEXT("knight"), 1, 0.f, 0.f)), 2.0);
-	TestNull(TEXT("what has no effect yet is not sold"), FWarBuildingPlan::Of(TEXT("cathedral")).Research(TEXT("holy-word")));
+	TestNull(TEXT("what has no effect yet is not sold"), FWarBuildingPlan::Of(TEXT("library")).Research(TEXT("arcane-research")));
 
 	const UWarTrade& Trade = *Test.World->GetSubsystem<UWarTrade>();
 	const UWarBuilding& Market = *Test.Building(TEXT("market"), 1, 9000.f, 0.f);
@@ -153,6 +154,182 @@ bool FWarHumansResearchTest::RunTest(const FString&)
 	TestFalse(TEXT("so it is offered"), UWarTrade::IsNeedless(TEXT("market"), Humans, TEXT("trade")));
 	Test.Side.Known.Add(TEXT("trade"));
 	TestEqual(TEXT("then they do"), Trade.WhyNot(Market), FString());
+	return true;
+}
+
+/** The researches of the Cathedral and the last one of the Archery Range (T647). Numbers: content/mechanics-map/combat.json. */
+WAR_TEST(FWarHumansFaithTest, "Humans.Faith")
+bool FWarHumansFaithTest::RunTest(const FString&)
+{
+	FHumanWorld Test;
+	const UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	const auto Blow = [&](FName By, FName Against)
+	{
+		return WarRules::BlowDamage(Combat.Fighter(*Test.Unit(By, 1, 0.f, 0.f)), Combat.Fighter(*Test.Unit(Against, 2, 0.f, 9000.f)), EWarBlow::Good);
+	};
+	const auto House = [&](FName By)
+	{
+		return WarRules::BlowDamage(Combat.Fighter(*Test.Unit(By, 1, 0.f, 0.f)), WarRules::OnPaper(*FWarCatalog::Get().Building(TEXT("citadel")), true), EWarBlow::Good);
+	};
+	Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 9000.f);
+	const int32 Knight = Blow(TEXT("knight"), TEXT("dwarf-infantry")), Lord = Blow(TEXT("knight-lord"), TEXT("dwarf-infantry")), Pike = Blow(TEXT("pikeman"), TEXT("dwarf-infantry"));
+	const int32 Bones = Blow(TEXT("knight"), TEXT("skeleton")), Wall = House(TEXT("knight"));
+	Test.Side.Known = {TEXT("paladin")};
+	TestTrue(TEXT("Paladin: Knights do double damage"), FMath::Abs(Blow(TEXT("knight"), TEXT("dwarf-infantry")) - 2 * Knight) <= 1 && FMath::Abs(Blow(TEXT("knight-lord"), TEXT("dwarf-infantry")) - 2 * Lord) <= 1);
+	TestTrue(TEXT("to the Undead too"), FMath::Abs(Blow(TEXT("knight"), TEXT("skeleton")) - 2 * Bones) <= 1);
+	TestEqual(TEXT("not to buildings"), House(TEXT("knight")), Wall);
+	TestEqual(TEXT("and nobody else does"), Blow(TEXT("pikeman"), TEXT("dwarf-infantry")), Pike);
+	Test.Side.Known.Add(TEXT("grand-paladin"));
+	TestTrue(TEXT("Grand Paladin: three times to the Undead, not six"), FMath::Abs(Blow(TEXT("knight"), TEXT("skeleton")) - 3 * Bones) <= 2);
+	Test.Side.Known.Reset();
+	const int32 Shade = Blow(TEXT("knight"), TEXT("shadow")), Wings = Blow(TEXT("knight"), TEXT("harpy"));
+	Test.Side.Known = {TEXT("paladin"), TEXT("grand-paladin")};
+	TestTrue(TEXT("a Shadow counts as Undead"), FMath::Abs(Blow(TEXT("knight"), TEXT("shadow")) - 3 * Shade) <= 2);
+	TestTrue(TEXT("a Harpy, whom the Undead train, does not"), FMath::Abs(Blow(TEXT("knight"), TEXT("harpy")) - 2 * Wings) <= 2);
+	TestTrue(TEXT("still double to the rest"), FMath::Abs(Blow(TEXT("knight"), TEXT("dwarf-infantry")) - 2 * Knight) <= 1);
+
+	const UWarEconomy& Economy = *Test.World->GetSubsystem<UWarEconomy>();
+	UWarUnit* Hero = Test.Unit(TEXT("human-hero"), 1, 0.f, 3000.f);
+	UWarBuilding* Palace = Test.Building(TEXT("palace"), 1, 20000.f, 0.f);
+	const float ByHero = Economy.ConvertSeconds(*Hero), ByPalace = Economy.ConvertSeconds(*Palace);
+	Test.Side.Known = {TEXT("holy-relic")};
+	TestTrue(TEXT("Holy Relic: a quarter faster"), Economy.ConvertSeconds(*Hero) == FMath::FloorToFloat(ByHero * 0.75f) && Economy.ConvertSeconds(*Hero) < ByHero);
+	TestEqual(TEXT("only for who walks: the Palace asks nobody (program 0x51a250)"), Economy.ConvertSeconds(*Palace), ByPalace);
+	return true;
+}
+
+WAR_TEST(FWarHumansFireTest, "Humans.FlamingArrows")
+bool FWarHumansFireTest::RunTest(const FString&)
+{
+	FHumanWorld Test;
+	const UWarCombat& Combat = *Test.World->GetSubsystem<UWarCombat>();
+	UWarUnit* Bow = Test.Unit(TEXT("squire"), 1, 0.f, 0.f);
+	UWarUnit* Victim = Test.Unit(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+	FWarFighter Target = Combat.Fighter(*Victim);
+	const auto Shot = [&](int32 Piercing, int32 Fire)
+	{
+		Target.Armor[int32(EWarDamage::Piercing)] = Piercing;
+		Target.Armor[int32(EWarDamage::Fire)] = Fire;
+		return WarRules::ShotDamage(Combat.Fighter(*Bow), Target);
+	};
+	const int32 Plain = Shot(2, 2), Hard = Shot(6, 6);
+	Test.Side.Known = {TEXT("flaming-arrows")};
+	TestEqual(TEXT("5 more, less half the fire armor"), Shot(2, 2), Plain - 1 + 5);
+	TestEqual(TEXT("rounded up"), Shot(6, 5), Hard - 3 + 5);
+	TestTrue(TEXT("arrows alone do nothing to armor 9, fire does"), Shot(9, 2) > 0);
+	TestEqual(TEXT("only who is immune to both feels nothing"), Shot(9, 9), 0);
+	const FWarFighter Engine = Combat.Fighter(*Test.Unit(TEXT("ballista"), 1, 0.f, 9000.f));
+	Target = Combat.Fighter(*Victim);
+	const int32 Bolt = WarRules::ShotDamage(Engine, Target);
+	Test.Side.Known.Reset();
+	TestEqual(TEXT("a Ballista shoots as before"), Bolt, WarRules::ShotDamage(Combat.Fighter(*Test.Unit(TEXT("ballista"), 1, 0.f, 9000.f)), Target));
+
+	// One hit sets it alight: 2 hits a second for 15 seconds, whoever stands by.
+	for (const bool bLearned : {false, true})
+	{
+		FHumanWorld Fight;
+		UWarUnit* Archer = Fight.Unit(TEXT("squire"), 1, 0.f, 0.f);
+		UWarUnit* Struck = Fight.Unit(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+		Struck->MaxHits = Struck->Hits = 1000.f;
+		Fight.Side.Known = bLearned ? TArray<FName>{TEXT("flaming-arrows")} : TArray<FName>{};
+		FWarOrder Order;
+		Order.Kind = EWarOrder::Attack;
+		Order.Target = Struck;
+		Fight.Match->Order(1, {Archer}, Order, false);
+		TestTrue(TEXT("an arrow hits"), Fight.Until([&] { return Struck->Hits < 1000.f; }, 60.f) >= 0.f);
+		Archer->Hurt(100000.f, nullptr);
+		Fight.Run(1.f); // what is still in the air
+		const float Now = Struck->Hits;
+		Fight.Run(4.f);
+		TestTrue(bLearned ? TEXT("it burns, 2 hits a second") : TEXT("a plain arrow does not burn"), bLearned ? FMath::Abs(Now - Struck->Hits - 8.f) <= 2.5f : Struck->Hits >= Now);
+		Fight.Run(12.f);
+		const float Out = Struck->Hits;
+		Fight.Run(4.f);
+		TestTrue(TEXT("and goes out"), Struck->Hits >= Out);
+	}
+
+	// Nobody dies inside a building, nor of that fire once he is out again.
+	FHumanWorld House;
+	UWarUnit* Archer = House.Unit(TEXT("squire"), 1, 0.f, 0.f);
+	UWarUnit* Hidden = House.Unit(TEXT("dwarf-infantry"), 2, 600.f, 0.f);
+	Hidden->MaxHits = Hidden->Hits = 1000.f;
+	House.Side.Known = {TEXT("flaming-arrows")};
+	FWarOrder Order;
+	Order.Kind = EWarOrder::Attack;
+	Order.Target = Hidden;
+	House.Match->Order(1, {Archer}, Order, false);
+	const UWarCombat& Fire = *House.World->GetSubsystem<UWarCombat>();
+	TestTrue(TEXT("alight"), House.Until([&] { return Fire.Alight(*Hidden); }, 60.f) >= 0.f);
+	Archer->Hurt(100000.f, nullptr);
+	House.Run(1.f);
+	Hidden->Enter(*House.Building(TEXT("tower"), 2, 3000.f, 0.f));
+	Hidden->Hits = 2.f;
+	House.Run(20.f);
+	TestTrue(TEXT("the fire is out and he lives"), !Fire.Alight(*Hidden) && Hidden->IsAlive());
+	Hidden->Leave(FVector(5000.f, 0.f, 0.f));
+	Hidden->Hits = 2.f;
+	House.Run(3.f);
+	TestTrue(TEXT("outside too"), Hidden->IsAlive());
+	return true;
+}
+
+/** What the Cathedral does itself once it knows how: Holy Word and Rites of Dawn, by command, key and button. */
+WAR_TEST(FWarHumansPowersTest, "Humans.Powers")
+bool FWarHumansPowersTest::RunTest(const FString&)
+{
+	const FName Word(TEXT("holy-word")), Dawn(TEXT("rites-of-dawn"));
+	for (const int32 By : {0, 1, 2}) // a command, the key, the button
+	{
+		FHumanWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarWeather& Weather = *Test.World->GetSubsystem<UWarWeather>();
+		UWarBuilding* Church = Test.Building(TEXT("cathedral"), 1, 0.f, 0.f);
+		Test.Player->Select({Church});
+		const auto Ask = [&](FName What, FKey Key)
+		{
+			FWarCommand Command;
+			Command.Verb = TEXT("power");
+			Command.What = What;
+			Command.Subject = Church;
+			const int32 Had = Test.Side.Stock.Crystal;
+			By == 0 ? (void)Test.Match->Command(1, Command) : By == 1 ? (void)Screen.PressKey(Key) : Screen.Press(What);
+			return Had - Test.Side.Stock.Crystal;
+		};
+		UWarUnit* Orc = Test.Unit(TEXT("orc"), 2, 1000.f, 0.f);
+		UWarUnit* Far = Test.Unit(TEXT("orc"), 2, 3200.f, 0.f);
+		UWarUnit* Dwarf = Test.Unit(TEXT("dwarf-infantry"), 2, 0.f, 1000.f);
+		UWarUnit* Own = Test.Unit(TEXT("orc"), 1, 0.f, -1000.f);
+		for (UWarUnit* Each : {Orc, Far, Dwarf, Own}) { Each->MaxHits = Each->Hits = 1000.f; }
+		TestEqual(TEXT("unknown, it costs nothing and does nothing"), Ask(Word, EKeys::L), 0);
+		TestEqual(TEXT("nobody is struck"), Orc->Hits, 1000.f);
+		Test.Side.Known = {Word, Dawn};
+		TestEqual(TEXT("Holy Word costs 200 crystal"), Ask(Word, EKeys::L), 200);
+		const int32 Takes = WarRules::Through(50, Test.World->GetSubsystem<UWarCombat>()->Fighter(*Orc).Armor[int32(EWarDamage::Magic)]);
+		TestEqual(TEXT("lightning strikes an evil enemy, his armor counts"), Orc->Hits, 1000.f - Takes);
+		TestTrue(TEXT("not one farther than 15 cells, one who is not evil, nor an own one"), Far->Hits == 1000.f && Dwarf->Hits == 1000.f && Own->Hits == 1000.f);
+		TestEqual(TEXT("and again at once"), Ask(Word, EKeys::L), 200);
+		Orc->Hurt(100000.f, nullptr);
+		TestEqual(TEXT("with nobody to strike it is refused"), Ask(Word, EKeys::L), 0);
+
+		TestEqual(TEXT("by day no Rites of Dawn"), Ask(Dawn, EKeys::N), 0);
+		Test.Run(362.f);
+		TestTrue(TEXT("night falls"), Weather.IsNight());
+		Test.Side.Stock.Crystal = 30;
+		TestEqual(TEXT("it wants 40 crystal"), Ask(Dawn, EKeys::N), 0);
+		Test.Side.Stock.Crystal = 100;
+		TestEqual(TEXT("which it takes"), Ask(Dawn, EKeys::N), 40);
+		TestFalse(TEXT("and it is day"), Weather.IsNight());
+		TestEqual(TEXT("once it is day it is refused again"), Ask(Dawn, EKeys::N), 0);
+		Weather.SetSky(EWarSky::Storm);
+		Weather.SetSky(EWarSky::Turns);
+		TestEqual(TEXT("but not in the rain"), Ask(Dawn, EKeys::N), 40);
+		TestTrue(TEXT("which it ends"), Weather.Rain() == EWarRain::None && !Weather.IsNight());
+		Weather.SetSky(EWarSky::Fine);
+		Test.Run(355.f);
+		TestFalse(TEXT("a whole one"), Weather.IsNight());
+		Test.Run(8.f);
+		TestTrue(TEXT("then night comes again"), Weather.IsNight());
+	}
 	return true;
 }
 

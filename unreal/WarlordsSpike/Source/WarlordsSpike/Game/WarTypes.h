@@ -28,9 +28,12 @@ namespace War
 	constexpr int32 DamageTypes = 5;
 	constexpr int32 Attributes = 4;
 	constexpr int32 Skills = 10;
-	constexpr float Cell = 200.f;          // cm a side of a cell: the measure of range, sight and speed
+	constexpr float Cell = 200.f;          // cm a side of a cell: the measure of ground, sight and speed; that of a shot is ShotCell
 	constexpr float StepSeconds = 0.05f;   // the rules advance in steps of this length
 	constexpr int32 Neutral = 0;           // the side of nobody
+
+	/** cm of a cell of range: how far a shot goes, strays and is too near (content/mechanics/missile-flight.json, T724). */
+	WARLORDSSPIKE_API float ShotCell();
 
 	/** cm a side of a cell of what is built and of the mines (content/mechanics/building-scale.json, T420), times BuildPercent. */
 	WARLORDSSPIKE_API float BuildCell();

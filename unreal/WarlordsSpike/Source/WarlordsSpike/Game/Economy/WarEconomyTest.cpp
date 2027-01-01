@@ -95,6 +95,36 @@ bool FWarMineIncomeTest::RunTest(const FString&)
 	return true;
 }
 
+/** Income I, II and III: 1, 2 and 4 more in all for each mine that pays, each 4 s (program 0x5272f0). */
+WAR_TEST(FWarIncomeResearchTest, "Economy.IncomeResearch")
+bool FWarIncomeResearchTest::RunTest(const FString&)
+{
+	FEconomyWorld Test;
+	TArray<FName>& Known = Test.Match->Side(1)->Known;
+	UWarMine* Gold = Test.Mine(EWarResource::Gold, 1, 1);
+	UWarMine* Metal = Test.Mine(EWarResource::Metal, 2, 1, 2000.f);
+	UWarMine* Foe = Test.Mine(EWarResource::Stone, 3, 2, 4000.f);
+	Known = {TEXT("income-1")};
+	TestEqual(TEXT("1 more each 4 s"), Test.Economy->IncomePerSecond(*Gold), 0.75f);
+	TestEqual(TEXT("not for the enemy"), Test.Economy->IncomePerSecond(*Foe), 2.f);
+	Test.Run(4.5f);
+	TestTrue(TEXT("Income I: 3 and 5"), Test.Stock(1) == FWarCost{3, 5, 0, 0});
+	Known.Add(TEXT("income-2"));
+	Test.Run(4.f);
+	TestTrue(TEXT("Income II: 4 and 6"), Test.Stock(1) == FWarCost{7, 11, 0, 0});
+	Known.Add(TEXT("income-3"));
+	Test.Run(4.f);
+	TestTrue(TEXT("Income III: 6 and 8"), Test.Stock(1) == FWarCost{13, 19, 0, 0});
+	TestTrue(TEXT("what it adds is not taken out of the mine"), Gold->Stock == 3000 - 6 && Metal->Stock == 8000 - 12);
+
+	Gold->Stock = 1;
+	Test.Run(4.f);
+	TestTrue(TEXT("nor lost with the last of it"), Test.Stock(1).Gold == 18 && Gold->IsDry());
+	Test.Run(16.f);
+	TestEqual(TEXT("a dry mine gives its quarter and 4 more: 18 in 16 s"), Test.Stock(1).Gold, 36);
+	return true;
+}
+
 WAR_TEST(FWarStockLimitTest, "Economy.StockLimit")
 bool FWarStockLimitTest::RunTest(const FString&)
 {

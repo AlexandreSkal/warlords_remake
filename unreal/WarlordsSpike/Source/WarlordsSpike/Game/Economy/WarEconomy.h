@@ -51,6 +51,10 @@ public:
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
 
 private:
+	/** What it pays out of itself, each second. */
+	float FromMine(const UWarMine& Mine) const;
+	/** What the researches of its side add to each payment (T725). */
+	float Learned(const UWarMine& Mine) const;
 	void Step(float Seconds);
 	void Pay();
 	void Razed(UWarMine& Mine, const UWarBody* By);

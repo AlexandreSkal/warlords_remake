@@ -8,6 +8,7 @@
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarGameMode.h"
 #include "Game/WarMatch.h"
@@ -66,23 +67,6 @@ namespace
 		{
 			Sum[EWarResource(Index)] += Price[EWarResource(Index)];
 		}
-	}
-
-	/** How far a body sees, in cm. */
-	float SightOf(const UWarBody& Body)
-	{
-		double Cells = Value(TEXT("mine-sight"));
-		if (const UWarUnit* Unit = Cast<UWarUnit>(&Body))
-		{
-			const FWarTable* Views = FWarCatalog::Get().Table(TEXT("sight"), TEXT("view-range"));
-			const FName View = Unit->UnitType().View;
-			Cells = Views ? Views->At(View.IsNone() ? FString(TEXT("average")) : View.ToString()) : 0.0;
-		}
-		else if (const UWarBuilding* Building = Cast<UWarBuilding>(&Body))
-		{
-			Cells = Building->Plan().At(Building->Level).View;
-		}
-		return Cells * War::Cell;
 	}
 
 	/** Already on its way to At to fight there. */
@@ -258,7 +242,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 	for (UWarBody* Body : Match->Bodies())
 	{
 		if (IsValid(Body) && Body->IsAlive() && Body->GetSide() != Side.Number && Body->GetSide() != War::Neutral && WarLinks::IsOnMap(*Body)
-			&& Eyes.ContainsByPredicate([&](const UWarBody* Eye) { return Body->DistanceTo(Eye->Place()) <= SightOf(*Eye); }))
+			&& Eyes.ContainsByPredicate([&](const UWarBody* Eye) { return Body->DistanceTo(Eye->Place()) <= UWarSight::Of(*Eye); }))
 		{
 			Now.Enemies.Add(Body);
 			if (Body->IsA<UWarBuilding>())

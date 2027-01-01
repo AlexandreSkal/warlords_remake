@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AOCX",
   "tags": [
-    "cavalry"
+    "cavalry",
+    "evil"
   ],
   "stats": {
     "hits": 120,

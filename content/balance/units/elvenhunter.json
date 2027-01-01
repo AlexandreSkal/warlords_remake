@@ -16,6 +16,7 @@
     "range": 8,
     "view": "average",
     "setupPoints": 3,
+    "buildTime": 75,
     "armyPoints": 2
   },
   "damageType": "piercing",

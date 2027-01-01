@@ -212,6 +212,9 @@ public:
 	int32 BenchSide() const { return MarkedSide; }
 	int32 BenchRow() const { return MarkedRow; }
 	void SetBenchRace(int32 Side, FName Race);
+	/** The lists show researches in place of units (T726). */
+	bool IsBenchLore() const { return bBenchLore; }
+	void ShowBenchLore(bool bShow);
 	/** Puts both armies around the place the camera looks at. */
 	void PlaceBenchHere();
 	/** Saved armies of the bench (T720). BenchName: what is written in the box of a side, 1 or 2; empty is fine. */
@@ -375,6 +378,7 @@ private:
 	bool bTry = false;
 	bool bSound = false;
 	bool bBench = true;
+	bool bBenchLore = false;
 	int32 MarkedSide = 1;
 	int32 MarkedRow = 0;
 	bool bViews = false;
