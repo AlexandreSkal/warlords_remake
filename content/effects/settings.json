@@ -17,6 +17,8 @@
   "magic": { "white": ["white-mage"], "black": ["black-mage"], "staffs": { "goblin-shaman": [127, 96] } },
   "blows": { "giant": 0.7 },
   "sweeps": { "giant": 1 },
+  "heads": { "giant": ["weapon_l", 0, -174, 0] },
+  "falls": { "giant": [[1.5, 55, 0, 0.9], [1.9, 190, -10, 1.7]] },
   "gaze": {
     "titan-orc": { "size": 1, "aside": 0.2, "drawn": [2.05, 1.45] },
     "basilisk": { "size": 0.5, "aside": 0.12, "drawn": [0.8, 0.5] }

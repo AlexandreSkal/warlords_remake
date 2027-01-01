@@ -24,6 +24,9 @@ namespace RTSUnitAnimation
 
 	/** Clips.Action first; then Action, a clip the unit's Blueprint plays once, such as an attack. Was: what it plays now. */
 	WARLORDSSPIKE_API FPlay Choose(const URTSUnitClips& Clips, float Speed, const UAnimSequence* Was, UAnimSequence* Action);
+
+	/** Seconds over which one clip becomes the next. None between the two blows of a row: the one begins where the other ends. */
+	WARLORDSSPIKE_API float BlendSeconds(const URTSUnitClips& Clips, const UAnimSequence* Was, const UAnimSequence* Next);
 }
 
 /** How a machine rests on the ground (T452). */
@@ -81,6 +84,8 @@ public:
 	const UAnimSequence* Playing(const URTSUnitClips& Unit) const;
 	/** Where its chest is in what it plays now, which the GPU alone poses (T691). False when nothing is known, as of a stand-in. */
 	bool Chest(const AActor& Owner, FVector& Place) const;
+	/** Where a place is that hangs on a bone, Off in cm of the bone, in what it plays now. False as for Chest. */
+	bool OnBone(const AActor& Owner, FName Bone, const FVector& Off, FVector& Place) const;
 	/** Units whose meshes the last Tick looked at one by one: those that moved, and a few of the others in turn. */
 	int32 Looked() const { return LookedAt; }
 
@@ -134,7 +139,7 @@ private:
 
 	void Show(FUnit& Unit);
 	void Hide(FUnit& Unit);
-	void Animate(FUnit& Unit, float Blend, float DeltaTime);
+	void Animate(FUnit& Unit, bool bBlend, float DeltaTime);
 	/** Army: where units that walk there truly are, or null. bAll: also when the unit itself did not move. */
 	void Move(FUnit& Unit, const class URTSUnitMovement* Army, bool bAll);
 	/** A machine leans with the ground under its wheels, a fallen body with that it lies on: At, its middle, and how it is turned. False when it stands upright. */
@@ -146,6 +151,7 @@ private:
 	void Dye(const FUnit& Unit);
 	void MarkSeen() const;
 	static FVector PlaceOf(const FUnit& Unit);
+	bool PoseOf(const FUnit& Unit, int32 Bone, const FVector& Off, FVector& Place) const;
 	FRTSUnitBatch* FindOrAddBatch(USkeletalMeshComponent& Own, UAnimSequence& First);
 
 	UPROPERTY(Transient) TMap<TObjectPtr<USkeletalMesh>, FRTSUnitBatch> Batches;

@@ -121,12 +121,21 @@
       "tells": "A heavy hit, and where.",
       "ours": [
         "A burst of dust and a dent in the ground. No flash: nothing burns.",
-        "The mace of the Giant of the Orcs raises the same dust where it lands (`blows` in `settings.json`): who stands beside the victim is hit too."
+        "The mace of the Giant of the Orcs raises the same dust where it lands (`blows` in `settings.json`): who stands beside the victim is hit too.",
+        "On its way the mace scrapes the ground: a fan of earth and dust flies up behind it (`sweeps`, `heads`). Dust rolls out where his knees and his face strike the ground as he dies (`falls`, T727)."
       ],
       "clips": [
         {
           "file": "stone",
           "label": "Stone on a group of dwarves"
+        },
+        {
+          "file": "t727-giant",
+          "label": "The Giant against 12 dwarves"
+        },
+        {
+          "file": "t727-giant-falls",
+          "label": "The Giant falls, against three others"
         }
       ],
       "games": {

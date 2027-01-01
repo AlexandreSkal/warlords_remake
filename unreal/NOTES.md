@@ -512,6 +512,11 @@ LOOK_CHECK=check_light_unit.py scripts/capture_look.sh <dir>
 - In a file of steps a hero that is brought somewhere walks back to where he stood: give him an order there (`key H`, `click X Y right`), wait, then bring the others.
   The words `anchor` and `beside` count right only with `BUILD_RUNNER="X Y"` set to where the runner was brought. `UE_LOG` gives a run its own log beside other runs.
 - Engines side by side for tests may fail one on `CachedAssetRegistry ... Error moving file`: run that test again alone.
+- A unit with two blows that chain (the Giant, T727): `attack_back` names the second, which begins where `attack` ends and ends where it
+  begins. `UWarCombat` takes turns while blow follows blow and begins with `attack` again after a pause; the renderer does not fade between
+  the two, and takes `blow_blend` seconds from standing into a row and out of it. Both need the same frame for the hit, as the table
+  `contact` has one row for a unit. His mace is found by `heads` in `content/effects/settings.json` (bone, cm in the bone's own axes: along
+  it is -Y in Unreal). `combat_lab.sh giant` and `felled` film him; `LAB_WIDE=17 LAB_FPS=30` from near.
 - A flier (the Eagle, T378; the Griffon, T514; the Firebat, T546, whose clip of death ends with the body under the ground; the Harpy, T566; the Giant Bat, T671): `fly_speeds` names the `clips.json` with the `flySpeed` of its clips, because
   no foot touches the ground. The clips lift it 2 m, so `capsule` reaches from the ground to over its back (clicks,
   life bar, arrows) and the import raises the bounds as high, or the engine drops its shadow. The file is

@@ -49,11 +49,13 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Run, idle, convert and death made again on rig v005, in review; `kit/verify.py` passes. One new free capture (a kneeling fall)
 - [x] Owner approved run, idle and death v003 (chat, 2027-01-01). Convert v003 trembled: made again as the arc he drew, v004
 - [x] Owner: the arc is good, the hand twists too much. Convert v005: the elbow stays across from the ball and the roll of the hand is smoothed (`calm`)
-- [ ] Owner sees convert v005; then the game
+- [x] Owner approved convert v005 and asked for the game (chat, 2027-01-01)
 - [ ] The same waste of texture is in five other units: Iceguard (fills 30%), Rider of the Barbarians (32%), Wyvern (33%), Titan of the Barbarians (37%), Barbarian (38%); others fill 67% or more. Each needs joining, rig and import again, if the owner wants it
-- [ ] The game takes turns with the two blows without going back to Idle between them, and fades from and to Idle: import, renderer, contact table and tests know one Attack so far
-- [ ] Dust of the sweep in Unreal (`sweeps`) and of the falling body (knees near frame 20, face near 45), perhaps a trail behind the dragged mace, import into Unreal, film
-- [ ] The game uses the run only in a charge
+- [x] In the game: armour, rig v005 and all clips imported; the two blows take turns without Idle between them (`AttackBack`, `BlowBlend`), contact 29 of 53, `lies` for the new death
+- [x] Dust in the game: fan of earth behind the mace (follows the mace as it is drawn), burst where it strikes, dust when knees and face strike the ground. No trail behind the dragged mace
+- [x] Films, page `/game/effects`, "Thrown stone": `t727-giant.mp4` (12 dwarves) and `t727-giant-falls.mp4` (three Giants kill one, as even 40 dwarves do not)
+- [ ] Owner looks at him in the game
+- [ ] The run plays over 543 cm/s only; he goes 465 and no rule makes a Giant charge yet, so a match shows the walk
 - [ ] Credits of the two new captures are in `art/pipeline/mocap/README.md`; the game has no credits screen yet
 
 No independent reviewer ran.

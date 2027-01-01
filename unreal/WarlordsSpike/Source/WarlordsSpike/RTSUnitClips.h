@@ -47,6 +47,13 @@ public:
 	/** Played once now and then while standing. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> IdleExtra;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Attack;
+	/**
+	 * The blow that follows Attack when he goes on striking, and is followed by it (T727). Each begins in the pose and the way the
+	 * other ends in, so that a row of blows is one movement; only the first comes from standing and only the last goes back to it.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> AttackBack;
+	/** Seconds from any other clip into a blow and out of it: longer for a heavy weapon that has a long way to go. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit", meta = (ClampMin = "0")) float BlowBlend = 0.2f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Death;
 	/** Plays on and on while the unit converts: a hero or general waves his standard or weapon (T608). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RTS Unit") TObjectPtr<UAnimSequence> Convert;
@@ -63,6 +70,9 @@ public:
 	int32 ActionTimes = 0;
 	/** Not drawn, because the player at this screen does not see it (UWarSight). */
 	bool bUnseen = false;
+
+	/** Whether Clip is one of its blows. */
+	bool Strikes(const UAnimSequence* Clip) const { return Clip && (Clip == Attack || Clip == AttackBack); }
 
 	/** The colour its team cloth is dyed, linear. Keep the first value as TEAM in scripts/ue/import_light_unit.py. */
 	void SetCloth(const FLinearColor& Colour);

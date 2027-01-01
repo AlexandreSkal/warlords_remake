@@ -1,6 +1,7 @@
-Walk: Long, heavy strides at his speed of the match; captured big steps
+Walk: Long, heavy strides, the mace dragged behind him; captured big steps
 Run: The way to move in the match: a lumbering captured jog; WBC2 has only the walk
 Idle: Stands broad and breathes, the mace hanging in his left hand, ball low before him; captured stance
-Attack: Both hands: wound up behind the right shoulder, then a low, flat sweep from right to left; captured swing of a bat
-Convert: Lifts the mace, lays it across his shoulders behind his head and roars, chest out, then brings it down again, after sheet c; starts and ends as he stands, so it plays over and over
-Death: Doubles over the blow in his belly, then goes over backwards and lies on his back, the mace beside him, after sheet d; captured fall
+Attack: Both hands, body turning: the mace comes from over his right shoulder, low over the ground and up to the left; its end begins AttackBack
+AttackBack: The same from left to right; its end begins Attack
+Convert: One wide arc of the mace, from the ground at his left over his head to his right and back
+Death: Lets go of the mace, falls on his knees and then on his face; captured fall
