@@ -1594,6 +1594,7 @@ bool FWarScreenItemsTest::RunTest(const FString&)
 		TestTrue(TEXT("the page opens, whoever is selected"), Screen.IsItemsOpen() && Screen.Cards().Num() == 11 && !Test.World->IsPaused());
 		TestTrue(TEXT("its tab stands alone"), Screen.Tabs().Num() == 1 && Screen.Tabs()[0].Name == TEXT("Items") && Screen.Tabs()[0].Key == TEXT("O"));
 		TestTrue(TEXT("an empty place says whose it is"), Card(TEXT("place-2")).Name == TEXT("Weapon") && Card(TEXT("place-2")).Why == TEXT("Empty") && Card(TEXT("place-10")).Name == TEXT("Backpack"));
+		const FKey Weapon = Card(TEXT("place-2")).Key;
 		TSet<FKey> Keys;
 		for (const FWarButton& Each : Screen.Cards()) { Keys.Add(Each.Key); }
 		TestTrue(TEXT("each card has its own key, and none that of the page or of Convert"), Keys.Num() == 11 && !Keys.Contains(EKeys::O) && !Keys.Contains(EKeys::C));
@@ -1612,6 +1613,7 @@ bool FWarScreenItemsTest::RunTest(const FString&)
 		TestTrue(TEXT("with what lies there"), Card(TEXT("chest-0")).Name == TEXT("Plain sword") && Card(TEXT("chest-0")).OtherPrice == TEXT("In the chest") && Card(TEXT("chest-0")).Text.Contains(TEXT("Combat +2")));
 		Pick(TEXT("chest-0"));
 		TestTrue(TEXT("taken and worn"), At(2) == TEXT("sword") && Screen.Cards().Num() == 13 && Card(TEXT("place-2")).Name == TEXT("Plain sword") && Card(TEXT("place-2")).OtherPrice == TEXT("Weapon"));
+		TestTrue(TEXT("the place keeps its key with something in it"), Card(TEXT("place-2")).Name != TEXT("Weapon") && Card(TEXT("place-2")).Key == Weapon);
 		TestTrue(TEXT("his sheet shows it"), Screen.HeroPanel().Skills[0].Value.Contains(TEXT("+2")));
 		Pick(TEXT("chest-0"));
 		TestTrue(TEXT("taken into the backpack"), At(7) == TEXT("staff") && Card(TEXT("place-7")).OtherPrice == TEXT("Backpack"));

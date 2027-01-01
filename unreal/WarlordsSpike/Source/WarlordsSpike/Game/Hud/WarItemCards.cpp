@@ -63,7 +63,11 @@ TArray<FWarButton> WarHud::Items(const UWarMatch& Match, int32 Side)
 		}
 	}
 	TArray<FString> Names;
-	for (const FWarButton& Card : Cards) { Names.Add(Card.Name); }
+	for (int32 Index = 0; Index < Cards.Num(); ++Index)
+	{
+		// A place keeps its letter whatever lies in it.
+		Names.Add(Cards[Index].Id.ToString().StartsWith(TEXT("place-")) ? WarItems::PlaceName(Index) : Cards[Index].Name);
+	}
 	const TArray<TCHAR> Keys = Letters(Names, TEXT("OC")); // O closes the page, and Ctrl+C converts
 	for (int32 Index = 0; Index < Cards.Num(); ++Index) { Cards[Index].Key = FKey(FName(1, &Keys[Index])); }
 	return Cards;
