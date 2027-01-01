@@ -55,6 +55,8 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             hold comes nearer until the other arm reaches it: a swing with two hands (T727)
   slip      metres the shaft slides up through the fist, for a longer reach and a shorter end behind the hand (T727)
   drag      1 = the piece tips in the hand until its lowest point lies on the ground; the hand stays where it is (T727)
+  joints    (clip) [frames]: only in these frames the arms are solved from hold and up; between them every joint turns evenly from one pose to
+            the next, the piece fixed in the hand. For a fast blow, in which a solved elbow or wrist flips from frame to frame (T727)
   clear     (clip) with `easy`: metres that hand and forearm keep from the middle of his trunk, for a belly as broad as a barrel (T727)
   shoulders left forward, right forward, left up, right up
 """
@@ -65,7 +67,7 @@ from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '../../../pipeline/tools')]
-from captured import Take, curve, plant
+from captured import Take, curve, plant, through
 from humanoid_rig import BONES
 sys.path.insert(0, HERE)
 import hang
@@ -353,6 +355,15 @@ def main():
                 w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low; low -= clip.get('bed', 0)      # bed: metres of stiff armour under him
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
+        if 'joints' in clip:                                                     # the arms from pose to pose, joint by joint: nothing is solved between them, so nothing flips
+            still_ = clip['joints']; seen = {}; held_ = [b + s for b in ('upperarm', 'lowerarm', 'hand') for s, _ in SIDES]
+            for f in still_:
+                sc.frame_set(1 if f == last and not clip['keys'][f] else f)          # back as he began, not one turn of the wrist further
+                for b in held_: q = rig.pose.bones[b].rotation_quaternion.copy(); q = -q if b in seen and q.dot(seen[b][-1]) < 0 else q; seen.setdefault(b, []).append(q)
+                seen.setdefault('at', []).append(rig.pose.bones['weapon' + M].location.copy())
+            for f in range(1, last + 1):
+                for b in held_: p = rig.pose.bones[b]; p.rotation_quaternion = Quaternion([through(still_, [q[i] for q in seen[b]], f) for i in range(4)]).normalized(); p.keyframe_insert('rotation_quaternion', frame=f)
+                p = rig.pose.bones['weapon' + M]; p.location = [curve(still_, [v[i] for v in seen['at']], f) for i in range(3)]; p.keyframe_insert('location', frame=f)
         if 'hang' in U: hung = hang.swing(U, rig, mesh, last, clip['loop'], body, first=None if clip['loop'] else still); still = hung if name == 'Idle' else still
         print('CLIP', name, last, {k: (round(v[0], 3), v[1]) for k, v in worst.items()})
         n = {'stand': 1, 'own': 0, **U['sheets']}[clip['source']]

@@ -11,10 +11,10 @@ scope: [art/models/orcs/giant/**, art/models/humans/kit/make_clips.py, art/model
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 5
-attempts: 2
+attempts: 3
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at Attack and Walk in the Hub, /production/art/orcs/giant/motion, and say what to change
+owner_action: Look at attack and attack-back in the Hub, /production/art/orcs/giant/motion, and say what to change
 ---
 
 ## Goal
@@ -38,7 +38,10 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Rig v003: shoulder plates stiffer. Attack v003 and Walk v003, in review. `kit/verify.py` passes, with limits of his own in `keys.py`
 - [x] Page `/production/art/<race>/<unit>/motion`
 - [x] Second round after the owner's answer: Attack v004 (one hand) and Walk v004 (drags the mace). The mace is clear of the body, `cross` is out of `LIMITS`
-- [ ] Owner approves Attack and Walk
+- [x] Owner approved Walk v004 (2027-01-01)
+- [x] Third round: Attack v005 without the flicker of the arm, and a second blow the other way, AttackBack v001 (owner asked for two, one or two hands as it is simpler)
+- [ ] Owner approves Attack and AttackBack
+- [ ] The game takes turns with the two blows: import, renderer and tests know one Attack so far
 - [ ] Dust of the sweep, perhaps a trail behind the dragged mace, import into Unreal, film
 - [ ] Run faster than the stride and used in a charge, death, idle (mace resting where the Walk begins), convert
 - [ ] Credits of the two new captures are in `art/pipeline/mocap/README.md`; the game has no credits screen yet
