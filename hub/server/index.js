@@ -195,7 +195,7 @@ const iconPaths = new Set((await readdir(join(publicRoot, 'icons'), { withFileTy
 const assets = new Map([
   ['/style.css', 'public/style.css'],
   ...['three.module.js', 'three.core.js'].map(name => ['/vendor/build/' + name, 'node_modules/three/build/' + name]),
-  ...['loaders/GLTFLoader.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js', 'libs/meshopt_decoder.module.js']
+  ...['loaders/GLTFLoader.js', 'environments/RoomEnvironment.js', 'controls/OrbitControls.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js', 'libs/meshopt_decoder.module.js']
     .map(name => ['/vendor/addons/' + name, 'node_modules/three/examples/jsm/' + name]),
 ]);
 

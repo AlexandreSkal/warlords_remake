@@ -1,6 +1,7 @@
 import * as THREE from '/vendor/build/three.module.js';
 import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from '/vendor/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from '/vendor/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from '/vendor/addons/libs/meshopt_decoder.module.js';
 
 // Art pipeline models (T129) are served from /art-media/ and Tripo GLBs use meshopt compression.
@@ -33,7 +34,7 @@ export function modelDetails(loaded) {
   return { triangles, clips: loaded.animations.map(clip => clip.name) };
 }
 
-export function mountModel(container, loaded, { label = 'Interactive 3D model', room = 1 } = {}) {
+export function mountModel(container, loaded, { label = 'Interactive 3D model', room = 1, reflect = false } = {}) {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('webgl2', { antialias: true });
   if (!context) return null;
@@ -51,6 +52,14 @@ export function mountModel(container, loaded, { label = 'Interactive 3D model', 
   const camera = new THREE.PerspectiveCamera(45, 1, radius / 100, radius * 100);
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  if (reflect) { // Metal is black without something to mirror (T727).
+    const maker = new THREE.PMREMGenerator(renderer);
+    const around = new RoomEnvironment();
+    scene.environment = maker.fromScene(around, 0.04).texture;
+    scene.environmentIntensity = 0.4;
+    around.dispose();
+    maker.dispose();
+  }
   renderer.domElement.setAttribute('aria-label', label);
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-describedby', 'model-orbit-help');
@@ -127,6 +136,7 @@ export function mountModel(container, loaded, { label = 'Interactive 3D model', 
           material.dispose();
         }
       });
+      scene.environment?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

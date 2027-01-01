@@ -7,14 +7,14 @@ reviewer: owner
 branch: claude/T727-giant-fluid-motion
 depends_on: [T674]
 area: [art, hub, gameplay]
-scope: [art/models/orcs/giant/**, art/models/humans/kit/make_clips.py, art/models/humans/kit/verify.py, art/pipeline/mocap/**, content/art/orcs/giant/**, hub/**, unreal/**, content/effects/**, tasks/T727-*, PROGRESS.md]
+scope: [art/models/orcs/giant/**, art/pipeline/tools/join_unit.py, art/pipeline/tools/test_join_unit.py, art/models/humans/kit/make_clips.py, art/models/humans/kit/verify.py, art/pipeline/mocap/**, content/art/orcs/giant/**, hub/**, unreal/**, content/effects/**, tasks/T727-*, PROGRESS.md]
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 5
 attempts: 5
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at attack-show (four blows in a row) in the Hub, /production/art/orcs/giant/motion?clip=attack-show, and say what to change
+owner_action: Look at dust and armour in the Hub, /production/art/orcs/giant/motion?clip=attack-show, and say what to change
 ---
 
 ## Goal
@@ -42,9 +42,13 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Third round: Attack v005 without the flicker of the arm, and a second blow the other way, AttackBack v001 (owner asked for two, one or two hands as it is simpler)
 - [x] Fourth round: Attack v006 and AttackBack v002 with both hands; rig v004 with longer arms and a smaller belly; Walk v005 on it
 - [x] Fifth round: the two blows are one chain, the end of each begins the other (Attack v007, AttackBack v003, AttackShow v001); knees, feet, shoulder plates and wrists mended frame by frame, head moves more. No new bones were needed
-- [ ] Owner approves Attack, AttackBack and the new proportions (then run, idle, convert and death are published on rig v004 too)
+- [x] Owner approved the two blows, the chain and the new proportions (chat, 2027-01-01); marked in the Hub: rig v004, walk v005, attack v007, attack-back v003, attack-show v001
+- [x] Dust of the sweep on the movement page of the Hub; the mace 4 to 9 cm lower where it strikes
+- [x] Finer armour (owner: "ajuste fino", keep the identity): rig v005, `light/finish.py`; the joining tool no longer wastes the texture
+- [ ] Owner approves dust and armour (rig v005, walk v006, attack v008, attack-back v004); then run, idle, convert and death are published on rig v005
+- [ ] The same waste of texture is in five other units: Iceguard (fills 30%), Rider of the Barbarians (32%), Wyvern (33%), Titan of the Barbarians (37%), Barbarian (38%); others fill 67% or more. Each needs joining, rig and import again, if the owner wants it
 - [ ] The game takes turns with the two blows without going back to Idle between them, and fades from and to Idle: import, renderer, contact table and tests know one Attack so far
-- [ ] Dust of the sweep, perhaps a trail behind the dragged mace, import into Unreal, film
+- [ ] Dust of the sweep in Unreal (`sweeps`), perhaps a trail behind the dragged mace, import into Unreal, film
 - [ ] Run faster than the stride and used in a charge, death, idle (mace resting where the Walk begins), convert
 - [ ] Credits of the two new captures are in `art/pipeline/mocap/README.md`; the game has no credits screen yet
 

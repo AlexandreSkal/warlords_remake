@@ -169,26 +169,51 @@ def folded(o, n=1024):
     return found
 
 
+def islands(bm, lay):
+    """The faces of each piece of a UV layer."""
+    todo = set(bm.faces); out = []
+    while todo:
+        st = [todo.pop()]; isl = list(st)
+        while st:
+            for l in st.pop().loops:
+                for k in [x for x in l.edge.link_loops if x != l]:
+                    if k.face in todo and (l[lay].uv - k.link_loop_next[lay].uv).length < 1e-5 and (l.link_loop_next[lay].uv - k[lay].uv).length < 1e-5:
+                        todo.remove(k.face); st.append(k.face); isl.append(k.face)
+        out.append(isl)
+    return out
+
+
+def even(o):
+    """Each UV piece as large as its surface. A piece that the unwrapping squeezed to a thread would become many times as long as it is, and leave no room for the others: it is laid flat as it is seen from its front (T727)."""
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.normal_update(); lay = bm.loops.layers.uv.active; flat = 0
+    def scale(isl):
+        there = sum(abs(sum(a[lay].uv.cross(b[lay].uv) for a, b in zip(f.loops, [*f.loops[1:], f.loops[0]]))) / 2 for f in isl)
+        for l in [l for f in isl for l in f.loops] if there > 1e-12 else (): l[lay].uv *= math.sqrt(sum(f.calc_area() for f in isl) / there)
+        return max((l[lay].uv - l.link_loop_next[lay].uv).length / max(l.edge.calc_length(), 1e-4) for f in isl for l in f.loops) if there > 1e-12 else math.inf
+    for isl in islands(bm, lay):
+        if scale(isl) < 3 or max(l.edge.calc_length() for f in isl for l in f.loops) < .1: continue
+        n = sum((f.normal * f.calc_area() for f in isl), Vector())
+        for group in [isl] if all(f.normal.dot(n.normalized()) > .5 for f in isl) else [[f] for f in isl]:
+            n = sum((f.normal * f.calc_area() for f in group), Vector()).normalized(); a = n.orthogonal().normalized(); b = n.cross(a); flat += 1
+            for l in [l for f in group for l in f.loops]: l[lay].uv = (l.vert.co.dot(a) + 3 * flat, l.vert.co.dot(b))
+            scale(group)
+    bm.to_mesh(o.data); bm.free(); print('UV pieces laid flat', flat)
+
+
 def one_texture(o, name, size, small, face, gain=1.5, layout=None):
     """One UV layout with the same density everywhere, more where face(centre, part) is true (`gain` times, or as many times as the number it gives), and the texture sets baked into it. layout: makes new UV pieces, as charts()."""
     me = o.data; me.uv_layers.new(name='UVMap'); me.uv_layers.active_index = 1; me.uv_layers['UVMap'].active_render = True
     def uv_edit(step):
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); step(); bpy.ops.object.mode_set(mode='OBJECT')
     if layout: layout(o)
-    uv_edit(bpy.ops.uv.average_islands_scale)
-    bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv['UVMap']; part = bm.verts.layers.int['part']; todo = set(bm.faces); islands = 0
-    while todo:
-        st = [todo.pop()]; isl = list(st); islands += 1
-        while st:
-            for l in st.pop().loops:
-                for k in [x for x in l.edge.link_loops if x != l]:
-                    if k.face in todo and (l[lay].uv - k.link_loop_next[lay].uv).length < 1e-5 and (l.link_loop_next[lay].uv - k[lay].uv).length < 1e-5:
-                        todo.remove(k.face); st.append(k.face); isl.append(k.face)
+    even(o)
+    bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv['UVMap']; part = bm.verts.layers.int['part']; isles = islands(bm, lay)
+    for isl in isles:
         k = face(sum((f.calc_center_median() for f in isl), Vector()) / len(isl), isl[0].verts[0][part])
         if k:
             for f in isl:
                 for l in f.loops: l[lay].uv *= gain if isinstance(k, (bool, np.bool_)) else k
-    bm.to_mesh(me); bm.free(); print('UV islands', islands)
+    bm.to_mesh(me); bm.free(); print('UV islands', len(isles))
     uv_edit(lambda: bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method='FRACTION', margin=.0025, shape_method='CONCAVE'))
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 4
     b = sc.render.bake; b.use_selected_to_active = False; b.margin = 8; b.use_clear = True; b.target = 'IMAGE_TEXTURES'; imgs = {}
@@ -210,7 +235,7 @@ def one_texture(o, name, size, small, face, gain=1.5, layout=None):
             if k == 'normal': nt.links.new(bs.outputs[0], mo.inputs[0])
             else: nt.links.new(s[k], e.inputs[0]); nt.links.new(e.outputs[0], mo.inputs[0])
         bpy.ops.object.bake(type='NORMAL' if k == 'normal' else 'EMIT'); a = _pixels(imgs[k]); hit = a[..., 3] > .5
-        if k == 'color': print('texture used', round(float(hit.mean()), 2))
+        if k == 'color': print('texture used', round(float(hit.mean()), 2)); assert hit.mean() > .5, 'most of the texture is empty: one piece is too long for the others'
         if k == 'normal': a[~hit] = (.5, .5, 1, 1); a[..., 3] = 1; imgs[k].pixels.foreach_set(a.ravel()); imgs[k].update()
         else: _fill(imgs[k], hit)
         if k == 'orm': a = _pixels(imgs[k]); a[..., 0] = 1; imgs[k].pixels.foreach_set(a.ravel()); imgs[k].update()

@@ -32,6 +32,9 @@ export const strideOf = (clip, id) => clipOf(clip, id)?.stride ?? 0;
 
 export const loops = name => !/^(attack|death)(-|$)/.test(name);
 
+// Time since this blow began, the pause after it too: its dust still hangs then.
+export const roundAt = (time, seconds) => time % (seconds + pause);
+
 // Time inside a clip after `time` seconds of playing.
 export function phaseAt(time, seconds, loop) {
   return loop ? time % seconds : Math.min(time % (seconds + pause), seconds);
