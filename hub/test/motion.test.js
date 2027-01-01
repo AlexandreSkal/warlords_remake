@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { motionClips, motionUrl, pairOf, phaseAt, rateOf } from '../public/motion.js';
+import { loops, motionClips, motionUrl, pairOf, phaseAt, rateOf } from '../public/motion.js';
 
 const version = (id, { glb = true, result = 'pass', clip } = {}) => ({ id, verdict: { result }, tool: clip ? { clip } : null,
   files: [{ name: 'x-sheet.png', kind: 'image' }, ...(glb ? [{ name: 'Walk.glb', kind: 'model' }] : [])] });
@@ -35,6 +35,10 @@ test('a blow waits a moment before the next one, a walk goes on', () => {
   assert.equal(phaseAt(2.5, 1, true), 0.5);
   assert.equal(phaseAt(1.2, 1, false), 1);
   assert.ok(Math.abs(phaseAt(1.7, 1, false) - 0.1) < 1e-9);
+});
+
+test('a second blow is a blow too', () => {
+  assert.deepEqual(['attack', 'attack-back', 'death', 'walk'].map(loops), [false, false, false, true]);
 });
 
 test('the address keeps clip and versions', () => {

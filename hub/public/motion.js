@@ -23,14 +23,14 @@ const clipOf = (clip, id) => clip.versions.find(version => version.id === id)?.t
 // How much faster than its own time a clip plays in the match. A blow always takes the time of the rules, so an older one
 // without that note gets it from the newest; other clips without it play as they were made.
 export function rateOf(clip, id, seconds) {
-  const own = clipOf(clip, id)?.seconds ?? (clip.name === 'attack' ? clip.versions.findLast(version => version.tool?.clip?.seconds)?.tool.clip.seconds : null);
+  const own = clipOf(clip, id)?.seconds ?? (!loops(clip.name) ? clip.versions.findLast(version => version.tool?.clip?.seconds)?.tool.clip.seconds : null);
   return own ? seconds / own : 1;
 }
 
 // Metres the ground goes by in one loop, or 0.
 export const strideOf = (clip, id) => clipOf(clip, id)?.stride ?? 0;
 
-export const loops = name => !['attack', 'death'].includes(name);
+export const loops = name => !/^(attack|death)(-|$)/.test(name);
 
 // Time inside a clip after `time` seconds of playing.
 export function phaseAt(time, seconds, loop) {

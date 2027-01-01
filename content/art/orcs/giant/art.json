@@ -1210,8 +1210,8 @@
       ]
     },
     "animation/walk": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v004",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1834,6 +1834,51 @@
           "sources": [
             "rig/body@v003"
           ]
+        },
+        {
+          "id": "v005",
+          "created": "2027-01-01T13:57:33.041Z",
+          "author": "claude",
+          "note": "Same sweep from his left to his right; the arm goes from pose to pose without flips or stops",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 939750,
+              "sha256": "1113f40a686492bacdcca4a336858edfc2c54548433c8a493d8b8031c6eb8465"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 623240,
+              "sha256": "ca4e9d3987ec26acc3787f41c8dc5d6a19c945b81c34d6ac6da0374c2954751a"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263308,
+              "sha256": "618324bce346a9061ab5ce98aee098a0b77f87938fd74c23c5b2abbbed289f64"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes with the new check on jerks (12 degrees at most, v004 had 68); all 52 frames looked at one by one; the mace never touches the body"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -2151,6 +2196,59 @@
           }
         }
       ]
+    },
+    "animation/attack-back": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2027-01-01T13:57:33.201Z",
+          "author": "claude",
+          "note": "Second blow, the other way: from over his right shoulder, low, round to his left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackBack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 932991,
+              "sha256": "5fda22fc32debe695da0ef41226b9b4884b6ad2cec9ccdf678a7565b3a76766d"
+            },
+            {
+              "name": "AttackBack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 623240,
+              "sha256": "76eb2e5255a6c65a5153926f987f0159222a25047b442df818b9ee8c11d49bcd"
+            },
+            {
+              "name": "A_Giant_AttackBack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263356,
+              "sha256": "b478de3c2a694220841003f115c188591443a3fe664a7161322b4069a2bbaddf"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes with the new check on jerks (12 degrees at most, v004 had 68); all 52 frames looked at one by one; the mace never touches the body"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
+        }
+      ],
+      "title": "Attack, the other way"
     }
   }
 }

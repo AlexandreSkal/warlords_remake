@@ -101,6 +101,10 @@ for c, (B, V, cuts) in data.items():
     for p, most in ((True, room.get('arm', .30)), (False, room.get('trunk', .30 if c in GAITS else .20))):
         ns = [n for n in B[0] if n not in EXTRA and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
     worst = max((np.degrees(np.arccos(np.clip((np.trace(a[n][:3, :3].T @ b[n][:3, :3]) - 1) / 2, -1, 1))), n, i + 1) for i, (a, b) in enumerate(zip(B, B[1:])) for n in a if n not in EXTRA)
+    if 'jerk' in room:                                                           # an elbow or hand that flips for a frame or two reads as a flicker (T727)
+        way = lambda a, b, n: np.array((lambda q: q.axis * q.angle if q.angle < np.pi else q.axis * (q.angle - 2 * np.pi))(Matrix(b[n][:3, :3] @ a[n][:3, :3].T).to_quaternion()))
+        turn = {n: np.degrees([way(a, b, n) for a, b in zip(B, B[1:])]) for n in B[0] if n not in EXTRA}; most = max((np.linalg.norm(np.diff(t, axis=0), axis=1).max(), n, np.linalg.norm(np.diff(t, axis=0), axis=1).argmax() + 2) for n, t in turn.items())
+        check(most[0] < room['jerk'], f'{c}: no bone jerks, its turn changes by {most[0]:.0f} degrees from frame to frame at most ({most[1]} at frame {most[2]})')
     check(worst[0] < room.get('spin', 50), f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
 for c in (*GAITS, 'Idle'):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
@@ -144,8 +148,10 @@ if HAS:
         reach = -at(B, f'hand_{M}')[:, 1]; check(C.get('OVERHAND') or reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .03), f'Attack: the hand is farthest ahead at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
         check(a == hit + 2 and (size[a - 1:b] < .01).all() and np.allclose(np.r_[size[:a - 1], size[b:]], 1, atol=1e-3), f'Attack: the hand is empty from frame {a} to {b} and full on the others')
     if 'hit' in event:
-        check(-d[1] > (.75 if C.get('SWINGS') else .88), f'Attack: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
-        reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .02), f'Attack: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
+        for c in [c for c in info if c.startswith('Attack') and 'hit' in info[c].get('events', {})]:          # a unit can have a second blow (T727)
+            V = data[c][1]; hit = info[c]['events']['hit'] - 1; d = axis(V[hit])
+            check(-d[1] > (.75 if C.get('SWINGS') else .88), f'{c}: the piece points ahead when it hits, frame {hit + 1} ({np.degrees(np.arccos(min(-d[1], 1))):.0f} degrees off)')
+            reach = -V[:, head, 1].mean(1); check(reach[hit] > reach.max() - (.12 if C.get('SWINGS') else .02), f'{c}: its head is farthest at that frame ({reach[hit]:.2f} of {reach.max():.2f} m)')
 B, V, cuts = data['Attack']; event = info['Attack']['events']
 if not HAS and 'release' in event:                                                # bare hands: farthest ahead when the magic leaves them
     reach = -np.minimum(at(B, 'hand_l')[:, 1], at(B, 'hand_r')[:, 1]); i = event['release'] - 1; check(reach[i] > reach.max() - .03, f'Attack: the hands are farthest ahead when he lets go ({reach[i]:.2f} of {reach.max():.2f} m)')
