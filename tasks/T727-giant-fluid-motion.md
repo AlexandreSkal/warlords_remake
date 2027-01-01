@@ -11,7 +11,7 @@ scope: [art/models/orcs/giant/**, art/models/humans/kit/make_clips.py, art/model
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 5
-attempts: 1
+attempts: 2
 needs_owner_approval: true
 waiting_on: owner
 owner_action: Look at Attack and Walk in the Hub, /production/art/orcs/giant/motion, and say what to change
@@ -25,7 +25,7 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 
 1. Heavy: long strides, trunk and shoulders sway. The stride is his normal way to move; a run only when he charges. Speed on the map stays.
 2. Free captured motion; a better rig, with more movement in the body, if it is needed. No Tripo credits.
-3. Carries the mace in the left hand, strikes with both.
+3. Strikes with the left hand alone, in the same flat sweep: with both, the shaft went into his body (second round). Walking, he drags the mace behind him because of his size.
 4. Time of a blow and damage stay (1.1 s, 50).
 5. Splash stays as it is for now (1.5 cells round the target); other shapes are tried later.
 6. Dust: the sweep scrapes the ground and raises a fan of earth and dust behind the mace, and a burst where it strikes. It must not hide the fight.
@@ -37,9 +37,10 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 
 - [x] Rig v003: shoulder plates stiffer. Attack v003 and Walk v003, in review. `kit/verify.py` passes, with limits of his own in `keys.py`
 - [x] Page `/production/art/<race>/<unit>/motion`
+- [x] Second round after the owner's answer: Attack v004 (one hand) and Walk v004 (drags the mace). The mace is clear of the body, `cross` is out of `LIMITS`
 - [ ] Owner approves Attack and Walk
-- [ ] Dust of the sweep, import into Unreal, film
-- [ ] Run faster than the stride and used in a charge, death, idle, convert
+- [ ] Dust of the sweep, perhaps a trail behind the dragged mace, import into Unreal, film
+- [ ] Run faster than the stride and used in a charge, death, idle (mace resting where the Walk begins), convert
 - [ ] Credits of the two new captures are in `art/pipeline/mocap/README.md`; the game has no credits screen yet
 
 No independent reviewer ran.

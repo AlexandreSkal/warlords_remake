@@ -54,6 +54,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   easy      1 = the piece rolls in the fist until the wrist is straight on its forearm, rune no longer counts, and with both hands on it
             hold comes nearer until the other arm reaches it: a swing with two hands (T727)
   slip      metres the shaft slides up through the fist, for a longer reach and a shorter end behind the hand (T727)
+  drag      1 = the piece tips in the hand until its lowest point lies on the ground; the hand stays where it is (T727)
   clear     (clip) with `easy`: metres that hand and forearm keep from the middle of his trunk, for a belly as broad as a barrel (T727)
   shoulders left forward, right forward, left up, right up
 """
@@ -71,7 +72,7 @@ import hang
 
 unit, src, out, *more = sys.argv[sys.argv.index('--') + 1:]; only = [n for a in more if a.startswith('only=') for n in a[5:].split(',')]
 U = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'rig/unit.py'))['U']; C = runpy.run_path(os.path.join(os.environ.get('KIT_UNITS', os.path.join(HERE, '..')), unit, 'animation/keys.py'))
-FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'ride': (1,), 'trace': (0,), 'ride2': (1,), 'trace2': (0,), 'own2': (0,), 'own': (0,), 'spread': (0, 0), 'arms': (0, 0), 'round': (0,), 'easy': (0,), 'slip': (0,), 'turn': (0,), 'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
+FPS, FOOT_OUT, ANKLE, LEG, REST, CLIPS = 24, C['FOOT_OUT'], C['ANKLE'], C['LEG'], {'ride': (1,), 'trace': (0,), 'ride2': (1,), 'trace2': (0,), 'own2': (0,), 'own': (0,), 'spread': (0, 0), 'arms': (0, 0), 'round': (0,), 'easy': (0,), 'slip': (0,), 'drag': (0,), 'turn': (0,), 'draw': (0,), 'nock': (0,), 'arrow': (0,), 'tip': (1, 0, 0), 'bend': (0, 0), 'loose2': (0,), 'hold2': (0, 0, 0), 'up2': (0, 0, 1), 'rune2': (1, 0, 0), **({} if U.get('piece') else dict(hold=(.3, -.3, 1), up=(0, 0, 1), rune=(1, 0, 0), er=(0, -1, 0), el=(0, 1, 0), left=(0,), slide=(0,), palm=(0, 1, 0), loose=(1,), floor=(0,))), **C['REST']}, C['CLIPS']
 M, F, O, BOW = ('_l', '_r', 1, 'bow' in U) if U.get('hand') == 'l' else ('_r', '_l', -1, False)      # the hand that holds the piece, the other one, the side of the first
 BARE, TWO = not U.get('piece'), bool(U.get('other'))
 W = lambda f, l, u: Vector((l, -f, u))                                           # (forward, left, up) to Blender
@@ -241,8 +242,15 @@ def main():
                         way = hold + up_ * more_ - P['upperarm' + s_]; far = (H['lowerarm' + s_] - H['upperarm' + s_]).length + (H['hand' + s_] - H['lowerarm' + s_]).length + .03; hold = hold - way.normalized() * max(way.length - far, 0) * min(max(share_, 0), 1) * k['easy'][0]
                 for _ in range(4):
                     tried = {}; arm(tried, P, M, piece @ staff0, g['at'], hold, elbow(M, k['trace'][0] if m else 0, W(*k['er']))); fore = tried['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M])
-                    along_ = abs(up_.dot(fore.normalized())); piece = piece.to_quaternion().slerp(basis(up_, fore).to_quaternion(), min(k['easy'][0], 1) * (1 - smooth((along_ - .75) / .2))).to_matrix()          # in line with the forearm no roll is better than another
+                    along_ = abs(up_.dot(fore.normalized())); piece = piece.to_quaternion().slerp(basis(up_, fore).to_quaternion(), min(k['easy'][0], 1) * (1 - smooth((along_ - .9) / .09))).to_matrix()          # in line with the forearm no roll is better than another
                 twist = keep
+            if k['drag'][0] > 0:
+                aside_ = piece.col[0].cross(Vector((0, 0, 1))).normalized(); rest_ = piece.copy(); a_, b_ = -60., 60.          # turned down about a level line
+                for _ in range(14):
+                    mid_ = (a_ + b_) / 2; piece = Matrix.Rotation(math.radians(mid_), 3, aside_) @ rest_; gap = min((piece @ v).z for v in wood) + hold.z + piece.col[0].z * k['slip'][0]
+                    if gap > 0: b_ = mid_
+                    else: a_ = mid_
+                piece = rest_.to_quaternion().slerp(piece.to_quaternion(), min(k['drag'][0], 1)).to_matrix()
             low = min((piece @ v).z for v in wood) + hold.z + piece.col[0].z * k['slip'][0]; touch = min(max(k['floor'][0], 0), 1)
             hold.z += -low * touch if low > 0 else -low                     # on the ground when asked, never in it
             miss = arm(R, P, M, piece @ staff0, g['at'], hold, elbow(M, k['trace'][0] if m else 0, W(*k['er']))); left = min(max(k['left'][0], 0), 1); loose = min(max(k['loose'][0], 0), 1)
