@@ -962,7 +962,7 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 			Wave.Add(Unit.Get());
 		}
 	}
-	if (Time >= Mind.PlanAt && !Mind.bHadBase && GetsBase(Mind, Now))
+	if (Time >= Mind.PlanAt && (Time < Value(TEXT("first-attack-seconds")) || (!Mind.bHadBase && GetsBase(Mind, Now))))
 	{
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds")); // what it has at the start guards the site
 	}

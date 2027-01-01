@@ -51,6 +51,9 @@ namespace
 			}
 		}
 
+		/** Before this the computer does not attack (Computer.FirstAttack); the tests of its other reasons begin later. */
+		void PassFirstMinutes() { Run(121.f); }
+
 		static FVector Start(int32 Side) { return FVector(Side == 1 ? -5000.f : 5000.f, 0.f, 0.f); }
 
 		template <class T> TArray<T*> Of(int32 Side, FName Type = NAME_None) const
@@ -410,7 +413,7 @@ bool FWarComputerPatienceTest::RunTest(const FString&)
 	{
 		Test.Building(TEXT("armory"), 2, Test.Start(2) + FVector(0.f, Out, 0.f)); // its army is far from its limit
 	}
-	Test.Run(3.f); // the nav mesh
+	Test.PassFirstMinutes();
 	Test.Match->Side(2)->bComputer = true;
 	const auto Attack = [&](float Seconds)
 	{
@@ -449,14 +452,15 @@ bool FWarComputerBaseFirstTest::RunTest(const FString&)
 	};
 	{
 		FMatchField Test;
-		Test.Run(3.f); // the nav mesh
+		Test.PassFirstMinutes();
 		AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 		Army(Test);
 		UWarUnit* Raider = nullptr;
 		bool bEarly = false;
+		const double Began = Test.Match->Seconds();
 		const float Stands = Test.Until([&]
 		{
-			if (!Raider && Test.Match->Seconds() > 10.0)
+			if (!Raider && Test.Match->Seconds() > Began + 10.0)
 			{
 				Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 1300.f);
 			}
@@ -503,7 +507,7 @@ bool FWarComputerBaseFirstTest::RunTest(const FString&)
 	for (const FCase& Case : Cases)
 	{
 		FMatchField Test;
-		Test.Run(3.f); // the nav mesh
+		Test.PassFirstMinutes();
 		AWarGameMode::Found(*Test.Match, 2, Test.Start(2), true);
 		Army(Test);
 		Case.Do(Test);
@@ -511,6 +515,39 @@ bool FWarComputerBaseFirstTest::RunTest(const FString&)
 		Test.Until([&] { bGoes |= Marches(Test); return bGoes; }, 20.f); // it looks after 15 s
 		TestFalse(FString::Printf(TEXT("no Citadel yet: %s"), Case.What), Test.Finished(2, TEXT("citadel")));
 		TestEqual(FString::Printf(TEXT("it attacks: %s"), Case.What), bGoes, Case.bGoes);
+	}
+	return true;
+}
+
+/** At least two minutes of the match before its first attack, whatever it has (owner, 2027-01-01). */
+WAR_TEST(FWarComputerFirstAttackTest, "Computer.FirstAttack")
+bool FWarComputerFirstAttackTest::RunTest(const FString&)
+{
+	for (const bool bCitadel : {true, false})
+	{
+		const auto Say = [&](const TCHAR* What) { return FString(bCitadel ? TEXT("with a Citadel: ") : TEXT("with nobody to build one: ")) + What; };
+		FMatchField Test;
+		if (bCitadel)
+		{
+			Test.Building(TEXT("citadel"), 2, Test.Start(2));
+		}
+		for (int32 Index = 0; Index < 12; ++Index)
+		{
+			Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3));
+		}
+		Test.Match->Side(2)->bComputer = true;
+		UWarUnit* Raider = nullptr;
+		Test.Until([&]
+		{
+			if (!Raider && Test.Match->Seconds() > 20.0)
+			{
+				Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 4000.f, 1300.f);
+			}
+			return Test.Of<UWarUnit>(2).ContainsByPredicate([](const UWarUnit* Each) { return Each->Doing(EWarOrder::AttackMove) && Each->Now()->Place.X < 0.0; });
+		}, 200.f);
+		const double At = Test.Match->Seconds();
+		TestTrue(Say(*FString::Printf(TEXT("it sets out at the first look after 120 s, at %.0f s"), At)), At >= 120.0 && At < 137.0);
+		TestTrue(Say(TEXT("who comes to the base falls before that")), Raider && !Raider->IsAlive());
 	}
 	return true;
 }
@@ -547,7 +584,7 @@ bool FWarComputerCallBackTest::RunTest(const FString&)
 		{
 			Test.Unit(TEXT("dwarf-infantry"), 2, 3600.f + 150.f * (Index % 3), -300.f + 150.f * (Index / 3));
 		}
-		Test.Run(3.f); // the nav mesh
+		Test.PassFirstMinutes();
 		Test.Match->Side(2)->bComputer = true;
 		const auto Marching = [&]
 		{
@@ -832,6 +869,7 @@ bool FWarComputerLevelAttackTest::RunTest(const FString&)
 		for (const int32 Soldiers : {Row.Goes - 1, Row.Goes})
 		{
 			FMatchField Test;
+			Test.PassFirstMinutes();
 			Test.Match->Side(2)->bComputer = true;
 			Test.Match->Side(2)->Level = Row.Level;
 			for (int32 Index = 0; Index < Soldiers; ++Index)
