@@ -11,6 +11,7 @@
 #include "Game/Effects/WarEffects.h"
 #include "Game/Magic/WarMagic.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Hero/WarItems.h"
 #include "Game/Hud/WarHudTest.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Battle/WarBench.h"
@@ -101,7 +102,33 @@ bool FWarScreenAboutTest::RunTest(const FString&)
 			for (const FWarButton& Each : Cards) { Shown.Add(Each.Id); }
 			TestTrue(TEXT("a page holds 16, each with a key of its own"), Cards.Num() <= 16 && Cards.Num() <= WarHud::MostCards);
 		}
-		TestEqual(TEXT("all in five pages, and the card that turns them"), Shown.Num(), 66);
+		TestEqual(TEXT("all in five pages, and the card that turns them"), Shown.Num(), 71);
+	}
+	{
+		// Every artifact, worn and in a chest; the longest ordinary items.
+		const FWarTable* Table = FWarCatalog::Get().Table(TEXT("hero-items"), TEXT("artifacts"));
+		for (int32 Index = 0; Index < Table->Rows.Num(); ++Index)
+		{
+			FScreenWorld Test;
+			FWarHero Rich;
+			const FWarItem Artifact = WarItems::Artifact(FName(*Table->Rows[Index][0]));
+			FWarItem Long;
+			Long.Kind = TEXT("necklace");
+			Long.Name = TEXT("Manvalia's Adamantine Necklace of the Leviathans");
+			Long.Powers[0] = TEXT("constitution");
+			Long.Powers[1] = TEXT("resistance");
+			Long.Powers[2] = TEXT("merchant");
+			Long.Values[0] = Long.Values[1] = Long.Values[2] = 3;
+			Rich.Items.Put(Rich.Items.PlaceFor(Artifact), Artifact);
+			Rich.Items.Put(7, Artifact);
+			Rich.Items.Put(8, Long);
+			Test.Match->SpawnUnit(TEXT("human-hero"), 1, FVector::ZeroVector, 0.f, &Rich);
+			UWarItems& Items = *Test.World->GetSubsystem<UWarItems>();
+			Items.Lay(FVector::ZeroVector, {Artifact, Long});
+			Fits(WarHud::Items(*Test.Match, 1), TEXT("items"));
+			Items.Offer(1, 5, 40);
+			Fits(WarHud::Items(*Test.Match, 1), TEXT("an offer"));
+		}
 	}
 	// Nothing is there and nothing can be paid; then all is there, and still nothing can be paid.
 	for (const bool bAll : {false, true})
@@ -1446,10 +1473,9 @@ bool FWarScreenAbilitiesTest::RunTest(const FString&)
 		Test.Screen->Raise(TEXT("fighter"));
 		const int32 Points = Heroes.Own()->Points;
 		const FWarButton& Research = Test.Screen->Growth().Abilities[1];
-		TestTrue(TEXT("one that waits is shown"), Research.Name == TEXT("Research") && Research.Why == TEXT("Waits for its first spell") && Research.Key == EKeys::S);
+		TestTrue(TEXT("Research is sold since there are items"), Research.Name == TEXT("Research") && Research.Why.IsEmpty() && Research.Key == EKeys::S);
 		Test.Screen->PressKey(EKeys::S);
-		Test.Screen->Raise(TEXT("ability-research"));
-		TestTrue(TEXT("and not sold"), Heroes.Own()->Points == Points && Heroes.Own()->Abilities.IsEmpty());
+		TestTrue(TEXT("for 5, with Lesser Item"), Heroes.Own()->Points == Points - 5 && WarMagic::Knows(*Heroes.Own(), *WarMagic::Find(TEXT("lesser-item"))));
 	}
 
 	// Every ability of every class of the three races, by its key and by its button.
@@ -1533,6 +1559,104 @@ bool FWarScreenSheetTest::RunTest(const FString&)
 	Test.Screen->PressKey(EKeys::K);
 	Test.Screen->PressKey(EKeys::I);
 	TestTrue(TEXT("in the Armory I is the Infantry"), Test.Last(TEXT("train"), TEXT("dwarf-infantry")) && !Test.Screen->IsSheetOpen());
+	return true;
+}
+
+WAR_TEST(FWarScreenItemsTest, "Hud.Screen.Items")
+bool FWarScreenItemsTest::RunTest(const FString&)
+{
+	const auto Plain = [](const TCHAR* Kind)
+	{
+		FWarItem Made;
+		Made.Kind = Kind;
+		Made.Name = FString(TEXT("Plain ")) + Kind;
+		Made.Powers[0] = TEXT("combat");
+		Made.Values[0] = 2;
+		return Made;
+	};
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarItems& Items = *Test.World->GetSubsystem<UWarItems>();
+		const auto Turn = [&] { bKeys ? (void)Screen.PressKey(EKeys::O) : Screen.OpenItems(!Screen.IsItemsOpen()); };
+		const auto Card = [&](FName Id) { const FWarButton* Found = Screen.Cards().FindByPredicate([&](const FWarButton& Each) { return Each.Id == Id; }); return Found ? *Found : FWarButton(); };
+		const auto Pick = [&](FName Id, bool bCtrl = false) { const FKey Key = Card(Id).Key; bKeys ? (void)Screen.PressKey(Key, bCtrl) : Screen.Pick(Id, bCtrl); };
+		Turn();
+		TestFalse(TEXT("without a hero there are no items"), Screen.IsItemsOpen());
+		TWeakObjectPtr<UWarUnit> Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 0.f);
+		UWarUnit* Smith = Test.Unit(TEXT("dwarven-smith"), 1, 500.f, 0.f);
+		const auto At = [&](int32 Place) { return Hero->Learned().Items.At(Place).Kind; };
+		Test.Player->Select({Smith});
+		Turn();
+		TestTrue(TEXT("the page opens, whoever is selected"), Screen.IsItemsOpen() && Screen.Cards().Num() == 11 && !Test.World->IsPaused());
+		TestTrue(TEXT("its tab stands alone"), Screen.Tabs().Num() == 1 && Screen.Tabs()[0].Name == TEXT("Items") && Screen.Tabs()[0].Key == TEXT("O"));
+		TestTrue(TEXT("an empty place says whose it is"), Card(TEXT("place-2")).Name == TEXT("Weapon") && Card(TEXT("place-2")).Why == TEXT("Empty") && Card(TEXT("place-10")).Name == TEXT("Backpack"));
+		TSet<FKey> Keys;
+		for (const FWarButton& Each : Screen.Cards()) { Keys.Add(Each.Key); }
+		TestTrue(TEXT("each card has its own key, and none that of the page or of Convert"), Keys.Num() == 11 && !Keys.Contains(EKeys::O) && !Keys.Contains(EKeys::C));
+		Pick(TEXT("place-2"));
+		TestTrue(TEXT("nothing comes of it"), Screen.IsItemsOpen() && Screen.Status() == TEXT("Empty"));
+		Turn();
+		TestFalse(TEXT("the same again closes it"), Screen.IsItemsOpen());
+		Turn();
+		Screen.PressKey(EKeys::Escape);
+		TestTrue(TEXT("so does Esc"), !Screen.IsItemsOpen() && !Screen.IsMenuOpen());
+
+		Items.Lay(Hero->Place(), {Plain(TEXT("sword")), Plain(TEXT("staff")), Plain(TEXT("ring"))});
+		Test.Run(0.5f);
+		Screen.Refresh();
+		TestTrue(TEXT("at a chest it opens by itself"), Screen.IsItemsOpen() && Screen.Cards().Num() == 14);
+		TestTrue(TEXT("with what lies there"), Card(TEXT("chest-0")).Name == TEXT("Plain sword") && Card(TEXT("chest-0")).OtherPrice == TEXT("In the chest") && Card(TEXT("chest-0")).Text.Contains(TEXT("Combat +2")));
+		Pick(TEXT("chest-0"));
+		TestTrue(TEXT("taken and worn"), At(2) == TEXT("sword") && Screen.Cards().Num() == 13 && Card(TEXT("place-2")).Name == TEXT("Plain sword") && Card(TEXT("place-2")).OtherPrice == TEXT("Weapon"));
+		TestTrue(TEXT("his sheet shows it"), Screen.HeroPanel().Skills[0].Value.Contains(TEXT("+2")));
+		Pick(TEXT("chest-0"));
+		TestTrue(TEXT("taken into the backpack"), At(7) == TEXT("staff") && Card(TEXT("place-7")).OtherPrice == TEXT("Backpack"));
+		Pick(TEXT("place-7"));
+		TestTrue(TEXT("worn for the sword"), At(2) == TEXT("staff") && At(7) == TEXT("sword"));
+		Pick(TEXT("place-2"));
+		TestTrue(TEXT("taken off"), At(2).IsNone() && At(8) == TEXT("staff"));
+		Pick(TEXT("place-8"), true);
+		TestTrue(TEXT("dropped into the chest"), At(8).IsNone() && Card(TEXT("chest-1")).Name == TEXT("Plain staff"));
+		Pick(TEXT("place-7"), true);
+		TestTrue(TEXT("and the other"), At(7).IsNone() && Hero->Learned().Items.IsEmpty() && Screen.Cards().Num() == 14);
+
+		Items.Offer(1, 3, 12);
+		TestTrue(TEXT("what a spell offers comes first"), Screen.IsItemsOpen() && Screen.Cards().Num() == 5 && Card(TEXT("refuse")).Name == TEXT("None of them"));
+		const FString Second = Card(TEXT("offer-1")).Name;
+		Pick(TEXT("offer-1"));
+		TestTrue(TEXT("chosen, it lies in the chest"), !Items.Offered(1) && Card(TEXT("chest-3")).Name == Second);
+		Screen.CloseDialog();
+		Items.Offer(1, 3, 12);
+		TestTrue(TEXT("it opens for an offer"), Screen.IsItemsOpen());
+		Pick(TEXT("refuse"));
+		TestTrue(TEXT("none of them"), !Items.Offered(1) && Screen.Cards().Num() == 15);
+
+		FWarOrder Go;
+		Go.Kind = EWarOrder::Move;
+		Go.Place = FVector(-4000.f, 0.f, 0.f);
+		Screen.CloseDialog();
+		Hero->Give(Go);
+		Test.Run(4.f);
+		Go.Place = FVector::ZeroVector;
+		Hero->Give(Go);
+		TestTrue(TEXT("it opens again when he comes back"), Test.Until([&] { Screen.Refresh(); return Screen.IsItemsOpen(); }, 20.f) >= 0.f);
+		Go.Place = FVector(-4000.f, 0.f, 0.f);
+		Hero->Give(Go);
+		TestTrue(TEXT("and closes when he goes on"), Test.Until([&] { Screen.Refresh(); return !Screen.IsItemsOpen(); }, 20.f) >= 0.f);
+
+		Screen.Press(TEXT("build"));
+		const int32 News = Screen.Messages().Num();
+		Items.Offer(1, 3, 12);
+		TestTrue(TEXT("another page is not taken away; the news tell"), Screen.Dialog() == EWarDialog::Buildings && Screen.Messages().Num() == News + 1);
+		Screen.CloseDialog();
+		Turn();
+		TestTrue(TEXT("and it waits"), Screen.Cards().Num() == 5);
+		Hero->Hurt(100000.f, nullptr);
+		Screen.Refresh();
+		TestFalse(TEXT("his fall closes it"), Screen.IsItemsOpen());
+	}
 	return true;
 }
 
@@ -2044,6 +2168,8 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 		TestTrue(TEXT("with smaller versions, for the small places"), Texture && Texture->GetNumMips() > 3);
 		TestTrue(TEXT("that nobody throws away"), Kept.Contains(Texture));
 	}
+	const FWarTable* Artifacts = FWarCatalog::Get().Table(TEXT("hero-items"), TEXT("artifacts"));
+	for (const TArray<FString>& Row : Artifacts->Rows) { TestNotNull(FString::Printf(TEXT("%s has a picture"), *Row[1]), Art->Face(FName(TEXT("items/") + Row[0]))); }
 	TestTrue(TEXT("paintings cover their card"), Art->Covers(Art->Face(TEXT("citadel"))) && Art->Covers(Art->Face(TEXT("dwarf-lord"))) && Art->Covers(Art->Face(TEXT("dwarves/mithril"))));
 	TestFalse(TEXT("a 3D model is seen whole"), Art->Covers(Art->Face(TEXT("daemon"))));
 	// What is drawn for the upgrades of a race is found by the name its cards ask for (T553). The Hub says what is missing.
@@ -2066,7 +2192,7 @@ bool FWarScreenFacesTest::RunTest(const FString&)
 	TestNull(TEXT("a drawing belongs to a race"), Art->Face(TEXT("mithril")));
 	TestNull(TEXT("nor has nothing"), Art->Face(NAME_None));
 	for (const TCHAR* Name : {TEXT("hero"), TEXT("body"), TEXT("card_back"), TEXT("fade"), TEXT("toast"), TEXT("level"), TEXT("tab_on"), TEXT("frame-box"), TEXT("tabs-box"), TEXT("panel-box"), TEXT("counter-box"),
-		TEXT("command-box"), TEXT("command_on-box"), TEXT("command_none-box"), TEXT("card-box"), TEXT("card_hover-box"), TEXT("icon_sheet"), TEXT("icon_day"), TEXT("icon_night"), TEXT("icon_army")})
+		TEXT("command-box"), TEXT("command_on-box"), TEXT("command_none-box"), TEXT("card-box"), TEXT("card_hover-box"), TEXT("icon_sheet"), TEXT("icon_items"), TEXT("icon_day"), TEXT("icon_night"), TEXT("icon_army")})
 	{
 		TestNotNull(FString::Printf(TEXT("the screen has its %s"), Name), Art->Picture(Name)->GetResourceObject());
 	}

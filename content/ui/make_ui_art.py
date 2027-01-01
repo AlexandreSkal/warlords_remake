@@ -291,6 +291,12 @@ def lock(d, S):
     d.ellipse((21 * S, 26 * S, 27 * S, 32 * S), fill=BRASS)
 
 
+def chest(d, S):
+    d.pieslice((8 * S, 8 * S, 40 * S, 36 * S), 180, 360, fill=PALE)
+    d.rectangle((8 * S, 25 * S, 40 * S, 41 * S), fill=PALE)
+    d.rectangle((20 * S, 20 * S, 28 * S, 31 * S), fill=BRASS)
+
+
 def door(d, S):
     d.rectangle((8 * S, 8 * S, 26 * S, 42 * S), outline=PALE, width=4 * S)
     d.line((22 * S, 25 * S, 42 * S, 25 * S), fill=PALE, width=4 * S)
@@ -387,7 +393,7 @@ def main():
                           ("spells", star), ("produce", helmet), ("upgrade", arrow_up), ("lock", lock),
                           ("unload", door), ("mine", pick), ("destroy", skull), ("trade", scales), ("turn", turn),
                           ("cancel", cross), ("pair", coins_cycle), ("aggressive", aggressive), ("defensive", defensive),
-                          ("attitudes", attitudes), ("sheet", person), ("radius", ring), ("day", sun), ("night", moon)]:
+                          ("attitudes", attitudes), ("sheet", person), ("items", chest), ("radius", ring), ("day", sun), ("night", moon)]:
         icon(name, painter)
     forms()
 
