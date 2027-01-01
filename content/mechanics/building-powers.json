@@ -13,7 +13,7 @@
       "name": "Powers",
       "columns": ["Research", "Building", "Key", "Crystal", "Cells", "Damage", "What it does"],
       "rows": [
-        ["holy-word", "cathedral", "L", 200, 15, 50, "Lightning strikes every evil enemy within 15 cells for 50 magic damage"],
+        ["holy-word", "cathedral", "L", 200, 15, 50, "Lightning on all evil enemies within 15 cells, 50 damage"],
         ["rites-of-dawn", "cathedral", "N", 40, 0, 0, "A new day begins and rain ends"]
       ]
     }

@@ -514,7 +514,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Heroes and workers in a mine take none. Summoned units and retinue do not exist yet."
+        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). No retinue yet."
       }
     },
     {
@@ -557,7 +557,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Seconds of the sheet; no hero abilities."
+        "note": "Seconds of the sheet, checked against the records (T725); no hero abilities."
       }
     },
     {

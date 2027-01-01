@@ -94,7 +94,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Seconds of the sheet. No Hero abilities, no AI levels."
+        "note": "Seconds of the sheet; the three highest levels of the computer research faster (T283). No Hero abilities."
       }
     },
     {
@@ -413,7 +413,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Works in a fight, most 8. Only the researches of the Dwarves."
+        "note": "Works in a fight, most 8, for the Dwarves, Humans and Orcs, heroes too."
       }
     },
     {
@@ -423,7 +423,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "Weaponsmith I gives +5 damage and II +10 in all to every unit without a missile attack; Mithril takes it to +15. Undead have the same two and Dark Mithril (+2 armor, +15 damage).",
+        "rule": "Weaponsmith I gives +5 damage and II +10 in all to every unit that neither flies nor has the mark M of Army.cfg (so a Titan that throws gets it, a Griffon and a Giant do not), heroes not; Mithril takes it to +15. Undead have the same two and Dark Mithril (+2 armor, +15 damage).",
         "source": "program 0x431700; Help.cfg",
         "certainty": "confirmed"
       },
@@ -434,7 +434,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Works in a fight. Only the researches of the Dwarves."
+        "note": "Works in a fight, for the Dwarves and Humans (T725)."
       }
     },
     {
@@ -455,7 +455,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Damage and range work in a fight. Only the researches of the Dwarves."
+        "note": "Damage and range work in a fight, for Dwarves and Humans; Flaming Arrows (T725). No Elves yet."
       }
     },
     {
@@ -518,8 +518,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "partial",
-        "note": "Can be researched; the drink is not built."
+        "state": "done",
+        "note": "mechanics/dwarven-brew (T725): key L or its button; no fear while it lasts. The Dwarves of a computer drink by themselves and do not pay, as in WBC2. Embers show it; the panel of the unit does not say it yet."
       }
     },
     {
@@ -539,7 +539,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Runner of the Dwarves."
+        "note": "All of the Dwarves, Humans and Orcs: Messengers, Guards, Warhorse, Knightly Order, Paladin and Grand Paladin (T725), Thump, Shaman, Harpy Hag and the rest."
       }
     },
     {
@@ -560,7 +560,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The Trade research opens trading for a race that needs it; the Dwarves trade without it and are not offered it. Ogrelord, Giantlord and Shaman of the Orcs open units and the Totem (T666)."
+        "note": "The Trade research opens trading for a race that needs it; the Dwarves trade without it and are not offered it. Ogrelord, Giantlord and Shaman of the Orcs open units and the Totem (T666). Rites of Dawn and Holy Word give the Cathedral keys N and L (T725, mechanics/building-powers)."
       }
     },
     {
@@ -580,7 +580,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "none",
-        "note": ""
+        "note": "Spell Research and Arcane Research of the Humans wait for spells of the hero and are not sold."
       }
     },
     {
@@ -601,7 +601,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "All of the Dwarves and of the Orcs (T666); those of the Humans that have an effect (T607)."
+        "note": "All of the Dwarves, Orcs (T666) and Humans (T607, T725) but Spell and Arcane Research, which are not sold yet. The test Research.All walks every one on sale and asks for a real change."
       }
     },
     {
@@ -641,7 +641,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Slavehorde: key S or its button on a Prison (T666). No Brood or Sacrifice."
+        "note": "Slavehorde: key S or its button on a Prison (T666). No Brood or Sacrifice. The Merchant skill does not lower its price (T725)."
       }
     }
   ]

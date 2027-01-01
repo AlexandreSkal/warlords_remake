@@ -305,7 +305,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "By the Command and Conversion of the hero (T266). R or a button on his plate shows the radius on the ground, also of generals and the Citadel (T552). What is being converted has a ring that fills, gold when it is ours and red when a rival takes it (T576)."
+        "note": "By the Command and Conversion of the hero (T266). R or a button on his plate shows the radius on the ground, also of generals and the Citadel (T552). What is being converted has a ring that fills, gold when it is ours and red when a rival takes it (T576). The Holy Relic takes a quarter off, also for generals (T725)."
       }
     },
     {
@@ -475,8 +475,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "I, II and III of the Dwarves, Humans and Orcs: 1, 2 and 4 in all for each mine, dry ones too, not out of its stock (T725). No IV, no line of the Daemons."
       }
     },
     {
