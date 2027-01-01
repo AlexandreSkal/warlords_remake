@@ -106,12 +106,19 @@ for c, (B, V, cuts) in data.items():
         turn = {n: np.degrees([way(a, b, n) for a, b in zip(B, B[1:])]) for n in B[0] if n not in EXTRA}; most = max((np.linalg.norm(np.diff(t, axis=0), axis=1).max(), n, np.linalg.norm(np.diff(t, axis=0), axis=1).argmax() + 2) for n, t in turn.items())
         check(most[0] < room['jerk'], f'{c}: no bone jerks, its turn changes by {most[0]:.0f} degrees from frame to frame at most ({most[1]} at frame {most[2]})')
     check(worst[0] < room.get('spin', 50), f'{c}: no bone spins between frames ({worst[0]:.0f} degrees, {worst[1]} at frame {worst[2]})')
-for c in (*GAITS, 'Idle'):
+for c in (*GAITS, *(c for c in info if info[c]['loop'] and c not in GAITS)):
     L, k = data[c][0], len(data[c][0]) - 1; check(gap(L[0], L[-1]) < 1e-3, f'{c}: last frame equals the first')
     bend = lambda i, b: np.linalg.norm(L[(i + 1) % k][b][:3, 3] - 2 * L[i % k][b][:3, 3] + L[(i - 1) % k][b][:3, 3]); inner = max(bend(i, b) for i in range(1, k - 1) for b in L[0]); seam = max(bend(i, b) for i in (0, k - 1) for b in L[0])
     check(seam <= max(1.1 * inner, .002), f'{c}: no jerk where the loop closes ({seam * 100:.1f} cm, inside {inner * 100:.1f} cm)')
 for s in 'lr' if U.get('stands', True) else (): z = data['Idle'][1][:, np.isin(main, [f'foot_{s}', f'ball_{s}']) & skin, 2].min(1); check(np.abs(z).max() < .01, f'Idle: foot_{s} stands on the ground in every frame (off by {np.abs(z).max() * 100:.1f} cm at most, frame {np.abs(z).argmax() + 1})')
-for c in [c for c in info if c not in (*GAITS, 'Idle', 'Death', 'Burst')]: check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
+parts = [c for c in info if 'part' in C['CLIPS'][c]]                            # blows of a chain: each begins where the one before ends, not on Idle (T727)
+for a, b in zip(parts, parts[1:] + parts[:1]): check(gap(data[a][0][-1], data[b][0][0]) < 1e-3, f'{b}: begins where {a} ends')
+for c in [c for c in info if C['CLIPS'][c].get('both')]:                          # a forearm wound up against its hand pinches the wrist like a wet cloth (T727)
+    def wound(b, s):
+        h, l = 'hand_' + s, 'lowerarm_' + s; x = np.array(rig.data.bones[h].head_local - rig.data.bones[l].head_local); x /= np.linalg.norm(x)
+        q = Matrix((b[l][:3, :3] @ bind[l].T).T @ b[h][:3, :3] @ bind[h].T).to_quaternion(); a = np.degrees(2 * np.arctan2(np.dot(q[1:], x), q[0])); return abs((a + 180) % 360 - 180)
+    n = np.array([max(wound(b, 'l'), wound(b, 'r')) for b in data[c][0]]); check(n.max() < 45, f'{c}: a wrist is wound up by {n.max():.0f} degrees at most (frame {top(n)})')
+for c in [c for c in info if c not in (*GAITS, *parts, 'Idle', 'Death', 'Burst') and not info[c]['loop']]: check(gap(stand, data[c][0][0]) < 1e-3 and gap(stand, data[c][0][-1]) < 1e-3, f'{c}: starts and ends on Idle frame 1')
 check(gap(stand, data['Death'][0][0]) < 1e-3, 'Death: starts on Idle frame 1')
 if 'Burst' in data: check(gap(stand, data['Burst'][0][0]) < 1e-3, 'Burst: starts on Idle frame 1')
 

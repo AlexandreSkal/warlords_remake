@@ -34,15 +34,18 @@ the hair beside the straps, pointed fingertips.
 Owner, 2027-01-01: fluid and heavy, not after WBC2. Walk and Attack are new, the others follow once these are approved. To see them:
 `/production/art/orcs/giant/motion` in the Hub.
 
-- Two blows with both hands, flat and low, 52 frames that play in 1.1 s, hit at frame 29: Attack (v006) from behind his left shoulder to his right,
-  AttackBack (v002) from over his right shoulder round to his left. The mace stays before his chest and hips and trunk swing it, so the arms hardly
-  move (owner); word `both` of `kit/make_clips.py`. The body is a captured swing of a bat, turned further by `over`. The upper hand is the left one
-  in the first and the right one in the second. The game should take turns with them; it plays only Attack so far.
+- Two blows with both hands, flat and low, that are one chain without an end (`AttackChain` in `animation/keys.py`): Attack (v007, frames 1 to 53) from
+  behind his left shoulder to his right, AttackBack (v003, 53 to 105) back again. Each plays in 1.1 s and hits at its frame 29. The way on after a blow
+  lifts the mace for the next, so they begin and end over his shoulder and not on Idle: the game must take turns with them and fade from and to Idle
+  (10 frames are 0.2 s, its blend time). It plays only Attack so far. `AttackShow` (v001) is four of them in a row with those fades, only to look at.
+- The feet stay where he stands, hips go first, then chest, mace and head. `BODY`, `RIGHT` and `LEFT` are the keys, half a chain each, the second a mirror.
 - Proportions: his arms were too short to reach round his belly with both hands. `reshape` in `rig/unit.py` makes them a fifth longer and the belly a
   fifth less deep, after weights and joints are found (owner, rig v004).
 - Tried and left: both hands with the captured arms (v003, into the belly), one hand (v004 flickered, v005 smooth, but not liked). Solved frame by
   frame, a wrist flips where the shaft lies along the forearm: `both` smooths its roll over the frames, and `jerk` in `LIMITS` measures it.
+- The mace goes low round him and back along the same way. Led up through the middle before him it circles each forearm once in a chain and winds it up.
+  The forearm, not the wrist, takes the turn of a hand in a chain; `verify.py` measures how far a wrist is wound up (138 degrees before, 45 allowed).
 - Walk (v005): captured big steps, with the sway of trunk and hips added by `over`. He drags the mace: the word `drag` tips it in the hand until its
   ball lies on the ground. It fits his speed in the match by itself (462 of 465 cm/s).
 - Known: Idle still holds the mace before him, so it goes round to his back when he starts to walk; the next Idle should rest it where the Walk begins.
-- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (newest clips in `v006/`).
+- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/` (newest clips in `v007/`).
