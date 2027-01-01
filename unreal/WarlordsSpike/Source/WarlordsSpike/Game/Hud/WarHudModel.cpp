@@ -711,7 +711,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		FWarButton& Card = Cards.AddDefaulted_GetRef();
 		Card.Id = Offer.Id;
 		Card.Name = Offer.Name;
-		Card.Price = Works(Match).Price(Building.GetSide(), Offer.Cost);
+		Card.Price = Works(Match).Price(Building.GetSide(), Offer.Cost, Offer.Id);
 		Card.Requires = RequiresText(Building.Sheet() ? Building.Sheet()->Race : FName(), Offer.BaseLevel, Offer.Requires);
 		if (Offer.Level > 1)
 		{
@@ -728,7 +728,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		{
 			const FWarFighter New = Combat(Match).Newcomer(*Unit, Building.GetSide());
 			Card.Text = FString::Printf(TEXT("Combat %s, hits %d, speed %s, damage %s%s. Takes %s, army %g"), *Beside(Unit->Combat, New.Combat), Unit->Hits, *Beside(Unit->Speed, FMath::RoundToInt32(New.Speed)), *Beside(Unit->Damage, New.Damage),
-				*(Unit->Range ? TEXT(", range ") + Beside(Unit->Range, New.Range) : FString()), *Clock(Offer.Seconds), UWarBuildings::ArmyPoints(Offer.Id));
+				*(Unit->Range ? TEXT(", range ") + Beside(Unit->Range, New.Range) : FString()), *Clock(Works(Match).Takes(Building.GetSide(), Offer)), UWarBuildings::ArmyPoints(Offer.Id));
 		}
 		Card.Why = Works(Match).WhyNotTrain(Building, Offer.Id);
 	}
@@ -742,7 +742,7 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		}
 		FWarButton& Card = Add(Offer);
 		Card.Look = LookOfUpgrade(Owner ? Owner->Race : FName(), Offer.Id);
-		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Offer.Seconds);
+		Card.Text = Offer.Effect + TEXT(" Takes ") + Clock(Works(Match).Takes(Building.GetSide(), Offer));
 		Card.Why = Works(Match).WhyNotResearch(Building, Offer.Id);
 	}
 	GiveKeys(Cards, TEXT("U"));

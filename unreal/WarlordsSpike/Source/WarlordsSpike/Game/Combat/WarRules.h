@@ -86,6 +86,10 @@ struct FWarFighter
 	float MoreAgainstUndead = 0.f;     // and on top of that against the Undead
 	bool bFlaming = false;             // its arrows burn: half the fire armor counts beside the piercing one, and they set alight
 	int32 Disease = 0;                 // power of the disease its blows pass on
+	// Of a hero, by his abilities:
+	int32 Assassin = 0;                // percent of his blows by hand that kill a unit outright
+	float Drain = 0.f;                 // this part of the damage of a blow at a unit heals him
+	bool bKindles = false;             // his blows may set alight
 	bool bResistsMissiles = false;
 	bool bBuilding = false;
 	bool bCannotShoot = false;

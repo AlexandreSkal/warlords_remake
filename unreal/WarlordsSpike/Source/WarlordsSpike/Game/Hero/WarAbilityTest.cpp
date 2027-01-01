@@ -1,7 +1,10 @@
-#include "Game/Computer/WarVictory.h"
+#include "Game/Buildings/WarBuildingPlan.h"
+#include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarCombat.h"
 #include "Game/Hero/WarAbility.h"
 #include "Game/Hero/WarHeroes.h"
-#include "Game/Tests/WarTestWorld.h"
+#include "Game/Hud/WarHudModel.h"
+#include "Game/Hud/WarHudTest.h"
 #include "Game/WarCatalog.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -111,6 +114,255 @@ bool FWarAbilitiesLastTest::RunTest(const FString&)
 		TestTrue(TEXT("until he is forgotten"), Heroes.Own()->Abilities.IsEmpty());
 	}
 	UGameplayStatics::DeleteGameInSlot(Slot, 0);
+	return true;
+}
+
+WAR_TEST(FWarAbilitiesSheetTest, "Hero.Abilities.Sheet")
+bool FWarAbilitiesSheetTest::RunTest(const FString&)
+{
+	const auto With = [](TArray<FName> Abilities) { return Of(TEXT("warrior"), TEXT("fighter"), 0, Abilities).Grown(Dwarf()); };
+	const auto Armor = [](const FWarUnitType& Sheet) { return FString::JoinBy(TConstArrayView<int32>(Sheet.Armor), TEXT(" "), [](int32 Each) { return FString::FromInt(Each); }); };
+	const FWarUnitType Plain = With({});
+	TestTrue(TEXT("a plain Fighter"), Plain.Combat == 14 && Plain.Damage == 26 && Plain.Hits == 340 && Armor(Plain) == TEXT("3 3 3 2 0"));
+	struct FSkill { const TCHAR* Ability; EWarSkill Skill; int32 More; };
+	// Skills that the program adds at 0x543aa0.
+	for (const FSkill& Each : {
+		FSkill{TEXT("orc-lord"), EWarSkill::Command, 4}, FSkill{TEXT("general"), EWarSkill::Command, 5}, FSkill{TEXT("song-of-battle"), EWarSkill::Command, 5}, FSkill{TEXT("magic-voice"), EWarSkill::Command, 4},
+		FSkill{TEXT("weaponsmaster"), EWarSkill::Training, 6}, FSkill{TEXT("magic-academy"), EWarSkill::Training, 10}, FSkill{TEXT("arms-lore"), EWarSkill::Combat, 6},
+		FSkill{TEXT("running"), EWarSkill::Speed, 6}, FSkill{TEXT("conversion"), EWarSkill::Conversion, 5}, FSkill{TEXT("song-of-charming"), EWarSkill::Conversion, 5},
+		FSkill{TEXT("haggling"), EWarSkill::Merchant, 6}, FSkill{TEXT("master-merchant"), EWarSkill::Merchant, 6}, FSkill{TEXT("song-of-heroes"), EWarSkill::Morale, 6},
+		FSkill{TEXT("presence"), EWarSkill::Morale, 4}, FSkill{TEXT("song-of-stone"), EWarSkill::Resistance, 10}, FSkill{TEXT("healing-potion"), EWarSkill::Health, 5}})
+	{
+		const FWarUnitType Now = With({Each.Ability});
+		for (int32 Index = 0; Index < War::Skills; ++Index)
+		{
+			TestEqual(FString::Printf(TEXT("%s: %s"), Each.Ability, War::Name(EWarSkill(Index))), Now.Skills[Index] - Plain.Skills[Index], Index == int32(Each.Skill) ? Each.More : 0);
+		}
+	}
+	TestTrue(TEXT("Combat and Speed go into the fight, Health into the hits"), With({TEXT("arms-lore")}).Combat == 20 && With({TEXT("running")}).Speed == Plain.Speed + 6 && With({TEXT("healing-potion")}).Hits > 340);
+	const FWarUnitType Omen = With({TEXT("omen")});
+	for (int32 Index = 0; Index < War::Skills; ++Index)
+	{
+		TestEqual(FString::Printf(TEXT("Omen: 2 more %s"), War::Name(EWarSkill(Index))), Omen.Skills[Index], Plain.Skills[Index] + 2);
+	}
+	for (const TCHAR* Each : {TEXT("dwarven-hammer"), TEXT("shards"), TEXT("firestarter")})
+	{
+		TestEqual(FString(Each) + TEXT(": 10 more damage"), With({Each}).Damage, 36);
+	}
+	TestEqual(TEXT("Weapons Lore 15"), With({TEXT("weapons-lore")}).Damage, 41);
+	TestEqual(TEXT("both"), With({TEXT("weapons-lore"), TEXT("dwarven-hammer")}).Damage, 51);
+	TestEqual(TEXT("Dwarven Armor: 1 against everything"), Armor(With({TEXT("dwarven-armor")})), FString(TEXT("4 4 4 3 1")));
+	TestEqual(TEXT("Ice Armor: and none of the fire"), Armor(With({TEXT("ice-armor")})), FString(TEXT("4 4 4 9 1")));
+	TestEqual(TEXT("Flamewalk"), Armor(With({TEXT("flamewalk")})), FString(TEXT("3 3 3 9 0")));
+	TestEqual(TEXT("Spell Immunity"), Armor(With({TEXT("spell-immunity")})), FString(TEXT("3 3 3 2 9")));
+	TestEqual(TEXT("Scouting"), With({TEXT("scouting")}).View, FName(TEXT("very-long")));
+	return true;
+}
+
+namespace
+{
+	struct FAbilityWorld : FWarHudWorld
+	{
+		AWarSide& Side;
+		UWarBuildings& Works;
+		UWarCombat& Combat;
+		UWarUnit* Hero;
+
+		/** Its hero pays just what the sheets say, unless Merchant is given. */
+		FAbilityWorld(const TCHAR* Race, const TCHAR* Type, TArray<FName> Abilities, int32 Merchant = 10)
+			: Side(*Match->Side(1)), Works(*World->GetSubsystem<UWarBuildings>()), Combat(*World->GetSubsystem<UWarCombat>())
+		{
+			Side.Race = Race;
+			Side.StockLimit = 9000;
+			Side.Stock = {5000, 5000, 5000, 5000};
+			FWarHero Made = Of(TEXT("warrior"), TEXT("fighter"), 0, Abilities);
+			Made.Extra[int32(EWarSkill::Merchant)] += Merchant - Made.Grown(*FWarCatalog::Get().Unit(Type)).Skill(EWarSkill::Merchant);
+			Hero = Match->SpawnUnit(Type, 1, FVector::ZeroVector, 0.f, &Made);
+		}
+
+		UWarBuilding* School(FName Type)
+		{
+			UWarBuilding* Made = Building(Type, 1, -6000.f, 6000.f);
+			Made->Level = Made->Plan().Levels.Num();
+			return Made;
+		}
+
+		FString Order(UWarBuilding* Where, const TCHAR* Verb, FName What)
+		{
+			FWarCommand Command;
+			Command.Verb = Verb;
+			Command.What = What;
+			Command.Subject = Where;
+			return Match->Command(1, Command);
+		}
+	};
+}
+
+/** Cheaper and faster, by the hero while he lives (program 0x407740). */
+WAR_TEST(FWarAbilitiesPriceTest, "Hero.Abilities.Price")
+bool FWarAbilitiesPriceTest::RunTest(const FString&)
+{
+	const FWarCost Whole{100, 50, 25, 1}, Half{50, 25, 12, 1}, Three{75, 37, 18, 1};
+	struct FCase { TArray<FName> Abilities; const TCHAR* What; FWarCost Price; };
+	for (const FCase& Each : {
+		FCase{{}, TEXT("knight"), Whole}, FCase{{TEXT("knight-commander")}, TEXT("knight"), Half}, FCase{{TEXT("knight-commander")}, TEXT("squire"), Whole}, FCase{{TEXT("knight-commander")}, TEXT("masonry"), Whole},
+		FCase{{TEXT("jack-of-all-trades")}, TEXT("masonry"), Three}, FCase{{TEXT("jack-of-all-trades")}, TEXT("knight"), Whole},
+		FCase{{TEXT("hordemaster")}, TEXT("orc"), Three}, FCase{{TEXT("hordemaster")}, TEXT("ogre"), Three}, FCase{{TEXT("hordemaster")}, TEXT("goblin-shaman"), Whole}, FCase{{TEXT("hordemaster")}, TEXT("giant"), Whole},
+		FCase{{TEXT("animal-training")}, TEXT("wolfrider"), Half}, FCase{{TEXT("animal-training")}, TEXT("rider"), Half}, FCase{{TEXT("animal-training")}, TEXT("griffon"), Whole},
+		FCase{{TEXT("animal-training"), TEXT("knight-commander")}, TEXT("knight"), FWarCost{40, 20, 10, 1}}, FCase{{TEXT("animal-training"), TEXT("hordemaster")}, TEXT("wolfrider"), Half}})
+	{
+		FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), Each.Abilities);
+		const FWarCost Now = Test.Works.Price(1, Whole, Each.What);
+		TestTrue(FString::Printf(TEXT("%s with %s costs %d %d %d %d"), Each.What, *FString::JoinBy(Each.Abilities, TEXT(" and "), [](FName One) { return One.ToString(); }), Now.Gold, Now.Metal, Now.Stone, Now.Crystal), Now == Each.Price);
+		TestTrue(TEXT("a building or an upgrade costs the same"), Test.Works.Price(1, Whole) == Whole);
+		Test.Hero->Hurt(100000.f, nullptr);
+		TestTrue(TEXT("when he is dead all do"), Test.Works.Price(1, Whole, Each.What) == Whole);
+	}
+	{
+		FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), {TEXT("knight-commander")}, 0);
+		const int32 Percent = Test.Works.Price(1, {100, 0, 0, 0}).Gold;
+		TestTrue(TEXT("after what Merchant says"), Percent > 100 && Test.Works.Price(1, Whole, TEXT("knight")).Gold == Percent / 2);
+	}
+	const auto Seconds = [&](TArray<FName> Abilities, FName What)
+	{
+		FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), Abilities);
+		FWarOffer Offer;
+		Offer.Id = What;
+		Offer.Seconds = 30.f;
+		return Test.Works.Takes(1, Offer);
+	};
+	TestTrue(TEXT("Riding: cavalry in half the time"), Seconds({TEXT("riding")}, TEXT("knight")) == 15.f && Seconds({TEXT("riding")}, TEXT("squire")) == 30.f && Seconds({TEXT("riding")}, TEXT("war-dog")) == 30.f);
+	TestTrue(TEXT("Taming: beasts that fly"), Seconds({TEXT("taming")}, TEXT("pegasus")) == 15.f && Seconds({TEXT("taming")}, TEXT("harpy")) == 15.f && Seconds({TEXT("taming")}, TEXT("knight")) == 30.f);
+
+	// Ordered for true, what is taken and what is waited for.
+	for (const bool bHas : {false, true})
+	{
+		FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), bHas ? TArray<FName>{TEXT("knight-commander"), TEXT("riding")} : TArray<FName>());
+		Test.Side.Cheats |= 1 << int32(EWarCheat::Unlocked);
+		const FWarOffer* Found = nullptr;
+		UWarBuilding* Stable = nullptr;
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			if (!Found && Each.Value.Race == TEXT("humans") && FWarBuildingPlan::Of(Each.Key).Training(TEXT("knight")))
+			{
+				Stable = Test.School(Each.Key);
+				Found = Stable->Plan().Training(TEXT("knight"));
+			}
+		}
+		if (!TestNotNull(TEXT("somebody trains Knights"), Found))
+		{
+			return false;
+		}
+		Test.Side.ArmyLimit = 50;
+		TestEqual(TEXT("a Knight is ordered"), Test.Order(Stable, TEXT("train"), TEXT("knight")), FString());
+		if (Stable->Queue.IsEmpty())
+		{
+			return false;
+		}
+		TestEqual(TEXT("for his gold"), 5000 - Test.Side.Stock.Gold, bHas ? Found->Cost.Gold / 2 : Found->Cost.Gold);
+		TestEqual(TEXT("in his time"), Stable->Queue[0].Seconds, bHas ? Found->Seconds / 2.f : Found->Seconds);
+		const TArray<FWarButton> Cards = WarHud::Products(*Test.Match, *Stable);
+		const FWarButton* Card = Cards.FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("knight"); });
+		TestTrue(TEXT("as his card says"), Card && Card->Price.Gold == 5000 - Test.Side.Stock.Gold && Card->Text.Contains(TEXT("Takes ") + WarHud::Clock(Stable->Queue[0].Seconds)));
+		Test.Side.Stock = Card->Price;
+		TestEqual(TEXT("and with no more than that he can be had"), Test.Works.WhyNotTrain(*Stable, TEXT("knight")), FString());
+	}
+	return true;
+}
+
+/** What the side gets while the hero lives: income (program 0x5272f0) and a faster recovery (0x512360). */
+WAR_TEST(FWarAbilitiesSideTest, "Hero.Abilities.Side")
+bool FWarAbilitiesSideTest::RunTest(const FString&)
+{
+	const auto Got = [&](TArray<FName> Abilities, bool bDead)
+	{
+		FAbilityWorld Test(TEXT("dwarves"), TEXT("dwarf-hero"), Abilities);
+		Test.Side.Stock = {0, 0, 0, 0};
+		if (bDead) { Test.Hero->Hurt(100000.f, nullptr); }
+		Test.Run(40.5f); // ten payments, each 4 s
+		return Test.Side.Stock;
+	};
+	TestTrue(TEXT("nothing by himself"), Got({}, false) == FWarCost());
+	TestTrue(TEXT("Banditry: 2 gold"), Got({TEXT("banditry")}, false) == FWarCost{20, 0, 0, 0});
+	TestTrue(TEXT("Wealth: 2 of each"), Got({TEXT("wealth")}, false) == FWarCost{20, 20, 20, 20});
+	TestTrue(TEXT("a dead hero brings nothing"), Got({TEXT("wealth")}, true) == FWarCost());
+
+	const auto Healed = [&](TArray<FName> Abilities, bool bDead)
+	{
+		FAbilityWorld Test(TEXT("dwarves"), TEXT("dwarf-hero"), Abilities);
+		UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 9000.f, 0.f);
+		Axe->Hits = 1.f;
+		if (bDead) { Test.Hero->Hurt(100000.f, nullptr); }
+		Test.Run(300.f);
+		return Axe->Hits - 1.f;
+	};
+	const float Plain = Healed({}, false), Fast = Healed({TEXT("elcors-aura")}, false);
+	TestTrue(FString::Printf(TEXT("Elcor's Aura: three hits for two, %.0f for %.0f"), Fast, Plain), Plain >= 20.f && FMath::Abs(Fast - Plain * 1.5f) <= 1.5f);
+	TestEqual(TEXT("not when he is dead"), Healed({TEXT("elcors-aura")}, true), Healed({}, true));
+	return true;
+}
+
+/** What his blows do. */
+WAR_TEST(FWarAbilitiesBlowTest, "Hero.Abilities.Blow")
+bool FWarAbilitiesBlowTest::RunTest(const FString&)
+{
+	const TArray<FName> Murder = {TEXT("assassinate"), TEXT("poison"), TEXT("killing-blow"), TEXT("garrotting")};
+	struct FSeen { int32 Blows = 0, Dead = 0; float Healed = 0.f, Dealt = 0.f; bool bAlight = false; };
+	const auto Strike = [&](TArray<FName> Abilities, FName Victim, float Seconds, int32 Resistance = 0)
+	{
+		FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), Abilities);
+		UWarUnit* Foe;
+		FWarHero Other = Of(TEXT("warrior"), TEXT("fighter"), 0);
+		if (Resistance)
+		{
+			Other.Extra[int32(EWarSkill::Resistance)] = Resistance - Other.Grown(*FWarCatalog::Get().Unit(Victim)).Skill(EWarSkill::Resistance);
+		}
+		Foe = Test.Match->SpawnUnit(Victim, 2, FVector(150.f, 0.f, 0.f), 0.f, Resistance ? &Other : nullptr);
+		Foe->Hits = Foe->MaxHits = 10000000.f;
+		Test.Hero->MaxHits = 10000000.f;
+		FSeen Seen;
+		Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody* By)
+		{
+			if (&Body == Foe && By == Test.Hero)
+			{
+				++Seen.Blows;
+				Seen.Dead += Amount == 1000.f;
+				Seen.Dealt += FMath::FloorToFloat(Amount / 3.f);
+			}
+			Seen.Healed += &Body == Test.Hero ? Amount : 0.f;
+		});
+		while (Seconds > 0.f)
+		{
+			Test.Hero->Hits = 5000000.f;
+			Test.Run(1.f);
+			Seen.Healed += Test.Hero->Hits - 5000000.f;
+			Seen.bAlight |= Test.Combat.Alight(*Foe);
+			Seconds -= 1.f;
+		}
+		return Seen;
+	};
+	FSeen Seen = Strike(Murder, TEXT("squire"), 600.f);
+	TestTrue(FString::Printf(TEXT("16 of a hundred blows kill: %d of %d"), Seen.Dead, Seen.Blows), Seen.Blows > 200 && FMath::Abs(100.f * Seen.Dead / Seen.Blows - 16.f) < 6.f);
+	Seen = Strike({TEXT("backstab")}, TEXT("squire"), 900.f);
+	TestTrue(FString::Printf(TEXT("Backstab: 3, %d of %d"), Seen.Dead, Seen.Blows), FMath::Abs(100.f * Seen.Dead / Seen.Blows - 3.f) < 2.f && Seen.Dead > 0);
+	Seen = Strike({}, TEXT("squire"), 300.f);
+	TestTrue(TEXT("none without them, and nothing else either"), Seen.Dead == 0 && !Seen.bAlight);
+	Seen = Strike(Murder, TEXT("dwarf-hero"), 600.f, 11);
+	TestTrue(FString::Printf(TEXT("a hero of Resistance 11: 10, %d of %d"), Seen.Dead, Seen.Blows), FMath::Abs(100.f * Seen.Dead / Seen.Blows - 10.f) < 5.f);
+	Seen = Strike(Murder, TEXT("dwarf-hero"), 900.f, 50);
+	TestTrue(FString::Printf(TEXT("of Resistance 50: 1, %d of %d"), Seen.Dead, Seen.Blows), 100.f * Seen.Dead / Seen.Blows < 3.f);
+	Seen = Strike({TEXT("vampirism")}, TEXT("squire"), 60.f);
+	TestTrue(FString::Printf(TEXT("Vampirism: a third of each blow, %.0f of %.0f"), Seen.Healed, Seen.Dealt), Seen.Dealt > 50.f && FMath::Abs(Seen.Healed - Seen.Dealt) < 30.f);
+	TestTrue(TEXT("Firestarter sets alight"), Strike({TEXT("firestarter")}, TEXT("squire"), 30.f).bAlight);
+
+	FAbilityWorld Test(TEXT("humans"), TEXT("human-hero"), {TEXT("grand-paladin")});
+	FWarFighter Grand = Test.Combat.Fighter(*Test.Hero);
+	const FWarFighter Skeleton = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("skeleton"))), Squire = WarRules::OnPaper(*FWarCatalog::Get().Unit(TEXT("squire")));
+	const int32 Living = WarRules::BlowDamage(Grand, Squire, EWarBlow::Good), Undead = WarRules::BlowDamage(Grand, Skeleton, EWarBlow::Good);
+	Grand.MoreAgainstUndead = 0.f;
+	TestEqual(TEXT("Grand Paladin: the living feel nothing of it"), WarRules::BlowDamage(Grand, Squire, EWarBlow::Good), Living);
+	Grand.Damage *= 3;
+	TestEqual(TEXT("the Undead three times his damage"), Undead, WarRules::BlowDamage(Grand, Skeleton, EWarBlow::Good));
 	return true;
 }
 

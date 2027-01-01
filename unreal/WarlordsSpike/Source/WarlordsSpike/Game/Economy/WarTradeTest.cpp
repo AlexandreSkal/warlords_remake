@@ -91,7 +91,10 @@ bool FWarTradeAbilityTest::RunTest(const FString&)
 	Test.Side.Stock = {0, 0, 500, 0};
 	Test.Trade(Test.Post, TEXT("crystal"), TEXT("gold"), 100);
 	TestEqual(TEXT("a hero without the ability changes nothing"), Test.Side.Stock.Gold, 50);
-	Test.World->GetSubsystem<UWarTrade>()->HasAbility = [&](const UWarUnit& Unit) { return &Unit == Hero; };
+	FWarHero Trader;
+	Trader.Level = 4;
+	Trader.Abilities = {TEXT("trading")};
+	Hero->SetLearned(Trader);
 	Test.Trade(Test.Post, TEXT("crystal"), TEXT("stone"), 100);
 	TestEqual(TEXT("with Trading 66%"), Test.Side.Stock.Stone, 66);
 	Test.Side.Stock = {980, 0, 500, 0};

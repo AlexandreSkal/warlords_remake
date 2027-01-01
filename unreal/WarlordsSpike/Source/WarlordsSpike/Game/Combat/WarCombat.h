@@ -134,6 +134,7 @@ private:
 		double ClipAt = 0.0, LandsAt = 0.0, EndsAt = 0.0;
 		float ClipSeconds = 0.f;
 		EWarBlow Blow = EWarBlow::Miss;
+		bool bMurders = false;        // this blow kills a unit outright
 		int32 MissedBy = 0;           // points above the chance of the shot; 0 or less is a hit
 		bool bSwinging = false, bClip = false, bLanded = false;
 

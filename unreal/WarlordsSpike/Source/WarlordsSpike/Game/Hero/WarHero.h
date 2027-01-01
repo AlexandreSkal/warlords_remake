@@ -52,6 +52,10 @@ struct WARLORDSSPIKE_API FWarHero
 	/** Why he cannot buy one of them now; empty when he can. */
 	FString WhyNot(FName Race, FName Ability) const;
 	bool Buy(FName Race, FName Ability);
+	/** What his abilities add to a stat, in all (the rows of FWarGift). */
+	double Gift(FName Stat, FName For) const;
+	/** The part of a price or a time that is left: the best of his abilities counts alone, but two that each halve a price leave less. */
+	double Share(FName Stat, FName What) const;
 
 	/** His sheet now. */
 	FWarUnitType Grown(const FWarUnitType& Base) const;

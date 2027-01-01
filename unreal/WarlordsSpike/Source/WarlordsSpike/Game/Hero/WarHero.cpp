@@ -7,7 +7,7 @@ static_assert(War::Attributes == 4 && War::Skills == 10, "FWarHero::Bought and E
 
 namespace
 {
-	const FName LevelsFile(TEXT("hero-levels")), AbilitiesFile(TEXT("hero-abilities"));
+	const FName LevelsFile(TEXT("hero-levels")), AbilitiesFile(TEXT("hero-abilities")), HisOwn(TEXT("own"));
 
 	const FWarTable& LevelTable(const TCHAR* Id)
 	{
@@ -195,6 +195,38 @@ bool FWarHero::Buy(FName Race, FName Ability)
 	return true;
 }
 
+double FWarHero::Gift(FName Stat, FName For) const
+{
+	double Sum = 0.0;
+	if (!Abilities.IsEmpty())
+	{
+		for (const FWarGift& Each : FWarGift::All())
+		{
+			Sum += Each.Stat == Stat && Each.For.Contains(For) && Abilities.Contains(Each.Ability) ? Each.Amount : 0.0;
+		}
+	}
+	return Sum;
+}
+
+double FWarHero::Share(FName Stat, FName What) const
+{
+	static const double TwoHalves = FWarCatalog::Get().Number(AbilitiesFile, TEXT("two-halves"));
+	double Left = 1.0;
+	int32 Halves = 0;
+	if (!Abilities.IsEmpty())
+	{
+		for (const FWarGift& Each : FWarGift::All())
+		{
+			if (Each.Stat == Stat && Each.For.Contains(What) && Abilities.Contains(Each.Ability))
+			{
+				Left = FMath::Min(Left, 1.0 + Each.Amount);
+				Halves += Each.Amount <= -0.5;
+			}
+		}
+	}
+	return Halves > 1 ? TwoHalves : Left;
+}
+
 FWarUnitType FWarHero::Grown(const FWarUnitType& Base) const
 {
 	FWarUnitType Made = Base;
@@ -209,6 +241,25 @@ FWarUnitType FWarHero::Grown(const FWarUnitType& Base) const
 	{
 		Made.Armor[Index] = FCString::Atoi(*(*Calling)[ClassArmor + Index]);
 	}
-	FWarCatalog::Get().WorkOutHero(Made, Extra);
+	// All of it is his own, as in WBC2: his sheet shows it in the value, not beside it.
+	int32 More[War::Skills];
+	for (int32 Index = 0; Index < War::Skills; ++Index)
+	{
+		More[Index] = Extra[Index] + Gift(TEXT("skill"), War::Name(EWarSkill(Index))) + Gift(TEXT("skill"), TEXT("all"));
+	}
+	FWarCatalog::Get().WorkOutHero(Made, More);
+	Made.Damage += Gift(TEXT("damage"), HisOwn);
+	for (int32 Index = 0; Index < War::DamageTypes; ++Index)
+	{
+		const int32 Immune = Gift(TEXT("immune"), War::Name(EWarDamage(Index)));
+		Made.Armor[Index] = Immune ? Immune : Made.Armor[Index] + int32(Gift(TEXT("armor"), HisOwn));
+	}
+	for (const FWarGift& Each : FWarGift::All())
+	{
+		if (Each.Stat == TEXT("view") && Abilities.Contains(Each.Ability))
+		{
+			Made.View = Each.For[0];
+		}
+	}
 	return Made;
 }

@@ -128,8 +128,8 @@ bool UWarTrade::IsNeedless(FName Building, FName Race, FName Research)
 
 int32 UWarTrade::Rate(int32 Side) const
 {
-	const UWarUnit* Hero = HasAbility ? Match->Hero(Side) : nullptr;
-	return FMath::RoundToInt32(FWarCatalog::Get().Number(TradeFile, Hero && HasAbility(*Hero) ? TEXT("rate-with-ability") : TEXT("rate")));
+	const UWarUnit* Hero = Match->Hero(Side);
+	return FMath::RoundToInt32(FWarCatalog::Get().Number(TradeFile, Hero && Hero->Learned().Gift(TEXT("trade"), TEXT("side")) > 0.0 ? TEXT("rate-with-ability") : TEXT("rate")));
 }
 
 FWarDeal UWarTrade::Deal(const AWarSide& Side, EWarResource From, EWarResource For, int32 Amount) const

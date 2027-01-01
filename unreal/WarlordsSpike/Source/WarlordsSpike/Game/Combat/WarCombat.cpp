@@ -660,6 +660,14 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	const int32 Weaker = Mine ? Mine->IllPoints : 0;
 	static const int32 Passes = Number(TEXT("disease"), TEXT("passed-on"));
 	Made.Disease = FMath::Max(Made.Disease, Mine && Mine->Ill == Diseased ? Passes : 0);
+	const FWarHero& He = Unit->Learned();
+	static const FName HisOwn(TEXT("own"));
+	if (!He.Abilities.IsEmpty())
+	{
+		Made.Assassin = He.Gift(TEXT("assassin"), HisOwn);
+		Made.Drain = He.Gift(TEXT("drain"), HisOwn);
+		Made.bKindles = He.Gift(TEXT("kindles"), HisOwn) > 0.0;
+	}
 	if (Mine && Now() < Mine->BerserkUntil)
 	{
 		static const TArray<FString>* Row = SpellOf(TEXT("goblin-shaman"), TEXT("berserker"));
@@ -681,6 +689,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		return Made;
 	}
 	Equip(Made, Has);
+	Made.MoreAgainstUndead += He.Gift(TEXT("against-undead"), HisOwn);
 	if (bFireproof)
 	{
 		Made.Armor[int32(EWarDamage::Fire)] = Immune;
@@ -1114,6 +1123,13 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	{
 		Mine.Blow = WarRules::Blow(By, Against, Roll);
 	}
+	Mine.bMurders = false;
+	if (const UWarUnit* Victim = By.Assassin > 0 && By.Range <= 0 ? Cast<UWarUnit>(&Target) : nullptr)
+	{
+		// The same roll; a hero has his Resistance against it, but is never safe (program 0x429180).
+		static const float AgainstHero = Number(TEXT("hero-abilities"), TEXT("assassin-hero"));
+		Mine.bMurders = Roll <= (Victim->Has(TagHero) ? FMath::Max(By.Assassin + AgainstHero - Resistance(*Victim), 1.f) : By.Assassin);
+	}
 	OnWindUp.Broadcast(Body, Target, float(Mine.LandsAt - Match->Seconds()));
 	Swing(Body, Mine);
 }
@@ -1215,8 +1231,13 @@ void UWarCombat::Land(UWarBody& Body, FState& Mine)
 	}
 	for (UWarBody* Each : Struck)
 	{
-		const int32 Damage = WarRules::BlowDamage(By, Fighter(*Each), Mine.Blow);
+		static const int32 Murder = Number(TEXT("hero-abilities"), TEXT("assassin-damage"));
+		const int32 Damage = Mine.bMurders && Each == Target ? Murder : WarRules::BlowDamage(By, Fighter(*Each), Mine.Blow);
 		Each->Hurt(Damage, &Body);
+		if (By.Drain > 0.f && Each->IsA<UWarUnit>())
+		{
+			Body.Heal(FMath::FloorToFloat(Damage * By.Drain));
+		}
 		if (Damage > 0)
 		{
 			Follow(By, Body.GetSide(), *Each);
@@ -1239,7 +1260,7 @@ void UWarCombat::Follow(const FWarFighter& By, int32 Side, UWarBody& Body)
 		}
 		return;
 	}
-	if (By.bFlaming && By.Range > 0)
+	if ((By.bFlaming && By.Range > 0) || By.bKindles)
 	{
 		// One to two, and two more, against its fire armor; who burns already goes on from then. It puts an end to Berserk, whose place it takes (0x51dce0).
 		FState& Mine = State(*Unit);
@@ -2254,7 +2275,7 @@ void UWarCombat::EverySecond()
 			const auto Gives = [&](int32 Column) { return ByMorale ? FIntPoint(ByMorale->At(Morale, Column), ByMorale->At(Morale, Column + 1)) : FIntPoint::ZeroValue; };
 			const FName Of = Side ? Side->Race : FName(), Race = Short(RaceOf(*Unit)).IsEmpty() ? Of : RaceOf(*Unit);
 			const float Lasts = ByCommand ? ByCommand->At(double(Command), 3) : 0.f;
-			Leads.Add(Unit->GetSide(), {Unit, ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) : 0.f, Hero.Skill(EWarSkill::Resistance),
+			Leads.Add(Unit->GetSide(), {Unit, ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) / (1.f + float(Unit->Learned().Gift(TEXT("recovery"), TEXT("side")))) : 0.f, Hero.Skill(EWarSkill::Resistance),
 				Gives(1), Gives(3), RaceCombat(Of, Race, false), RaceCombat(Of, Race, true), Lords.FindRef(Unit->GetSide())});
 			// From middle to middle, out of a building too; its time begins at the first look that misses him (0x527d60).
 			const double Within = FMath::Square(double(FMath::Min(Command, MostRadius) * War::Cell));

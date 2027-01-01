@@ -64,9 +64,9 @@ int32 WarLinks::BaseLevel(const UWorld& World, int32 Side)
 	return World.GetSubsystem<UWarBuildings>()->BaseLevel(Side);
 }
 
-FWarCost WarLinks::Price(const UWorld& World, const AWarSide& Side, const FWarCost& Sheet)
+FWarCost WarLinks::Price(const UWorld& World, const AWarSide& Side, const FWarCost& Sheet, FName What)
 {
-	return World.GetSubsystem<UWarBuildings>()->Price(Side.Number, Sheet);
+	return World.GetSubsystem<UWarBuildings>()->Price(Side.Number, Sheet, What);
 }
 
 FString WarLinks::WhyNotResearch(const UWarBuilding& Building, FName What)
