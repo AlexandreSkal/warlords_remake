@@ -354,6 +354,10 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 		TestTrue(TEXT("the hero of another race has his own, and nobody is called"), Menu.Retinue().Members.Num() == 1 && Menu.Retinue().Members[0].Type == TEXT("troll") && !Menu.IsCalled(2) && Menu.SetupLeft() == 9);
 		Menu.ChooseRace(TEXT("humans"));
 		TestTrue(TEXT("or none"), Menu.Retinue().Members.IsEmpty());
+		Menu.ChooseRace(TEXT("dark-dwarves"));
+		TestTrue(TEXT("who only borrows the Dwarf hero has not his men"), Menu.Retinue().Members.IsEmpty());
+		TestEqual(TEXT("nor his save"), UWarHeroes::SlotOf(Slot, TEXT("dark-dwarves")), Slot + TEXT("-dark-dwarves"));
+		TestTrue(TEXT("the others share one"), UWarHeroes::SlotOf(Slot, TEXT("dwarves")) == Slot && UWarHeroes::SlotOf(Slot, TEXT("wood-elves")) == Slot && UWarHeroes::SlotOf(FString(), TEXT("fey")).IsEmpty());
 		Menu.ChooseRace(TEXT("dwarves"));
 		TestTrue(TEXT("two are paid"), Menu.Call(2) && Menu.Call(0) && Menu.SetupLeft() == 2 && Menu.IsCalled(2) && Menu.IsCalled(0));
 		TestFalse(TEXT("the third is not, nor one who is not there"), Menu.Call(1) || Menu.Call(5) || Menu.IsCalled(1));

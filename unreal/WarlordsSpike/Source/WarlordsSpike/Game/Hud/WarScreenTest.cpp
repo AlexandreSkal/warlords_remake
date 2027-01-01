@@ -1607,9 +1607,18 @@ bool FWarScreenItemsTest::RunTest(const FString&)
 		TestTrue(TEXT("so does Esc"), !Screen.IsItemsOpen() && !Screen.IsMenuOpen());
 
 		Items.Lay(Hero->Place(), {Plain(TEXT("sword")), Plain(TEXT("staff")), Plain(TEXT("ring"))});
+		const int32 Heard = Screen.Messages().Num();
 		Test.Run(0.5f);
 		Screen.Refresh();
-		TestTrue(TEXT("at a chest it opens by itself"), Screen.IsItemsOpen() && Screen.Cards().Num() == 14);
+		TestTrue(TEXT("with others in hand a chest is only news"), !Screen.IsItemsOpen() && Screen.Messages().Num() == Heard + 1);
+		UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 1500.f, 0.f);
+		Test.Player->Select({Tower});
+		Screen.OpenItems(true);
+		Screen.PressKey(EKeys::O);
+		TestFalse(TEXT("O closes the page, whatever O is for the tower"), Screen.IsItemsOpen());
+		Test.Player->Select({Smith});
+		Screen.OpenItems(true);
+		TestTrue(TEXT("the page shows the chest"), Screen.IsItemsOpen() && Screen.Cards().Num() == 14);
 		TestTrue(TEXT("with what lies there"), Card(TEXT("chest-0")).Name == TEXT("Plain sword") && Card(TEXT("chest-0")).OtherPrice == TEXT("In the chest") && Card(TEXT("chest-0")).Text.Contains(TEXT("Combat +2")));
 		Pick(TEXT("chest-0"));
 		TestTrue(TEXT("taken and worn"), At(2) == TEXT("sword") && Screen.Cards().Num() == 13 && Card(TEXT("place-2")).Name == TEXT("Plain sword") && Card(TEXT("place-2")).OtherPrice == TEXT("Weapon"));
@@ -1643,13 +1652,16 @@ bool FWarScreenItemsTest::RunTest(const FString&)
 		Screen.CloseDialog();
 		Hero->Give(Go);
 		Test.Run(4.f);
+		Test.Player->Select({Hero.Get()});
 		Go.Place = FVector::ZeroVector;
 		Hero->Give(Go);
-		TestTrue(TEXT("it opens again when he comes back"), Test.Until([&] { Screen.Refresh(); return Screen.IsItemsOpen(); }, 20.f) >= 0.f);
+		TestTrue(TEXT("with him in hand it opens by itself when he comes to it"), Test.Until([&] { Screen.Refresh(); return Screen.IsItemsOpen(); }, 20.f) >= 0.f);
 		Go.Place = FVector(-4000.f, 0.f, 0.f);
 		Hero->Give(Go);
 		TestTrue(TEXT("and closes when he goes on"), Test.Until([&] { Screen.Refresh(); return !Screen.IsItemsOpen(); }, 20.f) >= 0.f);
 
+		Test.Player->Select({Smith});
+		Screen.Refresh();
 		Screen.Press(TEXT("build"));
 		const int32 News = Screen.Messages().Num();
 		Items.Offer(1, 3, 12);

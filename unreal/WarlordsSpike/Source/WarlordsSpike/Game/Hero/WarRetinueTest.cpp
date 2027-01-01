@@ -228,6 +228,20 @@ bool FWarRetinueChooseTest::RunTest(const FString&)
 		UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
 		FRetinueWorld Test(Slot);
 		TestTrue(TEXT("an old hero begins without one"), Test.Heroes.Own()->Level == 4 && Test.Retinue.Own().Members.IsEmpty());
+		for (int32 Index = 0; Index < 9; ++Index) { Test.Seasoned(Axe, 1, 10 + Index); }
+		Test.Finish(2);
+		Test.Retinue.Take(0);
+		TestTrue(TEXT("with room among the recruits one can go"), !Test.Retinue.IsFull() && Test.Retinue.Dismiss(0) && Test.Retinue.IsFull());
+		FWarHeroItems Late;
+		FWarItem Sword;
+		Sword.Kind = TEXT("sword");
+		Sword.Name = TEXT("Late Sword");
+		Late.Put(2, Sword);
+		Test.Heroes.Keep(1, Late);
+	}
+	{
+		FRetinueWorld Test(Slot);
+		TestEqual(TEXT("what he takes after the end is saved too"), Test.Heroes.Own()->Items.At(2).Name, FString(TEXT("Late Sword")));
 	}
 	UGameplayStatics::DeleteGameInSlot(Slot, 0);
 	return true;

@@ -719,6 +719,11 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		return true;
 	}
 	Refresh();
+	if (Key == EKeys::O && !bCtrl && IsItemsOpen()) // before the Unload of a building
+	{
+		OpenItems(false);
+		return true;
+	}
 	const auto WithKey = [&](const FWarButton& Each) { return Each.Key == Key && Each.bCtrl == bCtrl; };
 	if (NowDialog != EWarDialog::None && Key.ToString().Len() == 1)
 	{
@@ -1240,9 +1245,12 @@ void AWarScreen::ShowItems(int32 Of)
 		return;
 	}
 	const bool bOffer = GetWorld()->GetSubsystem<UWarItems>()->Offered(Of) != nullptr;
-	if (NowDialog != EWarDialog::None || Player()->HasMode())
+	// At a chest only while the player has him in hand: the letters of the page would take the orders for others.
+	const TArray<TWeakObjectPtr<UWarBody>>& Chosen = Player()->Selection();
+	const bool bHis = bOffer || (Chosen.Num() == 1 && Chosen[0].IsValid() && Chosen[0].Get() == Match()->Hero(Of));
+	if (NowDialog != EWarDialog::None || Player()->HasMode() || !bHis)
 	{
-		Hear(Of, bOffer ? TEXT("Your hero has an item to choose: O") : TEXT("There is a chest beside your hero: O"));
+		Hear(Of, bOffer ? TEXT("Your hero has an item to choose: H, then O") : TEXT("There is a chest beside your hero: H, then O"));
 		return;
 	}
 	OpenItems(true);

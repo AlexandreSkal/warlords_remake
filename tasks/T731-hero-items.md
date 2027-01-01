@@ -59,3 +59,6 @@ A model of the chest (plain shapes now), and pictures of ordinary items (letters
 
 ## Review
 
+Review with T732 (2027-01-01, `game-critic`), all fixed with tests: items taken after the end were not saved; a chest opened the page while the player led others
+(now only with the hero alone in hand, else a message: differs from WBC2); O with a garrison; the work in every blow; one artifact in two chests.
+Seen in a hidden window: chest, page, taking and wearing.

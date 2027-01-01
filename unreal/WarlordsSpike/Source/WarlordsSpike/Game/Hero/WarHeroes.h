@@ -44,6 +44,8 @@ public:
 	void Open(int32 Side, FName Type, const FString& Slot);
 	/** Reads the saved hero of a type without taking him up; false when there is none. */
 	static bool Load(const FString& Slot, FName Type, FWarHero& Into);
+	/** Where the hero of a race is saved: a race that borrows the hero of another keeps its own in a file of its own. */
+	static FString SlotOf(const FString& Slot, FName Race);
 	/** Changes what he keeps, and saves it. */
 	void Change(TFunctionRef<void(FWarHero&)> How);
 	int32 Side() const { return Number; }

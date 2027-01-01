@@ -49,6 +49,7 @@ namespace
 	const FName Poisoned(TEXT("poison")), Diseased(TEXT("disease"));
 	// Names asked of every unit in every step: made once, not from text each time.
 	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), TagFlier(TEXT("flier")), RaceUndead(TEXT("undead")), RaceMachines(TEXT("machines"));
+	const FName ImmuneFire(TEXT("immune-fire")), ImmuneMagic(TEXT("immune-magic"));
 	const FName RecoveryLevel(TEXT("recovery-level")); // of the whole Elcor's Treasure, which keeps poison and disease away too
 
 	double Number(const TCHAR* Mechanic, const TCHAR* Name) { return FWarCatalog::Get().Number(Mechanic, Name); }
@@ -703,11 +704,11 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	Equip(Made, Has);
 	Made.MoreAgainstUndead += He.Gift(AgainstUndead, HisOwn);
 	if (Mine) { Enchant(Made, *Mine); }
-	if (bFireproof || He.Items.Gift(TEXT("immune-fire")) > 0.0)
+	if (bFireproof || He.Items.Gift(ImmuneFire) > 0.0)
 	{
 		Made.Armor[int32(EWarDamage::Fire)] = Immune;
 	}
-	if (He.Items.Gift(TEXT("immune-magic")) > 0.0)
+	if (He.Items.Gift(ImmuneMagic) > 0.0)
 	{
 		Made.Armor[int32(EWarDamage::Magic)] = Immune;
 	}

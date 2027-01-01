@@ -95,3 +95,7 @@ The end of a campaign battle offers recruits too, to the hero of that race. But 
 plays only the Dwarves with the saved hero, so members of a Human or Orc hero cannot be called yet.
 
 ## Review
+
+Review with T731 (2027-01-01, `game-critic`), fixed with tests: Dark Dwarves, Barbarians, Daemons and Fey would have played the saved hero of another
+race (now `UWarHeroes::SlotOf`); a full list of recruits says why nobody can go. Since the merge every race plays its saved hero from the menu.
+Seen in a hidden window, as Humans: a unit joins at the end, is called with points and stands beside the hero in the next match.

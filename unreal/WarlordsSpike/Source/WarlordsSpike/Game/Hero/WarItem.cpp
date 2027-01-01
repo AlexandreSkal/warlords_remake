@@ -178,11 +178,21 @@ int32 FWarHeroItems::Bonus(FName Power) const
 
 double FWarHeroItems::Gift(FName What) const
 {
+	if (Places.IsEmpty())
+	{
+		return 0.0; // asked for every unit in every blow
+	}
+	static const TMap<FName, FName> SetOf = []
+	{
+		TMap<FName, FName> Made;
+		for (const TArray<FString>& Row : ItemTable(TEXT("artifacts")).Rows) { Made.Add(FName(*Row[0]), FName(*Row[SetOfArtifact])); }
+		return Made;
+	}();
 	double Sum = 0.0;
 	TMap<FName, int32> Sets;
 	for (int32 Place = 0; Place < FMath::Min(Worn, Places.Num()); ++Place)
 	{
-		if (const TArray<FString>* Row = ArtifactRow(Places[Place].Artifact)) { ++Sets.FindOrAdd(FName(*(*Row)[SetOfArtifact])); }
+		if (const FName* Set = SetOf.Find(Places[Place].Artifact)) { ++Sets.FindOrAdd(*Set); }
 	}
 	if (!Sets.IsEmpty())
 	{

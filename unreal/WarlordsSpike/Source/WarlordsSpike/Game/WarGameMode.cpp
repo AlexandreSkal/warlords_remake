@@ -167,9 +167,9 @@ void AWarGameMode::StartPlay()
 		Start(TEXT("battle"));
 		return;
 	}
-	if (!TActorIterator<AWarStart>(GetWorld()) && UWarStartMenu::IsTest(OptionsString))
+	if (!TActorIterator<AWarStart>(GetWorld()))
 	{
-		// An open field has no places to start; a test gets two, face to face.
+		// An open field has no places to start; it gets two, face to face.
 		for (const int32 Number : {1, 2})
 		{
 			AWarStart* Start = GetWorld()->SpawnActor<AWarStart>(FVector(Number == 1 ? -FieldApart : FieldApart, 0.f, 0.f), FRotator::ZeroRotator);
@@ -195,7 +195,7 @@ void AWarGameMode::StartPlay()
 	if (FirstComputer > 1)
 	{
 		const FName His = FirstOf(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))), 1);
-		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? Slot : FString());
+		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? UWarHeroes::SlotOf(Slot, FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race")))) : FString());
 		if (UGameplayStatics::HasOption(OptionsString, TEXT("Body")))
 		{
 			Heroes.Wear(*UGameplayStatics::ParseOption(OptionsString, TEXT("Body")));

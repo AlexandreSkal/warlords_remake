@@ -353,9 +353,11 @@ bool UWarVeterans::Swap(int32 Recruit, int32 Member)
 	return true;
 }
 
+bool UWarVeterans::IsFull() const { return Offered.Num() >= Value(TEXT("recruits")); }
+
 bool UWarVeterans::Dismiss(int32 Member)
 {
-	if (!bGathered || !Own().Members.IsValidIndex(Member) || Offered.Num() >= Value(TEXT("recruits")))
+	if (!bGathered || !Own().Members.IsValidIndex(Member) || IsFull())
 	{
 		return false;
 	}

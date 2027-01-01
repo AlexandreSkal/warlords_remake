@@ -132,13 +132,13 @@ void UWarItems::Scatter(float Across)
 			if (FCString::Atoi(*Row[0]) == Cells) { Count = Dice.RandRange(1, FCString::Atoi(*Row[1])) - 1; }
 		}
 	}
+	TSet<FName> Taken = Held();
 	for (; Count > 0; --Count)
 	{
 		if (Dice.RandRange(1, FMath::RoundToInt32(WarItems::Number(TEXT("treasure-sides")))) != 1)
 		{
 			continue;
 		}
-		TSet<FName> Taken = Held();
 		TArray<FWarItem> Items;
 		for (int32 Left = Dice.RandRange(1, FMath::RoundToInt32(WarItems::Number(TEXT("most-in-treasure")))); Left > 0; --Left)
 		{

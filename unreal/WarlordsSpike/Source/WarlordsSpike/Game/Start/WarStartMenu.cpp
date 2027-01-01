@@ -541,7 +541,7 @@ void UWarStartMenu::ReadSetup()
 		for (const TArray<FString>& Row : Starts->Rows)
 		{
 			FWarHero Hero;
-			if (UWarHeroes::Load(HeroSlot, FName(*Row[1]), Hero)) { Retinues.Add(FName(*Row[0]), Hero.Retinue); }
+			if (UWarHeroes::Load(UWarHeroes::SlotOf(HeroSlot, FName(*Row[0])), FName(*Row[1]), Hero)) { Retinues.Add(FName(*Row[0]), Hero.Retinue); }
 		}
 	}
 	if (bKeep)

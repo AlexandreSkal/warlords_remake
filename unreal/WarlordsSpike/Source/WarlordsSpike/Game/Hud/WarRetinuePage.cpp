@@ -77,6 +77,10 @@ void FWarRetinuePage::Show(WarHud::FGrowth& Shown, const UWarVeterans& Now) cons
 	Shown.Spells.Reset();
 	List(Shown.Members, Own.Members, WarHud::MemberKeys, MemberId);
 	List(Shown.Recruits, Now.Recruits(), RecruitKeys, RecruitId);
+	if (Now.IsFull() && !Shown.Recruits.IsValidIndex(Picked))
+	{
+		for (FWarButton& Each : Shown.Members) { Each.Why = TEXT("no room among those who wait"); }
+	}
 	if (Shown.Recruits.IsValidIndex(Picked))
 	{
 		Shown.Recruits[Picked].bOn = true;

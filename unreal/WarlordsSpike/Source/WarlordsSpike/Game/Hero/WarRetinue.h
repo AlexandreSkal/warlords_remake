@@ -88,6 +88,8 @@ public:
 	bool Swap(int32 Recruit, int32 Member);
 	/** He stands among the recruits until the next match begins. False when there is no room. */
 	bool Dismiss(int32 Member);
+	/** No member can be sent away: as many wait as are offered at most. */
+	bool IsFull() const;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
