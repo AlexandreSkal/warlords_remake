@@ -349,7 +349,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T729: start menu, key P (Start/WarSetup, Hud/SWarSetup); the same points for both sides, 0 until the player chooses. Not yet: the retinue, units a hero unlocked, points added by items and race bonuses."
+        "note": "T729: start menu, key P (Start/WarSetup, Hud/SWarSetup); the same points for both sides, 0 until the player chooses. The retinue is called on the same page (T732). None of them takes anything of the army limit. Not yet: units a hero unlocked, points added by items and race bonuses."
       }
     },
     {

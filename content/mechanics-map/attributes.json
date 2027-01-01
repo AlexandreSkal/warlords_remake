@@ -259,8 +259,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Worked out from the attributes (T266). Morale radius, at most 19 cells (T723), and time, conversion radius and army limit; no retinue or spells yet."
+        "state": "done",
+        "note": "Worked out from the attributes (T266). Morale radius, at most 19 cells (T723), and time, conversion radius and army limit; radius of the spells (T730) and places of the retinue (T732)."
       }
     },
     {
@@ -502,8 +502,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "What a unit takes of the army limit. Four Peasants use 1; heroes, summoned units, retinue and workers inside a mine use 0.",
-        "source": "program 0x528f80, 0x5299d0; Army.cfg",
+        "rule": "What a unit takes of the army limit. Four Peasants use 1; heroes, summoned units, all that is bought with set-up points and workers inside a mine use 0.",
+        "source": "program 0x528f80, 0x5299d0, 0x51d140; Army.cfg",
         "certainty": "confirmed"
       },
       "values": "attributes/army-points",
@@ -513,8 +513,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). No retinue yet."
+        "state": "done",
+        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). Units of the set-up take none (T732)."
       }
     },
     {
