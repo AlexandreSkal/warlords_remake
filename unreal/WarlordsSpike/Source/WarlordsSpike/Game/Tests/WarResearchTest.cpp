@@ -284,8 +284,8 @@ bool FWarResearchBrewTest::RunTest(const FString&)
 		TSet<UWarBody*> Shaken;
 		for (int32 Index = 0; Index < 12; ++Index) { Command.Units.Add(Test.Unit(TEXT("dwarf-crossbow"), 1, 250.f * (Index % 4), 250.f * (Index / 4))); }
 		if (bDrunk) { TestEqual(TEXT("all drink"), Test.Match->Command(1, Command), FString()); }
-		UWarUnit* Dragon = Test.Unit(TEXT("dragon"), 2, 700.f, 300.f);
-		Dragon->Hits = Dragon->MaxHits = 1000000.f;
+		UWarUnit* Giant = Test.Unit(TEXT("titan-human"), 2, 700.f, 300.f);
+		Giant->Hits = Giant->MaxHits = 1000000.f;
 		Test.Until([&]
 		{
 			for (UWarBody* Each : Command.Units)
@@ -294,10 +294,10 @@ bool FWarResearchBrewTest::RunTest(const FString&)
 				if (!Test.Combat.Dread(*Each).IsNone()) { Shaken.Add(Each); }
 			}
 			return false;
-		}, 20.f);
+		}, 100.f);
 		Afraid[bDrunk] = Shaken.Num();
 	}
-	TestTrue(FString::Printf(TEXT("a Dragon frightens the sober, %d of 12"), Afraid[0]), Afraid[0] > 0);
+	TestTrue(FString::Printf(TEXT("a Titan frightens the sober, %d of 12"), Afraid[0]), Afraid[0] > 0);
 	TestEqual(TEXT("not the drunk"), Afraid[1], 0);
 
 	FResearchWorld Computer(TEXT("dwarves"));

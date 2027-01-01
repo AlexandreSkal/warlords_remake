@@ -798,10 +798,11 @@ bool FWarComputerSightTest::RunTest(const FString&)
 		Test.Match->Side(2)->bComputer = true;
 		UWarUnit* Guard = Test.Unit(Row.Type, 2, 5000.f, 0.f);
 		Guard->Stance = EWarStance::StandGround;
-		UWarUnit* Raider = Test.Unit(TEXT("dwarf-infantry"), 1, 5000.f - Row.Cells * War::Cell, 0.f);
+		UWarUnit* Raider = Test.Unit(TEXT("dwarf-runner"), 1, 5000.f - Row.Cells * War::Cell, 0.f);
 		Raider->Stance = EWarStance::StandGround;
-		Test.Run(2.f);
-		TestEqual(FString::Printf(TEXT("%s, an enemy %.1f cells away"), Row.Type, Row.Cells), Guard->Doing(EWarOrder::AttackMove), Row.bSees);
+		// Who stands by the enemy fights by himself; the computer sends this one, who is too far to see it.
+		UWarUnit* Sent = Test.Unit(TEXT("dwarf-infantry"), 2, 5000.f - (Row.Cells - 15.f) * War::Cell, 0.f);
+		TestEqual(FString::Printf(TEXT("%s, an enemy %.1f cells away"), Row.Type, Row.Cells), Test.Until([&] { return Sent->Doing(EWarOrder::AttackMove); }, 2.f) >= 0.f, Row.bSees);
 	}
 	return true;
 }
