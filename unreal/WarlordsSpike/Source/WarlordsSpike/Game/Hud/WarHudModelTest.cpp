@@ -224,7 +224,7 @@ bool FWarHudHeroTest::RunTest(const FString&)
 	TestTrue(TEXT("four values, four attributes and ten skills"), Hero.Lines.Num() == 4 && Hero.Attributes.Num() == 4 && Hero.Skills.Num() == 10);
 	TestTrue(TEXT("those of his sheet"), Hero.Attributes[0].Key == TEXT("Strength") && Hero.Attributes[0].Value == FString::FromInt(Unit->UnitType().Attributes[0])
 		&& Hero.Skills[5].Key == TEXT("Command") && Hero.Skills[5].Value == FString::FromInt(Unit->UnitType().Skill(EWarSkill::Command)));
-	TestEqual(TEXT("no mana: he has no magic yet"), Hero.MaxMana, 0.f);
+	TestTrue(TEXT("his mana: 20 at most with Magery 10, and a point for each level to begin with"), Hero.MaxMana == 20.f && FMath::FloorToInt32(Hero.Mana) == 5);
 	Heroes.Choose(TEXT("warrior"));
 	Unit->SetLearned(*Heroes.Own());
 	TestEqual(TEXT("with a profession"), WarHud::Hero(*Test.Match, *Unit).Title, FString(TEXT("Warrior, level 5")));

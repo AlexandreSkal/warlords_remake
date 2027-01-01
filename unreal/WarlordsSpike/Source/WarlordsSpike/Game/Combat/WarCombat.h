@@ -9,6 +9,7 @@
 class UWarBody;
 class UWarMissiles;
 enum class EWarWalk : uint8;
+struct FWarSpell;
 struct FWarUnitType;
 class UWarUnit;
 
@@ -67,6 +68,12 @@ public:
 	FName Illness(const UWarBody& Body) const;
 	/** Points of Combat and of Speed a disease has taken so far. */
 	int32 Weakened(const UWarBody& Body) const;
+	/** What the spells of heroes change about a body now: combat, speed, command, merchant and so on (hero-magic.json, charms). */
+	int32 Charmed(const UWarBody& Body, FName What) const;
+	bool IsCharmed(const UWarBody& Body, FName Spell) const;
+	/** How far a spell of his reaches, in cm; 0 for himself. */
+	float SpellReach(const UWarUnit& Hero, const FWarSpell& Spell, int32 Degree) const;
+	static float SpellReach(int32 Command, const FWarSpell& Spell, int32 Degree);
 	/** A Goblin Shaman drove it wild. */
 	bool Berserk(const UWarBody& Body) const;
 	/** Burning arrows set it alight. */
@@ -111,6 +118,8 @@ public:
 	virtual bool DoesSupportWorldType(const EWorldType::Type Type) const override;
 
 private:
+	/** A spell of a hero that lasts (T730). */
+	struct FCharm { const FWarSpell* Spell = nullptr; int32 Degree = 0; double Until = 0.0; };
 	/** What the fight knows about one body. */
 	struct FState
 	{
@@ -134,6 +143,7 @@ private:
 		double ClipAt = 0.0, LandsAt = 0.0, EndsAt = 0.0;
 		float ClipSeconds = 0.f;
 		EWarBlow Blow = EWarBlow::Miss;
+		bool bMurders = false;        // this blow kills a unit outright
 		int32 MissedBy = 0;           // points above the chance of the shot; 0 or less is a hit
 		bool bSwinging = false, bClip = false, bLanded = false;
 
@@ -159,7 +169,10 @@ private:
 		int32 IllPoints = 0;          // of Combat and Speed
 		double BerserkUntil = 0.0, BerserkAt = 0.0; // ends; costs the next hits
 		double AlightUntil = 0.0, AlightAt = 0.0;   // burns; the next hits it loses
+		FIntPoint Wilder = FIntPoint::ZeroValue;    // Combat and Speed on top, by Mastery
 		double DrunkUntil = 0.0;
+		TArray<FCharm> Charms;
+		int32 Morphed[3] = {};        // Combat, Speed and damage, for good
 		int32 MoreMana = 0;           // of a research, given already
 		double MoraleUntil = 0.0;     // counts as near the hero
 		float Rest = 0.f;             // part of the next hit recovered
@@ -186,6 +199,33 @@ private:
 	/** When it casts one of its spells: with so many of them within reach (cm), or any when it is weak itself. */
 	struct FSelfCast { FName Spell; EWhom Whom; int32 Count; float Within, Weak, Price; };
 	struct FMana { float Most, Start, Seconds; TArray<FSelfCast> Self; };
+
+	// The spells of heroes: Game/Magic/WarCombatMagic.cpp
+	int32 Charmed(const FState& Mine, FName What) const;
+	/** Armor, missiles and morphs; Combat and Speed only of a building. */
+	void Enchant(FWarFighter& Made, const FState& Mine) const;
+	/** What a Daemonlord gives to the Daemons of his side. */
+	int32 ForDaemons(const UWarUnit& Unit, FName Stat) const;
+	/** Life Ward and Vampirism, as soon as somebody is hurt. */
+	void Wounded(UWarBody& Body, FState& Mine, float Amount, UWarBody* By);
+	/** The mana of a type, or of a hero by his Magery; null for who has none. */
+	const FMana* CasterOf(const UWarBody& Body) const;
+	float StartMana(const UWarBody& Body) const;
+	/** On whom a spell of this hero works now, the nearest first. */
+	TArray<UWarBody*> Struck(UWarUnit& Unit, const FWarSpell& Spell, int32 Degree) const;
+	bool CastLearned(UWarUnit& Unit, FState& Mine, FName Id);
+	void Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int32 Degree);
+	void Jump(UWarUnit& Unit, FState& Mine, const FVector& To);
+	void HeroesCast();
+	/** Fear, terror or awe without dice, on who can feel it. */
+	void Shake(UWarUnit& By, UWarUnit& Victim, FName Dread);
+	/** Poison or disease without dice; not on who is immune or ill already. */
+	void Sicken(UWarUnit& Unit, FName What);
+	void FallIll(const UWarUnit& Unit, FName What, float Resists);
+	/** The gesture of the attack, which strikes nobody. */
+	void Gesture(UWarUnit& Unit, FState& Mine);
+	bool bSpellHurts = false;
+	double CastAt = 0.0;
 
 	FState& State(const UWarBody& Body);
 	const FState* Known(const UWarBody& Body) const;
@@ -296,6 +336,7 @@ private:
 		TSet<TWeakObjectPtr<UWarBody>> Burnt;
 		FVector At = FVector::ZeroVector;
 		int32 Side = War::Neutral, Damage = 0;
+		EWarDamage DamageType = EWarDamage::Fire;
 		float Reach = 0.f, Speed = 0.f; // cm, cm/s
 		double Born = 0.0;
 	};
@@ -307,6 +348,7 @@ private:
 	TMap<const UWarBody*, TUniquePtr<FState>> States;
 	TMap<int32, FLead> Leads;
 	TMap<FName, FMana> Casters;
+	mutable TMap<int32, TUniquePtr<FMana>> HeroMana; // by Magery
 	/** content/mechanics/target-choice.json, read once. */
 	struct FChoice { float Base = 0.f, Distance = 0.f, Attacker = 0.f, Harmless = 0.f, NearCells = 0.f, LookSeconds = 0.f, LoseCells = 0.f, PostCells = 0.f, GuardCells = 0.f, FleeCells = 0.f, EngineBackCells = 0.f, AlarmSeconds = 0.f; };
 	FChoice Choice;

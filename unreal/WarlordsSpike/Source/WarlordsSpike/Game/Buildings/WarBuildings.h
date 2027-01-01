@@ -66,8 +66,10 @@ public:
 	FString WhyNotBrew(int32 Side, TConstArrayView<TObjectPtr<UWarBody>> Units) const;
 
 	// The side
-	/** What the side pays for something with this price on its sheet: its hero's Merchant skill counts. */
-	FWarCost Price(int32 Side, const FWarCost& Sheet) const;
+	/** What the side pays for something with this price on its sheet: its hero's Merchant skill counts, and for What, a unit or a research, his abilities. */
+	FWarCost Price(int32 Side, const FWarCost& Sheet, FName What = NAME_None) const;
+	/** Seconds the side needs to train or research it, before what the level of a computer changes. */
+	float Takes(int32 Side, const FWarOffer& Offer) const;
 	/** Level of the highest finished Citadel; 0 without one. */
 	int32 BaseLevel(int32 Side) const;
 	/** What a race calls its main building: "Citadel", "Palace". */

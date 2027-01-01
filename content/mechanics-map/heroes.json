@@ -30,7 +30,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). The player's grows from match to match (T273)."
+        "note": "Skills, hits, Combat, damage and Speed come from his attributes (T266). The player's grows from match to match (T273), and buys abilities and single skills (T728)."
       }
     },
     {
@@ -72,7 +72,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "From his Strength and Combat (T266); no abilities yet."
+        "note": "From his Strength and Combat (T266), and 10 or 15 more by four abilities, in his own value and not as a bonus beside it (T728)."
       }
     },
     {
@@ -92,8 +92,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "1 against everything, then that of the class (T273). Dwarven Armor waits for the abilities."
+        "state": "done",
+        "note": "1 against everything, then that of the class (T273). Dwarven Armor and Ice Armor add 1 to all; Flamewalk, Ice Armor and Spell Immunity let nothing of one kind through (T728)."
       }
     },
     {
@@ -262,7 +262,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T273: chosen on the end screen, with its attribute. Only those that have a class for a Dwarf. No spells for the Priest."
+        "note": "Chosen on the end screen, with its attribute (T273). Offered when it has a class for his race: the Humans have all four, Dwarves and Orcs no Wizard (T728). No spells for Priests and Wizards yet."
       }
     },
     {
@@ -284,7 +284,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T273: Fighter, Merchant and Runemaster of the Dwarves, with attribute, armor and limits. No abilities and no Rune casting; other races later."
+        "note": "The Humans have 18 classes, the Orcs 4, the Dwarves 3, with attribute, armor, limits and prices (T273, T728). The Deathknight comes with his races. Their abilities are sold; what they give in casting is in mechanics/hero-magic (T730)."
       }
     },
     {
@@ -331,7 +331,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "T273: they buy attributes on the end screen, at the prices and limits of the class, and are kept until spent. Not yet single skills, abilities or spells."
+        "note": "On the end screen they buy attributes, single skills and abilities, and are kept until spent (T273, T728). A single skill costs 1, 2, 3 and so on (program 0x542e90). Spells and skill in the spheres are bought there too, on the page Magic (T730)."
       }
     },
     {
@@ -351,8 +351,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T728, mechanics/hero-abilities: of the 83 abilities of the playable races and their classes 75 are sold and work, those of magic since T730; 8 are shown and wait, 6 for the first spell of their sphere (Research, Artifice, Shaman, Commune, Gates of Hell, Shadowcall), Forest Lord for the High Elves and Treemaster for the Wood Elves. No hero can hold 8: he is offered 7."
       }
     },
     {

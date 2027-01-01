@@ -341,6 +341,7 @@ private:
 	TArray<FWarButton> NowButtons;
 	TArray<FWarButton> NowCards;
 	EWarDialog NowDialog = EWarDialog::None;
+	int32 SpellPage = 0;
 	/** The building whose products the dialog shows. */
 	TWeakObjectPtr<UWarBuilding> DialogOf;
 	/** Kept from one trade to the next; nothing before the first. */
@@ -367,6 +368,8 @@ private:
 	TWeakObjectPtr<UWarBody> LastIdle;
 	TWeakObjectPtr<UWarBody> LastProducer;
 	WarHud::FGrowth Grown;
+	/** The page of his magic there, -1 for none. */
+	int32 MagicPage = -1;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

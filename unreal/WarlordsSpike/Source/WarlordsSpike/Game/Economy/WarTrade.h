@@ -8,7 +8,6 @@
 class AWarSide;
 class UWarBuilding;
 class UWarMatch;
-class UWarUnit;
 
 /** What a trade takes and brings. */
 struct FWarDeal
@@ -53,8 +52,6 @@ public:
 	 */
 	FWarDeal Deal(const AWarSide& Side, EWarResource From, EWarResource For, int32 Amount) const;
 
-	/** Whether a hero has the Trading ability. Hero abilities do not exist yet: who makes them sets this. */
-	TFunction<bool(const UWarUnit&)> HasAbility;
 	/** A trade is done. Server only. */
 	FWarOnTraded OnTraded;
 
