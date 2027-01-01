@@ -10,7 +10,7 @@
     {
       "id": "strength",
       "type": "number",
-      "default": 0.35,
+      "default": 0.28,
       "description": "How strong the mark of a unit that is not selected is, from 0 (none) to 1."
     }
   ],

@@ -756,6 +756,23 @@
       }
     },
     {
+      "id": "team-marks",
+      "name": "Team marks",
+      "group": "Health",
+      "origin": "own",
+      "decision": "own",
+      "ours": {
+        "rule": "Every unit the player sees stands on a soft patch in the colour of its side. Selected units have a bright ring in the same colour.",
+        "decided": "owner, 2027-01-01"
+      },
+      "values": "mechanics/team-marks",
+      "firstPlayable": true,
+      "unreal": {
+        "state": "done",
+        "note": "T722"
+      }
+    },
+    {
       "id": "regeneration",
       "name": "Recovering hits",
       "group": "Health",

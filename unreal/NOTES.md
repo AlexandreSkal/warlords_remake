@@ -379,6 +379,10 @@ scripts/ue/clean_selection.py`: it makes the ring material and takes the
 "selected" text and the counter out of the sample's HUD (that content is not
 in git). Without it there are no rings, only a warning in the log.
 
+- Since T722 the same pass draws a soft patch in the colour of its side under every unit the player sees
+  (`URTSCameraComponent::Marks`; strength in `content/mechanics/team-marks.json`, 0 for none), and the ring has that
+  colour too. `RTSSelection::Bright` lifts dark colours: a plain blue ring is lost in the shade, so it has dark edges
+  and a pale middle as well. Names of inputs in a material ignore case: `MarkS` and `Marks` were one.
 - `RTSSelectionRings` stamps a distance field around the selected units each
   frame; a post-process material draws its outline. The larger value wins, so
   overlapping rings merge.
@@ -907,7 +911,7 @@ Also:
 - `light_unit_color.ush` finds the blue cloth of the pictures and dyes it, so
   textures keep the strong blue. The colour is that of the side (T278):
   `AWarSide::Cloth`, given by `UWarMatch::AddSide` (T292), reaches the material as custom data
-  0-2 of the instance, or as primitive data when a unit draws itself. `TEAM` in
+  0-2 of the instance (nearly twice as light since T722, with a faint rim in the same hue), or as primitive data when a unit draws itself. `TEAM` in
   `import_light_unit.py` is for units outside a match; keep it as the first cloth.
   After a change: `scripts/headless.sh "scripts/ue/import_light_unit.py
   units/dwarf-runner.json --look"`. The flags of the Citadel are not dyed yet.
