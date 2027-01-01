@@ -1,10 +1,13 @@
 #include "Game/Buildings/WarBuildingPlan.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Combat/WarCombat.h"
+#include "Game/Combat/WarRules.h"
+#include "Game/Economy/WarTrade.h"
 #include "Game/Hero/WarAbility.h"
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Hud/WarHudTest.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -363,6 +366,91 @@ bool FWarAbilitiesBlowTest::RunTest(const FString&)
 	TestEqual(TEXT("Grand Paladin: the living feel nothing of it"), WarRules::BlowDamage(Grand, Squire, EWarBlow::Good), Living);
 	Grand.Damage *= 3;
 	TestEqual(TEXT("the Undead three times his damage"), Undead, WarRules::BlowDamage(Grand, Skeleton, EWarBlow::Good));
+	return true;
+}
+
+/** Every ability on sale changes something in a match, so that nobody pays for nothing, and every other says what it waits for. */
+WAR_TEST(FWarAbilitiesAllTest, "Hero.Abilities.All")
+bool FWarAbilitiesAllTest::RunTest(const FString&)
+{
+	struct FRace { const TCHAR* Race; const TCHAR* Type; };
+	// A minute of a match with a town, a wounded friend and somebody to strike, in words: the dice fall the same each time.
+	const auto Look = [&](const FRace& Race, FName Class, TArray<FName> Abilities)
+	{
+		FAbilityWorld Test(Race.Race, Race.Type, {});
+		FWarHero He = Of(TEXT("warrior"), TEXT("fighter"), 0, Abilities);
+		He.Class = Class;
+		Test.Hero->SetLearned(He);
+		Test.Hero->MaxHits = Test.Hero->Hits = 1000000.f;
+		Test.Side.Cheats |= 1 << int32(EWarCheat::Unlocked);
+		const FWarUnitType& Sheet = Test.Hero->UnitType();
+		const FWarFighter Now = Test.Combat.Fighter(*Test.Hero);
+		FString Text = FString::Printf(TEXT("hits %d combat %d damage %d speed %.1f view %.0f armor"), Sheet.Hits, Now.Combat, Now.Damage, Now.Speed, UWarSight::Of(*Test.Hero));
+		for (const int32 Each : Now.Armor) { Text += FString::Printf(TEXT(" %d"), Each); }
+		for (const int32 Each : Sheet.Skills) { Text += FString::Printf(TEXT(", %d"), Each); }
+		for (const TCHAR* Foe : {TEXT("squire"), TEXT("skeleton")}) { Text += FString::Printf(TEXT(" %d"), WarRules::BlowDamage(Now, WarRules::OnPaper(*FWarCatalog::Get().Unit(Foe)), EWarBlow::Good)); }
+		Text += FString::Printf(TEXT(" trade %d"), Test.World->GetSubsystem<UWarTrade>()->Rate(1));
+		for (const TPair<FName, FWarBuildingType>& Each : FWarCatalog::Get().Buildings)
+		{
+			const FWarBuildingPlan& Plan = FWarBuildingPlan::Of(Each.Key);
+			if (Each.Value.Race != Race.Race || (Plan.Trains.IsEmpty() && Plan.Researches.IsEmpty())) { continue; }
+			UWarBuilding* School = Test.School(Each.Key);
+			for (const FWarButton& Card : WarHud::Products(*Test.Match, *School)) { Text += TEXT("; ") + Card.Name + TEXT(" ") + Card.PriceText() + Card.Text; }
+			School->GetOwner()->Destroy();
+		}
+		UWarUnit* Friend = Test.Unit(TEXT("dwarf-infantry"), 1, 15000.f, 0.f);
+		Friend->Hits = 1.f;
+		UWarUnit* Foe = Test.Unit(TEXT("squire"), 2, 150.f, 0.f);
+		Foe->Hits = Foe->MaxHits = 1000000.f;
+		Test.Side.Stock = {0, 0, 0, 0};
+		Test.Hero->Hits = 500000.f;
+		float Worst = 0.f;
+		bool bAlight = false;
+		Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { Worst = &Body == Foe ? FMath::Max(Worst, Amount) : Worst; });
+		for (int32 Second = 0; Second < 60; ++Second)
+		{
+			Test.Run(1.f);
+			bAlight |= Test.Combat.Alight(*Foe);
+		}
+		const FWarCost& Has = Test.Side.Stock;
+		return Text + FString::Printf(TEXT("; after a minute %d %d %d %d, friend %.0f, foe %.0f, worst %.0f, alight %d, hero %.0f"), Has.Gold, Has.Metal, Has.Stone, Has.Crystal, Friend->Hits, Foe->Hits, Worst, int32(bAlight), Test.Hero->Hits);
+	};
+	const TSet<FString> Systems = {TEXT("magic"), TEXT("the High Elves"), TEXT("the Wood Elves")};
+	TSet<FName> Sold, Waiting;
+	for (const FRace& Race : {FRace{TEXT("dwarves"), TEXT("dwarf-hero")}, FRace{TEXT("humans"), TEXT("human-hero")}, FRace{TEXT("orcs"), TEXT("orc-hero")}})
+	{
+		FWarHero Any;
+		Any.Level = 3;
+		for (const FName Profession : Any.Choices(Race.Race))
+		{
+			FWarHero Called = Any;
+			Called.Choose(Race.Race, Profession);
+			for (const FName Class : Called.Choices(Race.Race))
+			{
+				FWarHero He = Of(TEXT("warrior"), TEXT("fighter"));
+				He.Class = Class;
+				const TArray<const FWarAbility*> Offers = He.Offered(Race.Race);
+				TestEqual(FString::Printf(TEXT("%s, %s: 3 abilities of his race and 4 of his class"), Race.Race, *Class.ToString()), Offers.Num(), 7);
+				FString Before;
+				for (const FWarAbility* Each : Offers)
+				{
+					const FString Name = FString::Printf(TEXT("%s, %s: %s"), Race.Race, *Class.ToString(), *Each->Name);
+					TestTrue(Name + TEXT(" says what it changes"), FWarGift::All().ContainsByPredicate([&](const FWarGift& One) { return One.Ability == Each->Id; }));
+					if (!Each->Waits.IsEmpty())
+					{
+						TestTrue(Name + TEXT(" waits and is not sold"), Systems.Contains(Each->Waits) && !He.WhyNot(Race.Race, Each->Id).IsEmpty());
+						Waiting.Add(Each->Id);
+						continue;
+					}
+					Before = Before.IsEmpty() ? Look(Race, Class, {}) : Before;
+					Sold.Add(Each->Id);
+					TestNotEqual(Name + TEXT(" changes something"), Look(Race, Class, {Each->Id}), Before);
+				}
+				if (Class == TEXT("fighter")) { TestEqual(FString(Race.Race) + TEXT(": twice the same without one"), Look(Race, Class, {}), Before); }
+			}
+		}
+	}
+	TestTrue(FString::Printf(TEXT("none both: %d sold, %d wait"), Sold.Num(), Waiting.Num()), Sold.Intersect(Waiting).IsEmpty() && Sold.Num() >= 40);
 	return true;
 }
 
