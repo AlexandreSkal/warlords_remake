@@ -60,6 +60,7 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
             With `loop` the hands stay on it and the curves go on over the seam: blow after blow.
             From the first to the second frame the other hand is on the piece; before and after it comes and goes. calm: frames over which the roll of the hands is smoothed
   flow      (clip) the curves go on through every key instead of stopping where they turn, and over the seam of a loop (T727)
+  calm      (clip) also for one hand with `easy` in every key: frames over which its roll is smoothed, so that it never turns over at once (T727)
   part      (clip) (clip, from, to): a part of another clip as a clip of its own
   row       (clip) [(clip, fade), ...]: clips one after the other, each faded in over the last frames of the one before, to look at what the game does (T727)
   clear     (clip) with `easy`: metres that hand and forearm keep from the middle of his trunk, for a belly as broad as a barrel (T727)
@@ -282,6 +283,9 @@ def main():
                     tried = {}; arm(tried, P, M, piece @ staff0, g['at'], hold, elbow(M, k['trace'][0] if m else 0, W(*k['er']))); fore = tried['lowerarm' + M] @ (H['hand' + M] - H['lowerarm' + M])
                     along_ = abs(up_.dot(fore.normalized())); piece = piece.to_quaternion().slerp(basis(up_, fore).to_quaternion(), min(k['easy'][0], 1) * (1 - smooth((along_ - .9) / .09))).to_matrix()          # in line with the forearm no roll is better than another
                 twist = keep
+                if clip.get('calm') and not clip.get('both'):                    # one hand: its roll is smoothed over the frames, surest where the shaft stands across the forearm
+                    if (M, f) in near: piece = basis(up_, near[M, f])
+                    else: shafts[f] = up_; raw[M, f] = piece.col[1].copy() * math.sqrt(max(1 - up_.dot(fore.normalized()) ** 2, .02))
             if clip.get('both') and m:
                 back_ = Matrix.Rotation(-yaw, 3, 'Z'); up_, rune_ = piece.col[0].copy(), piece.col[1].copy(); w_ = min(max(k['easy'][0], 0), 1); keep = None if twist is None else dict(twist)
                 if (M, f) in near: piece = basis(up_, back_.transposed() @ near[M, f])
@@ -392,9 +396,9 @@ def main():
                 for f in range(1, last + 1): solve(f); sc.frame_set(f); co = body(); feet.update({(f, s): co[sole[s]] for s, _ in SIDES})
                 for s, _ in SIDES: lock({f: feet[f, s] for f in range(1, last + 1)}, s, source.stride / (last - 1), last - 1, locks)
         if clip.get('both') and not ring: keys[1] = {**keys[1], 'left': (0,)}; solve(1); alone = {n + s: rig.pose.bones[n + s].rotation_quaternion.copy() for s in (F, M) for n in ('upperarm', 'lowerarm', 'hand')}; keys[1] = keys[last] = {**keys[1], 'left': (1,)}; prev.clear()
-        for _ in range(4 if clip.get('both') else 0):                            # where a shaft lies along the forearm no roll is better than another: the frames around decide
+        for _ in range(4 if clip.get('both') else 1 if clip.get('calm') else 0):                            # where a shaft lies along the forearm no roll is better than another: the frames around decide
             for f in range(1, last + 1): solve(f)
-            for s in (M, F):
+            for s in (M, F) if clip.get('both') else (M,):
                 e_, was_, angles, sure, axes = None, None, [], [], []; row = [*range(1, last)] * 3 + [1] if ring else [*range(1, last + 1)]; skip = last - 1 if ring else 0
                 for f in row:                                                    # as an angle round the shaft, against a side that goes along with it
                     u_ = shafts[f]; e_ = W(0, 0, 1) if e_ is None else e_; e_ = (e_ - u_ * e_.dot(u_)).normalized(); v = raw[s, f]; t = math.atan2(v.dot(u_.cross(e_)), v.dot(e_)); t += 2 * math.pi * round(((was_ if was_ is not None else t) - t) / (2 * math.pi)); was_ = t
