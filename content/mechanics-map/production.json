@@ -336,20 +336,20 @@
       "name": "Set-up points",
       "group": "Needs and limits",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
-        "rule": "0 to 50 points per side buy units before the match: basic units of the race and the Hero's retinue. Each unit has its own point price.",
-        "source": "manual pp. 10-11, 32",
-        "certainty": "manual"
+        "rule": "Before the match each side has 0 to 50 points, 0 unless chosen, the same for all. A player buys any number of the up to seven basic units of his race and members of his retinue; points left over are lost. The units stand near the start, with the experience Training gives to new units. The computer buys its builder, then a group of units for 8 points at a time, one of four by chance; the Squire spends half.",
+        "source": "program 0x43d8d0, 0x441740, 0x4407a0, 0x43cfc0, 0x442570, table 0x61b8e8, default 0x4dbaf0; manual pp. 10-11, 32 (the 50)",
+        "certainty": "confirmed"
       },
-      "values": "balance/units",
+      "values": "mechanics/setup-points",
       "links": [
         "match/starting-army"
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T729: start menu, key P (Start/WarSetup, Hud/SWarSetup); the same points for both sides, 0 until the player chooses. Not yet: the retinue, units a hero unlocked, points added by items and race bonuses."
       }
     },
     {

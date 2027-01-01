@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Start/WarSetup.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -18,7 +19,6 @@
 namespace
 {
 	const TCHAR* LayoutFormat = TEXT("warlords-test-layouts");
-	const TCHAR* StartSection = TEXT("Warlords");
 	const TCHAR* StartSetting = TEXT("StartLayout");
 	const FName Asks(TEXT("ask"));
 	const FName Nobody(TEXT("none"));
@@ -272,9 +272,10 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 	FString Last;
 	if (bKeep)
 	{
-		GConfig->GetString(StartSection, StartSetting, Last, GGameUserSettingsIni);
+		GConfig->GetString(*SettingsSection, StartSetting, Last, GGameUserSettingsIni);
 	}
 	Choose(FMath::Max(All.IndexOfByPredicate([&](const FWarLayout& Each) { return Each.Name == Last; }), 0));
+	ReadSetup();
 }
 
 void UWarStartMenu::ChooseRace(FName Race)
@@ -284,6 +285,7 @@ void UWarStartMenu::ChooseRace(FName Race)
 	{
 		Edited.Body.Reset();
 	}
+	ChangeSetup(0); // its army may be from a day with more points
 }
 
 void UWarStartMenu::Choose(int32 Which)
@@ -292,6 +294,7 @@ void UWarStartMenu::Choose(int32 Which)
 	{
 		Picked = Which;
 		Edited = All[Which];
+		ChangeSetup(0); // it may have another race
 	}
 }
 
@@ -399,10 +402,16 @@ void UWarStartMenu::Begin()
 	}
 	if (bKeep)
 	{
-		GConfig->SetString(StartSection, StartSetting, *All[Picked].Name, GGameUserSettingsIni);
+		GConfig->SetString(*SettingsSection, StartSetting, *All[Picked].Name, GGameUserSettingsIni);
+		WriteSetup();
 		GConfig->Flush(false, GGameUserSettingsIni);
 	}
-	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Edited.Options());
+	FString Options = Edited.Options();
+	if (Edited.HasBases() && Points > 0)
+	{
+		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
+	}
+	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Options);
 }
 
 void UWarStartMenu::Leave(const FString& Map, const FString& Options)
@@ -420,4 +429,100 @@ void UWarStartMenu::OpenCampaign()
 	{
 		GetWorld()->GetSubsystem<UWarCampaign>()->Open([this](const FString& Map, const FString& Options) { Leave(Map, Options); });
 	}
+}
+
+// ---------------------------------------------------------------- Units before the match
+
+const FWarArmy& UWarStartMenu::SetupArmy() const
+{
+	static const FWarArmy None;
+	const FWarArmy* Found = Armies.Find(RaceNow());
+	return Found ? *Found : None;
+}
+
+int32 UWarStartMenu::SetupLeft() const
+{
+	return Points - WarSetup::Spent(SetupArmy());
+}
+
+void UWarStartMenu::ChangeSetup(int32 By)
+{
+	Points = FMath::Clamp(Points + By, 0, WarSetup::Most());
+	if (FWarArmy* Army = Armies.Find(RaceNow()))
+	{
+		WarSetup::Fit(*Army, Points);
+	}
+}
+
+bool UWarStartMenu::ChangeTroop(FName Type, int32 By)
+{
+	const FName Race = RaceNow();
+	const int32 Count = SetupArmy().Count(Type) + By;
+	if (Count < 0 || !WarSetup::Roster(Race).Contains(Type) || WarSetup::Price(Type) * By > SetupLeft())
+	{
+		return false;
+	}
+	FWarArmy& Army = Armies.FindOrAdd(Race);
+	Army.Race = Race;
+	const int32 At = Army.Troops.IndexOfByPredicate([&](const TPair<FName, int32>& Each) { return Each.Key == Type; });
+	if (At == INDEX_NONE)
+	{
+		Army.Troops.Emplace(Type, Count);
+	}
+	else if (Count)
+	{
+		Army.Troops[At].Value = Count;
+	}
+	else
+	{
+		Army.Troops.RemoveAt(At);
+	}
+	return true;
+}
+
+void UWarStartMenu::EmptySetup()
+{
+	Armies.Remove(RaceNow());
+}
+
+void UWarStartMenu::OpenSetup(bool bOpen)
+{
+	bSetup = bOpen && Edited.HasBases();
+}
+
+void UWarStartMenu::ReadSetup()
+{
+	Points = FMath::RoundToInt32(FWarCatalog::Get().Number(TEXT("setup-points"), TEXT("points")));
+	Armies.Reset();
+	bSetup = false;
+	if (bKeep)
+	{
+		GConfig->GetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
+		FString Kept;
+		GConfig->GetString(*SettingsSection, TEXT("SetupArmies"), Kept, GGameUserSettingsIni);
+		TArray<FString> Texts;
+		Kept.ParseIntoArray(Texts, TEXT(" "));
+		for (const FString& Text : Texts)
+		{
+			if (FWarArmy Army; FWarArmy::Read(Text, Army))
+			{
+				Armies.Add(Army.Race, Army);
+			}
+		}
+	}
+	ChangeSetup(0);
+}
+
+void UWarStartMenu::WriteSetup() const
+{
+	TArray<FString> Texts;
+	for (const TPair<FName, FWarArmy>& Each : Armies)
+	{
+		if (Each.Value.Size())
+		{
+			Texts.Add(Each.Value.Text());
+		}
+	}
+	GConfig->SetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);
+	GConfig->SetString(*SettingsSection, TEXT("SetupArmies"), *FString::Join(Texts, TEXT(" ")), GGameUserSettingsIni);
 }

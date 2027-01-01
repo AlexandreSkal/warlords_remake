@@ -36,6 +36,7 @@ private:
 		FVector Ahead = FVector::ForwardVector; // toward the enemy
 		double ThinkAt = 0.0, PlanAt = 0.0, RepairAt = 0.0, MarchAt = 0.0, TellAt = 0.0;
 		bool bAwake = false;
+		bool bHadBase = false; // its Citadel has stood once: from then on it attacks
 
 		/** When a unit was last sent to a target: what came to nothing is not tried again at once. */
 		TMap<TPair<TWeakObjectPtr<UWarUnit>, TWeakObjectPtr<UWarBody>>, double> Sent;
@@ -89,6 +90,8 @@ private:
 	/** Gives what piles up for what it lacks most, or sees that a Trading Post would pay. */
 	bool Trade(FMind& Mind, const FScene& Now);
 	bool Attack(FMind& Mind, const FScene& Now);
+	/** Whether its first Citadel goes up or still can: with somebody to build it, room, and the price or mines that pay it. */
+	bool GetsBase(const FMind& Mind, const FScene& Now) const;
 	bool Repair(FMind& Mind, const FScene& Now);
 
 	/** Sends the wave on to what is nearest of the enemy, or to search the map. */

@@ -31,6 +31,8 @@ struct FWarUnitType : FWarSheet
 	TSet<FName> Tags;
 	int32 Speed = 0;
 	int32 ArmyPoints = 1;
+	/** Its price before a match (content/mechanics/setup-points.json); 0: not for sale. */
+	int32 SetupPoints = 0;
 	FName View;
 	/** Of a hero only, by EWarAttribute and EWarSkill; the skills are worked out. */
 	int32 Attributes[War::Attributes] = {};

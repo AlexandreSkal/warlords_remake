@@ -41,7 +41,8 @@ public:
  * The player is side 1, the computer side 2. The computer plays the Dwarves, the
  * player them or, with ?Race=humans, another race (T607). Each
  * begins with a hero, a builder, 300 of each resource and, unless the map says
- * no, three towers (T248, 16 and 28).
+ * no, three towers (T248, 16 and 28). `?Setup=20` gives both points for more
+ * units (T729, Start/WarSetup).
  */
 UCLASS()
 class WARLORDSSPIKE_API AWarGameMode : public AGameModeBase

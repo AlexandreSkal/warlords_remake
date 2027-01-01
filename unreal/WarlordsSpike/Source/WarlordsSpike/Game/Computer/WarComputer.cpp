@@ -228,6 +228,7 @@ UWarComputer::FScene UWarComputer::Look(FMind& Mind, AWarSide& Side) const
 		if (UWarBuilding* Building = Cast<UWarBuilding>(Body))
 		{
 			Now.Buildings.Add(Building);
+			Mind.bHadBase |= Building->IsFinished() && Building->Plan().bBase;
 		}
 		else if (UWarUnit* Unit = Cast<UWarUnit>(Body))
 		{
@@ -918,6 +919,38 @@ bool UWarComputer::March(FMind& Mind, const FScene& Now, const FVector& From)
 	return true;
 }
 
+bool UWarComputer::GetsBase(const FMind& Mind, const FScene& Now) const
+{
+	for (const UWarBuilding* Site : Now.Buildings)
+	{
+		if (Site->Plan().bBase)
+		{
+			// Only a builder goes back to a site; the hero finishes the one he is at.
+			return !Now.Builders.IsEmpty() || Now.Converters.ContainsByPredicate([&](const UWarUnit* Each) { return Each->Doing(EWarOrder::Build) && Each->Now()->Target == Site; });
+		}
+	}
+	const TArray<FString>* Row = Rows(TEXT("build-order")).FindByPredicate([](const TArray<FString>& Each) { return FWarBuildingPlan::Of(FName(*Each[0])).bBase; });
+	if (!Row || (Now.Builders.IsEmpty() && !Now.Converters.ContainsByPredicate([](const UWarUnit* Each) { return Each->Has(TEXT("hero")); })))
+	{
+		return false;
+	}
+	const FName Base(*(*Row)[0]);
+	if (Match->Seconds() < Mind.NoRoom.FindRef(Base))
+	{
+		return false;
+	}
+	const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, FWarBuildingPlan::Of(Base).At(1).Cost);
+	for (int32 Index = 0; Index < War::Resources; ++Index)
+	{
+		const EWarResource Kind = EWarResource(Index);
+		if (Price[Kind] > Now.Side->Stock[Kind] && !Now.Mines.ContainsByPredicate([&](const UWarMine* Mine) { return Mine->IsAlive() && Mine->GetSide() == Now.Side->Number && Mine->Kind == Kind; }))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
 bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 {
 	const double Time = Match->Seconds();
@@ -929,7 +962,11 @@ bool UWarComputer::Attack(FMind& Mind, const FScene& Now)
 			Wave.Add(Unit.Get());
 		}
 	}
-	if (Time >= Mind.PlanAt)
+	if (Time >= Mind.PlanAt && (Time < Value(TEXT("first-attack-seconds")) || (!Mind.bHadBase && GetsBase(Mind, Now))))
+	{
+		Mind.PlanAt = Time + Value(TEXT("plan-seconds")); // what it has at the start guards the site
+	}
+	else if (Time >= Mind.PlanAt)
 	{
 		// Those of an attack that still goes on are not counted: enough new ones follow them.
 		Mind.PlanAt = Time + Value(TEXT("plan-seconds"));

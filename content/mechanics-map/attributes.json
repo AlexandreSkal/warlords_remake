@@ -522,11 +522,11 @@
       "name": "Set-up points",
       "group": "Unit stats",
       "origin": "wbc2",
-      "decision": "later",
+      "decision": "same",
       "wbc2": {
-        "rule": "The price of a unit when armies are bought before the match, from 1 to 20 on the sheets.",
-        "source": "manual pp. 10-11, 32",
-        "certainty": "manual"
+        "rule": "The price of a unit when armies are bought before the match, in its record: 1 to 20 on the sheets.",
+        "source": "program 0x67da0a (unit record, 0xca), 0x4407a0; manual pp. 10-11, 32",
+        "certainty": "confirmed"
       },
       "values": "attributes/setup-points",
       "links": [
@@ -535,8 +535,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Read from the sheets. T729: start menu, key P (Start/WarSetup, Hud/SWarSetup); the same points for both sides, 0 until the player chooses."
       }
     },
     {

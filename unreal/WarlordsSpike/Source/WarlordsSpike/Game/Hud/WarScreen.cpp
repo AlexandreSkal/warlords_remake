@@ -20,6 +20,7 @@
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Sound/WarClash.h"
+#include "Game/Start/WarSetup.h"
 #include "Game/Start/WarStartMenu.h"
 #include "Game/Vision/WarSight.h"
 #include "Game/Voice/WarVoices.h"
@@ -44,6 +45,7 @@ namespace
 	constexpr double TwiceWithin = 0.35;     // between two presses of a group
 	constexpr double PictureAfter = 1.0;     // seconds of the world, so that the ground is there
 	constexpr int32 PercentStep = 5;
+	constexpr int32 SetupStep = 5;           // points
 	constexpr float FarView = 40000.f;       // cm; as far as the frame on the map reaches
 }
 
@@ -600,6 +602,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		{
 			Campaign().Close();
 		}
+		else if (Key == EKeys::Escape && Start().ShowsSetup())
+		{
+			Start().OpenSetup(false);
+		}
 		else if (Key == EKeys::Escape && bSheet)
 		{
 			OpenSheet(false);
@@ -653,7 +659,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 	}
 	if (Start().IsAsking())
 	{
-		return PressStartKey(Key);
+		return PressStartKey(Key, bShift);
 	}
 	if (AsksLevel())
 	{
@@ -1416,12 +1422,24 @@ UWarStartMenu& AWarScreen::Start() const
 	return *GetWorld()->GetSubsystem<UWarStartMenu>();
 }
 
-bool AWarScreen::PressStartKey(const FKey& Key)
+bool AWarScreen::PressStartKey(const FKey& Key, bool bShift)
 {
 	UWarStartMenu& Menu = Start();
 	const int32 Digit = MakeArrayView(Digits).IndexOfByKey(Key);
 	const int32 Cheat = CheatOf(Key);
 	const bool bRules = Menu.Now().HasBases();
+	if (bRules && (Key == EKeys::Left || Key == EKeys::Right)) { Menu.ChangeSetup(Key == EKeys::Left ? -SetupStep : SetupStep); return true; }
+	if (bRules && (Key == EKeys::Hyphen || Key == EKeys::Subtract)) { Menu.ChangeSetup(-1); return true; }
+	if (bRules && (Key == EKeys::Equals || Key == EKeys::Add)) { Menu.ChangeSetup(1); return true; }
+	if (bRules && Key == EKeys::P) { Menu.OpenSetup(!Menu.ShowsSetup()); return true; }
+	if (Menu.ShowsSetup())
+	{
+		const TArray<FName> Roster = WarSetup::Roster(Menu.RaceNow());
+		if (Roster.IsValidIndex(Digit)) { Menu.ChangeTroop(Roster[Digit], bShift ? -1 : 1); return true; }
+		if (Key == EKeys::Delete) { Menu.EmptySetup(); return true; }
+		if (Key == EKeys::Enter) { Menu.Begin(); return true; }
+		return false; // the rest of the menu is covered
+	}
 	if (Digit != INDEX_NONE) { Menu.Choose(Digit); return true; }
 	if (Key == EKeys::Up || Key == EKeys::Down) { Menu.Choose(Menu.Chosen() + (Key == EKeys::Up ? -1 : 1)); return true; }
 	if (Key == EKeys::Enter) { Menu.Begin(); return true; }

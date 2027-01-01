@@ -216,6 +216,7 @@ void SWarScreen::Construct(const FArguments& Args)
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[TryPanel()]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 110.f, 0.f, 0.f)[BenchPanel()]
 		+ SOverlay::Slot()[StartMenu()]
+		+ SOverlay::Slot()[SetupPage()]
 		+ SOverlay::Slot()[CampaignPage()]
 		+ SOverlay::Slot()[LevelChoice()]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(80.f, 66.f, 0.f, 0.f)[SoundPanel()]

@@ -1915,6 +1915,55 @@ bool FWarScreenStartTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarScreenSetupTest, "Hud.Screen.Setup")
+bool FWarScreenSetupTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarStartMenu& Menu = Screen.Start();
+		FString Went;
+		Menu.Ask(TEXT("L_Match"), false, [&](const FString&, const FString& Options) { Went = Options; });
+		const auto Do = [&](const FKey& Key, TFunctionRef<void()> Click, bool bShift = false) { bKeys ? (void)Screen.PressKey(Key, false, bShift) : Click(); };
+		Do(EKeys::Right, [&] { Menu.ChangeSetup(5); });
+		Do(EKeys::Right, [&] { Menu.ChangeSetup(5); });
+		Do(EKeys::Left, [&] { Menu.ChangeSetup(-5); });
+		Do(EKeys::Equals, [&] { Menu.ChangeSetup(1); });
+		Do(EKeys::Equals, [&] { Menu.ChangeSetup(1); });
+		Do(EKeys::Hyphen, [&] { Menu.ChangeSetup(-1); });
+		TestEqual(TEXT("the amount"), Menu.SetupPoints(), 6);
+		Do(EKeys::P, [&] { Menu.OpenSetup(true); });
+		TestTrue(TEXT("the page opens"), Menu.ShowsSetup());
+		Do(EKeys::Escape, [&] { Menu.OpenSetup(false); });
+		TestTrue(TEXT("and closes, to the menu"), !Menu.ShowsSetup() && Menu.IsAsking() && !Screen.IsMenuOpen());
+		Do(EKeys::P, [&] { Menu.OpenSetup(true); });
+		const FKey Digits[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven};
+		const TCHAR* Dwarves[] = {TEXT("dwarven-smith"), TEXT("dwarf-runner"), TEXT("dwarf-infantry"), TEXT("dwarf-crossbow"), TEXT("dwarf-berserker"), TEXT("ballista"), TEXT("runelord")};
+		for (int32 Index = 0; Index < 7; ++Index)
+		{
+			const FName Type(Dwarves[Index]);
+			Do(Digits[Index], [&] { Menu.ChangeTroop(Type, 1); });
+			TestTrue(Type.ToString() + TEXT(" is bought"), Menu.SetupArmy().Count(Type) == 1 && Menu.SetupArmy().Size() == 1);
+			Do(Digits[Index], [&] { Menu.ChangeTroop(Type, -1); }, true);
+			TestEqual(Type.ToString() + TEXT(" goes again"), Menu.SetupArmy().Size(), 0);
+		}
+		Do(EKeys::Three, [&] { Menu.ChangeTroop(TEXT("dwarf-infantry"), 1); });
+		Do(EKeys::Delete, [&] { Menu.EmptySetup(); });
+		TestEqual(TEXT("all go"), Menu.SetupArmy().Size(), 0);
+		Do(EKeys::Three, [&] { Menu.ChangeTroop(TEXT("dwarf-infantry"), 1); });
+		TestTrue(TEXT("the menu behind rests"), Menu.Chosen() == 0 && !Screen.PressKey(EKeys::M));
+		Do(EKeys::Enter, [&] { Menu.Begin(); });
+		TestTrue(TEXT("the match begins with it: ") + Went, Went.EndsWith(TEXT("?Setup=6?SetupArmy=dwarves_dwarf-infantry.1")));
+
+		Menu.Ask(TEXT("L_Match"), false, [&](const FString&, const FString& Options) { Went = Options; });
+		Menu.Choose(Menu.Layouts().IndexOfByPredicate([](const FWarLayout& Each) { return Each.bBench; }));
+		Do(EKeys::P, [&] { Menu.OpenSetup(true); });
+		TestFalse(TEXT("two armies without bases have none"), Menu.ShowsSetup());
+	}
+	return true;
+}
+
 WAR_TEST(FWarScreenCampaignTest, "Hud.Screen.Campaign")
 bool FWarScreenCampaignTest::RunTest(const FString&)
 {
