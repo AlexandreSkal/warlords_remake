@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: false
 waiting_on: owner
-owner_action: In the start menu press Right for points and P for the units, start a match, and answer the questions below
+owner_action: In the start menu press Right for points and P for the units, start a match, and answer question 2 below
 ---
 
 ## Goal
@@ -63,14 +63,15 @@ That level 1 in the side record is the Squire follows from the offered level 2, 
 2. Dwarf Lord and the mages are not for sale to a player in WBC2, while the computer may get them. Kept so.
 3. The points count in every layout with bases, also the tests; a battle of the campaign has none.
 4. Not yet: retinue, unlocked units, points from items and race bonuses (`0x6d3f4c`), handicapping, Pitched Battle.
-5. Question: with points the computer attacks at 15 s, before its Citadel stands (8 to 15 soldiers). What WBC2's computer does then was not
-   looked up, so nothing was changed. Shall it wait for its base?
+5. Owner, 2027-01-01: the computer attacks only once its first Citadel stands. What WBC2's computer does was not looked up. It attacks as
+   before when that Citadel fell, or when it cannot get one: nobody to build it, no room, or no price and no mine that pays it.
 
 ## Acceptance checks
 
 - [x] `Setup.Shop`, `.Computer`, `.Places`, `.Ground`, `.Give`, `.Menu`: expected values are the lists, prices and groups of the program.
 - [x] `Hud.Screen.Setup`: every action by key and by what its button calls.
 - [x] True clicks on the buttons in the running game, with pictures of menu, page and start.
+- [x] `Computer.BaseFirst`: no attack before the first Citadel, unless it cannot get one.
 - [x] Matches of the computer against itself, with and without points.
 
 ## Implementer report
@@ -90,7 +91,26 @@ Matches, Knight against Knight, dwarves, all ended with a winner:
 | L_Westeros | 20 | 1 | 991 | 1 | side 1 at 15 s, 8 soldiers |
 | L_Match | 0 | 1 | 1116 | 2 | not in the first minute |
 
-Four matches say that it runs, nothing about balance. The attack at 15 s probably comes from `bFull` in `Computer/WarComputer.cpp`: without a
-Keep the bought units already fill the army limit. That is read from the code, not tested.
+These matches say that it runs, nothing about balance.
+
+### The first attack waits for the Citadel
+
+Cause: 12 to 15 bought soldiers are simply enough for a first wave (6 for a Knight, 10 without a level). The full army (`bFull`), suspected
+before, was true in some cases but not needed: in the failing test it was false in three of eight attacks, and they left all the same.
+
+`Computer.BaseFirst` was seen to fail first, in the four checks where it must wait; the checks where it must still attack, defend and convert
+passed before and after, as they should. Groups after the change, all pass: Setup 6, Computer 36, Start 4, Combat 49, Buildings 42, Economy 17.
+
+Same seeds, Knight against Knight; the Citadel stands at 43 to 48 s:
+
+| Map | Points | Seed | First attack before | First attack now | Ends at, now |
+| --- | --- | --- | --- | --- | --- |
+| L_Match | 50 | 1 | 15 and 15 s | 60 and 61 s | 1113 s |
+| L_Match | 50 | 2 | 15 and 15 s | 60 and 62 s | 552 s |
+| L_Westeros | 20 | 1 | 15 and 180 s | 60 and 241 s | 997 s |
+| L_Match | 0 | 1 | 255 and 241 s | 255 and 241 s | 1037 s, again 1567 s |
+| L_Match | 0 | 2 | not played | 255 and 241 s | 943 s |
+
+The same seed does not play the same match twice, even on one build (last but one row), so lengths and winners cannot be compared.
 
 ## Review
