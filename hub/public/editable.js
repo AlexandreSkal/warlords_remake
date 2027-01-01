@@ -56,7 +56,7 @@ export const editableKinds = {
       tables: optional({ type: 'list', max: 10, items: { type: 'table', fields: {
         id, name,
         columns: { type: 'list', max: 16, items: { type: 'string', max: 60 } },
-        rows: { type: 'list', max: 60, items: { type: 'list', max: 16, items: { type: 'scalar', max: 60 } } },
+        rows: { type: 'list', max: 200, items: { type: 'list', max: 16, items: { type: 'scalar', max: 60 } } },
       } } }),
       notes: optional(text),
     },

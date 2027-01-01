@@ -74,6 +74,12 @@ test('the id matches the file name and values have the declared types', () => {
     ['name: Use at most 120 characters']);
 });
 
+test('a table has room for a row for each skill level or unit, up to 200', () => {
+  const rows = count => ({ ...mechanic, tables: [{ id: 'levels', name: 'Levels', columns: ['Skill'], rows: Array.from({ length: count }, (_, level) => [level]) }] });
+  assert.deepEqual(messages(validateEditable('mechanics/morale-aura.json', rows(200))), []);
+  assert.deepEqual(messages(validateEditable('mechanics/morale-aura.json', rows(201))), ['tables.0.rows: Use at most 200 entries']);
+});
+
 test('a draft check skips missing required fields but still reports wrong values', () => {
   const { name, summary, ...partial } = mechanic;
   assert.deepEqual(messages(validateEditable('mechanics/morale-aura.json', partial)),

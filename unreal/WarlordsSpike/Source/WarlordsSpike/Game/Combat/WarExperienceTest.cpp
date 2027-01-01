@@ -119,7 +119,7 @@ bool FWarResistanceTest::RunTest(const FString&)
 {
 	FSchool Test;
 	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
-	UWarUnit* Pike = Test.Unit(TEXT("pikeman"), 1, 500.f, 0.f); // no row in the table: 10
+	UWarUnit* Pike = Test.Unit(TEXT("pikeman"), 1, 500.f, 0.f);
 	TestTrue(TEXT("their own"), Test.Combat.Resistance(*Axe) == 15.f && Test.Combat.Resistance(*Pike) == 10.f);
 	UWarUnit* Hero = Test.Unit(TEXT("undead-hero"), 1, 1000.f, 0.f); // Resistance 12
 	Test.Run(1.1f);

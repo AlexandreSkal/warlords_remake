@@ -50,6 +50,8 @@ public:
 	FName Dread(const UWarBody& Body) const;
 	/** What it sets against fear: its own, with its levels, or that of its living hero if better. */
 	float Resistance(const UWarUnit& Unit) const;
+	/** Combat that a living hero of a race gives to, or takes from, the units of a side; bMachine: an engine or a golem. */
+	static int32 RaceCombat(FName SideRace, FName HeroRace, bool bMachine);
 	/** Mana of a unit that casts; 0 for others. */
 	float Mana(const UWarBody& Body) const;
 	/** Up to the most it can hold. */
@@ -154,8 +156,7 @@ private:
 		double AlightUntil = 0.0, AlightAt = 0.0;   // burns; the next hits it loses
 		double DrunkUntil = 0.0;
 		int32 MoreMana = 0;           // of a research, given already
-		double MoraleUntil = 0.0;
-		int32 MoraleSkill = 0;        // of the hero who gave it; it outlives him
+		double MoraleUntil = 0.0;     // counts as near the hero
 		float Rest = 0.f;             // part of the next hit recovered
 		float Mana = 0.f;
 		float Pace = 0.f, Slope = 1.f, Group = 1.f; // set on the unit
@@ -166,9 +167,10 @@ private:
 	struct FLead
 	{
 		TWeakObjectPtr<UWarBody> Hero;
-		FName Race;
 		float RestSeconds = 0.f;      // for one hit of his army, by his Health
 		int32 Resistance = 0;
+		FIntPoint Inside = FIntPoint::ZeroValue, Outside = FIntPoint::ZeroValue; // Combat and Speed of his Morale, near him and elsewhere
+		int32 RaceCombat = 0, MachineCombat = 0;
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */

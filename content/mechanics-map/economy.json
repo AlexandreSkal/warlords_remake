@@ -293,7 +293,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "The hero's radius in cells is his Command skill, at most 19. Time falls with his Conversion skill: 45 s up to skill 6, 42 at 7, 39 at 8, 36 at 9, 33 at 10, 22 at 20, 12 at 30, 8 at 99. The slower values of 48 to 80 s printed for skills 1 to 5 are never used.",
+        "rule": "The hero's radius in cells is his Command skill, at most 19. Time falls with his Conversion skill: 45 s up to skill 6, 42 at 7, 39 at 8, 36 at 9, 33 at 10, 22 at 20, 12 at 30, 11 at 40, 6 from 90. The slower values of 48 to 80 s printed for skills 1 to 5 are never used.",
         "source": "program 0x51a250, 0x51d070, 0x406d70, table 0x619a40",
         "certainty": "confirmed"
       },

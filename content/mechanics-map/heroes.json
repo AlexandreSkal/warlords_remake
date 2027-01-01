@@ -112,8 +112,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "By the Health of the hero; only four rows of the table are known."
+        "state": "done",
+        "note": "By the Health of the living hero, the whole table up to 99 (T723)."
       }
     },
     {
@@ -144,8 +144,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Once a second, units inside the hero's command radius get Combat and Speed from his Morale skill: +2 and +1 at 9, +3 and +1 at 12, +5 and +4 at 20. From 13 up the units outside get a smaller Combat bonus, from 17 Speed too. Allies get it, the hero himself does not. With several leaders the best counts.",
-        "source": "0x527d60, tables 0x6165a0 to 0x6166cc",
+        "rule": "Once a second, units inside the hero's command radius (at most 19 cells) get Combat and Speed from his Morale skill: +2 and +1 at 9, +3 and +1 at 12, +5 and +4 at 20. From 13 up the units outside get a smaller Combat bonus, from 17 Speed too. Undead get half of both. Who is in Fear, Terror, Awe or Chaos has no more of it than those outside. The hero himself gets nothing.",
+        "source": "0x527d60, 0x5285b0, 0x512a20, 0x5134c0, 0x51d2c0, tables 0x6165a0 to 0x6166cc",
         "certainty": "confirmed"
       },
       "values": "mechanics/morale-aura",
@@ -156,7 +156,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": "By the Morale and Command of the hero."
+        "note": "By the Morale and Command of the living hero, also outside the radius and out of a building; half for the Undead; each Knight Lord adds 1 to his Morale (T723). The hero of an ally only marks units as inside in the program; we have no allies yet."
       }
     },
     {
@@ -166,7 +166,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Units gain or lose 1 Combat by the race of the hero who leads them. A Dwarf hero gives Dwarf units +1 anywhere on the map while he lives.",
+        "rule": "Units gain or lose 1 Combat by the race of the hero who leads them and the race of their side. A Dwarf hero gives all units of a Dwarf side +1 anywhere on the map while he lives.",
         "source": "0x512a20, table 0x620bd8; Race_Bonuses.txt",
         "certainty": "confirmed"
       },
@@ -177,7 +177,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "done",
-        "note": ""
+        "note": "By the race of the side (T723)."
       }
     },
     {
