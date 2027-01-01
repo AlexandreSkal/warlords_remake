@@ -14,7 +14,7 @@ max_attempts: 2
 attempts: 0
 needs_owner_approval: false
 waiting_on: owner
-owner_action: In the start menu press Right for points and P for the units, start a match, and answer question 2 below
+owner_action: In the start menu press Right for points and P for the units, start a match
 ---
 
 ## Goal
@@ -60,11 +60,13 @@ That level 1 in the side record is the Squire follows from the offered level 2, 
 ## Ours, for the owner
 
 1. Places: a spiral from 3 m around the hero, the first bought nearest, instead of chance.
-2. Dwarf Lord and the mages are not for sale to a player in WBC2, while the computer may get them. Kept so.
+2. Dwarf Lord and the mages are not for sale to a player in WBC2, while the computer may get them. Owner, 2027-01-01: as in WBC2, so it stays.
 3. The points count in every layout with bases, also the tests; a battle of the campaign has none.
 4. Not yet: retinue, unlocked units, points from items and race bonuses (`0x6d3f4c`), handicapping, Pitched Battle.
 5. Owner, 2027-01-01: the computer attacks only once its first Citadel stands. What WBC2's computer does was not looked up. It attacks as
    before when that Citadel fell, or when it cannot get one: nobody to build it, no room, or no price and no mine that pays it.
+6. Owner, 2027-01-01: besides that, no first attack before 120 s of the match, also when it cannot get a Citadel: `first-attack-seconds` in
+   `content/mechanics/computer-player.json`. It leaves at its next look, which comes every 15 s.
 
 ## Acceptance checks
 
@@ -72,6 +74,7 @@ That level 1 in the side record is the Squire follows from the offered level 2, 
 - [x] `Hud.Screen.Setup`: every action by key and by what its button calls.
 - [x] True clicks on the buttons in the running game, with pictures of menu, page and start.
 - [x] `Computer.BaseFirst`: no attack before the first Citadel, unless it cannot get one.
+- [x] `Computer.FirstAttack`: no attack in the first 120 s, with a Citadel and with nobody to build one.
 - [x] Matches of the computer against itself, with and without points.
 
 ## Implementer report
@@ -112,5 +115,17 @@ Same seeds, Knight against Knight; the Citadel stands at 43 to 48 s:
 | L_Match | 0 | 2 | not played | 255 and 241 s | 943 s |
 
 The same seed does not play the same match twice, even on one build (last but one row), so lengths and winners cannot be compared.
+
+### And for two minutes
+
+Measured before the change, 0 points, to see whether anybody attacked earlier than 120 s: nobody. First attacks of Squires (L_Match and
+L_Westeros, two seeds each) from 255 s, Knights 241 s, Lord and Prince 331 s, without a level 361 s; Warlord and Emperor not within 420 s.
+The layouts without an opponent have no computer side; "Defend a free base" has a Knight by the normal rules (read, not played).
+
+`Computer.FirstAttack` was seen to fail first: it left at 15 s in both cases. `Computer.Patience`, `.CallBack`, `.Level.Attack` and `.BaseFirst`
+now begin after the two minutes, for they test the other reasons to attack. After the change all pass: Computer 37, Setup 6, Start 4, Hud 49.
+Combat, Buildings and Economy were not run again after this last change.
+
+50 points, L_Match, Knight against Knight: first attacks at 120 and 122 s with seeds 1 and 2; the matches ended with a winner at 625 and 1689 s.
 
 ## Review
