@@ -1206,12 +1206,64 @@
             "result": "pass",
             "reason": "kit/verify.py passes; looked at"
           }
+        },
+        {
+          "id": "v004",
+          "created": "2027-01-01T14:30:48.926Z",
+          "author": "claude",
+          "note": "Arms a fifth longer, belly a fifth less deep, so that both hands reach the mace; owner, 2027-01-01",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "rig-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 886011,
+              "sha256": "c1b6ff02de905b834c20e240b41abed13c5b341495b6400b2f771e2d1e75f595"
+            },
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2402457,
+              "sha256": "8cdac4bfd6546f40c3351a32d05b9079188eb87569e1f1589953254f59d1f82d"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2614564,
+              "sha256": "cf4db89a57bb1dda1b4e5790bd458b789f09ea3a5d0cbab634b9b6911c5f468e"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2370332,
+              "sha256": "1e1dc7855d11e9bff5d3f379c379d2471dd5c05ffab61ea71ef0f9ac3890cfde"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "1bb93e9a50e5dd14e765dca6e94e2aca9fe6ecabf0a38e44fc7d3684ff89f0f2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; before (top) and after (bottom) looked at"
+          }
         }
       ]
     },
     "animation/walk": {
       "approved": "v004",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1414,6 +1466,51 @@
           },
           "sources": [
             "rig/body@v003"
+          ]
+        },
+        {
+          "id": "v005",
+          "created": "2027-01-01T14:30:49.473Z",
+          "author": "claude",
+          "note": "The approved walk on the new proportions",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 572789,
+              "sha256": "e49e4fa3ab936375efbb732e4de895152fb50e6698119aab965a67258c864d08"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 613220,
+              "sha256": "57156d8ddf62d16ad32b7065d114125411c69f2735db4df0b470abd7f7a020ce"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 210604,
+              "sha256": "1846d8f8f46f6535fe9948f475ae1b3e3e02cc16810a2b60168e60661dd1eb7c"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 0.958,
+              "stride": 2.16
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; same movement as v004"
+          },
+          "sources": [
+            "rig/body@v004"
           ]
         }
       ]
@@ -1879,6 +1976,51 @@
           "sources": [
             "rig/body@v003"
           ]
+        },
+        {
+          "id": "v006",
+          "created": "2027-01-01T14:30:49.177Z",
+          "author": "claude",
+          "note": "Both hands, the trunk swings the mace: from behind his left shoulder, low, round to his right",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 850510,
+              "sha256": "0027a91935542bb6dd1c14f3bf8ec182dca35452f41b82ee270ca9c065d2ff26"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 624028,
+              "sha256": "c0acdfe668604585527170f2f53cab8515271ef4318b6316c85613b9148ba3b4"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263660,
+              "sha256": "1540bdb4ea238786fedfcaf661f57bc7690bb291c512aca1d575fedb65bb143b"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; all 52 frames looked at; mace and arms never go into the body, both hands stay on the shaft in frames 10 to 38, no jerks"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
         }
       ]
     },
@@ -2245,6 +2387,51 @@
           },
           "sources": [
             "rig/body@v003"
+          ]
+        },
+        {
+          "id": "v002",
+          "created": "2027-01-01T14:30:49.327Z",
+          "author": "claude",
+          "note": "Both hands, the other way: from over his right shoulder, low, round to his left",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackBack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 869079,
+              "sha256": "b51e6409e305d9b9804476fd0bc463c9c02207c3d3daae9add8081a2e5c9e9cc"
+            },
+            {
+              "name": "AttackBack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 624028,
+              "sha256": "ee451a29351b0a1d5dbec62b1327efdca3199df626717c39cfb13784370cc3fd"
+            },
+            {
+              "name": "A_Giant_AttackBack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263580,
+              "sha256": "d2130ee9909754d1da854c48c7475879ec34ca040f2c9a7c413c3f6d781aafda"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; all 52 frames looked at; mace and arms never go into the body, both hands stay on the shaft in frames 10 to 38, no jerks"
+          },
+          "sources": [
+            "rig/body@v004"
           ]
         }
       ],

@@ -8,8 +8,9 @@ FOOT_OUT, ANKLE, LEG = 9, .100, .800
 DROPS = 17                                                       # Death: from this frame the mace is out of his hand
 SWINGS = True                                                    # the mace comes down over his head instead of thrusting
 # Walk: strides so long and quick that a foot stands a third of the time; Attack: 48 frames a second, and the shaft slides through the fist
-BLOW = dict(jerk=20, slip=.22, arm=.62, trunk=.25)
-LIMITS = {'Walk': dict(ground=.33, slip=.22), 'Attack': BLOW, 'AttackBack': dict(BLOW, stretch=.27), 'Death': dict(arm=.45, trunk=.35, spin=55), 'Convert': dict(arm=.32)}
+BLOW = dict(jerk=20, slip=.28, stretch=.33, arm=.62, trunk=.25)
+LIMITS = {'Walk': dict(ground=.33, slip=.22), 'Attack': BLOW, 'AttackBack': BLOW, 'Death': dict(arm=.45, trunk=.35, spin=55), 'Convert': dict(arm=.32)}
+BOTH = {'Attack': (10, 38), 'AttackBack': (10, 38)}              # the other hand is on the shaft
 
 # Stand: the mace hangs in his left hand, ball low before him, as on the WBC2 sheet
 REST = dict(pelvis=(0, 0, 0), hips=(0, 0, 0), chest=(0, 0, 0), head=(0, 0, 0), foot_l=(0, .28, ANKLE, 0), foot_r=(0, -.28, ANKLE, 0),
@@ -26,10 +27,9 @@ on = lambda c, **k: {1: k, c.frames + 1: k}
 BACK = dict(hold=(-.500, .420, 1.690), up=(-.04, -.98, .13), rune=(-.45, .13, .88), er=(.4, 1, .2))      # across his shoulders, behind the head
 DOWN = dict(spread=(0, 12), loose=(1,), ride=(0,), hold=(-.850, 1.150, .080), up=(.98, .16, .08), rune=(-.08, 0, 1), floor=(1,))
 G = dict(ride=(0,), easy=(1,), slip=(.22,), er=(-.5, .9, -.3), ru=(.05, .40, -.92))          # one hand, near the end of the shaft
-A = dict(arms=(0, 1), lu=(.50, -.72, -.48), lf=(.86, -.20, .05), lt=(.0, .3, 1))             # the free arm reaches ahead while he winds up
-B = dict(arms=(0, 1), lu=(-.40, -.66, -.64), lf=(.20, -.62, -.74), lt=(.9, -.1, .3))         # and goes back as the mace comes round
-D = dict(arms=(0, 1), lu=(-.55, -.62, -.56), lf=(.10, -.62, -.78), lt=(.9, -.1, .3))         # the other way: first back,
-E = dict(arms=(0, 1), lu=(-.20, -.80, -.56), lf=(.55, -.60, -.58), lt=(.6, .2, .7))          # then out to the side
+L = dict(turn=(1,), easy=(1,), left=(1,), round=(1,), slip=(.16,), slide=(-.20,), shoulders=(6, 6, 0, 0), er=(-.2, .6, -.75), el=(-.2, -.6, -.75))          # both hands before his chest, seen from it; the right one at the end of the shaft
+Q = dict(L, slip=(.26,), slide=(.20,))                                                       # the left one at the end
+OFF = dict(L, easy=(.5,), slip=(.06,), hold=(.50, .46, 1.00), up=(.72, .12, -.60), shoulders=(4, 4, 0, 0))          # the right hand comes and goes: clear of his belly
 T = dict(hold=(-.16, .62, .80), slip=(.22,), drag=(1,), easy=(1,), er=(-.9, .5, 0))                       # the mace behind him, its ball on the ground
 CLIPS = {
     # Long, heavy strides, the way to move in the match; he leans into them and drags the mace behind him over the ground.
@@ -41,15 +41,15 @@ CLIPS = {
     # The way to move at his balance speed: a lumbering jog
     'Run': dict(loop=True, source='own', mocap=RUN, drop=.015, swing=.40, grip=.25, lock=True, keys=on(RUN, hold=(.150, .700, .900))),
     'Idle': dict(loop=True, source='stand', mocap=STAND, keys=on(STAND)),
-    # Two blows with his left hand alone, both flat and low over the ground; the arms go from pose to pose by `joints`. Made for the 1.1 s of a blow, so 48 frames a second.
-    # From behind his left shoulder to his right
-    'Attack': dict(loop=False, source='own', hit=29, mocap=SWEEP, joints=[1, 9, 18, 29, 36, 52], keys={
-        1: {}, 9: dict({**G, **A}, slip=(.1,), hold=(.02, .82, 1.10), up=(.10, .90, .30)), 18: dict({**G, **A}, hold=(-.30, .72, 1.28), up=(-.66, .50, .55)),
-        29: dict({**G, **B}, er=(-.2, .9, .3), hold=(.58, .42, .88), up=(.95, .04, -.30)), 36: dict({**G, **B}, hold=(.58, .10, 1.00), up=(.30, -.94, .06)), 52: {}}),
-    # The other way: from over his right shoulder round to his left
-    'AttackBack': dict(loop=False, source='own', hit=29, mocap=BACKHAND, joints=[1, 9, 18, 29, 36, 52], keys={
-        1: {}, 9: dict({**G, **D}, slip=(.1,), hold=(.56, .22, 1.10), up=(.55, -.70, .45)), 18: dict({**G, **D}, er=(.2, .7, -.6), hold=(.60, -.10, 1.30), up=(-.42, -.66, .62)),
-        29: dict({**G, **E}, hold=(.58, .64, .84), up=(.93, .04, -.40)), 36: dict({**G, **E}, hold=(.48, 1.02, 1.00), up=(.30, .94, -.15)), 52: {}}),
+    # Two blows with both hands, flat and low over the ground. The mace stays before his chest and his trunk swings it. Made for the 1.1 s of a blow, so 48 frames a second.
+    # From behind his left shoulder to his right; the left hand is the upper one
+    'Attack': dict(loop=False, source='own', hit=29, mocap=SWEEP, both=(10, 38), over=True, keys={
+        1: {}, 10: dict(L, hold=(.50, .18, 1.18), up=(.35, .86, .20)), 18: dict(L, hold=(.50, .16, 1.26), up=(-.25, .75, .60)),
+        29: dict(L, hips=(-12, 0, 0), chest=(-16, 0, 0), hold=(.60, .14, 1.16), up=(.62, .51, -.60)), 36: dict(L, hips=(-20, 0, 0), chest=(-25, 0, 0), hold=(.66, .10, 1.18), up=(.84, .42, .25)), 45: dict(OFF, hold=(.60, .44, 1.04)), 52: {}}),
+    # The other way, from over his right shoulder round to his left; the right hand is the upper one
+    'AttackBack': dict(loop=False, source='own', hit=29, mocap=BACKHAND, both=(10, 38), over=True, keys={
+        1: {}, 10: dict(Q, hold=(.54, .00, 1.14), up=(.55, -.70, .35)), 18: dict(Q, hold=(.54, -.01, 1.14), up=(-.25, -.75, .60)),
+        29: dict(Q, hips=(12, 0, 0), chest=(16, 0, 0), hold=(.47, -.03, 1.25), up=(.62, -.51, -.60)), 36: dict(Q, hips=(20, 0, 0), chest=(25, 0, 0), hold=(.56, .03, 1.15), up=(.90, -.30, .25)), 45: dict(OFF, slip=(.24,), hold=(.60, .36, 1.08), up=(.80, .0, -.5)), 52: {}}),
     # Sheet c: takes a building: lifts the mace, lays it across his shoulders behind his head and roars, chest out. Plays over and over.
     'Convert': dict(loop=False, source='c', mocap=ROAR, keys={
         1: {}, 9: dict(hold=(.420, .680, 1.250), up=(.55, .25, .80), rune=(.60, .30, -.50), er=(-.4, .9, -.3)), 17: dict(hold=(-.050, .520, 1.900), up=(-.40, -.35, .84), rune=(.40, .45, .50), er=(.4, 1, 0)), 25: BACK, 54: BACK, 58: dict(hold=(-.400, .480, 1.960), up=(-.30, -.72, .62), rune=(.05, .60, .72), er=(.3, 1, 0)),
