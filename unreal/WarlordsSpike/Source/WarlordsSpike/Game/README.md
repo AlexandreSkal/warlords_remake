@@ -63,6 +63,10 @@ The rules of a match. The server decides; clients see what is replicated.
   research taught, Gem of Wisdom, Dig, Freeze Magic. Casting is `UWarCombat::CastLearned` in `WarCombatMagic.cpp`, through the order `Cast`
   of every caster. A new spell is a row in `spells`, `effects` and `words`, and in `charms` when it lasts; with something under "Waits for"
   nobody can have it. Console: `warlords.HeroStudy`.
+- `Hero/WarItem` and `Hero/WarItems`: the items of the heroes (T731), all from `content/mechanics/hero-items.json`. `FWarHeroItems` is what he
+  wears and carries, saved with him: ask `Learned().Items.Bonus(skill)` beside `UnitType().Skill(skill)`, and `Gift` for the power of a whole
+  set. `WarItems` makes items without a world; `UWarItems` is the match: chests, the lost backpack, the choice of a spell, and the command
+  `item`. Change them only through that command, which also keeps them for the saved hero. The cards of the page are in `Hud/WarItemCards`.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
   `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:

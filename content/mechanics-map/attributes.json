@@ -124,7 +124,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "All ten are worked out from the attributes (T266); bought points and abilities add on top (T728). Items do not add yet."
+        "note": "All ten are worked out from the attributes (T266); bought points and abilities add on top (T728). Worn items add to all ten, shown as +n (T731)."
       }
     },
     {

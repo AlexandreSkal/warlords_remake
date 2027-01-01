@@ -2,6 +2,7 @@
 
 #include "Game/Hero/WarHeroes.h"
 #include "Game/Magic/WarMagicTest.h"
+#include "Game/WarGameMode.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -166,6 +167,17 @@ bool FWarItemsTreasureTest::RunTest(const FString&)
 		++Of[FMath::Min(Count, 4)];
 	}
 	TestTrue(FString::Printf(TEXT("a computer: 20, 50, 20 and 10 in 100: %d %d %d %d"), Of[0], Of[1], Of[2], Of[3]), FMath::Abs(Of[0] - 800) < 120 && FMath::Abs(Of[1] - 2000) < 150 && FMath::Abs(Of[2] - 800) < 120 && FMath::Abs(Of[3] - 400) < 100 && !Of[4]);
+	int32 Rich = 0;
+	for (int32 Seed = 1; Seed <= 12; ++Seed)
+	{
+		FItemWorld Match;
+		Match.Match->Dice.Initialize(Seed);
+		AWarGameMode::Found(*Match.Match, 1, FVector::ZeroVector, false);
+		AWarGameMode::Found(*Match.Match, 2, FVector(9000.f, 0.f, 0.f), true);
+		TestTrue(TEXT("the player begins with his own"), Match.Match->Hero(1)->Learned().Items.IsEmpty());
+		Rich += !Match.Match->Hero(2)->Learned().Items.IsEmpty();
+	}
+	TestTrue(FString::Printf(TEXT("most computers begin a match with some: %d of 12"), Rich), Rich >= 6);
 	// An artifact a hero of the match holds does not come again.
 	FWarHero Full = FMagicWorld::Learned(TEXT("fighter"));
 	for (const FWarTable* Table = FWarCatalog::Get().Table(TEXT("hero-items"), TEXT("artifacts")); const TArray<FString>& Row : Table->Rows) { Full.Items.Places.Add(WarItems::Artifact(FName(*Row[0]))); }

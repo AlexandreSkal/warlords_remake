@@ -1409,7 +1409,7 @@ bool FWarScreenLessonsTest::RunTest(const FString&)
 		}
 		int32 Works = 0, Has = 0;
 		for (const FWarSpell& Each : WarMagic::Spells()) { Works += Each.Works(); Has += WarMagic::Knows(*Heroes.Own(), Each); }
-		TestTrue(FString::Printf(TEXT("all of them: %d of %d"), Has, Works), Has == Works && Works == 65);
+		TestTrue(FString::Printf(TEXT("all of them: %d of %d"), Has, Works), Has == Works && Works == 70);
 	}
 	return true;
 }
