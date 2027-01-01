@@ -1,12 +1,13 @@
 #include "Game/Hero/WarHero.h"
 
+#include "Game/Hero/WarAbility.h"
 #include "Game/WarCatalog.h"
 
 static_assert(War::Attributes == 4 && War::Skills == 10, "FWarHero::Bought and Extra have one place for each");
 
 namespace
 {
-	const FName LevelsFile(TEXT("hero-levels"));
+	const FName LevelsFile(TEXT("hero-levels")), AbilitiesFile(TEXT("hero-abilities"));
 
 	const FWarTable& LevelTable(const TCHAR* Id)
 	{
@@ -115,6 +116,82 @@ bool FWarHero::Buy(const FWarUnitType& Base, EWarAttribute What)
 	}
 	Points -= Cost;
 	++Bought[int32(What)];
+	return true;
+}
+
+int32 FWarHero::Price(const FWarUnitType& Base, EWarSkill What) const
+{
+	static const int32 Most = FWarCatalog::Get().Number(TEXT("hero-skills"), TEXT("most"));
+	static const int32 First = FWarCatalog::Get().Number(AbilitiesFile, TEXT("skill-price")), More = FWarCatalog::Get().Number(AbilitiesFile, TEXT("skill-price-more"));
+	return Class.IsNone() || Grown(Base).Skill(What) >= Most ? 0 : First + Extra[int32(What)] * More;
+}
+
+bool FWarHero::Buy(const FWarUnitType& Base, EWarSkill What)
+{
+	const int32 Cost = Price(Base, What);
+	if (Cost <= 0 || Cost > Points)
+	{
+		return false;
+	}
+	Points -= Cost;
+	++Extra[int32(What)];
+	return true;
+}
+
+TArray<const FWarAbility*> FWarHero::Offered(FName Race) const
+{
+	TArray<const FWarAbility*> Made;
+	for (const FName Owner : {Race, Class})
+	{
+		for (const FWarAbility& Each : FWarAbility::All())
+		{
+			if (!Class.IsNone() && Each.Of == Owner)
+			{
+				Made.Add(&Each);
+			}
+		}
+	}
+	return Made;
+}
+
+FString FWarHero::WhyNot(FName Race, FName Ability) const
+{
+	static const int32 Most = FWarCatalog::Get().Number(AbilitiesFile, TEXT("most"));
+	const TArray<const FWarAbility*> Open = Offered(Race);
+	const FWarAbility* const* Found = Open.FindByPredicate([&](const FWarAbility* Each) { return Each->Id == Ability; });
+	if (!Found)
+	{
+		return TEXT("Not for him");
+	}
+	const FWarAbility& Wanted = **Found;
+	if (Abilities.Contains(Ability))
+	{
+		return TEXT("He has it");
+	}
+	if (!Wanted.After.IsNone() && !Abilities.Contains(Wanted.After))
+	{
+		const FWarAbility* Before = FWarAbility::Find(Wanted.After);
+		return TEXT("After ") + (Before ? Before->Name : Wanted.After.ToString());
+	}
+	if (!Wanted.Waits.IsEmpty())
+	{
+		return TEXT("Waits for ") + Wanted.Waits;
+	}
+	if (Abilities.Num() >= Most)
+	{
+		return TEXT("He holds all he can");
+	}
+	return Wanted.Price > Points ? FString(TEXT("Not enough ability points")) : FString();
+}
+
+bool FWarHero::Buy(FName Race, FName Ability)
+{
+	if (!WhyNot(Race, Ability).IsEmpty())
+	{
+		return false;
+	}
+	Points -= FWarAbility::Find(Ability)->Price;
+	Abilities.Add(Ability);
 	return true;
 }
 

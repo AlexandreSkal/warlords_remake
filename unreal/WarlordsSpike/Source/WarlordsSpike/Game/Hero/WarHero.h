@@ -4,6 +4,7 @@
 #include "Game/WarTypes.h"
 #include "WarHero.generated.h"
 
+struct FWarAbility;
 struct FWarUnitType;
 
 /** What a hero has learned in all his matches (content/mechanics/hero-levels.json). Base is his sheet at level 1. */
@@ -22,6 +23,8 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() int32 Bought[4] = {};
 	/** Points of each EWarSkill on top of what his attributes give. */
 	UPROPERTY() int32 Extra[10] = {};
+	/** The abilities he bought (WarAbility.h). */
+	UPROPERTY() TArray<FName> Abilities;
 
 	/** The body he wears, by its id in `heroBodies` (content/art/<race>/style.json), none for his own: looks only, chosen for the match and not saved. */
 	FName Body;
@@ -40,6 +43,15 @@ struct WARLORDSSPIKE_API FWarHero
 	int32 Price(const FWarUnitType& Base, EWarAttribute What) const;
 	/** False when he cannot have it or pay for it. */
 	bool Buy(const FWarUnitType& Base, EWarAttribute What);
+	/** The same for one more of a single skill. */
+	int32 Price(const FWarUnitType& Base, EWarSkill What) const;
+	bool Buy(const FWarUnitType& Base, EWarSkill What);
+
+	/** The abilities of his race and class, those he has and those nobody can have yet too; none without a class. */
+	TArray<const FWarAbility*> Offered(FName Race) const;
+	/** Why he cannot buy one of them now; empty when he can. */
+	FString WhyNot(FName Race, FName Ability) const;
+	bool Buy(FName Race, FName Ability);
 
 	/** His sheet now. */
 	FWarUnitType Grown(const FWarUnitType& Base) const;
