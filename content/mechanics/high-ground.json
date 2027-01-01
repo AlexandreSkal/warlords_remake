@@ -29,7 +29,7 @@
       "id": "range-cells",
       "type": "number",
       "default": 1,
-      "description": "Cells of range gained from above and lost from below."
+      "description": "Cells of range (missile-flight, range-cell-cm) gained from above and lost from below."
     },
     {
       "id": "level-cm",

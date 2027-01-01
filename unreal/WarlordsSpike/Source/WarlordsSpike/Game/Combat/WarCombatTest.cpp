@@ -607,7 +607,7 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 		Test.Match->OnHurt.AddLambda([&](UWarBody&, float Amount, UWarBody*) { ++Hits; Amounts.Add(Amount); });
 		Test.Order(*Bow, EWarOrder::Attack, Target);
 		TestTrue(TEXT("a missile is in the air"), Test.Until([&] { return Test.Missiles.InTheAir().Num() > 0; }, 20.f) > 0.f);
-		TestTrue(TEXT("shot from 11 cells"), FMath::IsNearlyEqual(Test.Apart(*Bow, *Target), 2270.f, 40.f));
+		TestTrue(TEXT("shot from 11 cells"), FMath::IsNearlyEqual(Test.Apart(*Bow, *Target), 1610.f, 40.f));
 		int32 Before = 0;
 		for (int32 Step = 0; Step < 20 * 135; ++Step) // 135 s: 50 shots at 2.7 s
 		{
@@ -623,10 +623,10 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 	{
 		FCombatWorld Test;
 		UWarUnit* Catapult = Test.Unit(TEXT("catapult"), 1, 0.f, 0.f);
-		UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, 0.f);
-		UWarUnit* Beside = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, 250.f);
-		UWarUnit* Beyond = Test.Dummy(TEXT("dwarf-infantry"), 2, 2400.f, -480.f);
-		UWarUnit* Own = Test.Dummy(TEXT("dwarf-infantry"), 1, 2650.f, 0.f);
+		UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 2100.f, 0.f);
+		UWarUnit* Beside = Test.Dummy(TEXT("dwarf-infantry"), 2, 2100.f, 250.f);
+		UWarUnit* Beyond = Test.Dummy(TEXT("dwarf-infantry"), 2, 2100.f, -480.f);
+		UWarUnit* Own = Test.Dummy(TEXT("dwarf-infantry"), 1, 2350.f, 0.f);
 		TSet<int32> Amounts;
 		Test.Match->OnHurt.AddLambda([&](UWarBody&, float Amount, UWarBody*) { Amounts.Add(Amount); });
 		Test.Order(*Catapult, EWarOrder::Attack, Target);
@@ -642,7 +642,7 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 				FMath::IsNearlyEqual(Off.X, 75.0, 2.0) && FMath::IsNearlyEqual(Off.Z + Catapult->Place().Z - UWarCombat::GroundOf(*Catapult), 530.0, 2.0));
 		}
 
-		UWarUnit* Close = Test.Dummy(TEXT("dwarf-infantry"), 2, -900.f, 0.f);
+		UWarUnit* Close = Test.Dummy(TEXT("dwarf-infantry"), 2, -700.f, 0.f);
 		Catapult->Stance = EWarStance::StandGround; // or it falls back until it can (T717)
 		Test.Order(*Catapult, EWarOrder::Attack, Close);
 		Test.Run(10.f);
@@ -651,11 +651,20 @@ bool FWarCombatMissileTest::RunTest(const FString&)
 	{
 		FCombatWorld Test;
 		UWarUnit* Ballista = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
-		UWarUnit* First = Test.Dummy(TEXT("dwarf-infantry"), 2, 1600.f, 0.f);
-		UWarUnit* Behind = Test.Dummy(TEXT("dwarf-infantry"), 2, 2200.f, 0.f);
+		UWarUnit* First = Test.Dummy(TEXT("dwarf-infantry"), 2, 1400.f, 0.f);
+		UWarUnit* Behind = Test.Dummy(TEXT("dwarf-infantry"), 2, 1900.f, 0.f);
 		Test.Order(*Ballista, EWarOrder::Attack, First);
 		Test.Run(60.f);
 		TestTrue(TEXT("a bolt goes through to the next"), First->Hits < 100000.f && Behind->Hits < 100000.f);
+	}
+	{
+		FCombatWorld Test;
+		UWarUnit* Ballista = Test.Unit(TEXT("ballista"), 1, 0.f, 0.f);
+		UWarUnit* Target = Test.Dummy(TEXT("dwarf-infantry"), 2, 2100.f + Ballista->Radius() + 30.f, 0.f);
+		TestTrue(TEXT("15 cells of range from edge to edge are in reach"), Test.Combat.InReach(*Ballista, *Target));
+		Test.Order(*Ballista, EWarOrder::Attack, Target);
+		Test.Run(60.f);
+		TestTrue(TEXT("and a bolt flies that far"), Target->Hits < 100000.f);
 	}
 	return true;
 }
@@ -665,15 +674,26 @@ bool FWarCombatTowerTest::RunTest(const FString&)
 {
 	FCombatWorld Test;
 	UWarBuilding* Tower = Test.Building(TEXT("tower"), 1, 0.f, 0.f);
-	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 3000.f, 0.f);
+	UWarUnit* Far = Test.Dummy(TEXT("dwarf-infantry"), 2, 2100.f, 0.f);
 	Test.Run(3.f);
 	TestNull(TEXT("15 cells are out of its range"), Test.Combat.Victim(*Tower));
-	UWarUnit* Edge = Test.Dummy(TEXT("dwarf-infantry"), 2, -2500.f, 0.f);
+	UWarUnit* Edge = Test.Dummy(TEXT("dwarf-infantry"), 2, -1750.f, 0.f);
 	Test.Run(3.f);
 	TestNull(TEXT("nor does it reach 12 and a half from its middle"), Test.Combat.Victim(*Tower));
 	Edge->Hurt(1000000.f, nullptr);
-	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 2400.f);
+	UWarUnit* Near = Test.Dummy(TEXT("dwarf-infantry"), 2, 0.f, 1680.f);
+	TSet<int32> Amounts;
+	TArray<double> Shots;
+	const double Came = Test.Match->Seconds();
+	Test.Match->OnHurt.AddLambda([&](UWarBody& Body, float Amount, UWarBody*) { if (&Body == Near) { Amounts.Add(Amount); } });
+	Test.Missiles.OnStart.AddLambda([&](const FWarShot&) { Shots.Add(Test.Match->Seconds()); });
 	Test.Run(30.f);
+	if (TestTrue(TEXT("it shoots"), Shots.Num() > 5))
+	{
+		TestTrue(FString::Printf(TEXT("the first shot leaves at once: after %.2f s"), Shots[0] - Came), Shots[0] - Came < 1.0);
+		TestTrue(FString::Printf(TEXT("then one every 3 s, as measured in WBC2: %.3f"), (Shots.Last() - Shots[0]) / (Shots.Num() - 1)), FMath::IsNearlyEqual((Shots.Last() - Shots[0]) / (Shots.Num() - 1), 3.0, 0.02));
+	}
+	TestTrue(TEXT("for 30 and a fifth more, as it shoots from above: 36 on a Dwarf Infantry"), Amounts.Num() == 1 && Amounts.Contains(36));
 	TestTrue(TEXT("a tower shoots who is within 12"), Near->Hits < 100000.f && Far->Hits == 100000.f);
 	Tower->Built = 0.5f;
 	Test.Run(1.f);

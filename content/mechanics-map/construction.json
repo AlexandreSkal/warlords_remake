@@ -514,7 +514,7 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Each unit inside adds to the tower. Basic infantry: speed 1, combat 3. Advanced infantry: speed 2, combat 6. Basic missile: damage 10, range 1. Advanced missile or spellcaster: damage 20, range 1. Hero: speed 2, combat 6, damage 20, range 2. The type of the damage is that of the unit inside with the highest Combat, infantry and hero included; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat.",
+        "rule": "Each unit inside adds to the tower. Basic infantry: speed 1, combat 3. Advanced infantry: speed 2, combat 6. Basic missile: damage 10, range 1. Advanced missile or spellcaster: damage 20, range 1. Hero: speed 2, combat 6, damage 20, range 2. The type of the damage is that of the unit inside with the highest Combat, infantry and hero included; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat. On the side of a computer each infantry, basic or advanced, adds 1 combat more.",
         "source": "program 0x520520, 0x520800, 0x523d50, 0x5228e0; seen in play on 2026-12-27",
         "certainty": "confirmed"
       },

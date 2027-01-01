@@ -471,7 +471,85 @@
           52
         ]
       ]
+    },
+    {
+      "id": "building-seconds",
+      "name": "Seconds between two shots of a building by its Speed",
+      "columns": [
+        "Speed",
+        "Seconds"
+      ],
+      "rows": [
+        [
+          0,
+          6.0
+        ],
+        [
+          1,
+          3.0
+        ],
+        [
+          2,
+          2.4
+        ],
+        [
+          3,
+          1.9
+        ],
+        [
+          4,
+          1.6
+        ],
+        [
+          5,
+          1.4
+        ],
+        [
+          6,
+          1.2
+        ],
+        [
+          7,
+          1.0
+        ],
+        [
+          8,
+          0.9
+        ],
+        [
+          9,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          11,
+          0.6
+        ],
+        [
+          12,
+          0.5
+        ],
+        [
+          13,
+          0.45
+        ],
+        [
+          14,
+          0.4
+        ],
+        [
+          15,
+          0.35
+        ],
+        [
+          16,
+          0.3
+        ]
+      ]
     }
   ],
-  "notes": "Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the griffon's in aari, the dragon's in aadr, the firebat's in aafb, the giant bat's in art/models/orcs/giant-bat, the harpy's in aaha, the titan's in atdx, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the catapult's in asca, the minotaur's in art/models/minotaurs/minotaur, the Gobshooter's in art/models/orcs/gobshooter: 21 is the last frame with the goblin in his seat, so that he is seen without a gap, those of the Humans in art/models/humans/<unit>, or on `Attack` in its notes.txt); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); godot-final:simulation/ has its own rate."
+  "notes": "Buildings: table 0x620ec8, used by 0x5208b0 and the timer at 0x521b6d; above Speed 16 as at 16 (T724). Seconds and delays: WBC2 program (reverse-engineering/notes/combat.md, T250). Contact frames: art/models/dwarves/<unit>/animation/clips.json (the eagle's in aaeg, the griffon's in aari, the dragon's in aadr, the firebat's in aafb, the giant bat's in art/models/orcs/giant-bat, the harpy's in aaha, the titan's in atdx, the daemon's in art/models/daemons/daemon, the battering ram's in asba, the catapult's in asca, the minotaur's in art/models/minotaurs/minotaur, the Gobshooter's in art/models/orcs/gobshooter: 21 is the last frame with the goblin in his seat, so that he is seen without a gap, those of the Humans in art/models/humans/<unit>, or on `Attack` in its notes.txt); the hero borrows the Dwarf Lord's clips. Melee reach is ours: WBC2 counts cells. The delay is waited before the clip starts. Used in Unreal (T255); godot-final:simulation/ has its own rate."
 }

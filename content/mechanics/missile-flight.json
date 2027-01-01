@@ -8,16 +8,22 @@
   "summary": "Missiles are real objects that fly to a place. The first enemy they meet low on their way is hit, so a shot that misses can hurt another.",
   "parameters": [
     {
+      "id": "range-cell-cm",
+      "type": "number",
+      "default": 140,
+      "description": "Centimetres of a cell of range, for every shooter: how far a shot goes, high ground and research included, the nearest target of a siege weapon, how far a miss strays, and point blank. Walking, sight and what bursts count cells of 200."
+    },
+    {
       "id": "stray-cells",
       "type": "number",
       "default": 2,
-      "description": "The farthest a missed shot lands from its target, in cells."
+      "description": "The farthest a missed shot lands from its target, in cells of range."
     },
     {
       "id": "steady-cells",
       "type": "number",
       "default": 4,
-      "description": "Closer than this many cells a near miss still falls on the target."
+      "description": "Closer than this many cells of range a near miss still falls on the target."
     },
     {
       "id": "steady-miss",
@@ -343,13 +349,9 @@
         [
           "ballista",
           1
-        ],
-        [
-          "gobshooter",
-          1
         ]
       ]
     }
   ],
-  "notes": "Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Arrows fly at 28 cells a second and not at the 40 of WBC2, so that they are seen (owner, 2026-12-29, T640). The runestone is the shot of the RuneLord, in all its numbers the fire that WBC2 gives him; only its look is a stone (T640). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon in the corner of its mouth, which holds still while it pours (T515, T586), the magic of the Titan at the hammer of the king (T571), the gaze of the Titan of the Orcs at the eyes of his lizard (T676). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball. The lightning of the Titan (T582) is magic that strikes at once, in a straight line (200 cells a second; WBC2 draws strands from the shooter to the target, 0x535d70); the lightning-ball is what flies out of him when he dies (death-explosion). The ice is a shard of Hand of Ice (T662); its speed is ours. The goblin is what a Gobshooter throws (T666); he leaves where the last frame of him in its clip shows him, and flies as a goblin and not as a stone (T675)."
+  "notes": "A cell of range is 1.4 m (owner, 2027-01-01, T724): all shooters reach 30% less than with the 2 m of a cell of ground. The speeds here are on cells of 200 cm, like walking, so a target has as long to step aside as in WBC2. Only the Catapult (ASCA) and the Ballista (ADNX) have a nearest target (0x5156d0, 0x516630). Speeds, flying through, bursts and nearest range: WBC2 program (notes/combat.md, T250). Arrows fly at 28 cells a second and not at the 40 of WBC2, so that they are seen (owner, 2026-12-29, T640). The runestone is the shot of the RuneLord, in all its numbers the fire that WBC2 gives him; only its look is a stone (T640). Without a row a shooter throws arrows for piercing, crushing and slashing damage, fire for fire and magic for magic. Arc heights are ours, by eye. The stone of the Catapult leaves where the ball of its clip is on that frame (art/models/dwarves/asca/animation/README.md, T511), the fire of the Dragon in the corner of its mouth, which holds still while it pours (T515, T586), the magic of the Titan at the hammer of the king (T571), the gaze of the Titan of the Orcs at the eyes of his lizard (T676). The shooters of stones cannot strike fliers. How far a miss lands between 1 and 2 cells is a guess: it grows with the distance and with the miss. The breath of the Dragon (T525) burns the one it hits in full and at most 8 others within `radius` of splash-damage by its near-share, as 0x5362e0 does in WBC2; it looks like a jet and not like a ball. The lightning of the Titan (T582) is magic that strikes at once, in a straight line (200 cells a second; WBC2 draws strands from the shooter to the target, 0x535d70); the lightning-ball is what flies out of him when he dies (death-explosion). The ice is a shard of Hand of Ice (T662); its speed is ours. The goblin is what a Gobshooter throws (T666); he leaves where the last frame of him in its clip shows him, and flies as a goblin and not as a stone (T675)."
 }

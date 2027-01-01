@@ -109,7 +109,7 @@ namespace WarRules
 	WARLORDSSPIKE_API EWarBlow Blow(const FWarFighter& By, const FWarFighter& Against, int32 Roll);
 	WARLORDSSPIKE_API int32 BlowDamage(const FWarFighter& By, const FWarFighter& Against, EWarBlow How);
 	/** Percent, 1 to 99. */
-	WARLORDSSPIKE_API int32 ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo);
+	WARLORDSSPIKE_API int32 ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo); // at a building neither its Speed nor bNextTo counts
 	WARLORDSSPIKE_API int32 ShotDamage(const FWarFighter& By, const FWarFighter& Against);
 
 	/** -1 below, 0 level, 1 above: By's ground as seen from Against. */
@@ -121,7 +121,7 @@ namespace WarRules
 	WARLORDSSPIKE_API bool CanStrike(const FWarFighter& By, const FWarFighter& Against);
 
 	/** One attack without the delay of the shot. */
-	WARLORDSSPIKE_API float ClipSeconds(float Speed);
+	WARLORDSSPIKE_API float ClipSeconds(float Speed, bool bBuilding = false);
 	WARLORDSSPIKE_API float BlowSeconds(const FWarFighter& By);
 	/** Expected hits a second in a long fight at a usual distance; 0 when it cannot strike it. */
 	WARLORDSSPIKE_API float DamagePerSecond(const FWarFighter& By, const FWarFighter& Against);

@@ -119,5 +119,5 @@ float WarLinks::Strength(FName Type)
 float WarLinks::Shoots(const UWarBuilding& Building)
 {
 	const FWarSheet* Sheet = Building.Sheet();
-	return Sheet && Sheet->Damage > 0 && Building.IsFinished() ? Building.GetWorld()->GetSubsystem<UWarCombat>()->Fighter(Building).Range * War::Cell : 0.f; // those inside count
+	return Sheet && Sheet->Damage > 0 && Building.IsFinished() ? Building.GetWorld()->GetSubsystem<UWarCombat>()->Fighter(Building).Range * War::ShotCell() : 0.f; // those inside count
 }

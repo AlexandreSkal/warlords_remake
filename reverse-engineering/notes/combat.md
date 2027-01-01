@@ -37,7 +37,8 @@ against the manual.
 
 ## Missile — `FUN_0051a670` (units), `FUN_00522fa0` (buildings)
 
-1. Attacker Combat; halved if the target is adjacent (distance < 2 tiles).
+1. Attacker Combat; halved if the target is adjacent (distance < 2 tiles). This and step 2 only if
+   the target is a unit.
 2. Minus 1/6 of a target value (`FUN_005134c0(1)`, not identified yet).
 3. Clamp 0..25, look up hit % at `0x620d18` (matches manual).
 4. Units only: +10 % per elevation level above the target
@@ -66,7 +67,16 @@ match on 2026-12-27, Humans against the computer.
 
   Combat `0x520520`, Speed `0x520800`, the rest `0x523d50`. With a set of
   Dwarven Treasure a hero gives three times as much. On the side of a computer each
-  infantry adds 1 Combat more. We have neither.
+  infantry adds 1 Combat more; ours has that since T724, not the Treasure.
+- **Tables of buildings** (T724). Seconds between two shots, `0x620ec8` by Speed 0 to 16
+  (`0x5208b0`, timer `0x521b6d`), ms: 6000 3000 2400 1900 1600 1400 1200 1000 900 800 700 600
+  500 450 400 350 300. The first shot leaves at once. Measured in play
+  (`extracted/play/tower_shots.jsonl`): an empty tower, Speed 1, 46 shots, 3.000 s on average; Speed 2, 21 shots,
+  2.400 s. They leave on a tick of 1 s, but the plan keeps the exact interval; ours has no such tick. Chance to hit, `0x620eec` by Combat 0 to 25
+  (`0x522fa0`): that of the units one step on, 10 20 25 30 ... 78 at 13. The level of a computer adds
+  -2 0 1 2 3 5 to Combat (`0x520520`), nothing to the damage.
+- **Sight** (`0x5287c0`, `0x479b20`): who chooses a target by himself takes only what his side sees; a
+  computer side is not asked.
 - **Type of the damage** (`0x523d50`): of the unit inside with the highest own
   Combat, infantry and hero included; on a tie, of who came first. Not the
   first and not the most: with 2 Squires, a Pikeman and a Hero the text of the tower

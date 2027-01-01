@@ -10,6 +10,7 @@
 #include "Game/Buildings/WarGarrison.h"
 #include "Game/Computer/WarComputerLevel.h"
 #include "Game/Economy/WarEconomy.h"
+#include "Game/Vision/WarSight.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarSide.h"
 #include "Game/WarUnit.h"
@@ -608,7 +609,7 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	Made.Height = GroundOf(Body);
 	if (!Unit || !Sheet)
 	{
-		Made.Damage += Made.Damage > 0 ? FWarComputerLevel::Of(Match->Side(Body.GetSide())).Damage : 0;
+		Made.Combat += FWarComputerLevel::Of(Match->Side(Body.GetSide())).BuildingCombat;
 		if (const UWarBuilding* Building = Cast<UWarBuilding>(&Body); Building && !Building->Crew.IsEmpty())
 		{
 			UWarGarrison::Strengthen(*Building, Made);
@@ -682,7 +683,7 @@ bool UWarCombat::InReach(const UWarBody& Body, const UWarBody& Target) const
 {
 	const FWarFighter Mine = Fighter(Body), Theirs = Fighter(Target);
 	const float Apart = Target.DistanceTo(Body.Place()) - (Mine.bBuilding ? 0.f : Body.Radius());
-	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine);
+	return WarRules::CanStrike(Mine, Theirs) && Apart <= WarRules::Reach(Mine, Theirs) && Apart >= WarRules::LeastReach(Mine) && GetWorld()->GetSubsystem<UWarSight>()->Sees(Body.GetSide(), Target);
 }
 
 FVector2f UWarCombat::ShotReach(const UWarBody& Body) const
@@ -724,7 +725,8 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 	}
 	const FWarFighter Self = Fighter(Body);
 	const float Reach = WarRules::Reach(Self, Fighter(Target));
-	if (Target.DistanceTo(Body.Place()) - Body.Radius() <= Reach)
+	const bool bSees = GetWorld()->GetSubsystem<UWarSight>()->Sees(Body.GetSide(), Target);
+	if (bSees && Target.DistanceTo(Body.Place()) - Body.Radius() <= Reach)
 	{
 		Unit->Walk(Unit->Place()); // too near for a siege weapon, or awed: it stands
 		return;
@@ -735,7 +737,7 @@ void UWarCombat::Fight(UWarBody& Body, FState& Mine, UWarBody& Target, bool bWal
 	{
 		Mine.SeatUntil = 0.0;
 	}
-	if ((bNear ? TakeSeat(*Unit, Mine, Target, Reach) : Unit->WalkTo(Target, Reach)) == EWarWalk::Blocked)
+	if ((bNear ? TakeSeat(*Unit, Mine, Target, Reach) : Unit->WalkTo(Target, bSees ? Reach : 0.f)) == EWarWalk::Blocked) // nearer, until he sees it
 	{
 		Mine.SeatUntil = 0.0;
 		// The places around the target are taken: it asks for a way again in a while.
@@ -1073,9 +1075,9 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	const FWarFighter By = Fighter(Body), Against = Fighter(Target);
 	// Blow follows blow without losing the rest of a step.
 	const double Start = Match->Seconds() - Mine.EndsAt < War::StepSeconds ? Mine.EndsAt : Match->Seconds();
-	Mine.ClipSeconds = WarRules::ClipSeconds(By.Speed);
+	Mine.ClipSeconds = WarRules::ClipSeconds(By.Speed, By.bBuilding);
 	Mine.ClipAt = Start + By.Arms->Delay;
-	Mine.LandsAt = Mine.ClipAt + By.Arms->Contact * Mine.ClipSeconds;
+	Mine.LandsAt = Mine.ClipAt + (By.bBuilding ? 0.f : By.Arms->Contact * Mine.ClipSeconds); // a building has no clip to wait for: it shoots, then loads
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
 	Mine.Struck = &Target;
 	Mine.StruckAt = Target.Place();
@@ -1088,7 +1090,7 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	const int32 Roll = Match->Dice.RandRange(1, 100);
 	if (By.Range > 0)
 	{
-		const bool bNextTo = Target.DistanceTo(Body.Place()) - Body.Radius() < War::Cell;
+		const bool bNextTo = Target.DistanceTo(Body.Place()) - Body.Radius() < War::ShotCell();
 		Mine.MissedBy = Roll - WarRules::ShotChance(By, Against, bNextTo);
 	}
 	else
@@ -1398,19 +1400,19 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	{
 		static const float Most = Number(TEXT("missile-flight"), TEXT("stray-cells")), Steady = Number(TEXT("missile-flight"), TEXT("steady-cells")),
 			SteadyMiss = Number(TEXT("missile-flight"), TEXT("steady-miss"));
-		const float Cells = FVector::Dist2D(Shot.From, Shot.To) / War::Cell;
+		const float Cells = FVector::Dist2D(Shot.From, Shot.To) / War::ShotCell();
 		if (Cells >= Steady || Mine.MissedBy >= SteadyMiss)
 		{
 			// Beside it at least; farther out the longer the way and the worse the miss.
 			const float Aside = 1.f + (Most - 1.f) * FMath::Min(Cells / 12.f * Mine.MissedBy / 50.f, 1.f);
 			const float Turn = Match->Dice.FRandRange(0.f, 2.f * UE_PI);
-			Shot.To += FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * (Aside * War::Cell);
+			Shot.To += FVector(FMath::Cos(Turn), FMath::Sin(Turn), 0.f) * (Aside * War::ShotCell());
 		}
 	}
 	if (Shot.Kind->bPierces)
 	{
 		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * float((Shot.By.Range + 1) * War::Cell);
+		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * FMath::Max(FVector::Dist2D(Shot.From, Shot.To), double((Shot.By.Range + 1) * War::ShotCell())); // its reach counts from edge to edge
 	}
 	GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 }
@@ -1419,13 +1421,13 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 
 float UWarCombat::NearCells(const FWarFighter& Mine) const
 {
-	return FMath::Max(Choice.NearCells, float(Mine.Range));
+	return FMath::Max(Choice.NearCells, Mine.Range * War::ShotCell() / War::Cell);
 }
 
 bool UWarCombat::Worth(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
 {
 	return IsOut(Target) && Body.IsEnemyOf(Target) && !IsWall(Target) && WarRules::CanStrike(Mine, Fighter(Target))
-		&& !GetWorld()->GetSubsystem<UWarEconomy>()->IsBeingTaken(Target, Body.GetSide());
+		&& GetWorld()->GetSubsystem<UWarSight>()->Sees(Body.GetSide(), Target) && !GetWorld()->GetSubsystem<UWarEconomy>()->IsBeingTaken(Target, Body.GetSide());
 }
 
 int32 UWarCombat::Score(const UWarBody& Body, const FWarFighter& Mine, const UWarBody& Target) const
@@ -1464,7 +1466,7 @@ UWarBody* UWarCombat::Look(UWarBody& Body, FState& Mine, const FVector& At, floa
 	const float Least = WarRules::LeastReach(Self);
 	const auto TooNear = [Least](float Apart) { return Least > 0.f && Apart < Least ? TooNearLess : 0; };
 	int32 Most = Best ? Score(Body, Self, *Best) - TooNear(Best->DistanceTo(Body.Place()) - Body.Radius()) : MIN_int32;
-	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::Cell;
+	const float Radius = Cells > 0.f ? Cells * War::Cell : (Self.Range + 3) * War::ShotCell() + Body.Radius();
 	// Hundreds stand within sight in a battle: friends and those too far are passed over by their numbers alone.
 	const FVector Here = Body.Place();
 	const float Own = Body.Radius();
