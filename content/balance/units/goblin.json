@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AOSX",
   "tags": [
-    "infantry"
+    "infantry",
+    "evil"
   ],
   "stats": {
     "hits": 18,

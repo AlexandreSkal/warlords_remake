@@ -23,9 +23,9 @@ bool FWarComputerLevelTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	// Of WBC2: percent of the price, points of the army limit (ours are twice as many), seconds of a research of 100, damage of a tower.
+	// Of WBC2: percent of the price, points of the army limit (2, 4, 6, 8, 10 and 12 there; ours are half more), seconds of a research of 100, damage of a tower.
 	struct FRow { int32 Price, Army, Research, Damage; };
-	const FRow Rows[] = {{150, 4, 100, -2}, {100, 8, 100, 0}, {83, 12, 100, 1}, {83, 16, 90, 2}, {78, 20, 80, 3}, {78, 24, 70, 5}};
+	const FRow Rows[] = {{150, 3, 100, -2}, {100, 6, 100, 0}, {83, 9, 100, 1}, {83, 12, 90, 2}, {78, 15, 80, 3}, {78, 18, 70, 5}};
 
 	FWarHudWorld Test;
 	AWarSide& Side = *Test.Match->Side(2);

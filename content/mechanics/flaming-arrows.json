@@ -1,0 +1,15 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "flaming-arrows",
+  "name": "Flaming Arrows and burning",
+  "status": "implemented",
+  "category": "combat",
+  "summary": "Arrows of units that burn hit harder, count the armor to fire as well, and set alight; who burns loses hits each second and can die of it.",
+  "parameters": [
+    {"id": "damage", "type": "integer", "default": 5, "description": "More damage of a burning arrow, after the armor."},
+    {"id": "loss", "type": "number", "default": 2, "description": "Hits lost each second while it burns."},
+    {"id": "seconds", "type": "number", "default": 15, "description": "How long it burns. A second arrow does not make it longer."}
+  ],
+  "notes": "WBC2 program: 0x51ce42 and 0x429aa0 (damage: the piercing table, less half the armor to fire rounded up, more the 5; nothing only when both armors are 9), 0x51dce0 and 0x5139f1 (burning). Set alight: 3 or 4 by the dice must pass the armor to fire. Fire ends Berserk and Berserker does nothing on who burns."
+}

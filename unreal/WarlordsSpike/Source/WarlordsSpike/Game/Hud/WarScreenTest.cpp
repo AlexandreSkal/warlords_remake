@@ -1403,8 +1403,8 @@ bool FWarScreenLevelTest::RunTest(const FString&)
 			{
 				return false;
 			}
-			TestEqual(TEXT("with what they mean"), Screen.Levels()[0].Name + TEXT(": ") + Screen.Levels()[0].Text, TEXT("Squire: prices 150%, army +4, its hero at 33% of your level"));
-			TestEqual(TEXT("and the strongest"), Screen.Levels()[5].Name + TEXT(": ") + Screen.Levels()[5].Text, TEXT("Emperor: prices 78%, army +24, its hero at your level"));
+			TestEqual(TEXT("with what they mean"), Screen.Levels()[0].Name + TEXT(": ") + Screen.Levels()[0].Text, TEXT("Squire: prices 150%, army +3, its hero at 33% of your level"));
+			TestEqual(TEXT("and the strongest"), Screen.Levels()[5].Name + TEXT(": ") + Screen.Levels()[5].Text, TEXT("Emperor: prices 78%, army +18, its hero at your level"));
 			TestFalse(TEXT("the keys of the match rest"), Screen.PressKey(EKeys::H));
 			TestTrue(TEXT("Esc opens the menu over it"), Screen.PressKey(EKeys::Escape) && Screen.IsMenuOpen());
 			TestFalse(TEXT("where no level is chosen"), Screen.PressKey(EKeys::One));

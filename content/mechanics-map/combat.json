@@ -144,8 +144,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "mechanics/flaming-arrows (T725): units whose missile is an arrow, so neither engines nor axes."
       }
     },
     {
@@ -694,8 +694,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "By flaming arrows (T725): 2 hits a second for 15 s, and it can kill. Fire Elementals, Salamanders and heroes do not set alight yet."
       }
     },
     {
@@ -732,7 +732,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Berserker of the Goblin Shaman (T666); the unit is left with 1 hit (guessed). No Dwarven Brew."
+        "note": "Berserker of the Goblin Shaman (T666); the unit is left with 1 hit, in WBC2 it dies (0x5194f0). Fire ends it. Dwarven Brew works (T725)."
       }
     },
     {

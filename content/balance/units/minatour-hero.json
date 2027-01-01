@@ -14,7 +14,10 @@
     "damage": 10,
     "speed": 6,
     "range": 0,
-    "setupPoints": 1
+    "view": "average",
+    "setupPoints": 1,
+    "buildTime": 30,
+    "armyPoints": 1
   },
   "attributes": {
     "str": 7,

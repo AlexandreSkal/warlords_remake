@@ -6,7 +6,8 @@
   "race": "neutral",
   "reference": "AOOX",
   "tags": [
-    "archer"
+    "archer",
+    "evil"
   ],
   "stats": {
     "hits": 40,
@@ -16,6 +17,7 @@
     "range": 12,
     "view": "average",
     "setupPoints": 2,
+    "buildTime": 25,
     "armyPoints": 1
   },
   "damageType": "piercing",

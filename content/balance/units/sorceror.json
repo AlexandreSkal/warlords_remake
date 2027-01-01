@@ -6,7 +6,8 @@
   "race": "dark-elves",
   "reference": "AKNX",
   "tags": [
-    "spellcaster"
+    "spellcaster",
+    "evil"
   ],
   "stats": {
     "hits": 90,

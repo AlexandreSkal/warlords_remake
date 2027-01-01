@@ -16,7 +16,7 @@
     "range": 4,
     "view": "very-long",
     "setupPoints": 16,
-    "buildTime": 360,
+    "buildTime": 400,
     "armyPoints": 4
   },
   "damageType": "fire",

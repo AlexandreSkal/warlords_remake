@@ -222,6 +222,7 @@ namespace
 			}
 		}
 		Times *= Unit && Against.Arms && Against.Arms->bShoots ? 1.f + By.MoreAgainstShooters : 1.f;
+		Times *= Unit && By.Range <= 0 ? 1.f + By.MoreAgainstUnits + (Unit->Race == TEXT("undead") ? By.MoreAgainstUndead : 0.f) : 1.f;
 		return FMath::FloorToInt32(By.Damage * Times + UE_KINDA_SMALL_NUMBER);
 	}
 
@@ -324,8 +325,17 @@ int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
 	{
 		return Damage;
 	}
-	Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
-	const bool bWeapon = By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
+	if (By.bFlaming)
+	{
+		const int32 Piercing = FMath::Clamp(Against.Armor[int32(EWarDamage::Piercing)], 0, 9), Fire = Against.Armor[int32(EWarDamage::Fire)];
+		static const int32 More = FWarCatalog::Get().Number(TEXT("flaming-arrows"), TEXT("damage"));
+		Damage = Piercing >= 9 && Fire >= 9 ? 0 : FMath::Max(Damage * Tables.Armor[Piercing] / 100 - (Fire + 1) / 2 + More, 1);
+	}
+	else
+	{
+		Damage = Through(Damage, Against.Armor[int32(By.DamageType)]);
+	}
+	const bool bWeapon = !By.bFlaming && By.DamageType != EWarDamage::Fire && By.DamageType != EWarDamage::Magic;
 	const float Share = Against.bBuilding ? (Kind.bWeakOnBuildings ? Tables.BuildingShare : 1.f) : (bWeapon && Against.bResistsMissiles ? Tables.Resist : 1.f);
 	return Damage > 0 ? FMath::Max(FMath::FloorToInt32(Damage * Share), 1) : 0;
 }

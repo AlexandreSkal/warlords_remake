@@ -80,6 +80,9 @@ struct FWarFighter
 	float DamageShare = 1.f;
 	float HitLoss = 0.f;               // points off the chance of its shots
 	float MoreAgainstShooters = 0.f;   // so many times its damage on top against units that shoot
+	float MoreAgainstUnits = 0.f;      // the same of its blows by hand against any unit,
+	float MoreAgainstUndead = 0.f;     // and on top of that against the Undead
+	bool bFlaming = false;             // its arrows burn: half the fire armor counts beside the piercing one, and they set alight
 	int32 Disease = 0;                 // power of the disease its blows pass on
 	bool bResistsMissiles = false;
 	bool bBuilding = false;

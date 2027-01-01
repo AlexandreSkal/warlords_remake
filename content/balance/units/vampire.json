@@ -6,7 +6,8 @@
   "race": "undead",
   "reference": "AUGX",
   "tags": [
-    "general"
+    "general",
+    "evil"
   ],
   "stats": {
     "hits": 200,

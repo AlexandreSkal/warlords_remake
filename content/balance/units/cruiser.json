@@ -14,7 +14,10 @@
     "damage": 25,
     "speed": 12,
     "range": 10,
-    "setupPoints": 1
+    "view": "very-long",
+    "setupPoints": 1,
+    "buildTime": 60,
+    "armyPoints": 2
   },
   "damageType": "piercing",
   "armor": {

@@ -14,7 +14,10 @@
     "damage": 70,
     "speed": 2,
     "range": 8,
-    "setupPoints": 1
+    "view": "long",
+    "setupPoints": 1,
+    "buildTime": 150,
+    "armyPoints": 2
   },
   "damageType": "crushing",
   "armor": {

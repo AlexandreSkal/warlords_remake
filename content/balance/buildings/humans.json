@@ -339,9 +339,8 @@
      "code": "PFLA",
      "cost": {"gold": 800, "metal": 0, "crystal": 1000, "stone": 0},
      "seconds": 180,
-     "effect": "Arrows burn: fire damage.",
-     "requires": [],
-     "waits": true
+     "effect": "Arrows of units burn: damage +5, armor to fire counts beside that to piercing, and who is hit may be set alight.",
+     "requires": []
     }
    ],
    "armyLimit": 2,
@@ -444,15 +443,14 @@
      "code": "PHOC",
      "cost": {"gold": 200, "metal": 0, "crystal": 400, "stone": 0},
      "seconds": 120,
-     "effect": "Conversions go 25% faster.",
-     "requires": [],
-     "waits": true
+     "effect": "The hero and generals convert 25% faster.",
+     "requires": []
     },
     {
      "id": "knightly-order",
      "name": "Knightly Order",
      "code": "PKNI",
-     "cost": {"gold": 200, "metal": 0, "crystal": 300, "stone": 0},
+     "cost": {"gold": 0, "metal": 200, "crystal": 300, "stone": 0},
      "seconds": 60,
      "effect": "Combat +2 and speed +2 for Knights and Knight Lords.",
      "requires": []
@@ -463,9 +461,8 @@
      "code": "PROD",
      "cost": {"gold": 0, "metal": 0, "crystal": 160, "stone": 0},
      "seconds": 60,
-     "effect": "Turns night into day.",
-     "requires": [],
-     "waits": true
+     "effect": "The Cathedral can turn night into day and end rain, for 40 crystal.",
+     "requires": []
     },
     {
      "id": "holy-word",
@@ -473,29 +470,26 @@
      "code": "PHOL",
      "cost": {"gold": 0, "metal": 0, "crystal": 500, "stone": 0},
      "seconds": 60,
-     "effect": "Lightning strikes evil units near the Cathedral.",
-     "requires": [],
-     "waits": true
+     "effect": "The Cathedral can strike evil enemies within 15 cells with lightning, 50 damage, for 200 crystal.",
+     "requires": []
     },
     {
      "id": "paladin",
      "name": "Paladin",
      "code": "PPAL",
-     "cost": {"gold": 400, "metal": 0, "crystal": 400, "stone": 0},
+     "cost": {"gold": 0, "metal": 400, "crystal": 400, "stone": 0},
      "seconds": 120,
-     "effect": "Knights do double damage.",
-     "requires": [],
-     "waits": true
+     "effect": "Knights and Knight Lords do double damage to units.",
+     "requires": []
     },
     {
      "id": "grand-paladin",
      "name": "Grand Paladin",
      "code": "PGRA",
-     "cost": {"gold": 600, "metal": 0, "crystal": 600, "stone": 0},
+     "cost": {"gold": 0, "metal": 600, "crystal": 600, "stone": 0},
      "seconds": 180,
-     "effect": "Knights do triple damage to the Undead.",
-     "requires": ["paladin"],
-     "waits": true
+     "effect": "Knights and Knight Lords do triple damage to the Undead.",
+     "requires": ["paladin"]
     }
    ],
    "armyLimit": 2,
@@ -545,7 +539,7 @@
      "code": "PSPR",
      "cost": {"gold": 0, "metal": 0, "crystal": 250, "stone": 0},
      "seconds": 60,
-     "effect": "More spells for the hero.",
+     "effect": "The hero learns a random spell of level 1 or 2, for this battle only.",
      "requires": [],
      "waits": true
     },
@@ -555,7 +549,7 @@
      "code": "PARR",
      "cost": {"gold": 150, "metal": 150, "crystal": 500, "stone": 0},
      "seconds": 120,
-     "effect": "Stronger spells for the hero.",
+     "effect": "The hero learns a random spell of level 3 or 4, for this battle only.",
      "requires": [],
      "waits": true
     },
@@ -565,9 +559,8 @@
      "code": "PLI0",
      "cost": {"gold": 80, "metal": 0, "crystal": 120, "stone": 0},
      "seconds": 60,
-     "effect": "Hero magic +15.",
-     "requires": [],
-     "waits": true
+     "effect": "Units that cast hold 15 more mana, and have it at once.",
+     "requires": []
     },
     {
      "id": "advanced-mysticism",
@@ -575,9 +568,8 @@
      "code": "PLI1",
      "cost": {"gold": 150, "metal": 0, "crystal": 250, "stone": 0},
      "seconds": 90,
-     "effect": "Hero magic +15 more, +30 in all.",
-     "requires": ["mysticism"],
-     "waits": true
+     "effect": "Units that cast hold another 15 more mana, and have it at once.",
+     "requires": ["mysticism"]
     }
    ],
    "armyLimit": 2,

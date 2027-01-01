@@ -131,14 +131,6 @@ namespace
 		return Whole(Body.Hits) + TEXT(" / ") + Whole(Body.MaxHits);
 	}
 
-	/** 0 for a type without any. */
-	float MostMana(FName Type)
-	{
-		const FWarTable* Mana = FWarCatalog::Get().Table(TEXT("spellcaster"), TEXT("unit-mana"));
-		const TArray<FString>* Row = Mana ? Mana->Rows.FindByPredicate([&](const TArray<FString>& Each) { return FName(*Each[0]) == Type; }) : nullptr;
-		return Row ? FCString::Atof(*(*Row)[1]) : 0.f;
-	}
-
 	void GiveKeys(TArray<FWarButton>& Cards, const FString& Not = FString())
 	{
 		TArray<FString> Names;
@@ -231,7 +223,7 @@ namespace
 		if (Panel.bOwn)
 		{
 			Panel.Lines.Add({TEXT("Attitude"), StanceName(Unit.Stance)});
-			if (const float Most = MostMana(Unit.Type); Most > 0.f)
+			if (const float Most = Combat(Match).MostMana(Unit); Most > 0.f)
 			{
 				Panel.Lines.Add({TEXT("Mana"), FString::Printf(TEXT("%d / %.0f"), FMath::FloorToInt32(Combat(Match).Mana(Unit)), Most)});
 			}
@@ -521,6 +513,16 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("spells"), TEXT("Spells"), EKeys::S, TEXT("crystal"), TEXT("Choose a spell"));
 		}
+		if (const FName What(TEXT("dwarven-brew")); Match.Side(Side)->Known.Contains(What) && Own.ContainsByPredicate([](const UWarUnit* Unit) { return UWarCombat::Drinks(*Unit); }))
+		{
+			const auto Of = [&](const TCHAR* Name) { return FMath::RoundToInt32(FWarCatalog::Get().Number(What, Name)); };
+			FWarButton& Brew = Add(TEXT("brew"), TEXT("Dwarven Brew"), EKeys::L, TEXT("produce"), TEXT(""));
+			Brew.Text = FString::Printf(TEXT("The Dwarves drink: Combat and Speed +%d and no fear for %d seconds. %d gold each"), Of(TEXT("combat")), Of(TEXT("seconds")), Of(TEXT("gold")));
+			TArray<TObjectPtr<UWarBody>> Who;
+			Who.Append(Own);
+			Brew.Price = Works(Match).BrewPrice(Side, Who);
+			Brew.Why = Works(Match).WhyNotBrew(Side, Who);
+		}
 	}
 	else if (const UWarBuilding* Own1 = Building(Side, Selection); Own1 && !Own1->IsFinished())
 	{
@@ -537,11 +539,12 @@ TArray<FWarButton> WarHud::Grid(const UWarMatch& Match, int32 Side, FBodies Sele
 		{
 			Add(TEXT("produce"), TEXT("Produce"), EKeys::K, TEXT("produce"), TEXT("Units and researches"));
 		}
-		if (const FName What = UWarBuildings::CallOf(Own1->Type); !What.IsNone())
+		for (const FName What : UWarBuildings::CallsOf(Own1->Type))
 		{
 			const FWarOffer* Known = Plan.Research(What);
-			FWarButton& Call = Add(*What.ToString(), Known ? *Known->Name : *What.ToString(), EKeys::S, TEXT("produce"), TEXT(""));
-			Call.Text = FString::Printf(TEXT("%d units come at once, as many as the army has room for"), Works(Match).CallCount(*Own1, What));
+			const TArray<FString>* Power = UWarBuildings::PowerRow(What);
+			FWarButton& Call = Add(*What.ToString(), Known ? *Known->Name : *What.ToString(), Power ? FKey(*(*Power)[2]) : EKeys::S, TEXT("produce"), TEXT(""));
+			Call.Text = Power ? (*Power)[6] : FString::Printf(TEXT("%d units come at once, as many as the army has room for"), Works(Match).CallCount(*Own1, What));
 			Call.Price = Works(Match).CallPrice(*Own1, What);
 			Call.Why = Works(Match).WhyNotCall(*Own1, What);
 		}
@@ -1209,7 +1212,7 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 	Made.Doing = NowText(Match, Hero);
 	Made.Hits = Hero.Hits;
 	Made.MaxHits = Hero.MaxHits;
-	Made.MaxMana = MostMana(Hero.Type);
+	Made.MaxMana = Combat(Match).MostMana(Hero);
 	Made.Mana = Made.MaxMana > 0.f ? Combat(Match).Mana(Hero) : 0.f;
 	const int32 Next = Learned.Next();
 	FWarHero Before;

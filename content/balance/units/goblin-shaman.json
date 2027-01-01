@@ -6,7 +6,8 @@
   "race": "orcs",
   "reference": "AONX",
   "tags": [
-    "spellcaster"
+    "spellcaster",
+    "evil"
   ],
   "stats": {
     "hits": 70,

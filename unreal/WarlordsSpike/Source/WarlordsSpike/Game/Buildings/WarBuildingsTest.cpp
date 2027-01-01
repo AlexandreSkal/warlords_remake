@@ -594,30 +594,45 @@ bool FWarArmyTest::RunTest(const FString&)
 	AWarSide& Side = *Town.Match->Side(1);
 	UWarUnit* Hero = Town.Unit(TEXT("dwarf-hero"), 1, -2000.f, 0.f);
 	Town.Run(0.1f);
-	TestTrue(TEXT("a hero of Command 10 gives 10 and takes none"), Side.ArmyLimit == 10 && Side.ArmyUsed == 0);
+	TestTrue(TEXT("a hero of Command 10 gives 7, half more than his 5, and takes none"), Side.ArmyLimit == 7 && Side.ArmyUsed == 0);
 	UWarBuilding* Citadel = Town.Building(TEXT("citadel"), 0.f, 0.f);
 	UWarBuilding* Armory = Town.Building(TEXT("armory"), 3000.f, 0.f);
 	Town.Building(TEXT("wall"), 3000.f, 3000.f);
 	Town.Building(TEXT("foundry"), 0.f, 3000.f, 1, false);
 	Town.Run(0.1f);
-	TestEqual(TEXT("Citadel 10, Armory 4, a wall and a site nothing"), Side.ArmyLimit, 24);
+	TestEqual(TEXT("Citadel 5, Armory 2, a wall and a site nothing: 12 and half more"), Side.ArmyLimit, 18);
 	UWarBuilding* Second = Town.Building(TEXT("citadel"), 0.f, 6000.f);
 	Citadel->Level = 5;
 	Town.Run(0.1f);
-	TestEqual(TEXT("level 5 gives 60, another Citadel 4"), Side.ArmyLimit, 78);
+	TestEqual(TEXT("level 5 gives 30, another Citadel 2: 39 and half more, rounded down once"), Side.ArmyLimit, 58);
 	Second->Hurt(10000.f, nullptr);
 	Citadel->Level = 1;
 	Hero->Hurt(1000.f, nullptr);
 	Town.Run(0.1f);
-	TestEqual(TEXT("without him 14"), Side.ArmyLimit, 14);
+	TestEqual(TEXT("without him 10"), Side.ArmyLimit, 10);
+	{
+		FTown Alone; // the WBC2 numbers 5, 10, 15, 20, 30, and half more (owner, 2027-01-01)
+		UWarBuilding* Seat = Alone.Building(TEXT("citadel"), 0.f, 0.f);
+		const int32 Gives[] = {7, 15, 22, 30, 45};
+		for (int32 Level = 1; Level <= 5; ++Level)
+		{
+			Seat->Level = Level;
+			Alone.Run(0.1f);
+			TestEqual(FString::Printf(TEXT("a Citadel of level %d by itself"), Level), Alone.Match->Side(1)->ArmyLimit, Gives[Level - 1]);
+		}
+		Alone.Building(TEXT("armory"), 3000.f, 0.f);
+		Alone.Building(TEXT("foundry"), 0.f, 3000.f);
+		Alone.Run(0.1f);
+		TestEqual(TEXT("two other buildings 6"), Alone.Match->Side(1)->ArmyLimit, 51);
+	}
 
-	for (int32 Index = 0; Index < 12; ++Index)
+	for (int32 Index = 0; Index < 8; ++Index)
 	{
 		Town.Unit(TEXT("dwarf-infantry"), 1, -3000.f, Index * 150.f);
 	}
 	Town.Run(0.1f);
 	TestEqual(TEXT("two fit"), Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")) + Town.Do(TEXT("train"), Armory, TEXT("dwarf-runner")), FString());
-	TestEqual(TEXT("those in the queue count at once"), Side.ArmyUsed, 14);
+	TestEqual(TEXT("those in the queue count at once"), Side.ArmyUsed, 10);
 	TestTrue(TEXT("no third"), Town.Buildings->WhyNotTrain(*Armory, TEXT("dwarf-runner")).Contains(TEXT("army")));
 	Town.Run(1.f); // one is in work now; what waits for a lost Citadel is dropped only when its turn comes
 	Citadel->Hurt(10000.f, nullptr);
@@ -975,6 +990,11 @@ bool FWarArmyPointsTest::RunTest(const FString&)
 	TestEqual(TEXT("three Infantry 3"), With(TEXT("dwarf-infantry"), 3), 13);
 	TestEqual(TEXT("five Peasants 2: a quarter each, rounded up"), With(TEXT("peasant"), 5), 15);
 	TestEqual(TEXT("the hero none"), With(TEXT("dwarf-hero"), 1), 15);
+	// Halves and quarters are put together before they are rounded (program 0x528f80).
+	TestEqual(TEXT("one Giant Bat 1"), With(TEXT("giant-bat"), 1), 16);
+	TestEqual(TEXT("with a Spider still 1"), With(TEXT("spider"), 1), 16);
+	TestEqual(TEXT("two more Spiders 1"), With(TEXT("spider"), 2), 17);
+	TestEqual(TEXT("four animals 1, whatever they are"), With(TEXT("cow"), 2) + With(TEXT("sheep"), 2) - 18, 18);
 	return true;
 }
 
