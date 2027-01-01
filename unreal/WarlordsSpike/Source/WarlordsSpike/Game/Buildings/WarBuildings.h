@@ -13,6 +13,7 @@ class UWarUnit;
 enum class EWarStep : uint8;
 struct FWarBuildingPlan;
 struct FWarOffer;
+struct FWarUnitType;
 struct FWarWork;
 
 DECLARE_MULTICAST_DELEGATE_TwoParams(FWarOnTold, int32 /*Side*/, const FString&);
@@ -78,6 +79,10 @@ public:
 	 * unit, or for "buildings", "mines" or "side" when Unit is null.
 	 */
 	double Learned(int32 Side, FName Stat, const UWarUnit* Unit, FName For = NAME_None) const;
+	/** The same for a type, also when none of it stands. */
+	double LearnedFor(int32 Side, FName Stat, const FWarUnitType* Type, FName For = NAME_None) const;
+	/** Gives a side these researches and no others; whoever it has gains or loses at once. A finished research comes here too. */
+	void SetKnown(AWarSide& Side, const TArray<FName>& Known) const;
 	/** What its researches add to the View number of all its units, or of its buildings; kept, for it is asked for every body. */
 	int32 LearnedView(int32 Side, bool bUnits) const;
 	/** Army points one unit takes; heroes take none. */

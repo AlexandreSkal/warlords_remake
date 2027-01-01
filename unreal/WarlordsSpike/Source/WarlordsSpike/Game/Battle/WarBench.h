@@ -17,12 +17,14 @@ struct WARLORDSSPIKE_API FWarArmy
 	FName Race;
 	/** In the order they were added. */
 	TArray<TPair<FName, int32>> Troops;
+	/** What the side has learned (T726), in the order of WarBench::Researches. */
+	TArray<FName> Known;
 
 	int32 Count(FName Type) const;
 	int32 Size() const;
-	/** As it stands in the address of a map: "orcs_ogre.10_goblin.10". */
+	/** As it stands in the address of a map: "orcs_ogre.10_goblin.10_known.thump". */
 	FString Text() const;
-	/** False when the race cannot be read; units that do not exist are left out. */
+	/** False when the race cannot be read; units and researches that do not exist are left out. */
 	static bool Read(const FString& Text, FWarArmy& Out);
 };
 
@@ -42,6 +44,8 @@ namespace WarBench
 	WARLORDSSPIKE_API FString RaceName(FName Race);
 	/** All units of a race: its first two, its own and those it shares. By their id. */
 	WARLORDSSPIKE_API TArray<FName> Units(FName Race);
+	/** All researches the buildings of a race offer; none while it has no buildings. */
+	WARLORDSSPIKE_API TArray<FName> Researches(FName Race);
 }
 
 /**
@@ -78,6 +82,13 @@ public:
 	/** More or fewer of a unit. The armies stand anew a moment later, unless they were already sent. */
 	void Change(int32 Side, FName Type, int32 By);
 	void Empty(int32 Side);
+	/** What the race of a side can learn. */
+	const TArray<FName>& Lore(int32 Side) const { return Lores[Side - 1]; }
+	bool Knows(int32 Side, FName Research) const { return Army(Side).Known.Contains(Research); }
+	/** One more research with those it asks for, or one less with those that ask for it. It counts at once, also in the middle of a fight. */
+	void Learn(int32 Side, FName Research, bool bKnown);
+	/** All of them, or none. */
+	void LearnAll(int32 Side, bool bKnown);
 	/** Takes both armies away at once, from the map too, also in the middle of a fight. */
 	void Clear();
 
@@ -130,6 +141,9 @@ private:
 
 	void Step();
 	void Touch();
+	/** Gives a side the researches of its army, and no others. */
+	void Teach(int32 Side);
+	void Taught(int32 Side);
 	void Keep() const;
 	bool ReadSaved();
 	bool WriteSaved() const;
@@ -150,6 +164,7 @@ private:
 	/** As the units of each side stood last, so that they are placed in it again. */
 	EWarFormation Shapes[2] = {};
 	TArray<FName> Rosters[2];
+	TArray<FName> Lores[2];
 	TSet<FName> Modelled;
 	/** The middle of each block, where Back leads. */
 	FVector Homes[2] = {FVector::ZeroVector, FVector::ZeroVector};

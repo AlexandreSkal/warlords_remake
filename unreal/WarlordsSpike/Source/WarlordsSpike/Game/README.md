@@ -205,7 +205,11 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and
 buttons: `tasks/T710-army-test-bench.md`; the panel is `Hud/SWarBench.cpp`. Armies kept under a name (T720) go to
-`Saved/BenchArmies.json`, and any of them can stand on either side: `tasks/T720-bench-saved-armies.md`.
+`Saved/BenchArmies.json`, and any of them can stand on either side: `tasks/T720-bench-saved-armies.md`. Each army chooses its
+researches (T726): `_known.armorer-1` in the same text, given by `UWarBuildings::SetKnown`, where a finished research goes too.
+
+The unit panel writes each value as WBC2 does (T726): the own one, then all that research, hero, spells, illness, sky and garrison
+add or take in one number, "10 +5". `Beside` in `Hud/WarHudModel.cpp`; the numbers are those of `UWarCombat::Fighter`.
 `?Shape1=TwoFlanks` and `?Shape2=` give each side its formation. `Battle.Ranks` (`Battle/WarRanksTest.cpp`) plays three fights of Dwarves
 and Orcs and measures who fights and who is stuck; with `-RanksTrace`, `unreal/scripts/draw_ranks.py` draws them from above.
 

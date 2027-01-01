@@ -1469,6 +1469,12 @@ void AWarScreen::SetBenchRace(int32 Of, FName Race)
 	Refresh();
 }
 
+void AWarScreen::ShowBenchLore(bool bShow)
+{
+	bBenchLore = bShow;
+	MarkedRow = (bShow ? Bench().Lore(MarkedSide) : Bench().Roster(MarkedSide)).IsEmpty() ? INDEX_NONE : 0;
+}
+
 void AWarScreen::SaveBenchArmy(int32 Of)
 {
 	if (Bench().Save(Of, BenchName[Of - 1]))
@@ -1536,21 +1542,31 @@ bool AWarScreen::PressBenchKey(const FKey& Key, bool bCtrl, bool bShift)
 	{
 		return false;
 	}
+	const auto Rows = [&]() -> const TArray<FName>& { return bBenchLore ? Now.Lore(MarkedSide) : Now.Roster(MarkedSide); };
 	if (Key == EKeys::PageUp || Key == EKeys::PageDown)
 	{
 		// Down one side and on into the other; above the units is the race.
 		MarkedRow += Key == EKeys::PageUp ? -1 : 1;
-		if (MarkedRow < INDEX_NONE || MarkedRow >= Now.Roster(MarkedSide).Num())
+		if (MarkedRow < INDEX_NONE || MarkedRow >= Rows().Num())
 		{
 			MarkedSide = 3 - MarkedSide;
-			MarkedRow = Key == EKeys::PageUp ? Now.Roster(MarkedSide).Num() - 1 : INDEX_NONE;
+			MarkedRow = Key == EKeys::PageUp ? Rows().Num() - 1 : INDEX_NONE;
 		}
 		return true;
 	}
+	if (Key == EKeys::F7) { ShowBenchLore(!bBenchLore); return true; }
 	const bool bMore = Key == EKeys::Equals || Key == EKeys::Add;
 	if (bMore || Key == EKeys::Hyphen || Key == EKeys::Subtract)
 	{
-		if (Now.Roster(MarkedSide).IsValidIndex(MarkedRow))
+		if (bBenchLore && bShift)
+		{
+			Now.LearnAll(MarkedSide, bMore);
+		}
+		else if (bBenchLore && Rows().IsValidIndex(MarkedRow))
+		{
+			Now.Learn(MarkedSide, Rows()[MarkedRow], bMore);
+		}
+		else if (Now.Roster(MarkedSide).IsValidIndex(MarkedRow))
 		{
 			Now.Change(MarkedSide, Now.Roster(MarkedSide)[MarkedRow], (bMore ? 1 : -1) * (bShift ? 10 : 1));
 		}
@@ -1561,7 +1577,7 @@ bool AWarScreen::PressBenchKey(const FKey& Key, bool bCtrl, bool bShift)
 		}
 		return true;
 	}
-	if (Key == EKeys::Delete) { Now.Empty(MarkedSide); return true; }
+	if (Key == EKeys::Delete) { bBenchLore ? Now.LearnAll(MarkedSide, false) : Now.Empty(MarkedSide); return true; }
 	if (Key == EKeys::F5) { SaveBenchArmy(MarkedSide); return true; }
 	if (Key == EKeys::F6) { bCtrl ? (void)Now.Forget(MarkedSide) : TakeBenchArmy(MarkedSide); return true; }
 	return false;
