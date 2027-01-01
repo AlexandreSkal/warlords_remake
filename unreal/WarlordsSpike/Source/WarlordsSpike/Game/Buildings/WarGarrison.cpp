@@ -73,7 +73,11 @@ void UWarGarrison::Strengthen(const UWarBuilding& Building, FWarFighter& Values)
 		{
 			continue;
 		}
-		const FGives Gives = FKinds::Get().Gives.FindRef(KindOf(*Unit));
+		FGives Gives = FKinds::Get().Gives.FindRef(KindOf(*Unit));
+		if (const int32 Times = Unit->Learned().Items.Gift(TEXT("garrison")); Times > 0) // the whole Dwarven Treasure
+		{
+			for (int32* Each : {&Gives.Speed, &Gives.Combat, &Gives.Damage, &Gives.Range}) { *Each *= Times; }
+		}
 		Values.Speed += Gives.Speed;
 		Values.Combat += Gives.Combat + (bComputer ? Gives.ComputerCombat : 0);
 		Values.Damage += Gives.Damage;

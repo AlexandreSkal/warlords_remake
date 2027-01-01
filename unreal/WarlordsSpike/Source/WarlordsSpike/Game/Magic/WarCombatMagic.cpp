@@ -124,7 +124,7 @@ const UWarCombat::FMana* UWarCombat::CasterOf(const UWarBody& Body) const
 	{
 		return Casters.Find(Body.Type);
 	}
-	const int32 Magery = Unit->UnitType().Skill(EWarSkill::Magery);
+	const int32 Magery = Unit->UnitType().Skill(EWarSkill::Magery) + Unit->Learned().Items.Bonus(EWarSkill::Magery);
 	TUniquePtr<FMana>& Found = HeroMana.FindOrAdd(Magery);
 	if (!Found)
 	{
@@ -146,7 +146,7 @@ float UWarCombat::StartMana(const UWarBody& Body) const
 
 float UWarCombat::SpellReach(const UWarUnit& Hero, const FWarSpell& Spell, int32 Degree) const
 {
-	return SpellReach(Hero.UnitType().Skill(EWarSkill::Command) + Charmed(Hero, TEXT("command")), Spell, Degree);
+	return SpellReach(Hero.UnitType().Skill(EWarSkill::Command) + Hero.Learned().Items.Bonus(EWarSkill::Command) + Charmed(Hero, TEXT("command")), Spell, Degree);
 }
 
 float UWarCombat::SpellReach(int32 Command, const FWarSpell& Spell, int32 Degree)

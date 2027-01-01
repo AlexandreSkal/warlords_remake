@@ -100,5 +100,5 @@ int32 UWarExperience::Start(int32 Side) const
 	const UWarUnit* Hero = Match->Hero(Side);
 	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("training"), TEXT("training"));
 	const int32 Learned = GetWorld()->GetSubsystem<UWarBuildings>()->Learned(Side, TEXT("experience"), nullptr, TEXT("all"));
-	return Learned + (Hero && Table ? int32(Table->At(double(Hero->UnitType().Skill(EWarSkill::Training)), 3)) : 0);
+	return Learned + (Hero && Table ? int32(Table->At(double(Hero->UnitType().Skill(EWarSkill::Training) + Hero->Learned().Items.Bonus(EWarSkill::Training)), 3)) : 0);
 }

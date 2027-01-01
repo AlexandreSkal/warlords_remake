@@ -26,6 +26,8 @@ public:
 	const FWarHero& Learned() const { return Hero; }
 	/** Before Setup, which takes the grown sheet. */
 	void SetLearned(const FWarHero& From);
+	/** For UWarItems, which also keeps them for the saved hero. */
+	FWarHeroItems& Items() { return Hero.Items; }
 	bool Has(FName Tag) const;
 
 	/** Replaces what it does now, or waits its turn. */

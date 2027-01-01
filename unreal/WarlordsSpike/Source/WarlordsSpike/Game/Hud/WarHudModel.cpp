@@ -1329,7 +1329,7 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 		{TEXT("Combat"), Beside(Own.Combat, Now.Combat)},
 		{TEXT("Damage"), DamageText(Own, Now)},
 		{TEXT("Speed"), Beside(FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed))},
-		{TEXT("Command"), FString::FromInt(Sheet.Skill(EWarSkill::Command))},
+		{TEXT("Command"), Beside(Sheet.Skill(EWarSkill::Command), Sheet.Skill(EWarSkill::Command) + Learned.Items.Bonus(EWarSkill::Command))},
 	};
 	for (int32 Index = 0; Index < War::Attributes; ++Index)
 	{
@@ -1338,7 +1338,7 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 	for (int32 Index = 0; Index < War::Skills; ++Index)
 	{
 		const int32 Skill = Sheet.Skills[Index];
-		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill)});
+		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill + Learned.Items.Bonus(EWarSkill(Index)))});
 	}
 	for (const FName Each : Learned.Abilities)
 	{

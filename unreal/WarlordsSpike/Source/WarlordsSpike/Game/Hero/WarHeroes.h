@@ -57,6 +57,8 @@ public:
 	bool Study(FName What);
 	bool Buy(EWarSkill What);
 	bool BuyAbility(FName What);
+	/** What the hero of a side has now (T731): kept when he is that of the player, and saved with him after the match. */
+	void Keep(int32 Side, const FWarHeroItems& Items);
 	/** Outside a match, for trying things out. */
 	void Learn(int32 Experience);
 	void Forget();
