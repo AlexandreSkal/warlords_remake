@@ -48,7 +48,8 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Owner approved dust and armour (chat, 2027-01-01): rig v005, walk v006, attack v008, attack-back v004, attack-show v002
 - [x] Run, idle, convert and death made again on rig v005, in review; `kit/verify.py` passes. One new free capture (a kneeling fall)
 - [x] Owner approved run, idle and death v003 (chat, 2027-01-01). Convert v003 trembled: made again as the arc he drew, v004
-- [ ] Owner approves convert v004; then the game
+- [x] Owner: the arc is good, the hand twists too much. Convert v005: the elbow stays across from the ball and the roll of the hand is smoothed (`calm`)
+- [ ] Owner sees convert v005; then the game
 - [ ] The same waste of texture is in five other units: Iceguard (fills 30%), Rider of the Barbarians (32%), Wyvern (33%), Titan of the Barbarians (37%), Barbarian (38%); others fill 67% or more. Each needs joining, rig and import again, if the owner wants it
 - [ ] The game takes turns with the two blows without going back to Idle between them, and fades from and to Idle: import, renderer, contact table and tests know one Attack so far
 - [ ] Dust of the sweep in Unreal (`sweeps`) and of the falling body (knees near frame 20, face near 45), perhaps a trail behind the dragged mace, import into Unreal, film

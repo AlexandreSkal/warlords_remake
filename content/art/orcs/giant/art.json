@@ -2514,6 +2514,51 @@
             "rig/body@v005"
           ],
           "code": "VA04"
+        },
+        {
+          "id": "v005",
+          "created": "2027-01-01T15:41:09.300Z",
+          "author": "claude",
+          "note": "The same arc; the hand no longer twists: the elbow goes along with the mace and the hand rolls slowly, half as far as before",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 183846,
+              "sha256": "e79bea899e28cdb910d0163c5a531a93246a0616d2e5e3a401647ba2fc8ab643"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 962608,
+              "sha256": "9f72d5bbb254fb80430616b4ab45ed83c590d5c9b02ed07ac0de53491dabeadf"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 378988,
+              "sha256": "5dd00063df94170e6faf095b6b05bc600969114826a9c94efb55eea0f8d8def9"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 4.667
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA05"
         }
       ]
     },
