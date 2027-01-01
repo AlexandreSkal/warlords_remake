@@ -1231,6 +1231,7 @@ bool FWarScreenAbilitiesTest::RunTest(const FString&)
 			return false;
 		}
 		TestTrue(TEXT("a skill with its price"), Shown.Skills[0].Name == TEXT("Combat 14") && Shown.Skills[0].Text == TEXT("+1 for 1 point") && Shown.Skills[0].Key == EKeys::Q);
+		TestTrue(TEXT("Magery waits"), Shown.Skills[4].Name == TEXT("Magery 10") && Shown.Skills[4].Why == TEXT("Waits for magic"));
 		TestTrue(TEXT("one that waits is shown"), Shown.Abilities[0].Name == TEXT("Rune Lore") && Shown.Abilities[0].Why == TEXT("Waits for magic") && Shown.Abilities[0].Key == EKeys::A);
 		TestTrue(TEXT("one on sale, with what it gives"), Shown.Abilities[1].Name == TEXT("Dwarven Armor") && Shown.Abilities[1].Why.IsEmpty() && Shown.Abilities[1].Text == TEXT("4 points: +1 armor against everything"));
 		TestEqual(TEXT("11 points"), Heroes.Own()->Points, 11);

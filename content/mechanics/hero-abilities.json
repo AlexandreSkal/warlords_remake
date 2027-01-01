@@ -16,6 +16,14 @@
   ],
   "tables": [
     {
+      "id": "skills",
+      "name": "Single skills that are not sold yet",
+      "columns": ["Skill", "Waits for"],
+      "rows": [
+        ["magery", "magic"]
+      ]
+    },
+    {
       "id": "abilities",
       "name": "Abilities by race and class",
       "columns": ["Ability", "Name", "Of", "Ability points", "After", "Waits for", "What it does"],
@@ -217,5 +225,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program: table 0x616960 (116 rows of 80 bytes: name, race or class, points, whose, effect), skills and casting 0x543aa0, damage, armor, sight and what lasts for the side 0x434e10, prices and times 0x407740, assassination 0x51d610, life drain 0x51d730 and 0x519200, income 0x5272f0, trade 0x4ca150, recovery 0x512360, single skills 0x542e90 and 0x540740. Where its text differs, the program counts: Backstab costs 10, Wealth gives 2 of each resource, Hordemaster leaves out Shamans and Giants. A hero has at most 7 on offer (3 of his race, 4 of his class), so 8 is never reached. An ability with \"Waits for\" is shown and not sold, as nothing would come of it; take the word away when its system exists. Its rows below say what the program does with it. For: a skill; own (the hero); a unit id, more than one with spaces; research; a resource or all; side. Amounts: price, train-time and mana-time are shares of the whole; the best discount counts alone, but two halves leave two-halves; recovery is how much faster; against-undead is so many times the damage on top; immune is the armor it sets; view sets the View class named under For (mechanics/sight), which is the View number beside it; drain is the share of the damage of a blow. What an ability does for the side ends with the life of the hero. The school of magic in the text of Magic Academy was not found in the program. Only the races that can be played are here; the other rows are in the same table of the program. Read by Unreal (T728)."
+  "notes": "WBC2 program: table 0x616960 (116 rows of 80 bytes: name, race or class, points, whose, effect), skills and casting 0x543aa0, damage, armor, sight and what lasts for the side 0x434e10, prices and times 0x407740, assassination 0x51d610, life drain 0x51d730 and 0x519200, income 0x5272f0, trade 0x4ca150, recovery 0x512360, single skills 0x542e90 and 0x540740. Where its text differs, the program counts: Backstab costs 10, Wealth gives 2 of each resource, Hordemaster leaves out Shamans and Giants. A hero has at most 7 on offer (3 of his race, 4 of his class), so 8 is never reached. An ability with \"Waits for\" is shown and not sold, as nothing would come of it; take the word away when its system exists, and the row of Magery in the table of skills. Its rows below say what the program does with it. For: a skill; own (the hero); a unit id, more than one with spaces; research; a resource or all; side. Amounts: price, train-time and mana-time are shares of the whole; the best discount counts alone, but two halves leave two-halves; recovery is how much faster; against-undead is so many times the damage on top; immune is the armor it sets; view sets the View class named under For (mechanics/sight), which is the View number beside it; drain is the share of the damage of a blow. What an ability does for the side ends with the life of the hero. The school of magic in the text of Magic Academy was not found in the program. Only the races that can be played are here; the other rows are in the same table of the program. Read by Unreal (T728)."
 }

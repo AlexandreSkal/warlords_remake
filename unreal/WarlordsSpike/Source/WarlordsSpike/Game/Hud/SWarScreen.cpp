@@ -653,7 +653,7 @@ TSharedRef<SWidget> SWarScreen::HeroSheet()
 					]
 					+ SVerticalBox::Slot().AutoHeight()[Attributes]
 					+ SVerticalBox::Slot().AutoHeight()[ShownWhen([Now] { return Now().Points > 0; }, Words(TEXT("Points are spent after the match"), 15.f, FArt::Dim))]
-					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 26.f, 0.f, 4.f)[Title([] { return FString(TEXT("Skills")); }, 22.f, Pale)]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 12.f, 0.f, 4.f)[Title([] { return FString(TEXT("Skills")); }, 22.f, Pale)]
 					+ SVerticalBox::Slot().AutoHeight()[Skills]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)[ShownWhen([Now] { return !Now().Abilities.IsEmpty(); }, Words([Now] { return FString::Join(Now().Abilities, TEXT(", ")); }, 16.f, FArt::Gold, true))]
 				]
@@ -1137,6 +1137,9 @@ TSharedRef<SWidget> SWarScreen::HeroAtTheEnd()
 					const FWarButton* Now = Button();
 					return Now ? FString::Printf(TEXT("%s  %s\n%s"), *Now->Key.GetDisplayName(false).ToString(), *Now->Name, Now->bOn || Now->Why.StartsWith(TEXT("Waits")) || Now->Why.StartsWith(TEXT("After")) ? *Now->Why : *Now->Text) : FString();
 				};
+				const TSharedRef<STextBlock> Text = StaticCastSharedRef<STextBlock>(Words(Say, Pixels, [Button] { return Button() && Button()->bOn ? FArt::Green : Button() && Button()->Why.IsEmpty() ? FArt::Gold : FArt::Dim; }));
+				Text->SetWrapTextAt(Size.X - 16.f);
+				Text->SetJustification(ETextJustify::Center);
 				Row->AddSlot().AutoWidth().Padding(3.f)
 				[
 					ShownWhen([Button] { return Button() != nullptr; },
@@ -1145,7 +1148,7 @@ TSharedRef<SWidget> SWarScreen::HeroAtTheEnd()
 							SNew(SButton).ButtonStyle(&Art->Plain).IsFocusable(false).HAlign(HAlign_Center).VAlign(VAlign_Center).ContentPadding(FMargin(6.f, 2.f))
 							.OnClicked_Lambda([this, Button] { if (Button()) { Screen->Raise(Button()->Id); } return FReply::Handled(); })
 							[
-								Words(Say, Pixels, [Button] { return Button() && Button()->bOn ? FArt::Green : Button() && Button()->Why.IsEmpty() ? FArt::Gold : FArt::Dim; }, true)
+								Text
 							]
 						])
 				];
@@ -1153,7 +1156,7 @@ TSharedRef<SWidget> SWarScreen::HeroAtTheEnd()
 			All->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, First ? 0.f : 6.f, 0.f, 0.f)[Row];
 		}
 	};
-	Block(&WarHud::FGrowth::Buttons, WarHud::GrowthButtons, 4, {224.f, 58.f}, 15.f);
+	Block(&WarHud::FGrowth::Buttons, WarHud::GrowthButtons, 4, {224.f, 68.f}, 15.f);
 	Block(&WarHud::FGrowth::Skills, War::Skills, 5, {178.f, 46.f}, 14.f);
 	Block(&WarHud::FGrowth::Abilities, WarHud::AbilityButtons, 4, {224.f, 72.f}, 14.f);
 	return ShownWhen([this] { return !Screen->Growth().Lines.IsEmpty(); }, All);
@@ -1167,7 +1170,7 @@ TSharedRef<SWidget> SWarScreen::EndOfMatch()
 		SNew(SBorder).BorderImage(White()).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.6f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
-			SNew(SBox).WidthOverride(940.f)
+			SNew(SBox).WidthOverride(1010.f)
 			[
 				Framed(TEXT("menu"), 40.f,
 					SNew(SVerticalBox)

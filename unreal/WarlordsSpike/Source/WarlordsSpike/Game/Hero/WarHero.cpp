@@ -119,11 +119,18 @@ bool FWarHero::Buy(const FWarUnitType& Base, EWarAttribute What)
 	return true;
 }
 
+FString FWarHero::Waits(EWarSkill What)
+{
+	const FWarTable* Table = FWarCatalog::Get().Table(AbilitiesFile, TEXT("skills"));
+	const TArray<FString>* Row = Table ? RowOf(*Table, War::Name(What)) : nullptr;
+	return Row ? (*Row)[1] : FString();
+}
+
 int32 FWarHero::Price(const FWarUnitType& Base, EWarSkill What) const
 {
 	static const int32 Most = FWarCatalog::Get().Number(TEXT("hero-skills"), TEXT("most"));
 	static const int32 First = FWarCatalog::Get().Number(AbilitiesFile, TEXT("skill-price")), More = FWarCatalog::Get().Number(AbilitiesFile, TEXT("skill-price-more"));
-	return Class.IsNone() || Grown(Base).Skill(What) >= Most ? 0 : First + Extra[int32(What)] * More;
+	return Class.IsNone() || !Waits(What).IsEmpty() || Grown(Base).Skill(What) >= Most ? 0 : First + Extra[int32(What)] * More;
 }
 
 bool FWarHero::Buy(const FWarUnitType& Base, EWarSkill What)

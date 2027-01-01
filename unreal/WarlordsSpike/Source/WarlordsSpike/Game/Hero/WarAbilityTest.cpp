@@ -89,6 +89,7 @@ bool FWarHeroSkillsTest::RunTest(const FString&)
 	Hero.Points = 1000000;
 	while (Hero.Buy(Dwarf(), EWarSkill::Combat)) {}
 	TestTrue(TEXT("99 is the most"), Hero.Grown(Dwarf()).Combat == 99 && Cost(EWarSkill::Combat) == 0);
+	TestTrue(TEXT("Magery would do nothing yet"), Cost(EWarSkill::Magery) == 0 && !Hero.Buy(Dwarf(), EWarSkill::Magery));
 	Hero.Class = NAME_None;
 	TestEqual(TEXT("nothing without a class"), Cost(EWarSkill::Merchant), 0);
 	return true;

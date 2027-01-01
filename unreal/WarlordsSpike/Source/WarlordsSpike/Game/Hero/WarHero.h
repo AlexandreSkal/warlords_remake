@@ -43,6 +43,8 @@ struct WARLORDSSPIKE_API FWarHero
 	int32 Price(const FWarUnitType& Base, EWarAttribute What) const;
 	/** False when he cannot have it or pay for it. */
 	bool Buy(const FWarUnitType& Base, EWarAttribute What);
+	/** What the game has not got yet for a point of a skill to do something; empty when it is sold. */
+	static FString Waits(EWarSkill What);
 	/** The same for one more of a single skill. */
 	int32 Price(const FWarUnitType& Base, EWarSkill What) const;
 	bool Buy(const FWarUnitType& Base, EWarSkill What);

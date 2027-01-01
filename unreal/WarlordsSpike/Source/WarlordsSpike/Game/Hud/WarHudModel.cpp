@@ -1402,6 +1402,10 @@ WarHud::FGrowth WarHud::Growth(const UWarHeroes& Heroes)
 		{
 			const FString Name = War::Name(EWarSkill(Index));
 			PutPriced(Made.Skills, SkillKeys, FName(SkillId + Name), FString::Printf(TEXT("%s %d"), *Capital(FName(*Name)), Now.Skills[Index]), Hero->Price(Heroes.Base(), EWarSkill(Index)));
+			if (const FString Waits = FWarHero::Waits(EWarSkill(Index)); !Waits.IsEmpty())
+			{
+				Made.Skills.Last().Why = TEXT("Waits for ") + Waits;
+			}
 		}
 		for (const FWarAbility* Each : Hero->Offered(Heroes.Race()))
 		{
