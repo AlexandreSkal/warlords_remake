@@ -1,0 +1,280 @@
+{
+  "format": "warlords-mechanic",
+  "version": 1,
+  "id": "hero-items",
+  "name": "Items of the heroes",
+  "status": "implemented",
+  "category": "progression",
+  "summary": "What a hero wears and carries: seven places on his body and a backpack of four. An ordinary item adds up to three skill bonuses; 24 artifacts come in eight sets of three, and a whole set gives a power. Items come from chests, from the backpack of a fallen hero and from spells.",
+  "parameters": [
+    {
+      "id": "backpack",
+      "type": "number",
+      "default": 4,
+      "description": "Items he carries without wearing them."
+    },
+    {
+      "id": "chest",
+      "type": "number",
+      "default": 4,
+      "description": "Items a chest holds at most."
+    },
+    {
+      "id": "chest-reach",
+      "type": "number",
+      "default": 1,
+      "description": "Cells around a hero within which he can reach into a chest."
+    },
+    {
+      "id": "artifact-dice",
+      "type": "number",
+      "default": 200,
+      "description": "One item in so many is an artifact; a better one has a second chance."
+    },
+    {
+      "id": "most-in-all",
+      "type": "number",
+      "default": 9,
+      "description": "Bonuses an item has at most, added up."
+    },
+    {
+      "id": "treasure-sides",
+      "type": "number",
+      "default": 4,
+      "description": "One treasure in so many is a chest. The others are resource carts, which the game does not have yet."
+    },
+    {
+      "id": "most-in-treasure",
+      "type": "number",
+      "default": 2,
+      "description": "A chest on the map holds 1 to so many items."
+    },
+    {
+      "id": "better-percent",
+      "type": "number",
+      "default": 10,
+      "description": "Chance in 100 that an item of such a chest is a better one."
+    },
+    {
+      "id": "other-maps",
+      "type": "number",
+      "default": 2,
+      "description": "Treasures on a map whose size is not in the table, as WBC2 has it."
+    },
+    {
+      "id": "computer-better",
+      "type": "number",
+      "default": 45,
+      "description": "An item of the hero of a computer is a better one when two dice of his level and 2, and 1 more, reach this."
+    },
+    {
+      "id": "choices",
+      "type": "number",
+      "default": 4,
+      "description": "Items a spell lets him choose from, each of another kind."
+    },
+    {
+      "id": "tries",
+      "type": "number",
+      "default": 500,
+      "description": "How often an item is thrown until it has the bonuses the spell asks for."
+    },
+    {
+      "id": "better-from",
+      "type": "number",
+      "default": 6,
+      "description": "From so many bonuses on a spell throws better items."
+    },
+    {
+      "id": "both-drains",
+      "type": "number",
+      "default": 0.5,
+      "description": "Share of the damage that heals him when he has the ability Vampirism and the whole Vampire's Treasure."
+    },
+    {
+      "id": "set",
+      "type": "number",
+      "default": 3,
+      "description": "Artifacts of a whole set."
+    }
+  ],
+  "tables": [
+    {
+      "id": "places",
+      "name": "Where he wears what, in this order",
+      "columns": ["Place", "Name", "Kinds"],
+      "rows": [
+        ["head", "Head", "helm crown"],
+        ["body", "Body", "armor necklace"],
+        ["weapon", "Weapon", "sword staff"],
+        ["hand", "Other hand", "shield banner"],
+        ["ring-1", "Ring", "ring gem"],
+        ["ring-2", "Ring", "ring gem"],
+        ["boots", "Boots", "boots"]
+      ]
+    },
+    {
+      "id": "kinds",
+      "name": "Kinds of item, and the skills each favours with the most of each (a d10 picks the kind)",
+      "columns": ["Kind", "Name", "First", "Second", "Third", "Most of the first", "Most of the second", "Most of the third"],
+      "rows": [
+        ["sword", "Sword", "combat", "morale", "command", 5, 4, 3],
+        ["staff", "Staff", "merchant", "magery", "spells", 3, 4, 5],
+        ["armor", "Armor", "combat", "health", "resistance", 4, 3, 4],
+        ["necklace", "Necklace", "magery", "health", "conversion", 5, 3, 4],
+        ["shield", "Shield", "health", "resistance", "combat", 5, 4, 3],
+        ["ring", "Ring", "", "", "", 5, 0, 0],
+        ["crown", "Crown", "command", "merchant", "conversion", 5, 4, 3],
+        ["helm", "Helm", "combat", "resistance", "training", 5, 4, 3],
+        ["banner", "Banner", "morale", "command", "conversion", 4, 3, 5],
+        ["boots", "Boots", "speed", "training", "", 5, 4, 0]
+      ]
+    },
+    {
+      "id": "powers",
+      "name": "Bonuses, and the words for a name: one for below 0, then for 1 to 5",
+      "columns": ["Skill", "Before", "Before: 1", "2", "3", "4", "5", "After", "After: 1", "2", "3", "4", "5"],
+      "rows": [
+        ["combat", "Cursed", "Iron", "Steel", "Golden", "Mithril", "Adamantine", "Fumbling", "Sharpness", "Accuracy", "Striking", "Pain", "Death"],
+        ["health", "Diseased", "Iron", "Steel", "Golden", "Mithril", "Adamantine", "Sickness", "Will", "Bulls", "Bears", "Golems", "Leviathans"],
+        ["training", "Cursed", "Mind", "Mind", "Brilliant", "Sage's", "Sage's", "Stupidity", "Learning", "Learning", "Scholars", "Wisdom", "Wisdom"],
+        ["conversion", "Cursed", "Smooth", "Smooth", "Charismatic", "Charismatic", "Eminent", "Hatred", "Influence", "Influence", "Peace", "Peace", "Joining"],
+        ["speed", "Heavy", "Silver", "Silver", "Quicksilver", "Quicksilver", "Lightning", "Slowness", "Speed", "Speed", "Quickness", "Quickness", "Mercury"],
+        ["resistance", "Cursed", "Dark", "Dark", "Night", "Night", "Black", "Attraction", "Warding", "Warding", "Abjuration", "Abjuration", "Anti-Magic"],
+        ["morale", "Cursed", "Resolute", "Resolute", "Steadfast", "Steadfast", "Glorious", "Fear", "Hope", "Hope", "Victory", "Victory", "Glory"],
+        ["magery", "Cursed", "Blue", "Blue", "Azure", "Azure", "Sapphire", "Oblivion", "Magic", "Magic", "Magic", "Magic", "Archmagery"],
+        ["spells", "Cursed", "White", "White", "Argent", "Argent", "Diamond", "Damping", "Spells", "Spells", "Mastery", "Mastery", "Grandmastery"],
+        ["command", "Cursed", "Glowing", "Glowing", "Shining", "Shining", "Glorious", "Separation", "Light", "Light", "Radiance", "Radiance", "Corruscation"],
+        ["merchant", "Knave's", "Knight's", "Knight's", "Queens", "Queens", "King's", "Loss", "Bargaining", "Bargaining", "Profit", "Profit", "Freedom"]
+      ]
+    },
+    {
+      "id": "people",
+      "name": "Whose an item with three bonuses was",
+      "columns": ["Name"],
+      "rows": [
+        ["Congara"],
+        ["Manvalia"],
+        ["Voltokia"],
+        ["Gronkor"],
+        ["Manran"],
+        ["Vulkan"],
+        ["Aurumyx"],
+        ["Iliumfur"],
+        ["Rajdhoran"],
+        ["Keldhula"],
+        ["Khodhula"],
+        ["Zhurdhula"],
+        ["Ghozhad"],
+        ["Kharia"],
+        ["Zhadhul"],
+        ["Damrynth"],
+        ["Kyrrathi"],
+        ["Treiona"],
+        ["Damrath"],
+        ["Eldros"],
+        ["Lynion"],
+        ["Mintberry"],
+        ["Oakthorn"],
+        ["Vinedew"],
+        ["Akhgor"],
+        ["Dhusdorn"],
+        ["Dhustrul"],
+        ["Efwyna"],
+        ["Quashoula"],
+        ["Zulpela"],
+        ["Alrall"],
+        ["Arman"],
+        ["Monbar"],
+        ["Hilman"],
+        ["Rannon"],
+        ["Viltrik"]
+      ]
+    },
+    {
+      "id": "artifacts",
+      "name": "Artifacts",
+      "columns": ["Artifact", "Name", "Kind", "Skill", "Bonus", "Set"],
+      "rows": [
+        ["sirians-greatsword", "Sirian's Greatsword", "sword", "combat", 6, "sirian"],
+        ["sirians-shield", "Sirian's Shield", "shield", "resistance", 6, "sirian"],
+        ["sirians-breastplate", "Sirian's Breastplate", "armor", "health", 6, "sirian"],
+        ["flamestaff", "The Flamestaff", "staff", "combat", 6, "fire"],
+        ["flametorc", "The Flametorc", "necklace", "resistance", 6, "fire"],
+        ["flamecrown", "The Flamecrown", "crown", "merchant", 6, "fire"],
+        ["iceblade", "The Iceblade", "sword", "combat", 6, "ice"],
+        ["iceshield", "The Iceshield", "shield", "resistance", 6, "ice"],
+        ["icehelm", "The Icehelm", "helm", "magery", 6, "ice"],
+        ["snakeblade", "The Snakeblade", "sword", "combat", 6, "serpent"],
+        ["snakeskin-boots", "The Snakeskin Boots", "boots", "speed", 6, "serpent"],
+        ["snakestone-gem", "The Snakestone Gem", "necklace", "training", 6, "serpent"],
+        ["dwarven-shortblade", "The Dwarven Shortblade", "sword", "combat", 6, "dwarven"],
+        ["dwarven-emblem", "The Dwarven Emblem", "banner", "morale", 6, "dwarven"],
+        ["dwarven-mail", "The Dwarven Mail", "armor", "resistance", 6, "dwarven"],
+        ["staff-of-elvenkind", "The Staff of Elvenkind", "staff", "magery", 6, "elven"],
+        ["boots-of-elvenkind", "The Boots of Elvenkind", "boots", "speed", 6, "elven"],
+        ["crown-of-elvenkind", "The Crown of Elvenkind", "crown", "command", 6, "elven"],
+        ["vampiric-blade", "The Vampiric Blade", "sword", "combat", 6, "vampire"],
+        ["vampiric-standard", "The Vampiric Standard", "banner", "conversion", 6, "vampire"],
+        ["vampiric-medallion", "The Vampiric Medallion", "necklace", "command", 6, "vampire"],
+        ["elcors-wand", "Elcor's Wand", "staff", "magery", 6, "elcor"],
+        ["elcors-amulet", "Elcor's Amulet", "necklace", "morale", 6, "elcor"],
+        ["elcors-standard", "Elcor's Standard", "banner", "training", 6, "elcor"]
+      ]
+    },
+    {
+      "id": "sets",
+      "name": "What a whole set gives",
+      "columns": ["Set", "Name", "Gives", "Amount", "Says"],
+      "rows": [
+        ["sirian", "Treasure of Sirian", "experience", 2, "His experience for a match counts twice"],
+        ["fire", "Treasure of Fire", "immune-fire", 9, "Fire does him no harm"],
+        ["ice", "Treasure of Ice", "immune-magic", 9, "Magic does him no harm"],
+        ["serpent", "Serpentine Treasure", "assassin", 10, "10 in 100 of his blows kill outright"],
+        ["dwarven", "Dwarven Treasure", "garrison", 3, "He gives a building he is in three times as much"],
+        ["elven", "Elven Treasure", "mana-level", 3, "His mana returns in a third of the time"],
+        ["vampire", "Vampire's Treasure", "drain", 0.3334, "His blows drain a third of their damage as life"],
+        ["elcor", "Elcor's Treasure", "recovery-level", 3, "Recovers in a third of the time; no poison or disease"]
+      ]
+    },
+    {
+      "id": "treasures",
+      "name": "Treasures on a map: a die of so many sides less 1",
+      "columns": ["Cells across", "Sides"],
+      "rows": [
+        [64, 2],
+        [128, 3],
+        [192, 5],
+        [256, 7]
+      ]
+    },
+    {
+      "id": "computer-items",
+      "name": "Items in the backpack of the hero of a computer, by a d10",
+      "columns": ["From", "Items"],
+      "rows": [
+        [1, 0],
+        [3, 1],
+        [8, 2],
+        [10, 3]
+      ]
+    },
+    {
+      "id": "times",
+      "name": "What is left of a time by its level",
+      "columns": ["Level", "One part in"],
+      "rows": [
+        [0, 1],
+        [1, 1.5],
+        [2, 2],
+        [3, 3],
+        [4, 4],
+        [5, 5],
+        [6, 6],
+        [7, 7],
+        [8, 8]
+      ]
+    }
+  ],
+  "notes": "WBC2 program: places 0x557c80, what counts 0x408380 (worn items only), sets 0x4082f0, a random item 0x43a2c0, names 0x4382f0 and 0x438970, chests 0x574760, the chest beside a hero 0x556c30, the backpack of the fallen 0x49dc80, the hero of a computer 0x424c80, items of spells 0x564860 and 0x565710, times 0x511fc0 and 0x512360. Artifacts: Item.cfg. A bonus is added where the skill is used, never to the sheet, so the panel shows it as +n; that of Combat adds no damage, that of Health no hits (only recovery), that of Training no experience of the hero. The bonus 'spells' counts in every sphere he has. Negative bonuses are WBC2's. Ours: WBC2 puts a name together from syllables for an item with three bonuses; here it comes from a list made from the same syllables. Resource carts, shops and the gold value of items are not in the game. Read by Unreal (T731)."
+}
