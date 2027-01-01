@@ -215,6 +215,23 @@ bool FWarItemsKeptTest::RunTest(const FString&)
 		const UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, Heroes.Own());
 		TestEqual(TEXT("and he fights with it"), Test.Combat.Fighter(*Hero).Combat, 14);
 	}
+	// A hero saved before there were items: the same file, without that name in it.
+	TArray<uint8> File;
+	if (TestTrue(TEXT("the file is there"), UGameplayStatics::LoadDataFromSlot(File, Slot, 0)))
+	{
+		const ANSICHAR Name[] = "Items";
+		int32 Found = 0;
+		for (int32 Index = 0; Index + int32(sizeof(Name)) <= File.Num(); ++Index)
+		{
+			if (FMemory::Memcmp(&File[Index], Name, sizeof(Name)) == 0) { File[Index] = 'X'; ++Found; }
+		}
+		TestTrue(TEXT("with the name of the items"), Found > 0);
+		UGameplayStatics::SaveDataToSlot(File, Slot, 0);
+		FMagicWorld Test;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		Heroes.Open(1, TEXT("dwarf-hero"), Slot);
+		TestTrue(TEXT("an old hero loads as he was, with nothing on him"), Heroes.Own()->Experience == 5 && Heroes.Own()->Items.IsEmpty());
+	}
 	UGameplayStatics::DeleteGameInSlot(Slot, 0);
 	return true;
 }

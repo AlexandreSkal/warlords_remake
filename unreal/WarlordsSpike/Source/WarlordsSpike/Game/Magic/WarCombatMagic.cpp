@@ -7,6 +7,7 @@
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Economy/WarMine.h"
+#include "Game/Hero/WarItems.h"
 #include "Game/Magic/WarMagic.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -198,6 +199,10 @@ FString UWarCombat::WhyNotCast(const UWarUnit& Hero, const FWarSpell& Spell) con
 		const FWarUnitType* Type = FWarCatalog::Get().Unit(Spell.More);
 		return Side && Type && Side->ArmyUsed + Type->ArmyPoints <= Side->ArmyLimit ? FString() : FString(TEXT("You have no room for new units"));
 	}
+	if (Spell.Does == TEXT("make-item") && GetWorld()->GetSubsystem<UWarItems>()->Offered(Hero.GetSide()))
+	{
+		return TEXT("He has an item to choose first");
+	}
 	// The wall would not know that he has left.
 	return Hero.Upon() && (Spell.Does == TEXT("home") || Spell.Does == TEXT("blink")) ? FString(TEXT("He has to come down from the wall first")) : FString();
 }
@@ -282,6 +287,7 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 		else { Weather.Darken(Spell.More == TEXT("night-storm")); }
 		return;
 	}
+	if (Does == TEXT("make-item")) { GetWorld()->GetSubsystem<UWarItems>()->Offer(Unit.GetSide(), Points, Spell.Mana); return; }
 	if (Does == TEXT("gem")) { Rules.SetGem(Unit.GetSide(), Points); return; }
 	if (Does == TEXT("dig")) { Rules.Dig(Unit.GetSide(), Points, Lasts); return; }
 	if (Does == TEXT("freeze-magic")) { Rules.FreezeMagic(Points, Lasts); return; }
