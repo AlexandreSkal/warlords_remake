@@ -2,13 +2,14 @@
 import { button, el, empty, link, main } from '../dom.js';
 import { heading, missing } from '../components/page.js';
 import { artUrl, loadArt, mediaUrl } from '../art-data.js';
-import { loops, motionClips, motionUrl, pairOf, phaseAt, rateOf, strideOf } from '../motion.js';
+import { sweep } from '../motion-dust.js';
+import { loops, motionClips, motionUrl, pairOf, phaseAt, rateOf, roundAt, strideOf } from '../motion.js';
 
 const speeds = [[1, 'Game speed'], [0.5, 'Half'], [0.25, 'Quarter']];
 const views = ['Game', 'Front', 'Side', 'Back', 'Top'];
 const pressed = (group, chosen) => group.forEach((node, value) => node.setAttribute('aria-pressed', String(value === chosen)));
 
-async function player(stage, url, name, room) {
+async function player(stage, url, name, room, dustSize) {
   const THREE = await import('/vendor/build/three.module.js');
   const { loadModel, mountModel } = await import('../viewer.js');
   const loaded = await loadModel(url, { prefix: '/art-media/' });
@@ -16,7 +17,7 @@ async function player(stage, url, name, room) {
   const [clip] = loaded.animations;
   if (!clip) throw new Error('This file has no movement.');
   stage.replaceChildren();
-  const viewer = mountModel(stage, loaded, { label: 'Movement: ' + name, room });
+  const viewer = mountModel(stage, loaded, { label: 'Movement: ' + name, room, reflect: true });
   if (!viewer) throw new Error('WebGL unavailable.');
   const mixer = new THREE.AnimationMixer(loaded.scene);
   const action = mixer.clipAction(clip);
@@ -26,15 +27,29 @@ async function player(stage, url, name, room) {
   loaded.scene.traverse(node => { node.frustumCulled = false; });
   const floor = new THREE.GridHelper(12, 24, 0x6f8794, 0x33444f);
   viewer.scene.add(floor);
+  const dust = dustSize ? await dustOf(loaded.scene, share => { mixer.setTime(Math.min(share, 0.9999) * clip.duration); }, dustSize) : null;
+  if (dust) viewer.scene.add(dust.node);
   viewer.preset('Game');
-  return { viewer, seconds: clip.duration,
+  return { viewer, seconds: clip.duration, dust,
     // share: 0 to 1 of the clip; the ground goes back under a walk, so a foot that slides is seen.
-    show(share, stride) {
+    show(share, stride, moment) {
       action.paused = false;
       mixer.setTime(Math.min(share, 0.9999) * clip.duration);
       floor.position.z = -((share * stride) % 1);
+      dust?.show(moment);
       viewer.draw();
     } };
+}
+
+// The dust the piece in the hand raises on its way through the clip; its times are shares of the clip until `pace` gives the seconds.
+async function dustOf(scene, goTo, size) {
+  const { dustNode, pieceOf } = await import('../dust-view.js');
+  const piece = pieceOf(scene);
+  if (!piece) return null;
+  const way = Array.from({ length: 401 }, (_, step) => { goTo(step / 400); return { t: step / 400, ...piece.place() }; });
+  const view = dustNode();
+  return { node: view.node, show: moment => view.show(moment),
+    pace(seconds) { view.set(sweep(way.map(point => ({ ...point, t: point.t * seconds })), size)); } };
 }
 
 export default async function render({ race, unit }) {
@@ -44,6 +59,10 @@ export default async function render({ race, unit }) {
   main.append(el('p', {}, link('Back to ' + art.name, artUrl(art.race, art.unit))));
   const clips = motionClips(art);
   if (!clips.length) return main.append(empty('No movement with a 3D model yet.'));
+
+  const settings = await fetch('/api/effects/settings').then(response => (response.ok ? response.json() : {})).catch(() => ({}));
+  const dustSize = settings.sweeps?.[art.unit] ?? 0;
+  let dusty = true;
 
   const asked = Object.fromEntries(new URLSearchParams(location.search));
   let clip = clips.find(entry => entry.name === asked.clip) ?? clips[0];
@@ -59,6 +78,11 @@ export default async function render({ race, unit }) {
   const clipButtons = new Map(clips.map(entry => [entry.name, button(entry.name, () => choose(entry), { class: 'quiet' })]));
   const speedButtons = new Map(speeds.map(([value, label]) => [value, button(label, () => { speed = value; pressed(speedButtons, value); }, { class: 'quiet' })]));
   const viewButtons = views.map(view => button(view, () => { for (const entry of Object.values(players)) entry.viewer.preset(view); }, { class: 'quiet' }));
+  const dustButton = button('Dust', () => {
+    dusty = !dusty;
+    dustButton.setAttribute('aria-pressed', String(dusty));
+    for (const entry of Object.values(players)) if (entry.dust) entry.dust.node.visible = dusty;
+  }, { class: 'quiet', 'aria-pressed': 'true' });
   const sides = Object.fromEntries([['before', 'Before'], ['after', 'After']].map(([id, label]) => {
     const select = el('select', { id: 'motion-' + id });
     const stage = el('div', { class: 'motion-stage' });
@@ -68,7 +92,7 @@ export default async function render({ race, unit }) {
   }));
   const group = (label, nodes) => el('div', { class: 'actions', role: 'group', 'aria-label': label }, nodes);
   main.append(el('div', { class: 'motion-controls' }, group('Movement', [...clipButtons.values()]), play,
-    group('Speed', [...speedButtons.values()]), group('View', viewButtons)),
+    group('Speed', [...speedButtons.values()]), group('View', viewButtons), dustSize ? dustButton : null),
   el('div', { class: 'motion-pair' }, sides.before.node, sides.after.node), time_,
   el('p', { id: 'model-orbit-help', class: 'muted' }, 'Both play in the time they take in the match. Drag to turn, pinch or use the wheel to zoom, or focus one and use the arrow keys.'));
   pressed(speedButtons, speed);
@@ -102,10 +126,12 @@ export default async function render({ race, unit }) {
       const file = version.files.find(entry => entry.kind === 'model');
       try {
         const made = await player(side.stage, mediaUrl(art, clip.key, version.id, file.name), side.label,
-          (loops(clip.name) ? 1 : 1.35) * (innerWidth < 700 ? 0.75 : 1)); // A blow needs room, a phone has little.
+          (loops(clip.name) ? 1 : 1.35) * (innerWidth < 700 ? 0.75 : 1), loops(clip.name) ? 0 : dustSize); // A blow needs room, a phone has little.
         if (!made) return;
         if (mine !== turn) { made.viewer.dispose(); return; }
         players[id] = made;
+        made.dust?.pace(lasts(id));
+        if (made.dust) made.dust.node.visible = dusty;
         made.viewer.onMove(() => {
           const other = players[id === 'before' ? 'after' : 'before'];
           if (other && !load.following) { load.following = true; other.viewer.setPose(made.viewer.pose()); load.following = false; }
@@ -126,7 +152,7 @@ export default async function render({ race, unit }) {
     if (playing) time += Math.min(now - last, 100) / 1000 * speed;
     last = now;
     for (const [id, entry] of Object.entries(players)) {
-      entry.show(phaseAt(time, lasts(id), loops(clip.name)) / lasts(id), strideOf(clip, pair[id]));
+      entry.show(phaseAt(time, lasts(id), loops(clip.name)) / lasts(id), strideOf(clip, pair[id]), roundAt(time, lasts(id)));
     }
     if (playing && Object.keys(players).length) time_.value = String(Math.round(phaseAt(time, longest(), loops(clip.name)) / longest() * 1000));
     requestAnimationFrame(frame);

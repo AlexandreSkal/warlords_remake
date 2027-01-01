@@ -1046,7 +1046,7 @@
       ]
     },
     "rig/body": {
-      "approved": "v002",
+      "approved": "v004",
       "status": "review",
       "requests": [],
       "versions": [
@@ -1258,11 +1258,67 @@
             "result": "pass",
             "reason": "kit/verify.py passes; before (top) and after (bottom) looked at"
           }
+        },
+        {
+          "id": "v005",
+          "created": "2027-01-01T15:01:26.000Z",
+          "author": "claude",
+          "note": "Finer armour: six times more texture on him, worn gold with rim and rivets, mail and leather seen again. Same shape and bones",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "rig-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 827865,
+              "sha256": "6478c929f77a5391d5b6146374ca0a34c02a3ff7497c09374175b0872f2a2a77"
+            },
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 8874640,
+              "sha256": "67b1bac022b08e8e6a38ca77ed929e5919d1c6d25bd320df208e7babca76f8a8"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 9178280,
+              "sha256": "fb426ad4a8233110a6d2fae732f86f8ad65aaa61a7ef28e5832e7397f9073cbc"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 7747324,
+              "sha256": "c469e80badcdb3105bbeb38ee038eb59bbc37cc344a3bbd87c20a9abdaabcf94"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "1bb93e9a50e5dd14e765dca6e94e2aca9fe6ecabf0a38e44fc7d3684ff89f0f2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/orcs/giant/light/finish.py"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "Before above, after below, same light. Texture used 64 percent instead of 10; gold after the approved concept"
+          },
+          "sources": [
+            "model/light@v004"
+          ],
+          "code": "VA03"
         }
       ]
     },
     "animation/walk": {
-      "approved": "v004",
+      "approved": "v005",
       "status": "review",
       "requests": [],
       "versions": [
@@ -1512,6 +1568,52 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v006",
+          "created": "2027-01-01T15:01:26.823Z",
+          "author": "claude",
+          "note": "The approved walk with the finer armour",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 114492,
+              "sha256": "4352c8518b4a975ad35fb0cfdee930ab1a8a38e7668c37c8075ba7c9dbe7f659"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 935844,
+              "sha256": "595a0d996746c2c1eac520158fb4a2cf084fa8fcc106188ca4b148966d9be5ae"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 210604,
+              "sha256": "7212905cb9d2e49cc97795d8ef9978fcd8efd07317bc5badf59dce3afc203579"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 0.958,
+              "stride": 2.16
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -1726,7 +1828,7 @@
       ]
     },
     "animation/attack": {
-      "approved": "v002",
+      "approved": "v007",
       "status": "review",
       "requests": [],
       "versions": [
@@ -2066,6 +2168,52 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v008",
+          "created": "2027-01-01T15:01:26.315Z",
+          "author": "claude",
+          "note": "The approved blow with the finer armour; the mace 4 to 9 cm lower where it strikes, so that it scrapes the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152885,
+              "sha256": "5acea04490bb1548db11e39f592135f132aea8fc477d0cd5d960764ce22861fb"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 943456,
+              "sha256": "0c4b5ea59c9cbb3c0713e022d3168a2858430711ae50be3784ba8af58080e36e"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264060,
+              "sha256": "6bafcc73a5fc9f26009555caf35d72b4e85fc7cd6dc71bdc5807850040d7e860"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA03"
         }
       ]
     },
@@ -2385,7 +2533,7 @@
       ]
     },
     "animation/attack-back": {
-      "approved": null,
+      "approved": "v003",
       "status": "review",
       "requests": [],
       "versions": [
@@ -2523,12 +2671,58 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v004",
+          "created": "2027-01-01T15:01:26.489Z",
+          "author": "claude",
+          "note": "The approved blow with the finer armour; the mace 4 to 9 cm lower where it strikes, so that it scrapes the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackBack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 115582,
+              "sha256": "8358674918e4af60e99b22da238ee6cd0d0717beb8ceae02f328372cba99c1f1"
+            },
+            {
+              "name": "AttackBack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 943456,
+              "sha256": "64576aff7e941877ad1250c1c564936f06b866782b96e50e6f60cdafe90ca148"
+            },
+            {
+              "name": "A_Giant_AttackBack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264060,
+              "sha256": "b91978edc4a02f015a1711e30f7ab79f5bfeb27a61cb7bcb055b7da159c13723"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA01"
         }
       ],
       "title": "Attack, the other way"
     },
     "animation/attack-show": {
-      "approved": null,
+      "approved": "v001",
       "status": "review",
       "requests": [],
       "versions": [
@@ -2575,6 +2769,51 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v002",
+          "created": "2027-01-01T15:01:26.655Z",
+          "author": "claude",
+          "note": "The approved blow with the finer armour; the mace 4 to 9 cm lower where it strikes, so that it scrapes the ground",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackShow-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 152885,
+              "sha256": "5acea04490bb1548db11e39f592135f132aea8fc477d0cd5d960764ce22861fb"
+            },
+            {
+              "name": "AttackShow.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 1034956,
+              "sha256": "2f11ae2136c415bc5b5c46813c76528194bf3a0c2484fd39fb5403548069add0"
+            },
+            {
+              "name": "A_Giant_AttackShow.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 734268,
+              "sha256": "fd56d8d81eaa20d8b3d17bd1b4cf3449ca874e61e7469ae8e197f56ea3e54aa2"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 6.46
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA01"
         }
       ],
       "title": "Four blows in a row"

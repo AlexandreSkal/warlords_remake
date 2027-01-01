@@ -34,6 +34,7 @@ test('two versions of a movement play side by side, and can be slowed down and s
   await expect(before.getByRole('combobox')).toHaveValue('v001');
   await expect(after.getByRole('combobox')).toHaveValue('v002');
   for (const side of [before, after]) await expect(side.locator('canvas')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Dust' })).toHaveCount(0); // Only units that the settings of the effects name.
   const moment = page.getByRole('slider', { name: 'Moment of the movement' });
   const start = await moment.inputValue();
   await expect.poll(() => moment.inputValue()).not.toBe(start);
@@ -45,6 +46,23 @@ test('two versions of a movement play side by side, and can be slowed down and s
   expect(await moment.inputValue()).toBe(held);
   await after.getByRole('combobox').selectOption('v001');
   await expect(page).toHaveURL(/after=v001$/);
+});
+
+test('a unit that sweeps the ground shows its dust, and it can be switched off', async ({ page }) => {
+  await page.route('**/api/effects/settings', route => route.fulfill({ json: { sweeps: { sweeper: 1 } } }));
+  await newArt(page, 'sweeper', 'Sweeper');
+  await page.evaluate(async data => {
+    const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+    const response = await fetch('/api/art/rangers/sweeper/animation/attack/files?name=Attack.glb',
+      { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
+    if (!response.ok) throw new Error(await response.text());
+  }, glb().toString('base64'));
+  await page.goto('/production/art/rangers/sweeper/motion');
+  const dust = page.getByRole('button', { name: 'Dust' });
+  await expect(dust).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('region', { name: 'After' }).locator('canvas')).toBeVisible(); // No piece in the hand: no dust, no error.
+  await dust.click();
+  await expect(dust).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('on a phone both versions stay side by side and fit the screen', async ({ page }) => {

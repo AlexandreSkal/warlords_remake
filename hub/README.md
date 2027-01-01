@@ -471,6 +471,8 @@ shown. Unit pages link to it from the Art pipeline panel.
 the newest, at the speed of the match, half or a quarter, from the camera of the game or any side. The address keeps clip and versions.
 It needs the `<Clip>.glb` of each version. Give the time of the match with `--tool '{"provider":"blender","clip":{"seconds":1.1}}'`; a walk
 also has `stride`, metres in one loop, and the floor goes by under it. Logic in `public/motion.js`, page in `public/pages/motion.js`.
+Units under `sweeps` in `content/effects/settings.json` raise dust where their weapon scrapes the ground (`public/motion-dust.js`, drawn by
+`public/dust-view.js`); the button "Dust" hides it.
 
 ## Shared parts
 

@@ -13,12 +13,14 @@ export async function loadEffects(content) {
 
 export async function effectsRoute(request, response, pathname, searchParams, { json, content, media }) {
   if (!['GET', 'HEAD'].includes(request.method)) return false;
-  if (pathname === '/api/effects') {
+  // The settings are those the game reads, for the pages that show the same effect (T727).
+  const path = { '/api/effects': effectsPath, '/api/effects/settings': 'effects/settings.json' }[pathname];
+  if (path) {
     try {
-      json(response, 200, await loadEffects(content));
+      json(response, 200, JSON.parse(await readFile(join(content, path), 'utf8')));
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
-      json(response, 500, { error: 'Could not read ' + effectsPath + '.' });
+      json(response, 500, { error: 'Could not read ' + path + '.' });
     }
     return true;
   }
