@@ -57,8 +57,8 @@ public:
 	void ToggleFog();
 	bool IsOn() const { return Kind != EWarFog::None; }
 
-	/** How far a body sees from its edge, in cm. */
-	static float Of(const UWarBody& Body);
+	/** How far a body sees from its edge, in cm; bResearch: with what its side has learned. */
+	static float Of(const UWarBody& Body, bool bResearch = true);
 	/** Now, or up to a fifth of a second ago. */
 	bool Sees(int32 Side, const FVector& Place) const;
 	/** Its own a side always sees. */

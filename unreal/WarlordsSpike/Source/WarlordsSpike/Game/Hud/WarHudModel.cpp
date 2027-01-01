@@ -190,12 +190,57 @@ namespace
 		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Combat(Match).Berserk(Unit) ? FString(TEXT("Berserk")) : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
 	}
 
-	/** What day, night and rain give or take stands beside it. */
-	FString CombatText(const UWarMatch& Match, const UWarUnit& Unit)
+	/**
+	 * "50 +5" or "15 -3", as the panel of WBC2 (0x4d58a0): first what it has of its own, then all that is not:
+	 * research, hero, spells, illness and sky in one number.
+	 */
+	FString Beside(int32 Own, int32 Now)
 	{
-		const int32 Sky = Match.GetWorld()->GetSubsystem<UWarWeather>()->CombatOf(Unit);
-		const FString OnPaper = FString::FromInt(Unit.UnitType().Combat + Unit.MoreCombat + FMath::RoundToInt32(Works(Match).Learned(Unit.GetSide(), TEXT("combat"), &Unit)));
-		return Sky ? FString::Printf(TEXT("%s (%+d)"), *OnPaper, Sky) : OnPaper;
+		return Now == Own ? FString::FromInt(Own) : FString::Printf(TEXT("%d %+d"), Own, Now - Own);
+	}
+
+	/** The values of its sheet and its levels; the others are those of UWarCombat::Fighter. */
+	FWarFighter OwnValues(const UWarUnit& Unit)
+	{
+		FWarFighter Own = WarRules::OnPaper(Unit.UnitType());
+		Own.Combat += Unit.MoreCombat;
+		Own.Speed += Own.Speed > 0.f ? Unit.MoreSpeed : 0;
+		return Own;
+	}
+
+	FString DamageText(const FWarFighter& Own, const FWarFighter& Now)
+	{
+		return Beside(Own.Damage, Now.Damage) + TEXT(" ") + War::Name(Now.DamageType);
+	}
+
+	/** "P2 S2 C2 F2 M4 +1": one bonus for all, or each with its own when they differ. */
+	FString ArmorText(const FWarFighter& Own, const FWarFighter& Now)
+	{
+		static constexpr TPair<EWarDamage, TCHAR> Kinds[] = {{EWarDamage::Piercing, 'P'}, {EWarDamage::Slashing, 'S'}, {EWarDamage::Crushing, 'C'}, {EWarDamage::Fire, 'F'}, {EWarDamage::Magic, 'M'}};
+		const auto More = [&](int32 Kind) { return Now.Armor[Kind] - Own.Armor[Kind]; };
+		bool bSame = true;
+		for (int32 Kind = 1; Kind < War::DamageTypes; ++Kind)
+		{
+			bSame &= More(Kind) == More(0);
+		}
+		TArray<FString> Parts;
+		for (const TPair<EWarDamage, TCHAR>& Each : Kinds)
+		{
+			const int32 Kind = int32(Each.Key);
+			Parts.Add(FString::Printf(TEXT("%c%d"), Each.Value, Own.Armor[Kind]) + (!bSame && More(Kind) ? FString::Printf(TEXT("%+d"), More(Kind)) : FString()));
+		}
+		if (bSame && More(0))
+		{
+			Parts.Add(FString::Printf(TEXT("%+d"), More(0)));
+		}
+		return FString::Join(Parts, TEXT(" "));
+	}
+
+	/** In cells. */
+	FString ViewText(const UWarBody& Body)
+	{
+		const auto Cells = [&](bool bResearch) { return FMath::RoundToInt32(UWarSight::Of(Body, bResearch) / War::Cell); };
+		return Beside(Cells(false), Cells(true));
 	}
 
 	void DescribeUnit(const UWarMatch& Match, const UWarUnit& Unit, FWarPanel& Panel)
@@ -203,16 +248,19 @@ namespace
 		const FWarUnitType& Type = Unit.UnitType();
 		Panel.Kind = FWarPanel::EKind::Unit;
 		Panel.bHero = Unit.Has(HudHeroTag);
+		const FWarFighter Own = OwnValues(Unit), Now = Combat(Match).Fighter(Unit);
 		Panel.Lines = {
-			{TEXT("Combat"), CombatText(Match, Unit)},
+			{TEXT("Combat"), Beside(Own.Combat, Now.Combat)},
 			{TEXT("Hits"), HitsText(Unit)},
-			{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Unit.SpeedPoints()))},
-			{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Type.Damage, War::Name(Type.DamageType))},
+			{TEXT("Speed"), Beside(FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed))},
+			{TEXT("Damage"), DamageText(Own, Now)},
 		};
 		if (Type.Range)
 		{
-			Panel.Lines.Add({TEXT("Range"), FString::FromInt(Type.Range)});
+			Panel.Lines.Add({TEXT("Range"), Beside(Own.Range, Now.Range)});
 		}
+		Panel.Lines.Add({TEXT("Armor"), ArmorText(Own, Now)});
+		Panel.Lines.Add({TEXT("View"), ViewText(Unit)});
 		if (const FName Ill = Combat(Match).Illness(Unit); !Ill.IsNone())
 		{
 			const int32 Less = Combat(Match).Weakened(Unit);
@@ -290,12 +338,14 @@ namespace
 			const FWarFighter Now = Combat(Match).Fighter(Building), Own = WarRules::OnPaper(*Sheet, true);
 			const auto Add = [&](const TCHAR* Name, int32 Mine, int32 All, const TCHAR* Kind)
 			{
-				Panel.Lines.Add({Name, FString::FromInt(Mine) + (All > Mine ? FString::Printf(TEXT(" +%d"), All - Mine) : FString()) + Kind});
+				Panel.Lines.Add({Name, Beside(Mine, All) + Kind});
 			};
 			Add(TEXT("Combat"), Own.Combat, Now.Combat, TEXT(""));
 			Add(TEXT("Speed"), FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed), TEXT(""));
 			Add(TEXT("Damage"), Own.Damage, Now.Damage, *(TEXT(" ") + FString(War::Name(Now.DamageType))));
 			Add(TEXT("Range"), Own.Range, Now.Range, TEXT(""));
+			Panel.Lines.Add({TEXT("Armor"), ArmorText(Own, Now)});
+			Panel.Lines.Add({TEXT("View"), ViewText(Building)});
 		}
 		const bool bWall = Building.Plan().Walkway > 0.f;
 		const int32 Places = bWall ? Match.GetWorld()->GetSubsystem<UWarWallShooters>()->Places(Building).Num() : Building.Plan().Garrison;
@@ -672,8 +722,9 @@ TArray<FWarButton> WarHud::Products(const UWarMatch& Match, const UWarBuilding& 
 		FWarButton& Card = Add(Offer);
 		if (const FWarUnitType* Unit = FWarCatalog::Get().Unit(Offer.Id))
 		{
-			Card.Text = FString::Printf(TEXT("Combat %d, hits %d, speed %d, damage %d%s. Takes %s, army %g"), Unit->Combat, Unit->Hits, Unit->Speed, Unit->Damage,
-				*(Unit->Range ? FString::Printf(TEXT(", range %d"), Unit->Range) : FString()), *Clock(Offer.Seconds), UWarBuildings::ArmyPoints(Offer.Id));
+			const FWarFighter New = Combat(Match).Newcomer(*Unit, Building.GetSide());
+			Card.Text = FString::Printf(TEXT("Combat %s, hits %d, speed %s, damage %s%s. Takes %s, army %g"), *Beside(Unit->Combat, New.Combat), Unit->Hits, *Beside(Unit->Speed, FMath::RoundToInt32(New.Speed)), *Beside(Unit->Damage, New.Damage),
+				*(Unit->Range ? TEXT(", range ") + Beside(Unit->Range, New.Range) : FString()), *Clock(Offer.Seconds), UWarBuildings::ArmyPoints(Offer.Id));
 		}
 		Card.Why = Works(Match).WhyNotTrain(Building, Offer.Id);
 	}
@@ -1218,10 +1269,11 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 	Made.Part = Next > From ? FMath::Clamp(float(Learned.Experience - From) / (Next - From), 0.f, 1.f) : 1.f;
 	Made.Experience = Next ? FString::Printf(TEXT("%d / %d experience"), Learned.Experience, Next) : FString::Printf(TEXT("%d experience, the last level"), Learned.Experience);
 	Made.Points = Learned.Points;
+	const FWarFighter Own = OwnValues(Hero), Now = Combat(Match).Fighter(Hero);
 	Made.Lines = {
-		{TEXT("Combat"), CombatText(Match, Hero)},
-		{TEXT("Damage"), FString::Printf(TEXT("%d %s"), Sheet.Damage, War::Name(Sheet.DamageType))},
-		{TEXT("Speed"), FString::FromInt(FMath::RoundToInt32(Hero.SpeedPoints()))},
+		{TEXT("Combat"), Beside(Own.Combat, Now.Combat)},
+		{TEXT("Damage"), DamageText(Own, Now)},
+		{TEXT("Speed"), Beside(FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed))},
 		{TEXT("Command"), FString::FromInt(Sheet.Skill(EWarSkill::Command))},
 	};
 	for (int32 Index = 0; Index < War::Attributes; ++Index)
@@ -1230,7 +1282,8 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 	}
 	for (int32 Index = 0; Index < War::Skills; ++Index)
 	{
-		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), FString::FromInt(Sheet.Skills[Index])});
+		const int32 Skill = Sheet.Skills[Index];
+		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill)});
 	}
 	return Made;
 }

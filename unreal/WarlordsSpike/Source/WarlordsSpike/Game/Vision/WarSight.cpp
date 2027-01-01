@@ -174,13 +174,13 @@ int32 UWarSight::CellAt(const FVector& Place) const
 	return Along(Place.X) * Across + Along(Place.Y);
 }
 
-float UWarSight::Of(const UWarBody& Body)
+float UWarSight::Of(const UWarBody& Body, bool bResearch)
 {
 	static const FWarTable* Classes = SightTable(TEXT("sight-class"));
 	static const FWarTable* Numbers = SightTable(TEXT("sight-number"));
 	static const float Usual = Classes ? Classes->At(TEXT("average")) * War::Cell : 0.f;
 	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
-	const int32 More = Body.GetWorld()->GetSubsystem<UWarBuildings>()->LearnedView(Body.GetSide(), Unit != nullptr);
+	const int32 More = !bResearch ? 0 : Body.GetWorld()->GetSubsystem<UWarBuildings>()->LearnedView(Body.GetSide(), Unit != nullptr);
 	if (Unit)
 	{
 		static TMap<FName, float> Known;

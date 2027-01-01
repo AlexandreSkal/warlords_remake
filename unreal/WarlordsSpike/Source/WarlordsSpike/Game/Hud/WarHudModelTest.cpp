@@ -231,6 +231,85 @@ bool FWarHudHeroTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarHudResearchTest, "Hud.Research")
+bool FWarHudResearchTest::RunTest(const FString&)
+{
+	FWarHudWorld Test;
+	UWarUnit* Infantry = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 0.f);
+	UWarUnit* Crossbow = Test.Unit(TEXT("dwarf-crossbow"), 1, 400.f, 0.f);
+	UWarUnit* Enemy = Test.Unit(TEXT("dwarf-infantry"), 2, 9000.f, 9000.f);
+	const auto Is = [&](const UWarUnit* Unit, const TCHAR* Line) { return Value(WarHud::Panel(*Test.Match, 1, {const_cast<UWarUnit*>(Unit)}), Line); };
+	TestEqual(TEXT("its armor: piercing, slashing, crushing, fire, magic"), Is(Infantry, TEXT("Armor")), FString(TEXT("P2 S2 C2 F2 M4")));
+	TestEqual(TEXT("a short view, in cells"), Is(Infantry, TEXT("View")), FString(TEXT("7")));
+
+	// Researched in the buildings, to the end.
+	const auto Finish = [&](FName Type, FName What, float Y)
+	{
+		UWarBuilding* Building = Test.Building(Type, 1, 5000.f, Y);
+		FWarWork Work;
+		Work.What = What;
+		Work.Seconds = Work.Done = 1.f;
+		Building->Queue = {Work};
+		Test.Run(0.5f);
+		TestTrue(What.ToString() + TEXT(" is known"), Test.Match->Side(1)->Known.Contains(What));
+	};
+	Finish(TEXT("foundry"), TEXT("weaponsmith-1"), 0.f);
+	Finish(TEXT("foundry"), TEXT("armorer-1"), 3000.f);
+	Finish(TEXT("workshop"), TEXT("fletcher"), 6000.f);
+	Finish(TEXT("workshop"), TEXT("bowyer"), 9000.f);
+	const UWarUnit* Born = Test.Unit(TEXT("dwarf-infantry"), 1, 0.f, 800.f);
+	const UWarUnit* Shooter = Test.Unit(TEXT("dwarf-crossbow"), 1, 400.f, 800.f);
+	for (const UWarUnit* Each : {const_cast<const UWarUnit*>(Infantry), Born})
+	{
+		TestEqual(TEXT("damage by hand"), Is(Each, TEXT("Damage")), FString(TEXT("10 +5 slashing")));
+		TestEqual(TEXT("armor"), Is(Each, TEXT("Armor")), FString(TEXT("P2 S2 C2 F2 M4 +1")));
+	}
+	for (const UWarUnit* Each : {const_cast<const UWarUnit*>(Crossbow), Shooter})
+	{
+		TestEqual(TEXT("damage of a bolt"), Is(Each, TEXT("Damage")), FString(TEXT("15 +5 piercing")));
+		TestEqual(TEXT("range"), Is(Each, TEXT("Range")), FString(TEXT("10 +2")));
+	}
+	TestEqual(TEXT("not the enemy's"), Is(Enemy, TEXT("Damage")), FString(TEXT("10 slashing")));
+
+	// The card that trains one says what it will be.
+	UWarBuilding* Armory = Test.Building(TEXT("armory"), 1, -5000.f, 0.f);
+	const TArray<FWarButton> Cards = WarHud::Products(*Test.Match, *Armory);
+	const FWarButton* Card = Find(Cards, TEXT("dwarf-infantry"));
+	TestTrue(TEXT("on its card too"), Card && Card->Text.StartsWith(TEXT("Combat 5, hits 80, speed 4, damage 10 +5.")));
+
+	// What is not research stands in the same number.
+	Test.World->GetSubsystem<UWarExperience>()->Give(*Infantry, 5);
+	TestEqual(TEXT("a level is its own"), Is(Infantry, TEXT("Combat")), FString(TEXT("7")));
+	UWarUnit* Wolfrider = Test.Unit(TEXT("wolfrider"), 1, -400.f, 0.f);
+	UWarUnit* Harpy = Test.Unit(TEXT("harpy"), 1, -800.f, 0.f);
+	Test.Match->Side(1)->Known.Append({TEXT("wolfpack-1"), TEXT("harpy-hag"), TEXT("eagle-eye-1")});
+	TestEqual(TEXT("Combat by research"), Is(Harpy, TEXT("Combat")), FString(TEXT("8 +3")));
+	TestEqual(TEXT("View 7 is 10 cells, 9 is 13"), Is(Wolfrider, TEXT("View")), FString(TEXT("10 +3")));
+	UWarUnit* Wolf = Test.Unit(TEXT("wolfrider"), 1, -400.f, 800.f);
+	TestEqual(TEXT("Speed by research"), Is(Wolf, TEXT("Speed")), FString(TEXT("15 +2")));
+
+	// The hero: Morale reaches those around him, and grows by research.
+	UWarUnit* Hero = Test.Unit(TEXT("dwarf-hero"), 1, 0.f, 400.f);
+	const auto Morale = [&]
+	{
+		const FWarHeroPanel Plate = WarHud::Hero(*Test.Match, *Hero);
+		const auto* Found = Plate.Skills.FindByPredicate([](const auto& Each) { return Each.Key == TEXT("Morale"); });
+		return Found ? Found->Value : FString();
+	};
+	const FString Own = FString::FromInt(Hero->UnitType().Skill(EWarSkill::Morale));
+	TestEqual(TEXT("his own Morale"), Morale(), Own);
+	Test.Run(1.f);
+	TestTrue(TEXT("units near him fight better: ") + Is(Born, TEXT("Combat")), Is(Born, TEXT("Combat")).StartsWith(TEXT("5 +")));
+	Test.Match->Side(1)->Known.Add(TEXT("morale-1"));
+	Test.Run(1.f);
+	const FString Near = Is(Born, TEXT("Combat"));
+	Hero->GetOwner()->SetActorLocation(FVector(-15000.f, -15000.f, Hero->GetOwner()->GetActorLocation().Z));
+	const bool bGone = Test.Until([&] { return FCString::Atoi(*Is(Born, TEXT("Combat")).RightChop(3)) < FCString::Atoi(*Near.RightChop(3)); }, 60.f) >= 0.f;
+	TestTrue(TEXT("less when he is far: ") + Near + TEXT(", then ") + Is(Born, TEXT("Combat")), bGone);
+	TestEqual(TEXT("and with the research"), Morale(), Own + TEXT(" +2"));
+	return true;
+}
+
 WAR_TEST(FWarHudPanelTest, "Hud.Panel")
 bool FWarHudPanelTest::RunTest(const FString&)
 {
@@ -247,7 +326,7 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	TestTrue(TEXT("its values"), Value(Panel, TEXT("Combat")) == TEXT("5") && Value(Panel, TEXT("Hits")) == TEXT("50 / 80")
 		&& Value(Panel, TEXT("Speed")) == TEXT("4") && Value(Panel, TEXT("Damage")) == TEXT("10 slashing") && Value(Panel, TEXT("Attitude")) == TEXT("Standard"));
 	TestEqual(TEXT("under its name"), Panel.Subtitle(), FString(TEXT("Level 1 (0 / 5), Standard")));
-	TestTrue(TEXT("and beside its picture only what is not said yet"), FString::JoinBy(Panel.Rows(), TEXT(" "), [](const auto& Each) { return Each.Key; }) == TEXT("Combat Speed Damage"));
+	TestTrue(TEXT("and beside its picture only what is not said yet"), FString::JoinBy(Panel.Rows(), TEXT(" "), [](const auto& Each) { return Each.Key; }) == TEXT("Combat Speed Damage Armor View"));
 	TestEqual(TEXT("it stands"), Panel.Doing, FString(TEXT("Idle")));
 	TestEqual(TEXT("its level, and the points to the next"), Value(Panel, TEXT("Level")), FString(TEXT("1 (0 / 5)")));
 	Test.World->GetSubsystem<UWarExperience>()->Give(*B, 5);
@@ -296,6 +375,7 @@ bool FWarHudPanelTest::RunTest(const FString&)
 	Panel = WarHud::Panel(*Test.Match, 1, {Tower});
 	TestTrue(TEXT("and what those inside add"), Value(Panel, TEXT("Combat")) == TEXT("13 +3") && Value(Panel, TEXT("Speed")) == TEXT("1 +1")
 		&& Value(Panel, TEXT("Damage")) == TEXT("30 +20 fire") && Value(Panel, TEXT("Range")) == TEXT("12 +1"));
+	TestTrue(TEXT("armor and view of a tower"), Value(Panel, TEXT("Armor")).StartsWith(TEXT("P")) && Value(Panel, TEXT("View")) != TEXT("(no such line)"));
 	TestTrue(TEXT("who they are, with their hits"), Panel.Crew.Num() == 2 && Panel.Crew[0].What == TEXT("dwarf-infantry") && Panel.Crew[0].Part == 50.f / 80.f && Panel.Crew[1].Part == 1.f);
 	const FWarPanel Theirs = WarHud::Panel(*Test.Match, 2, {Tower});
 	TestTrue(TEXT("the enemy does not learn who is inside"), Theirs.Crew.IsEmpty() && Value(Theirs, TEXT("Combat")) == TEXT("(no such line)"));
