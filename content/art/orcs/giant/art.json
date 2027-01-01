@@ -1618,8 +1618,8 @@
       ]
     },
     "animation/run": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -1769,8 +1769,8 @@
       ]
     },
     "animation/idle": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {
@@ -2469,12 +2469,57 @@
             "rig/body@v005"
           ],
           "code": "VA03"
+        },
+        {
+          "id": "v004",
+          "created": "2027-01-01T15:28:21.347Z",
+          "author": "claude",
+          "note": "One wide arc of the mace, as the owner drew it: from the ground at his left over his head down to his right, and back. No roar and no trembling, feet planted",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Convert-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 184528,
+              "sha256": "44d81cc6341c7afba1bc63dd921d55bb6eb20e4ab040fe653a572491f2686eb2"
+            },
+            {
+              "name": "Convert.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 962608,
+              "sha256": "3305eb2f58b2f69e3d71b1e949ead621f54e82928b80d643b8e0f07619561ea0"
+            },
+            {
+              "name": "A_Giant_Convert.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 377820,
+              "sha256": "d10f6aab409f0c498c8fe5adf9a11954913db22fc370257f0f905647e08acede"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 4.667
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes"
+          },
+          "sources": [
+            "rig/body@v005"
+          ],
+          "code": "VA04"
         }
       ]
     },
     "animation/death": {
-      "approved": "v002",
-      "status": "review",
+      "approved": "v003",
+      "status": "approved",
       "requests": [],
       "versions": [
         {

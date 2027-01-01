@@ -14,7 +14,7 @@ max_attempts: 5
 attempts: 5
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at run, idle, convert and death in the Hub, /production/art/orcs/giant/motion?clip=convert, and say what to change
+owner_action: Look at run, idle, convert and death in the Hub, /production/art/orcs/giant/motion?clip=convert, and say if the arc of the mace is right
 ---
 
 ## Goal
@@ -46,8 +46,9 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Dust of the sweep on the movement page of the Hub; the mace 4 to 9 cm lower where it strikes
 - [x] Finer armour (owner: "ajuste fino", keep the identity): rig v005, `light/finish.py`; the joining tool no longer wastes the texture
 - [x] Owner approved dust and armour (chat, 2027-01-01): rig v005, walk v006, attack v008, attack-back v004, attack-show v002
-- [x] Run, idle, convert and death made again on rig v005, in review; `kit/verify.py` passes. Two new free captures (a kneeling fall, a roar)
-- [ ] Owner approves these four; only then the game
+- [x] Run, idle, convert and death made again on rig v005, in review; `kit/verify.py` passes. One new free capture (a kneeling fall)
+- [x] Owner approved run, idle and death v003 (chat, 2027-01-01). Convert v003 trembled: made again as the arc he drew, v004
+- [ ] Owner approves convert v004; then the game
 - [ ] The same waste of texture is in five other units: Iceguard (fills 30%), Rider of the Barbarians (32%), Wyvern (33%), Titan of the Barbarians (37%), Barbarian (38%); others fill 67% or more. Each needs joining, rig and import again, if the owner wants it
 - [ ] The game takes turns with the two blows without going back to Idle between them, and fades from and to Idle: import, renderer, contact table and tests know one Attack so far
 - [ ] Dust of the sweep in Unreal (`sweeps`) and of the falling body (knees near frame 20, face near 45), perhaps a trail behind the dragged mace, import into Unreal, film
