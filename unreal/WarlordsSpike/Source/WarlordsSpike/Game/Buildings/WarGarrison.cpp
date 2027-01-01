@@ -19,7 +19,7 @@ namespace
 	/** What one of a kind adds. */
 	struct FGives
 	{
-		int32 Speed = 0, Combat = 0, Damage = 0, Range = 0;
+		int32 Speed = 0, Combat = 0, Damage = 0, Range = 0, ComputerCombat = 0;
 	};
 
 	/** The tables of the mechanic, read once. */
@@ -44,7 +44,7 @@ namespace
 			{
 				for (const TArray<FString>& Row : Table->Rows)
 				{
-					Gives.Add(FName(*Row[0]), {FCString::Atoi(*Row[1]), FCString::Atoi(*Row[2]), FCString::Atoi(*Row[3]), FCString::Atoi(*Row[4])});
+					Gives.Add(FName(*Row[0]), {FCString::Atoi(*Row[1]), FCString::Atoi(*Row[2]), FCString::Atoi(*Row[3]), FCString::Atoi(*Row[4]), FCString::Atoi(*Row[5])});
 				}
 			}
 		}
@@ -64,6 +64,8 @@ bool UWarGarrison::MayEnter(const UWarUnit& Unit, const UWarBuilding& Building)
 
 void UWarGarrison::Strengthen(const UWarBuilding& Building, FWarFighter& Values)
 {
+	const AWarSide* Side = Building.GetWorld()->GetSubsystem<UWarMatch>()->Side(Building.GetSide());
+	const bool bComputer = Side && Side->bComputer;
 	int32 Best = MIN_int32, BestShooter = MIN_int32;
 	for (const UWarUnit* Unit : Building.Crew)
 	{
@@ -73,7 +75,7 @@ void UWarGarrison::Strengthen(const UWarBuilding& Building, FWarFighter& Values)
 		}
 		const FGives Gives = FKinds::Get().Gives.FindRef(KindOf(*Unit));
 		Values.Speed += Gives.Speed;
-		Values.Combat += Gives.Combat;
+		Values.Combat += Gives.Combat + (bComputer ? Gives.ComputerCombat : 0);
 		Values.Damage += Gives.Damage;
 		Values.Range += Gives.Range;
 		// The best of them says how it hurts, the best shooter how it looks; on a tie who came first.

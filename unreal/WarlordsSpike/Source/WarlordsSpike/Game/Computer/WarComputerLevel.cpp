@@ -30,7 +30,7 @@ const TArray<FWarComputerLevel>& FWarComputerLevel::All()
 				Each.Merchant = Number(1);
 				Each.Army = Number(2);
 				Each.Research = Number(3) * 0.01f;
-				Each.Damage = Number(4);
+				Each.BuildingCombat = Number(4);
 				Each.ManaSeconds = Number(5);
 				Each.Hero = Number(6) * 0.01f;
 				Each.Attack = Number(7) * 0.01f;

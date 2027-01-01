@@ -31,6 +31,12 @@ namespace
 	}
 }
 
+float War::ShotCell()
+{
+	static const float Side = FMath::Max(float(FWarCatalog::Get().Number(TEXT("missile-flight"), TEXT("range-cell-cm"))), 10.f);
+	return Side;
+}
+
 int32 War::BuildPercent()
 {
 	return Percent();

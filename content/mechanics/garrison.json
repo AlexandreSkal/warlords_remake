@@ -29,7 +29,8 @@
         "Speed",
         "Combat",
         "Damage",
-        "Range"
+        "Range",
+        "Combat more on the side of a computer"
       ],
       "rows": [
         [
@@ -37,35 +38,40 @@
           1,
           3,
           0,
-          0
+          0,
+          1
         ],
         [
           "advanced-infantry",
           2,
           6,
           0,
-          0
+          0,
+          1
         ],
         [
           "missile",
           0,
           0,
           10,
-          1
+          1,
+          0
         ],
         [
           "advanced-missile",
           0,
           0,
           20,
-          1
+          1,
+          0
         ],
         [
           "hero",
           2,
           6,
           20,
-          2
+          2,
+          0
         ]
       ]
     },
@@ -288,5 +294,5 @@
       ]
     }
   ],
-  "notes": "WBC2 program (notes/combat.md, Towers and their garrison) and seen in play on 2026-12-27. How many fit is `garrison` of the building. `who` comes from STATUS of Army.cfg: small and medium units on the ground, without builders and animals. A caster counts as advanced missile; who fights by hand and is no foot soldier (a spider, a dog) counts as infantry, as in WBC2. The type of the damage is that of the unit with the highest Combat of all inside, also of one that fights by hand; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat."
+  "notes": "WBC2 program (notes/combat.md, Towers and their garrison) and seen in play on 2026-12-27. How many fit is `garrison` of the building. `who` comes from STATUS of Army.cfg: small and medium units on the ground, without builders and animals. A caster counts as advanced missile; who fights by hand and is no foot soldier (a spider, a dog) counts as infantry, as in WBC2. The Combat more for a computer: 0x520520 (T724). The type of the damage is that of the unit with the highest Combat of all inside, also of one that fights by hand; on a tie, of who came first. The look of the missile is that of the shooter with the highest Combat."
 }

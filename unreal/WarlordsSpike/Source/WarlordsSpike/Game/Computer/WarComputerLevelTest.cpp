@@ -23,8 +23,8 @@ bool FWarComputerLevelTest::RunTest(const FString&)
 	{
 		return false;
 	}
-	// Of WBC2: percent of the price, points of the army limit (ours are twice as many), seconds of a research of 100, damage of a tower.
-	struct FRow { int32 Price, Army, Research, Damage; };
+	// Of WBC2: percent of the price, points of the army limit (ours are twice as many), seconds of a research of 100, Combat of a tower (0x520520).
+	struct FRow { int32 Price, Army, Research, Combat; };
 	const FRow Rows[] = {{150, 4, 100, -2}, {100, 8, 100, 0}, {83, 12, 100, 1}, {83, 16, 90, 2}, {78, 20, 80, 3}, {78, 24, 70, 5}};
 
 	FWarHudWorld Test;
@@ -45,7 +45,7 @@ bool FWarComputerLevelTest::RunTest(const FString&)
 		return false;
 	}
 	Test.Run(0.5f);
-	const int32 PlainArmy = Side.ArmyLimit, PlainDamage = Combat.Fighter(*Tower).Damage;
+	const int32 PlainArmy = Side.ArmyLimit, PlainDamage = Combat.Fighter(*Tower).Damage, PlainCombat = Combat.Fighter(*Tower).Combat;
 	TestTrue(TEXT("a tower strikes"), PlainDamage > 0);
 	const FWarCost Hundred = {100, 100, 100, 100};
 	TestEqual(TEXT("without a level it pays by its hero"), Works.Price(2, Hundred).Gold, 100);
@@ -60,7 +60,8 @@ bool FWarComputerLevelTest::RunTest(const FString&)
 		TestEqual(Say(TEXT("mana in 4 s")), Combat.Mana(*Caster) - Before, 4.f / (2.f - FWarComputerLevel::Of(&Side).ManaSeconds), 0.06f);
 		TestEqual(Say(TEXT("price")), Works.Price(2, Hundred).Gold, Row.Price);
 		TestEqual(Say(TEXT("army limit")), Side.ArmyLimit, PlainArmy + Row.Army);
-		TestEqual(Say(TEXT("tower")), Combat.Fighter(*Tower).Damage, PlainDamage + Row.Damage);
+		TestEqual(Say(TEXT("tower")), Combat.Fighter(*Tower).Combat, PlainCombat + Row.Combat);
+		TestEqual(Say(TEXT("its damage stays")), Combat.Fighter(*Tower).Damage, PlainDamage);
 		FWarCommand Command;
 		Command.Verb = TEXT("research");
 		Command.What = Offer->Id;

@@ -9,9 +9,9 @@ namespace
 	struct FTables
 	{
 		int32 Melee[41][4] = {}; // by Combat difference -20 to 20: death, critical, good, marginal
-		int32 Shot[26] = {};
+		int32 Shot[26] = {}, BuildingShot[26] = {};
 		int32 Armor[10] = {};
-		float Seconds[31] = {};
+		float Seconds[31] = {}, BuildingSeconds[17] = {};
 		TArray<FWarMissileKind> Kinds;
 		float Above, Below, RangeCells, Level;
 		float Resist, BuildingShare;
@@ -38,9 +38,14 @@ namespace
 					Melee[Row][Column] = Read(TEXT("melee-hit-table"), TEXT("hit-chance"), Row - 20, Column + 1);
 				}
 			}
-			for (int32 Row = 0; Row <= 25; ++Row) { Shot[Row] = Read(TEXT("missile-hit-table"), TEXT("hit-chance"), Row); }
+			for (int32 Row = 0; Row <= 25; ++Row) 
+			{
+				Shot[Row] = Read(TEXT("missile-hit-table"), TEXT("hit-chance"), Row);
+				BuildingShot[Row] = Read(TEXT("missile-hit-table"), TEXT("building-hit-chance"), Row);
+			}
 			for (int32 Row = 0; Row <= 9; ++Row) { Armor[Row] = Read(TEXT("armor"), TEXT("damage-taken"), Row); }
 			for (int32 Row = 0; Row <= 30; ++Row) { Seconds[Row] = Read(TEXT("attack-rate"), TEXT("blow-seconds"), Row); }
+			for (int32 Row = 0; Row <= 16; ++Row) { BuildingSeconds[Row] = Read(TEXT("attack-rate"), TEXT("building-seconds"), Row); }
 			if (const FWarTable* Table = Values.Table(TEXT("missile-flight"), TEXT("kinds")))
 			{
 				for (const TArray<FString>& Row : Table->Rows)
@@ -306,8 +311,9 @@ int32 WarRules::BlowDamage(const FWarFighter& By, const FWarFighter& Against, EW
 
 int32 WarRules::ShotChance(const FWarFighter& By, const FWarFighter& Against, bool bNextTo)
 {
-	const int32 Combat = (bNextTo ? By.Combat / 2 : By.Combat) - FMath::FloorToInt32(Against.Speed) / 6;
-	return FMath::Clamp(FTables::Get().Shot[FMath::Clamp(Combat, 0, 25)] - FMath::RoundToInt32(By.HitLoss), 1, 99);
+	const int32 Combat = Against.bBuilding ? By.Combat : (bNextTo ? By.Combat / 2 : By.Combat) - FMath::FloorToInt32(Against.Speed) / 6;
+	const FTables& Tables = FTables::Get();
+	return FMath::Clamp((By.bBuilding ? Tables.BuildingShot : Tables.Shot)[FMath::Clamp(Combat, 0, 25)] - FMath::RoundToInt32(By.HitLoss), 1, 99);
 }
 
 int32 WarRules::ShotDamage(const FWarFighter& By, const FWarFighter& Against)
@@ -346,13 +352,13 @@ float WarRules::Reach(const FWarFighter& By, const FWarFighter& Against)
 	// The higher place of a tower is in its range already.
 	const int32 High = By.Missile->bHeightRange && !By.bBuilding && !By.Arms->bFlies ? Above(By, Against) : 0;
 	// A building looks from its middle and not from its edge, so it has not the cell more of a unit (0x5226c0 in WBC2).
-	return FMath::Max(By.Range + !By.bBuilding + High * FTables::Get().RangeCells, 1.f) * War::Cell;
+	return FMath::Max(By.Range + !By.bBuilding + High * FTables::Get().RangeCells, 1.f) * War::ShotCell();
 }
 
 float WarRules::LeastReach(const FWarFighter& By)
 {
 	const FWarTable* Table = By.Arms->bLeastRange ? FWarCatalog::Get().Table(TEXT("missile-flight"), TEXT("least-range")) : nullptr;
-	return Table ? Table->At(By.Range) * War::Cell : 0.f;
+	return Table ? Table->At(By.Range) * War::ShotCell() : 0.f;
 }
 
 bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
@@ -368,14 +374,15 @@ bool WarRules::CanStrike(const FWarFighter& By, const FWarFighter& Against)
 	return Against.bBuilding ? By.Arms->bBuildings : Against.Arms && Against.Arms->bFlies ? By.Arms->bAir : By.Arms->bGround;
 }
 
-float WarRules::ClipSeconds(float Speed)
+float WarRules::ClipSeconds(float Speed, bool bBuilding)
 {
-	return FTables::Get().Seconds[FMath::Clamp(FMath::FloorToInt32(Speed + 0.01f), 0, 30)];
+	const int32 Points = FMath::FloorToInt32(Speed + 0.01f);
+	return bBuilding ? FTables::Get().BuildingSeconds[FMath::Clamp(Points, 0, 16)] : FTables::Get().Seconds[FMath::Clamp(Points, 0, 30)];
 }
 
 float WarRules::BlowSeconds(const FWarFighter& By)
 {
-	return ClipSeconds(By.Speed) + (By.Arms ? By.Arms->Delay : 0.f);
+	return ClipSeconds(By.Speed, By.bBuilding) + (By.Arms ? By.Arms->Delay : 0.f);
 }
 
 float WarRules::DamagePerSecond(const FWarFighter& By, const FWarFighter& Against)

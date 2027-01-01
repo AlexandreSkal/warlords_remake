@@ -116,7 +116,121 @@
           99
         ]
       ]
+    },
+    {
+      "id": "building-hit-chance",
+      "name": "Hit chance of a building by its Combat (%)",
+      "columns": [
+        "Building Combat",
+        "Hit chance"
+      ],
+      "rows": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          5,
+          40
+        ],
+        [
+          6,
+          45
+        ],
+        [
+          7,
+          50
+        ],
+        [
+          8,
+          55
+        ],
+        [
+          9,
+          60
+        ],
+        [
+          10,
+          65
+        ],
+        [
+          11,
+          70
+        ],
+        [
+          12,
+          75
+        ],
+        [
+          13,
+          78
+        ],
+        [
+          14,
+          81
+        ],
+        [
+          15,
+          84
+        ],
+        [
+          16,
+          87
+        ],
+        [
+          17,
+          90
+        ],
+        [
+          18,
+          92
+        ],
+        [
+          19,
+          94
+        ],
+        [
+          20,
+          95
+        ],
+        [
+          21,
+          96
+        ],
+        [
+          22,
+          97
+        ],
+        [
+          23,
+          98
+        ],
+        [
+          24,
+          99
+        ],
+        [
+          25,
+          99
+        ]
+      ]
     }
   ],
-  "notes": "Source: WBC2 manual appendix, Missile_Combat.txt (25 means 25 or more). Simulation: missile_odds in godot-final:simulation/human_combat.hpp."
+  "notes": "Buildings: table 0x620eec (0x522fa0), that of the units one step on (T724). At a building neither its Speed nor point blank counts (0x51a670, 0x522fa0). Source: WBC2 manual appendix, Missile_Combat.txt (25 means 25 or more). Simulation: missile_odds in godot-final:simulation/human_combat.hpp."
 }

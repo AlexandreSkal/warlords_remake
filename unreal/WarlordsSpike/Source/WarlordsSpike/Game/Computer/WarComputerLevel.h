@@ -16,7 +16,7 @@ struct FWarComputerLevel
 	int32 Army = 0;
 	/** Shares of 1. */
 	float Research = 1.f;
-	int32 Damage = 0;
+	int32 BuildingCombat = 0;
 	float ManaSeconds = 0.f;
 	float Hero = 1.f;
 	float Attack = 1.f;

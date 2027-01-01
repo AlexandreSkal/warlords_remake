@@ -3,6 +3,7 @@
 #include "EngineUtils.h"
 #include "Game/Buildings/WarBuildingLook.h"
 #include "Game/Buildings/WarBuildings.h"
+#include "Game/Combat/WarMissiles.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Hud/WarHudModel.h"
 #include "Game/Hud/WarHudTest.h"
@@ -223,6 +224,62 @@ bool FWarSightOrdersTest::RunTest(const FString&)
 	Test.Match->Order(1, {Own}, Attack, false);
 	Test.Run(0.5f);
 	TestTrue(TEXT("a computer plays as before"), Own->Doing(EWarOrder::Attack));
+	return true;
+}
+
+WAR_TEST(FWarSightShotTest, "Vision.Shots")
+bool FWarSightShotTest::RunTest(const FString&)
+{
+	// Nobody fights whom his side does not see, neither a player nor a computer (T724).
+	for (const bool bComputer : {false, true})
+	{
+		const auto Say = [&](const TCHAR* What) { return FString(bComputer ? TEXT("computer: ") : TEXT("player: ")) + What; };
+		const auto Above = [](FSightWorld& Test)
+		{
+			UWarUnit* Made = Test.Match->SpawnUnit(TEXT("dwarf-infantry"), 2, FVector(1400.f, 100.f, 300.f));
+			Made->Hits = Made->MaxHits = 100000.f;
+			Made->Stance = EWarStance::StandGround;
+			return Made;
+		};
+		FSightWorld Test;
+		Test.Match->Side(1)->bComputer = bComputer;
+		Test.Raise(1000.f, 3000.f); // a table with cliffs: from its foot nobody sees who stands on it
+		UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 300.f, 100.f);
+		Bow->Hits = Bow->MaxHits = 100000.f;
+		Bow->Stance = EWarStance::StandGround;
+		UWarUnit* Foe = Above(Test);
+		Test.Begin();
+		UWarMissiles& Missiles = *Test.World->GetSubsystem<UWarMissiles>();
+		TestFalse(Say(TEXT("he does not see him")), Test.Sight.Sees(1, *Foe));
+		TestTrue(Say(TEXT("so he does not shoot")), Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 6.f) < 0.f);
+		UWarUnit* Eyes = Test.Unit(TEXT("griffon"), 1, 300.f, 900.f); // it looks over every cliff
+		Eyes->Stance = EWarStance::Cowardly;
+		TestTrue(Say(TEXT("another of his side shows him")), Test.Until([&] { return !Missiles.InTheAir().IsEmpty(); }, 6.f) >= 0.f);
+
+		FSightWorld Open;
+		Open.Match->Side(1)->bComputer = bComputer;
+		Open.Raise(1000.f, 3000.f);
+		Open.Unit(TEXT("dwarf-crossbow"), 1, 300.f, 100.f)->Stance = EWarStance::StandGround;
+		Above(Open);
+		UWarMissiles& Shots = *Open.World->GetSubsystem<UWarMissiles>();
+		TestTrue(Say(TEXT("without fog he shoots at once")), Open.Until([&] { return !Shots.InTheAir().IsEmpty(); }, 6.f) >= 0.f);
+	}
+	{
+		// Sent at one he does not see he goes nearer instead of shooting.
+		FSightWorld Test;
+		Test.Match->Side(1)->bComputer = true; // the order of a player goes on to the place instead
+		Test.Raise(1000.f, 3000.f);
+		UWarUnit* Bow = Test.Unit(TEXT("dwarf-crossbow"), 1, 0.f, 100.f);
+		UWarUnit* Foe = Test.Match->SpawnUnit(TEXT("dwarf-infantry"), 2, FVector(1400.f, 100.f, 300.f));
+		Foe->Stance = EWarStance::StandGround;
+		Test.Begin();
+		FWarOrder Attack;
+		Attack.Kind = EWarOrder::Attack;
+		Attack.Target = Foe;
+		Test.Match->Order(1, {Bow}, Attack, false);
+		Test.Run(4.f);
+		TestTrue(FString::Printf(TEXT("he goes nearer: %.0f"), Bow->Place().X), Bow->Place().X > 250.0 && Test.World->GetSubsystem<UWarMissiles>()->InTheAir().IsEmpty());
+	}
 	return true;
 }
 
