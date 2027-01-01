@@ -635,7 +635,8 @@ FWarFighter UWarCombat::Newcomer(const FWarUnitType& Type, int32 Side) const
 
 int32 UWarCombat::MoraleOf(const UWarUnit& Hero) const
 {
-	return Hero.UnitType().Skill(EWarSkill::Morale) + LearnedBy(Hero).Morale;
+	const FLead* Lead = Leads.Find(Hero.GetSide());
+	return Hero.UnitType().Skill(EWarSkill::Morale) + LearnedBy(Hero).Morale + (Lead ? Lead->Lords : 0);
 }
 
 FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
@@ -2263,7 +2264,7 @@ void UWarCombat::EverySecond()
 			const FName Of = Side ? Side->Race : FName(), Race = Short(RaceOf(*Unit)).IsEmpty() ? Of : RaceOf(*Unit);
 			const float Lasts = ByCommand ? ByCommand->At(double(Command), 3) : 0.f;
 			Leads.Add(Unit->GetSide(), {Unit, ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) : 0.f, Hero.Skill(EWarSkill::Resistance),
-				Gives(1), Gives(3), RaceCombat(Of, Race, false), RaceCombat(Of, Race, true)});
+				Gives(1), Gives(3), RaceCombat(Of, Race, false), RaceCombat(Of, Race, true), Lords.FindRef(Unit->GetSide())});
 			// From middle to middle, out of a building too; its time begins at the first look that misses him (0x527d60).
 			const double Within = FMath::Square(double(FMath::Min(Command, MostRadius) * War::Cell));
 			for (UWarBody* Other : Bodies)

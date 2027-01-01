@@ -176,6 +176,7 @@ private:
 		int32 Resistance = 0;
 		FIntPoint Inside = FIntPoint::ZeroValue, Outside = FIntPoint::ZeroValue; // Combat and Speed of his Morale, near him and elsewhere
 		int32 RaceCombat = 0, MachineCombat = 0;
+		int32 Lords = 0;              // Morale of his Knight Lords
 		bool IsThere() const;
 	};
 	/** What the researches of a side add to a type; Count of them are known. */

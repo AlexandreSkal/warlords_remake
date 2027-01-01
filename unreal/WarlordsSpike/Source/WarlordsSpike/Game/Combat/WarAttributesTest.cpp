@@ -126,7 +126,7 @@ bool FWarMoraleKnightLordsTest::RunTest(const FString&)
 {
 	FLedWorld Test;
 	UWarUnit* Axe = Test.Unit(TEXT("dwarf-infantry"), 1, 300.f, 0.f);
-	Test.Hero(TEXT("dwarf-hero"), 0.f, 0.f, {{EWarSkill::Morale, 9}});
+	const UWarUnit* Hero = Test.Hero(TEXT("dwarf-hero"), 0.f, 0.f, {{EWarSkill::Morale, 9}});
 	UWarUnit* Lord = Test.Unit(TEXT("knight-lord"), 1, 9000.f, 0.f);
 	Test.Unit(TEXT("knight-lord"), 2, 9000.f, 9000.f);
 	Test.Run(1.3f);
@@ -134,6 +134,7 @@ bool FWarMoraleKnightLordsTest::RunTest(const FString&)
 	Test.Unit(TEXT("knight-lord"), 1, 9000.f, 1000.f);
 	Test.Run(1.3f);
 	TestEqual(TEXT("two: Morale 11, +3, wherever they are"), Test.CombatOf(Axe), 9);
+	TestEqual(TEXT("as his panel says"), Test.World->GetSubsystem<UWarCombat>()->MoraleOf(*Hero), 11);
 	Lord->Hurt(100000.f, nullptr);
 	Test.Run(1.3f);
 	TestEqual(TEXT("only those that live"), Test.CombatOf(Axe), 8);

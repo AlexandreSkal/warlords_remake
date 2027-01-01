@@ -179,7 +179,7 @@ namespace
 	{
 		const FName Dread = Combat(Match).Dread(Unit);
 		const UWarBody* Victim = Unit.Now() ? nullptr : Combat(Match).Victim(Unit);
-		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Combat(Match).Berserk(Unit) ? FString(TEXT("Berserk")) : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
+		return !Dread.IsNone() ? TEXT("In ") + Dread.ToString() : Combat(Match).Alight(Unit) ? FString(TEXT("Burning")) : Combat(Match).Berserk(Unit) ? FString(TEXT("Berserk")) : Combat(Match).Drunk(Unit) ? FString(TEXT("Drunk")) : Victim ? TEXT("Fighting ") + WarHud::NameOf(*Victim) : DoingText(Unit);
 	}
 
 	/**

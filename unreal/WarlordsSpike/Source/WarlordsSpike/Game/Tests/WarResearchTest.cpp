@@ -262,6 +262,8 @@ bool FWarResearchBrewTest::RunTest(const FString&)
 		Test.Side.Stock.Gold = 100;
 		Drink();
 		TestEqual(TEXT("which they take"), Test.Side.Stock.Gold, 60);
+		UWarBody* const Shown[] = {Axe};
+		TestEqual(TEXT("the panel says it"), WarHud::Panel(*Test.Match, 1, Shown).Doing, FString(TEXT("Drunk")));
 		for (UWarUnit* Each : {Axe, Bow}) { TestEqual(Each->Type.ToString() + TEXT(" has 4 more Combat and Speed"), Now(Each), Sober[Each] + FIntPoint(4, 4)); }
 		for (UWarUnit* Each : {Griffon, Engine, Hero, Other}) { TestEqual(Each->Type.ToString() + TEXT(" drinks nothing"), Now(Each), Sober[Each]); }
 		Test.Run(60.f);
