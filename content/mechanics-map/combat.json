@@ -518,14 +518,14 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Each melee blow of an Assassin has a 4% chance to kill outright, 7% and then +3 with research. Heroes with an assassin skill gain 4% a level and an item gives 10%. Against a hero the chance is that value plus 5 less the victim's Resistance, at least 1%.",
+        "rule": "Each melee blow of an Assassin has a 4% chance to kill outright, 7% and then +3 with research. A hero has 4% for each of four abilities, 3% for Backstab, and 10% by a set of artifacts. Against a hero the chance is that value plus 5 less the victim's Resistance, at least 1%.",
         "source": "0x51d610",
         "certainty": "confirmed"
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "Assassinate, Poison, Killing Blow and Garrotting give a hero 4% each, Backstab 3%, with the Resistance of an enemy hero (T728). No unit Assassins and no items yet."
       }
     },
     {
@@ -541,8 +541,8 @@
       },
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "A hero with Vampirism gets a third of the damage of his blows at units (T728). No Vampires, Bats with the research or items yet."
       }
     },
     {

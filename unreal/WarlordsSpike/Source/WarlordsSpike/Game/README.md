@@ -40,6 +40,10 @@ The rules of a match. The server decides; clients see what is replicated.
   console: `warlords.HeroExperience 500`, `warlords.HeroForget`.
   `FWarHero::Body` is the body he wears, looks only: `?Body=axe-woman`, an id of `heroBodies` in
   `content/art/<race>/style.json` (T616). It is not saved, and a body not in Unreal yet falls back to his own.
+- `Hero/WarAbility`: the abilities he buys with ability points, and what each changes, read from
+  `content/mechanics/hero-abilities.json` (T728). Ask `FWarHero::Gift(Stat, For)` for what is added and `Share` for what is left
+  of a price or a time. One with "Waits for" is shown on the end screen and not sold: make its `Stat` count, take the word
+  away, and `Hero.Abilities.All` proves that it changes something.
 - `Computer/WarComputerLevel` holds the six levels of the computer
   (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
   research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
@@ -149,8 +153,9 @@ A system may take over a verb for some subjects only (`TeachCommand` with
 `Takes`): Economy does `raze` for mines, and refuses `train`, `research` and
 `upgrade` for a building that converts.
 
-Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost)`,
-which counts the Merchant skill of its hero.
+Prices on a sheet are not what a side pays: ask `UWarBuildings::Price(Side, Cost, What)`,
+which counts the Merchant skill of its hero and, for a unit or a research, his
+abilities. Its seconds: `Takes(Side, Offer)`.
 
 Orders (`EWarOrder`) belong to: `Convert`, `Work` Economy; `Build`, `Repair`,
 `Garrison`, `Climb` Buildings; `Attack`, `AttackMove`, `Hold`, `Patrol`, `Guard`, `Cast`
