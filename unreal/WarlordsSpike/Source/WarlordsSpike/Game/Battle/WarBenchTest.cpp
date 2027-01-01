@@ -153,7 +153,7 @@ bool FWarBenchResearchesTest::RunTest(const FString&)
 	TestTrue(TEXT("read with its researches, without one of another race"), FWarArmy::Read(TEXT("dwarves_dwarf-infantry.4_known.bowyer_known.weaponsmith-1_known.thump"), Read)
 		&& Read.Size() == 4 && Read.Known.Num() == 2);
 	TestEqual(TEXT("written in the order of the buildings"), Read.Text(), FString(TEXT("dwarves_dwarf-infantry.4_known.weaponsmith-1_known.bowyer")));
-	TestTrue(TEXT("what waits for its rules is not offered"), WarBench::Researches(TEXT("humans")).Contains(TEXT("warhorse")) && !WarBench::Researches(TEXT("humans")).Contains(TEXT("paladin")));
+	TestTrue(TEXT("what waits for its rules is not offered"), WarBench::Researches(TEXT("humans")).Contains(TEXT("warhorse")) && !WarBench::Researches(TEXT("humans")).Contains(TEXT("spell-research")));
 	TestEqual(TEXT("a race without buildings has none"), WarBench::Researches(TEXT("undead")).Num(), 0);
 
 	FWarTestWorld Test;
