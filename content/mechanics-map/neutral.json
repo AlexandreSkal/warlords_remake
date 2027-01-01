@@ -179,7 +179,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "One treasure in four is a chest with 1 or 2 items; each has a 10% chance of coming from a special list, probably the better items. A hero next to it opens the inventory to take them. When a hero dies the worn items stay with it and the backpack falls to the ground in a chest.",
+        "rule": "One treasure in four is a chest with 1 or 2 items; each has a 10% chance of being a better one. A hero next to it opens the inventory to take them. When a hero dies the worn items stay with it and the backpack falls to the ground in a chest.",
         "source": "0x574760; manual for pickup and death",
         "certainty": "confirmed"
       },
@@ -187,9 +187,10 @@
         "neutral/resource-carts"
       ],
       "firstPlayable": false,
+      "values": "mechanics/hero-items",
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "partial",
+        "note": "T731, Hero/WarItems: as many treasures as in the program, by the size of the map; our map of 110 cells is none of its sizes and has two. The other three in four would be resource carts, which are not in the game. The hero of a computer carries 0 to 3 items in his backpack and wears none. The chest has no model yet: plain shapes."
       }
     },
     {

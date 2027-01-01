@@ -42,6 +42,13 @@ class WARLORDSSPIKE_API UWarHeroes : public UWorldSubsystem
 public:
 	/** Takes up the hero of a type for a side. He is read from Slot and saved there; without a name he is new and not saved. */
 	void Open(int32 Side, FName Type, const FString& Slot);
+	/** Reads the saved hero of a type without taking him up; false when there is none. */
+	static bool Load(const FString& Slot, FName Type, FWarHero& Into);
+	/** Where the hero of a race is saved: a race that borrows the hero of another keeps its own in a file of its own. */
+	static FString SlotOf(const FString& Slot, FName Race);
+	/** Changes what he keeps, and saves it. */
+	void Change(TFunctionRef<void(FWarHero&)> How);
+	int32 Side() const { return Number; }
 	/** Null before Open. */
 	const FWarHero* Own() const { return Type.IsNone() ? nullptr : &Hero; }
 	const FWarUnitType& Base() const;
@@ -57,6 +64,8 @@ public:
 	bool Study(FName What);
 	bool Buy(EWarSkill What);
 	bool BuyAbility(FName What);
+	/** What the hero of a side has now (T731): kept when he is that of the player, and saved with him after the match. */
+	void Keep(int32 Side, const FWarHeroItems& Items);
 	/** Outside a match, for trying things out. */
 	void Learn(int32 Experience);
 	void Forget();

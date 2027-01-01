@@ -49,6 +49,8 @@ namespace
 	const FName Poisoned(TEXT("poison")), Diseased(TEXT("disease"));
 	// Names asked of every unit in every step: made once, not from text each time.
 	const FName TagHero(TEXT("hero")), TagTitan(TEXT("titan")), TagSiege(TEXT("siege")), TagCavalry(TEXT("cavalry")), TagBuilder(TEXT("builder")), TagFlier(TEXT("flier")), RaceUndead(TEXT("undead")), RaceMachines(TEXT("machines"));
+	const FName ImmuneFire(TEXT("immune-fire")), ImmuneMagic(TEXT("immune-magic"));
+	const FName RecoveryLevel(TEXT("recovery-level")); // of the whole Elcor's Treasure, which keeps poison and disease away too
 
 	double Number(const TCHAR* Mechanic, const TCHAR* Name) { return FWarCatalog::Get().Number(Mechanic, Name); }
 	double Cell(const TCHAR* Mechanic, const TCHAR* Table, const FString& Row, int32 Column)
@@ -295,7 +297,7 @@ float UWarCombat::Resistance(const UWarUnit& Unit) const
 	const FString Name = Unit.Type.ToString();
 	const TArray<FString>* Row = Table ? Table->Rows.FindByPredicate([&](const TArray<FString>& Each) { return Each[0] == Name; }) : nullptr;
 	const float Born = Unit.Has(TagHero) ? Unit.UnitType().Skill(EWarSkill::Resistance) : Row ? FCString::Atof(*(*Row)[1]) : Usual;
-	const float Own = FMath::Min(Born + Unit.MoreResistance, FMath::Max(Born, Most)) + Charmed(Unit, TEXT("resistance"));
+	const float Own = FMath::Min(Born + Unit.MoreResistance, FMath::Max(Born, Most)) + Charmed(Unit, TEXT("resistance")) + Unit.Learned().Items.Bonus(EWarSkill::Resistance);
 	const FLead* Lead = Leads.Find(Unit.GetSide());
 	return Lead && Lead->IsThere() && Dread(Unit) != InChaos ? FMath::Max(Own, float(Lead->Resistance)) : Own;
 }
@@ -623,7 +625,7 @@ FWarFighter UWarCombat::Newcomer(const FWarUnitType& Type, int32 Side) const
 int32 UWarCombat::MoraleOf(const UWarUnit& Hero) const
 {
 	const FLead* Lead = Leads.Find(Hero.GetSide());
-	return Hero.UnitType().Skill(EWarSkill::Morale) + LearnedBy(Hero).Morale + Charmed(Hero, TEXT("morale")) + (Lead ? Lead->Lords : 0);
+	return Hero.UnitType().Skill(EWarSkill::Morale) + Hero.Learned().Items.Bonus(EWarSkill::Morale) + LearnedBy(Hero).Morale + Charmed(Hero, TEXT("morale")) + (Lead ? Lead->Lords : 0);
 }
 
 FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
@@ -670,6 +672,14 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 		Made.Drain = He.Gift(TEXT("drain"), HisOwn);
 		Made.bKindles = He.Gift(TEXT("kindles"), HisOwn) > 0.0;
 	}
+	Made.Combat += He.Items.Bonus(EWarSkill::Combat);
+	if (!He.Items.Places.IsEmpty())
+	{
+		static const float Both = WarItems::Number(TEXT("both-drains"));
+		const float Drinks = He.Items.Gift(TEXT("drain"));
+		Made.Assassin += He.Items.Gift(TEXT("assassin"));
+		Made.Drain = Made.Drain > 0.f && Drinks > 0.f ? Both : Made.Drain + Drinks;
+	}
 	if (Mine && Now() < Mine->BerserkUntil)
 	{
 		static const TArray<FString>* Row = SpellOf(TEXT("goblin-shaman"), TEXT("berserker"));
@@ -694,9 +704,13 @@ FWarFighter UWarCombat::Fighter(const UWarBody& Body) const
 	Equip(Made, Has);
 	Made.MoreAgainstUndead += He.Gift(AgainstUndead, HisOwn);
 	if (Mine) { Enchant(Made, *Mine); }
-	if (bFireproof)
+	if (bFireproof || He.Items.Gift(ImmuneFire) > 0.0)
 	{
 		Made.Armor[int32(EWarDamage::Fire)] = Immune;
+	}
+	if (He.Items.Gift(ImmuneMagic) > 0.0)
+	{
+		Made.Armor[int32(EWarDamage::Magic)] = Immune;
 	}
 	if (Mine && !Mine->Dread.IsNone())
 	{
@@ -1281,7 +1295,7 @@ void UWarCombat::Follow(const FWarFighter& By, int32 Side, UWarBody& Body)
 			OnTouch.Broadcast(nullptr, TEXT("alight"), *Unit);
 		}
 	}
-	if ((By.Arms->Poison <= 0 && By.Disease <= 0) || Unit->Has(TagTitan) || IsMachine(*Unit))
+	if ((By.Arms->Poison <= 0 && By.Disease <= 0) || Unit->Has(TagTitan) || IsMachine(*Unit) || Unit->Learned().Items.Gift(RecoveryLevel) > 0.0)
 	{
 		return;
 	}
@@ -1319,7 +1333,7 @@ void UWarCombat::FallIll(const UWarUnit& Unit, FName What, float Resists)
 void UWarCombat::Sicken(UWarUnit& Unit, FName What)
 {
 	const TOptional<float> Resists = Withstands(Word(TEXT("poison"), TEXT("by-race"), RaceOf(Unit).ToString()), Resistance(Unit));
-	if (Resists && !Unit.Has(TagTitan) && !IsMachine(Unit) && Illness(Unit).IsNone())
+	if (Resists && Unit.Learned().Items.Gift(RecoveryLevel) <= 0.0 && !Unit.Has(TagTitan) && !IsMachine(Unit) && Illness(Unit).IsNone())
 	{
 		FallIll(Unit, What, *Resists);
 	}
@@ -2314,12 +2328,13 @@ void UWarCombat::EverySecond()
 		{
 			const AWarSide* Side = Match->Side(Unit->GetSide());
 			const FWarUnitType& Hero = Unit->UnitType();
-			const int32 Command = Hero.Skill(EWarSkill::Command) + Charmed(*Unit, TEXT("command"));
-			const double Morale = Hero.Skill(EWarSkill::Morale) + LearnedBy(*Unit).Morale + Charmed(*Unit, TEXT("morale")) + Lords.FindRef(Unit->GetSide());
+			const FWarHeroItems& Items = Unit->Learned().Items;
+			const int32 Command = Hero.Skill(EWarSkill::Command) + Items.Bonus(EWarSkill::Command) + Charmed(*Unit, TEXT("command"));
+			const double Morale = Hero.Skill(EWarSkill::Morale) + Items.Bonus(EWarSkill::Morale) + LearnedBy(*Unit).Morale + Charmed(*Unit, TEXT("morale")) + Lords.FindRef(Unit->GetSide());
 			const auto Gives = [&](int32 Column) { return ByMorale ? FIntPoint(ByMorale->At(Morale, Column), ByMorale->At(Morale, Column + 1)) : FIntPoint::ZeroValue; };
 			const FName Of = Side ? Side->Race : FName(), Race = Short(RaceOf(*Unit)).IsEmpty() ? Of : RaceOf(*Unit);
 			const float Lasts = ByCommand ? ByCommand->At(double(Command), 3) : 0.f;
-			Leads.Add(Unit->GetSide(), {Unit, ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health)))) / (1.f + float(Unit->Learned().Gift(TEXT("recovery"), TEXT("side")))) : 0.f, Hero.Skill(EWarSkill::Resistance) + Charmed(*Unit, TEXT("resistance")),
+			Leads.Add(Unit->GetSide(), {Unit, ByHealth ? float(ByHealth->At(double(Hero.Skill(EWarSkill::Health) + Items.Bonus(EWarSkill::Health)))) / (1.f + float(Unit->Learned().Gift(TEXT("recovery"), TEXT("side")))) : 0.f, Hero.Skill(EWarSkill::Resistance) + Items.Bonus(EWarSkill::Resistance) + Charmed(*Unit, TEXT("resistance")),
 				Gives(1), Gives(3), RaceCombat(Of, Race, false), RaceCombat(Of, Race, true), Lords.FindRef(Unit->GetSide())});
 			// From middle to middle, out of a building too; its time begins at the first look that misses him (0x527d60).
 			const double Within = FMath::Square(double(FMath::Min(Command, MostRadius) * War::Cell));
@@ -2479,7 +2494,12 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 	const FLead* Lead = Leads.Find(Unit.GetSide());
 	static const float AtNight = Number(TEXT("regeneration"), TEXT("undead-night"));
 	const float Times = RaceOf(Unit) != RaceUndead ? 1.f : GetWorld()->GetSubsystem<UWarWeather>()->IsNight() ? AtNight : 0.f;
-	const float Rests = (Unit.IsOnMap() ? Seconds : Seconds * InTower) * Arms.RestTimes * Times;
+	float Rests = (Unit.IsOnMap() ? Seconds : Seconds * InTower) * Arms.RestTimes * Times;
+	if (const int32 Levels = Unit.Learned().Items.Gift(RecoveryLevel); Levels > 0)
+	{
+		const double Share = 1.0 / (1.0 + Unit.Learned().Gift(TEXT("recovery"), TEXT("side"))); // that of his army, which RestSeconds has
+		Rests *= Share / WarItems::Faster(Share, Levels);
+	}
 	Mine.Rest = Unit.Hits < Unit.MaxHits && Mine.Ill.IsNone() && Times > 0.f ? Mine.Rest + Rests / (Lead && Lead->IsThere() && Lead->RestSeconds > 0.f ? Lead->RestSeconds : Plain) : 0.f;
 	if (Mine.Rest >= 1.f)
 	{
@@ -2493,7 +2513,7 @@ void UWarCombat::Condition(UWarUnit& Unit, FState& Mine, float Seconds)
 			Mine.Mana = FMath::Max(Mine.Mana + More - Mine.MoreMana, 0.f);
 			Mine.MoreMana = More;
 		}
-		const float Wait = Caster->Seconds * (1.f + float(Unit.Learned().Gift(TEXT("mana-time"), TEXT("own"))));
+		const float Wait = Caster->Seconds * float(WarItems::Faster(1.0 + Unit.Learned().Gift(TEXT("mana-time"), TEXT("own")), Unit.Learned().Items.Gift(TEXT("mana-level"))));
 		Mine.Mana = FMath::Min(Mine.Mana + Seconds / FMath::Max(Wait - FWarComputerLevel::Of(Match->Side(Unit.GetSide())).ManaSeconds, 0.1f), Caster->Most + Mine.MoreMana);
 	}
 }

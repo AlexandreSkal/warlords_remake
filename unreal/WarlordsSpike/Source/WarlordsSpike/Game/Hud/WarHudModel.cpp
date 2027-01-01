@@ -1141,7 +1141,9 @@ FString WarHud::NameOf(const UWarBody& Body)
 		static const TCHAR* Names[] = {TEXT("Gold Mine"), TEXT("Ore Mine"), TEXT("Crystal Mine"), TEXT("Quarry")};
 		return Names[int32(Mine->Kind)];
 	}
-	return Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+	const UWarUnit* Unit = Cast<UWarUnit>(&Body);
+	const FString Type = Body.Sheet() ? Body.Sheet()->Name : Body.Type.ToString();
+	return !Unit || Unit->OwnName.IsEmpty() || Unit->OwnName == Type ? Type : Unit->OwnName + TEXT(", ") + Type;
 }
 
 TArray<FWarRoute> WarHud::Routes(const UWarMatch& Match, TConstArrayView<UWarUnit*> Units)
@@ -1329,7 +1331,7 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 		{TEXT("Combat"), Beside(Own.Combat, Now.Combat)},
 		{TEXT("Damage"), DamageText(Own, Now)},
 		{TEXT("Speed"), Beside(FMath::RoundToInt32(Own.Speed), FMath::RoundToInt32(Now.Speed))},
-		{TEXT("Command"), FString::FromInt(Sheet.Skill(EWarSkill::Command))},
+		{TEXT("Command"), Beside(Sheet.Skill(EWarSkill::Command), Sheet.Skill(EWarSkill::Command) + Learned.Items.Bonus(EWarSkill::Command))},
 	};
 	for (int32 Index = 0; Index < War::Attributes; ++Index)
 	{
@@ -1338,7 +1340,7 @@ FWarHeroPanel WarHud::Hero(const UWarMatch& Match, const UWarUnit& Hero)
 	for (int32 Index = 0; Index < War::Skills; ++Index)
 	{
 		const int32 Skill = Sheet.Skills[Index];
-		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill)});
+		Made.Skills.Add({Capital(War::Name(EWarSkill(Index))), Beside(Skill, EWarSkill(Index) == EWarSkill::Morale ? Combat(Match).MoraleOf(Hero) : Skill + Learned.Items.Bonus(EWarSkill(Index)))});
 	}
 	for (const FName Each : Learned.Abilities)
 	{
@@ -1386,7 +1388,7 @@ FString WarHud::Rival(const UWarMatch& Match, int32 Side)
 
 const FWarButton* WarHud::FGrowth::On(const FKey& Key) const
 {
-	for (const TArray<FWarButton>* Each : {&Buttons, &Skills, &Abilities, &Spells})
+	for (const TArray<FWarButton>* Each : {&Buttons, &Skills, &Abilities, &Spells, &Pages, &Members, &Recruits})
 	{
 		if (const FWarButton* Found = Each->FindByPredicate([&](const FWarButton& One) { return One.Key == Key; }))
 		{

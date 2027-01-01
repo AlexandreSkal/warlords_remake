@@ -11,6 +11,7 @@
 #include "Game/Computer/WarComputerLinks.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Hero/WarItems.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Record/WarRecorder.h"
 #include "Game/Campaign/WarCampaign.h"
@@ -87,6 +88,7 @@ void AWarGameMode::Found(UWarMatch& Match, int32 Number, const FVector& At, bool
 			Best = FMath::Max(Best, His ? His->Learned().Level : 0);
 		}
 		Made = WarComputerHero::Make(*Sheet, Side->Race, WarComputerHero::Level(Best, FWarComputerLevel::Of(Side).Hero, Match.Dice), Match.Dice);
+		Match.GetWorld()->GetSubsystem<UWarItems>()->Equip(Made);
 		Hero = &Made;
 		UE_LOG(LogWar, Display, TEXT("The hero of the computer, side %d%s: %s, level %d"), Number, *(Level.IsNone() ? FString() : TEXT(", ") + Level.ToString()), *Made.Class.ToString(), Made.Level);
 	}
@@ -165,9 +167,9 @@ void AWarGameMode::StartPlay()
 		Start(TEXT("battle"));
 		return;
 	}
-	if (!TActorIterator<AWarStart>(GetWorld()) && UWarStartMenu::IsTest(OptionsString))
+	if (!TActorIterator<AWarStart>(GetWorld()))
 	{
-		// An open field has no places to start; a test gets two, face to face.
+		// An open field has no places to start; it gets two, face to face.
 		for (const int32 Number : {1, 2})
 		{
 			AWarStart* Start = GetWorld()->SpawnActor<AWarStart>(FVector(Number == 1 ? -FieldApart : FieldApart, 0.f, 0.f), FRotator::ZeroRotator);
@@ -193,7 +195,7 @@ void AWarGameMode::StartPlay()
 	if (FirstComputer > 1)
 	{
 		const FName His = FirstOf(FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race"))), 1);
-		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? Slot : FString());
+		Heroes.Open(1, His.IsNone() ? FirstOf(Dwarves, 1) : His, bSaves ? UWarHeroes::SlotOf(Slot, FName(*UGameplayStatics::ParseOption(OptionsString, TEXT("Race")))) : FString());
 		if (UGameplayStatics::HasOption(OptionsString, TEXT("Body")))
 		{
 			Heroes.Wear(*UGameplayStatics::ParseOption(OptionsString, TEXT("Body")));
@@ -251,6 +253,7 @@ void AWarGameMode::Open(FName Level)
 		const FString Own = UGameplayStatics::ParseOption(OptionsString, FString::Printf(TEXT("Level%d"), Each->Side)); // ?Level2=knight
 		FoundAt(*Each, true, Own.IsEmpty() ? Level : FName(*Own));
 	}
+	GetWorld()->GetSubsystem<UWarItems>()->Scatter(GetWorld()->GetSubsystem<UWarHeroes>()->Across);
 	Start(UWarStartMenu::IsTest(OptionsString) ? TEXT("test") : TEXT(""));
 }
 

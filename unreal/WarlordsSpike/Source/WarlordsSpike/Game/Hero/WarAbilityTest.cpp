@@ -66,8 +66,10 @@ bool FWarAbilitiesSoldTest::RunTest(const FString&)
 	Hero.Points = 100;
 	TestTrue(TEXT("Rune Lore for 5"), Hero.Buy(Dwarves, TEXT("rune-lore")) && Hero.Points == 95);
 	FWarHero Human = Of(TEXT("warrior"), TEXT("fighter"), 100);
-	TestEqual(TEXT("Research cannot give its first spell yet"), Human.WhyNot(TEXT("humans"), TEXT("research")), FString(TEXT("Waits for its first spell")));
-	TestTrue(TEXT("so it takes no points"), !Human.Buy(TEXT("humans"), TEXT("research")) && Human.Points == 100);
+	TestTrue(TEXT("Research for 5"), Human.Buy(TEXT("humans"), TEXT("research")) && Human.Points == 95);
+	FWarHero Wild = Of(TEXT("warrior"), TEXT("barbarian"), 100);
+	TestEqual(TEXT("Shaman cannot give its first spell yet"), Wild.WhyNot(Dwarves, TEXT("shaman")), FString(TEXT("Waits for its first spell")));
+	TestTrue(TEXT("so it takes no points"), !Wild.Buy(Dwarves, TEXT("shaman")) && Wild.Points == 100);
 	for (const TCHAR* Other : {TEXT("omen"), TEXT("hordemaster"), TEXT("nothing")})
 	{
 		TestTrue(FString::Printf(TEXT("%s is not for a Dwarf Fighter"), Other), !Hero.WhyNot(Dwarves, Other).IsEmpty() && !Hero.Buy(Dwarves, Other));

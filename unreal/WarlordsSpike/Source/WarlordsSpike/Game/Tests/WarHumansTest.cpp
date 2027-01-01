@@ -350,7 +350,7 @@ bool FWarHumansStartTest::RunTest(const FString&)
 
 	FWarLayout Layout;
 	Layout.Race = Humans;
-	TestTrue(TEXT("a layout names the race, and keeps the saved hero out"), Layout.Options().Contains(TEXT("Race=humans")) && Layout.Options().Contains(TEXT("Hero=none")));
+	TestTrue(TEXT("a layout names the race, and its saved hero plays"), Layout.Options().Contains(TEXT("Race=humans")) && !Layout.Options().Contains(TEXT("Hero=none")));
 	return true;
 }
 

@@ -51,14 +51,22 @@
   banner, 4 and 5 ring or gem, 6 boots; 7 to 10 are the backpack. So a banner takes the hand of the shield, and an
   armor the place of a necklace.
 - `Item.cfg` has 24 artifacts and no ring among them, because two rings can be worn. Its text gives the Flame set
-  immunity to fire damage and the Ice set immunity to magic damage.
+  immunity to fire damage and the Ice set immunity to magic damage: in the program at `0x51c6c9` and `0x51c8bd`, in the
+  armor of the hero.
 - 16 more names are in the program for the events of scenarios (`0x4a79a0`): Gandy's Staff, Sirian's Armor, The Banner of
   Rage, Boots of Speed, Darksword, Dragonblade, Helm of Command, Liche's Crown, Orcish Banner, Ring of Grak, Ring of
   Life, Selentine Crown, Shield of Light, Spear of Ankh, Sword of Light, Sword of Thalas.
 - Any other item is made at random: a type and up to three skill bonuses, with a name from them.
-- Rules in words: `content/mechanics-map/heroes.json`.
+- A worn bonus is added by `0x408380(side, skill)`, called once for each of the ten skills and for spells (11). So
+  Health makes him recover faster but adds no hits, and Training adds no experience after the match.
+- Items come from: treasure of the map `0x574760`, the backpack of a fallen hero `0x517cc0` (not of a computer killed by
+  a computer), the spells `0x564860`, quests, and for a computer `0x424c80`. Random items `0x43a2c0`; an artifact that a
+  hero in the match holds does not come again `0x43ae90`.
+- Rules in words: `content/mechanics-map/heroes.json`; values: `content/mechanics/hero-items.json`.
 
 ## Open
 
-- The code of the powers of the Flame (1) and Ice (2) sets.
+- Whether the hero of a computer ever wears or picks up an item: `0x424c80` only fills his backpack.
+- Whether Cancel in the choice of a spell that makes items gives the mana back.
+- Resistance seems to add armor to a hero (`0x51c757` to `0x51c8b9`); not in our game.
 - The +1 beside a new hero's damage.

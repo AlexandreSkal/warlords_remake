@@ -26,6 +26,8 @@ public:
 	const FWarHero& Learned() const { return Hero; }
 	/** Before Setup, which takes the grown sheet. */
 	void SetLearned(const FWarHero& From);
+	/** For UWarItems, which also keeps them for the saved hero. */
+	FWarHeroItems& Items() { return Hero.Items; }
 	bool Has(FName Tag) const;
 
 	/** Replaces what it does now, or waits its turn. */
@@ -60,6 +62,13 @@ public:
 
 	/** A spell brought it: it takes nothing of the army limit. */
 	bool bSummoned = false;
+
+	/** It stood there when the match began, bought with set-up points: it takes nothing of the army limit either (WBC2, 0x51d140). */
+	bool bStarter = false;
+	/** Its place in the retinue of the hero it came with; none for the others. */
+	int32 Veteran = INDEX_NONE;
+	/** Its own name, of a member of the retinue; empty for the others. */
+	UPROPERTY(Replicated) FString OwnName;
 
 	/** Off the map, into a building; it keeps its orders and is safe there. */
 	void Enter(UWarBody& Building);

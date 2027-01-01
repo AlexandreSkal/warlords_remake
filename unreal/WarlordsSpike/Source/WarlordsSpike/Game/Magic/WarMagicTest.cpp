@@ -141,7 +141,10 @@ bool FWarMagicLearnTest::RunTest(const FString&)
 	TestFalse(TEXT("not twice"), WarMagic::Learn(Smith, TEXT("gem-of-wisdom")));
 	TestTrue(TEXT("a point of skill costs 1, the next 2"), WarMagic::Learn(Smith, TEXT("rune")) && Smith.Points == 3 && Lesson(TEXT("rune")).Price == 2 && WarMagic::Learn(Smith, TEXT("rune")) && Smith.Points == 1 && WarMagic::Skill(Smith, Rune) == 12);
 	TestTrue(TEXT("no third for 1 point"), !WarMagic::Learn(Smith, TEXT("rune")) && Lesson(TEXT("rune")).Why.Contains(TEXT("2")));
-	TestTrue(TEXT("nothing of another sphere, nothing that waits"), !WarMagic::Learn(Smith, TEXT("heal-self")) && !WarMagic::Learn(Smith, TEXT("rune-item")) && Lesson(TEXT("rune-item")).Id.IsNone());
+	TestTrue(TEXT("nothing of another sphere"), !WarMagic::Learn(Smith, TEXT("heal-self")) && Lesson(TEXT("heal-self")).Id.IsNone());
+	FWarHero Druid = FMagicWorld::Learned(TEXT("druid"));
+	Druid.Points = 100;
+	TestTrue(TEXT("nothing that waits"), !WarMagic::Learn(Druid, TEXT("summon-treant")) && !WarMagic::Lessons(Druid).ContainsByPredicate([](const FWarLesson& Each) { return Each.Id == TEXT("summon-treant"); }));
 	TestTrue(TEXT("a Merchant learns none"), WarMagic::Lessons(FMagicWorld::Learned(TEXT("merchant"))).IsEmpty());
 	FWarHero All = FMagicWorld::Learned(TEXT("archmage"), 50);
 	All.Points = 10000;
@@ -614,7 +617,8 @@ bool FWarMagicLimitsTest::RunTest(const FString&)
 		Test.Match->Side(1)->ArmyLimit = 0;
 		Test.Combat.GiveMana(*Hero, 1000.f);
 		const float Mana = Test.Combat.Mana(*Hero);
-		const TArray<FWarButton> Cards = WarHud::Spells(*Test.Match, {Hero});
+		TArray<FWarButton> Cards = WarHud::Spells(*Test.Match, {Hero});
+		Cards.Append(WarHud::Spells(*Test.Match, {Hero}, 1));
 		const FWarButton* Card = Cards.FindByPredicate([](const FWarButton& Each) { return Each.Id == TEXT("stonecall"); });
 		TestTrue(TEXT("the card of Stonecall says that there is no room"), Card && Card->Why.Contains(TEXT("no room")));
 		Test.Cast(*Hero, TEXT("stonecall"), 0.05f);
@@ -723,7 +727,7 @@ bool FWarMagicComputerTest::RunTest(const FString&)
 		Young += Low.Magic.Spells.Num();
 		Old += High.Magic.Spells.Num();
 	}
-	TestTrue(FString::Printf(TEXT("at level 30 all of his sphere, at 4 few: %d and %d"), Young, Old), Old == 40 * 7 && Young < 40 * 4);
+	TestTrue(FString::Printf(TEXT("at level 30 all of his sphere, at 4 few: %d and %d"), Young, Old), Old == 40 * 8 && Young < 40 * 4);
 	FWarHero Warrior = FMagicWorld::Learned(TEXT("fighter"), 6);
 	FRandomStream Dice(3);
 	WarMagic::Teach(Warrior, TEXT("dwarves"), Dice);

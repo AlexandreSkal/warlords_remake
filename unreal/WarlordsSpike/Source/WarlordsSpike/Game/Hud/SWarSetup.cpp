@@ -2,6 +2,8 @@
 #include "Game/Hud/SWarScreen.h"
 #include "Game/Battle/WarBench.h"
 #include "Game/Campaign/WarCampaign.h"
+#include "Game/Hud/WarRetinuePage.h"
+#include "Game/Hero/WarRetinue.h"
 #include "Game/Hud/WarScreen.h"
 #include "Game/Hud/WarScreenArt.h"
 #include "Game/Start/WarSetup.h"
@@ -88,6 +90,34 @@ TSharedRef<SWidget> SWarScreen::SetupPage()
 			])
 		];
 	}
+	const TSharedRef<SVerticalBox> Members = SNew(SVerticalBox);
+	for (int32 Index = 0; Index < WarHud::RetinueButtons; ++Index)
+	{
+		const auto Who = [Menu, Index] { const TArray<FWarVeteran>& All = Menu->Retinue().Members; return All.IsValidIndex(Index) ? &All[Index] : nullptr; };
+		const auto Name = [Who] { return Who() ? WarHud::NameOf(*Who()) : FString(); };
+		const auto Comes = [Menu, Index] { return Menu->IsCalled(Index); };
+		const auto Colour = [Menu, Who, Comes] { return Comes() ? FLook::Gold : Who() && WarRetinue::Price(*Who()) <= Menu->SetupLeft() ? FLook::Pale : FLook::Dim; };
+		Members->AddSlot().AutoHeight().Padding(0.f, 3.f)
+		[
+			ShownWhen([Who] { return Who() != nullptr; }, SNew(SBox).HeightOverride(60.f)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(28.f)[Words([Index] { return WarHud::MemberKeys[Index].GetDisplayName(false).ToString(); }, 18.f, FLook::Dim)]]
+				+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(60.f)[Face([Who] { return Who() ? Who()->Type : FName(); }, Name, 20.f)]]
+				+ SHorizontalBox::Slot().VAlign(VAlign_Center).Padding(12.f, 0.f)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[Words(Name, 18.f, Colour)]
+					+ SVerticalBox::Slot().AutoHeight()[Words([Who] { return Who() ? WarHud::About(*Who()) : FString(); }, 15.f, Colour)]
+				]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[
+					Named(FName(FString::Printf(TEXT("setup-member-%d"), Index + 1)), SNew(SBox).WidthOverride(96.f).HeightOverride(44.f)
+						[PlainButton([Comes] { return FString(Comes() ? TEXT("Comes") : TEXT("At home")); }, 17.f, [Menu, Index] { Menu->Call(Index); }, Comes)])
+				]
+			])
+		];
+	}
 	const auto Button = [this](const TCHAR* Id, const TCHAR* Text, TFunction<void()> Do, float Pixels)
 	{
 		return Named(Id, SNew(SBox).HeightOverride(54.f)[PlainButton([Text] { return FString(Text); }, Pixels, MoveTemp(Do))]);
@@ -96,7 +126,8 @@ TSharedRef<SWidget> SWarScreen::SetupPage()
 		SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"))).BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.75f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
 		.OnMouseButtonDown_Lambda([](const FGeometry&, const FPointerEvent&) { return FReply::Handled(); })
 		[
-			SNew(SBox).WidthOverride(860.f).HeightOverride(864.f)
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(860.f).HeightOverride(864.f)
 			[
 				Framed(TEXT("menu"), 36.f,
 					SNew(SVerticalBox)
@@ -116,6 +147,17 @@ TSharedRef<SWidget> SWarScreen::SetupPage()
 						+ SHorizontalBox::Slot().Padding(8.f, 0.f)[Button(TEXT("setup-empty"), TEXT("None (Delete)"), [Menu] { Menu->EmptySetup(); }, 19.f)]
 						+ SHorizontalBox::Slot()[Button(TEXT("setup-start"), TEXT("Start (Enter)"), [Menu] { Menu->Begin(); }, 24.f)]
 					])
+			]]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(12.f, 0.f, 0.f, 0.f)
+			[
+				ShownWhen([Menu] { return !Menu->Retinue().Members.IsEmpty(); }, SNew(SBox).WidthOverride(560.f).HeightOverride(864.f)
+				[
+					Framed(TEXT("menu"), 36.f,
+						SNew(SVerticalBox)
+						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Words(TEXT("His retinue"), 34.f, FLook::Gold)]
+						+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 4.f, 0.f, 14.f)[Words(TEXT("Who stays at home is safe. Who falls is lost."), 17.f, FLook::Pale)]
+						+ SVerticalBox::Slot()[Members])
+				])
 			]
 		]);
 }

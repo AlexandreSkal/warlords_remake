@@ -199,6 +199,11 @@ namespace WarHud
 	 * whose Text is what would come out.
 	 */
 	TArray<FWarButton> Trade(const UWarMatch& Match, const UWarBuilding& Building, const FWarTrading& Choice);
+	/**
+	 * Cards of the items of the hero of a side (T731): place-<number of FWarHeroItems>, then chest-<number> of the chest
+	 * beside him; or, while a spell offers some, offer-<number> and "refuse". None without a hero.
+	 */
+	TArray<FWarButton> Items(const UWarMatch& Match, int32 Side);
 	/** What the side has most of for what it has least of. */
 	FWarTrading UsualTrade(const AWarSide& Side);
 
@@ -270,6 +275,8 @@ namespace WarHud
 		TArray<FWarButton> Abilities;
 		/** On the page of his magic: what he may learn. Buttons turn the pages there, and Skills are his spheres. */
 		TArray<FWarButton> Spells;
+		/** The button of his retinue, and on its page who belongs to it and who may join (FWarRetinuePage). */
+		TArray<FWarButton> Pages, Members, Recruits;
 
 		const FWarButton* On(const FKey& Key) const;
 	};

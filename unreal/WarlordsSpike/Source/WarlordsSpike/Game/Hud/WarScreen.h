@@ -3,6 +3,7 @@
 #include "Game/Buildings/WarWallShooters.h"
 #include "CoreMinimal.h"
 #include "Game/Hud/WarHudModel.h"
+#include "Game/Hud/WarRetinuePage.h"
 #include "Game/Music/WarMusic.h"
 #include "Game/Sound/WarVolume.h"
 #include "Game/WarPlayerController.h"
@@ -20,7 +21,7 @@ class UWarStartMenu;
 struct FWarScreenArt;
 
 /** The dialog with cards that is open. */
-enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances, Formations, Trade };
+enum class EWarDialog : uint8 { None, Buildings, Walls, Produce, Spells, Stances, Formations, Trade, Items };
 
 /** The building in the player's hand. */
 struct FWarPlacing
@@ -152,6 +153,9 @@ public:
 	/** All about the hero, at any time of the match. */
 	bool IsSheetOpen() const { return bSheet && !ShowsEnd(); }
 	void OpenSheet(bool bOpen);
+	/** What he wears and carries, and the chest beside him or what a spell offers (T731). It opens by itself for these two. */
+	bool IsItemsOpen() const { return NowDialog == EWarDialog::Items; }
+	void OpenItems(bool bOpen);
 	/** The rings on the ground as far as the hero, the generals and the Citadel convert (T552); kept for the next match. */
 	bool IsRadiusOn() const { return bRadius; }
 	void ShowRadius(bool bShow);
@@ -296,6 +300,9 @@ private:
 	void Aim(FName Button, const FString& Text);
 	/** A card of the trade dialog: a choice, or the trade itself. */
 	void PickTrade(FName Card);
+	void PickItem(FName Card, bool bDrop);
+	/** The hero of a side has a chest or an offer before him. */
+	void ShowItems(int32 Of);
 	void Ask(FName Verb, UWarBody* Subject, FName What = NAME_None, const FVector& Place = FVector::ZeroVector, int32 Number = 0);
 	void SelectOne(UWarBody* Body, bool bGo);
 	bool IsRefused() const;
@@ -358,6 +365,7 @@ private:
 	FWarGroupTile NowGroups[FWarGroups::Slots + 1];
 	FWarHeroPanel NowHero;
 	bool bSheet = false;
+	bool bChestPage = false; // the page of items opened by itself at a chest
 	bool bRadius = false;
 	bool bRanges = false;
 	double NewsAt = 0.0;
@@ -370,6 +378,7 @@ private:
 	WarHud::FGrowth Grown;
 	/** The page of his magic there, -1 for none. */
 	int32 MagicPage = -1;
+	FWarRetinuePage Comrades;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

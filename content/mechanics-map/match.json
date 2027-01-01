@@ -127,7 +127,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Basic units: see production/setup-points (T729). Not yet: the retinue; handicapping is for several players."
+        "note": "Basic units: see production/setup-points (T729); the retinue: see heroes/retinue (T732). Not yet: handicapping, for several players."
       }
     },
     {
@@ -163,8 +163,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "Each unit uses its army value. Heroes, summoned units, retinue and units inside a mine use 0. Four Peasants use 1, two Bats or Spiders use 1 and four animals use 1, each group rounded up. A unit in training counts from the moment it is queued.",
-        "source": "program 0x528f80, 0x5299d0; Army.cfg",
+        "rule": "Each unit uses its army value. Heroes, summoned units, all that is bought with set-up points, retinue or not, and units inside a mine use 0. Four Peasants use 1, two Bats or Spiders use 1 and four animals use 1, each group rounded up. A unit in training counts from the moment it is queued.",
+        "source": "program 0x528f80, 0x5299d0, 0x51d140; Army.cfg",
         "certainty": "confirmed"
       },
       "values": "attributes/army-points",
@@ -173,8 +173,8 @@
       ],
       "firstPlayable": true,
       "unreal": {
-        "state": "partial",
-        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). No retinue yet."
+        "state": "done",
+        "note": "Heroes, what a spell summons and workers in a mine take none, builders in a site count; units of less than one point are pooled before the rounding, builders by themselves (T725). Units of the set-up take none, those of a computer too (T732)."
       }
     },
     {

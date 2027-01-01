@@ -44,6 +44,10 @@ The rules of a match. The server decides; clients see what is replicated.
   `content/mechanics/hero-abilities.json` (T728). Ask `FWarHero::Gift(Stat, For)` for what is added and `Share` for what is left
   of a price or a time. One with "Waits for" is shown on the end screen and not sold: make its `Stat` count, take the word
   away, and `Hero.Abilities.All` proves that it changes something.
+- `Hero/WarRetinue`: the units that stay with him (T732), all from `content/mechanics/retinue.json`. `FWarRetinue` is what he keeps;
+  `WarRetinue` has the rules without a world; `UWarVeterans` is the end of a match: who fell, what the others learned, who may join
+  (`Take`, `Swap`, `Dismiss`). It gathers at `UWarVictory::OnLosing`, while the units of a side that resigns still stand, or at `OnWon`.
+  The end screen shows it with `Hud/WarRetinuePage`, key 8. `UWarUnit::Veteran` is his place among the members, `OwnName` his name.
 - `Computer/WarComputerLevel` holds the six levels of the computer
   (`content/mechanics/computer-levels.json`, `AWarSide::Level`): prices, army limit,
   research, towers, mana, hero, attacks, repairs, experience. `UWarLevelChoice` asks
@@ -63,6 +67,10 @@ The rules of a match. The server decides; clients see what is replicated.
   research taught, Gem of Wisdom, Dig, Freeze Magic. Casting is `UWarCombat::CastLearned` in `WarCombatMagic.cpp`, through the order `Cast`
   of every caster. A new spell is a row in `spells`, `effects` and `words`, and in `charms` when it lasts; with something under "Waits for"
   nobody can have it. Console: `warlords.HeroStudy`.
+- `Hero/WarItem` and `Hero/WarItems`: the items of the heroes (T731), all from `content/mechanics/hero-items.json`. `FWarHeroItems` is what he
+  wears and carries, saved with him: ask `Learned().Items.Bonus(skill)` beside `UnitType().Skill(skill)`, and `Gift` for the power of a whole
+  set. `WarItems` makes items without a world; `UWarItems` is the match: chests, the lost backpack, the choice of a spell, and the command
+  `item`. Change them only through that command, which also keeps them for the saved hero. The cards of the page are in `Hud/WarItemCards`.
 - `Weather/`: `UWarWeather` turns day into night by the clock of the match, and lets it rain (T537). Rules:
   `content/mechanics/weather-modifier.json`; ask `CombatOf(Body)`. Looks: `content/effects/weather.json`, read at the
   start of a map. It has dice of its own. It takes the lights of the map as they are when night or rain first comes:
@@ -215,7 +223,8 @@ layout becomes options of the map: `?Free=1?Instant=1?Unlocked=1?NoLimit=1?Units
 
 `Start/WarSetup`: units bought with set-up points before a match (T729; `content/mechanics/setup-points.json` has who may buy what,
 the prices are `setupPoints` on the unit sheets). `?Setup=20` gives both sides points, `?SetupArmy=dwarves_runelord.1` is what the player
-bought; the menu (key P, `Hud/SWarSetup.cpp`) writes them and keeps the choice. `WarSetup::PutAround` puts any list of units beside a place.
+bought; the menu (key P, `Hud/SWarSetup.cpp`) writes them and keeps the choice. `?SetupRetinue=1.3` calls members of the retinue by their `Id`,
+chosen anew for each match. What is bought is `UWarUnit::bStarter` and takes nothing of the army limit. `WarSetup::PutAround` puts any list of units beside a place.
 
 `Battle/WarBench` is the test bench (T710), "Army against army" in the start menu: two armies put together on the map, on any map, that wait
 for orders to a whole side. `?Bench=1?Army1=dwarves_dwarf-infantry.10?Army2=orcs_ogre.10_goblin.10` opens it from a script. Keys and

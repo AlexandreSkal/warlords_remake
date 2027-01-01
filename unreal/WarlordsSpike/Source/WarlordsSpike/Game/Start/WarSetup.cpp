@@ -3,6 +3,7 @@
 #include "Game/Battle/WarBench.h"
 #include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
 #include "Game/WarSide.h"
@@ -175,21 +176,39 @@ void WarSetup::Give(UWarMatch& Match, int32 Number, const FString& Options)
 	{
 		return;
 	}
+	int32 Left = Points;
 	TArray<FName> Types;
+	TArray<FWarVeteran> Veterans; // come first
+	TArray<int32> Who;
 	if (Side->bComputer)
 	{
 		// The Squire is the weakest level.
 		Types = Computer(Side->Race, Points, !Side->Level.IsNone() && Side->Level == FWarComputerLevel::All()[0].Id, Match.Dice);
 	}
-	else if (const FString Text = UGameplayStatics::ParseOption(Options, TEXT("SetupArmy")); !Text.IsEmpty())
+	else
+	{
+		const UWarHeroes& Heroes = *Match.GetWorld()->GetSubsystem<UWarHeroes>();
+		if (Heroes.Own() && Heroes.Side() == Number)
+		{
+			const FWarRetinue& Retinue = Heroes.Own()->Retinue;
+			Who = WarRetinue::Called(Retinue, UGameplayStatics::ParseOption(Options, TEXT("SetupRetinue")), Points);
+			for (const int32 Each : Who)
+			{
+				Veterans.Add(Retinue.Members[Each]);
+				Types.Add(Retinue.Members[Each].Type);
+			}
+			Left -= WarRetinue::Spent(Retinue, Who);
+		}
+	}
+	if (const FString Text = UGameplayStatics::ParseOption(Options, TEXT("SetupArmy")); !Side->bComputer && !Text.IsEmpty())
 	{
 		FWarArmy Army;
 		if (!FWarArmy::Read(Text, Army) || Army.Race != Side->Race)
 		{
 			UE_LOG(LogWar, Error, TEXT("Side %d, %s, cannot buy ?SetupArmy=%s"), Number, *Side->Race.ToString(), *Text);
-			return;
+			Army = FWarArmy();
 		}
-		Fit(Army, Points);
+		Fit(Army, Left);
 		for (const TPair<FName, int32>& Each : Army.Troops)
 		{
 			for (int32 Index = 0; Index < Each.Value; ++Index)
@@ -199,14 +218,22 @@ void WarSetup::Give(UWarMatch& Match, int32 Number, const FString& Options)
 		}
 	}
 	Side->SetupPoints = Points;
-	// As any new unit: with what the Training of the hero gives (WBC2, 0x49abc0).
+	// As any new unit: with what the Training of the hero gives (WBC2, 0x49abc0), but who has learned already gets nothing of it.
 	const UWarExperience& School = *Match.GetWorld()->GetSubsystem<UWarExperience>();
 	int32 Missing = 0;
-	for (UWarUnit* Unit : PutAround(Match, Number, Types, Side->StartPoint))
+	const TArray<UWarUnit*> Made = PutAround(Match, Number, Types, Side->StartPoint);
+	for (int32 Index = 0; Index < Made.Num(); ++Index)
 	{
-		if (Unit)
+		if (UWarUnit* Unit = Made[Index])
 		{
-			School.Give(*Unit, School.Start(Number));
+			const FWarVeteran* Veteran = Veterans.IsValidIndex(Index) ? &Veterans[Index] : nullptr;
+			Unit->bStarter = true;
+			if (Veteran)
+			{
+				Unit->Veteran = Who[Index];
+				Unit->OwnName = Veteran->Name;
+			}
+			School.Give(*Unit, Veteran && Veteran->Experience > 0 ? Veteran->Experience : School.Start(Number));
 		}
 		else
 		{

@@ -5,6 +5,7 @@
 #include "Game/Combat/WarCombat.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Hero/WarHeroes.h"
+#include "Game/Hero/WarItems.h"
 #include "Game/WarTiming.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -155,6 +156,7 @@ void AWarScreen::BeginPlay()
 		}
 	});
 	GetWorld()->GetSubsystem<UWarBuildings>()->OnTold.AddUObject(this, &AWarScreen::Hear);
+	GetWorld()->GetSubsystem<UWarItems>()->OnShow.AddUObject(this, &AWarScreen::ShowItems);
 	GetWorld()->GetSubsystem<UWarVoices>()->Listen(*Mine);
 	GetWorld()->GetSubsystem<UWarMusic>()->Listen(*Mine);
 	GetWorld()->GetSubsystem<UWarClash>()->Listen(*Mine);
@@ -232,6 +234,7 @@ void AWarScreen::LookAtMatch()
 	if (Ended != WarHud::EEnd::None)
 	{
 		Grown = WarHud::Growth(*GetWorld()->GetSubsystem<UWarHeroes>(), MagicPage);
+		Comrades.Show(Grown, *GetWorld()->GetSubsystem<UWarVeterans>());
 	}
 	if (Ended != WarHud::EEnd::None && !bWatchOn)
 	{
@@ -279,6 +282,15 @@ void AWarScreen::Refresh()
 		}
 		break;
 	case EWarDialog::Spells: NowCards = WarHud::Spells(Now, TArray<UWarBody*>(WarHud::Units(Side(), Chosen)), SpellPage); break;
+	case EWarDialog::Items:
+	{
+		// The one that opened by itself goes when he goes; his letters are those of orders too.
+		const UWarItems& Items = *GetWorld()->GetSubsystem<UWarItems>();
+		const UWarUnit* Who = Now.Hero(Side());
+		const bool bGone = bChestPage && !Items.Beside(Side()) && !Items.Offered(Side()) && Who && Who->Now();
+		NowCards = bGone ? TArray<FWarButton>() : WarHud::Items(Now, Side());
+		break;
+	}
 	case EWarDialog::Formations: NowCards = WarHud::Formations(Side(), Chosen); break;
 	case EWarDialog::Stances: NowCards = NowPanel.bHasStance ? WarHud::Stances(WarHud::WithStance(Side(), Chosen)) : TArray<FWarButton>(); break;
 	default: break;
@@ -503,12 +515,13 @@ namespace
 		{EWarDialog::Formations, TEXT("formation"), TEXT("Formation")}};
 
 	/** No page among the others: it has one alone. */
-	bool StandsAlone(EWarDialog Dialog) { return Dialog == EWarDialog::Stances || Dialog == EWarDialog::Formations; }
+	bool StandsAlone(EWarDialog Dialog) { return Dialog == EWarDialog::Stances || Dialog == EWarDialog::Formations || Dialog == EWarDialog::Items; }
 }
 
 TArray<FWarTab> AWarScreen::Tabs() const
 {
 	TArray<FWarTab> Found;
+	if (NowDialog == EWarDialog::Items) { Found.Add({TEXT("items"), TEXT("Items"), TEXT("O"), true}); } // it has no button among the orders
 	for (const FPage& Page : Pages)
 	{
 		const FWarButton* Button = NowButtons.FindByPredicate([&](const FWarButton& Each) { return Each.Id == Page.Button; });
@@ -706,11 +719,16 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		return true;
 	}
 	Refresh();
+	if (Key == EKeys::O && !bCtrl && IsItemsOpen()) // before the Unload of a building
+	{
+		OpenItems(false);
+		return true;
+	}
 	const auto WithKey = [&](const FWarButton& Each) { return Each.Key == Key && Each.bCtrl == bCtrl; };
 	if (NowDialog != EWarDialog::None && Key.ToString().Len() == 1)
 	{
-		// On a page the letters belong to its cards first, and Ctrl repeats a unit.
-		const FWarButton* Card = !bCtrl || NowDialog == EWarDialog::Produce ? NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }) : nullptr;
+		// On a page the letters belong to its cards first, and Ctrl repeats a unit or drops an item.
+		const FWarButton* Card = !bCtrl || NowDialog == EWarDialog::Produce || NowDialog == EWarDialog::Items ? NowCards.FindByPredicate([&](const FWarButton& Each) { return Each.Key == Key; }) : nullptr;
 		const FWarButton* Button = NowButtons.FindByPredicate(WithKey);
 		if (Card)
 		{
@@ -723,6 +741,10 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		else if (Key == EKeys::I && !bCtrl)
 		{
 			OpenSheet(true);
+		}
+		else if (Key == EKeys::O && !bCtrl)
+		{
+			OpenItems(!IsItemsOpen());
 		}
 		return true;
 	}
@@ -738,6 +760,7 @@ bool AWarScreen::PressKey(const FKey& Key, bool bCtrl, bool bShift)
 		if (Key == EKeys::D) { SetStance(EWarStance::Defensive); return true; }
 	}
 	if (Key == EKeys::I && !bCtrl) { OpenSheet(!bSheet); return true; }
+	if (Key == EKeys::O && !bCtrl) { OpenItems(true); return true; }
 	if (Key == EKeys::H && !bCtrl) { SelectHero(); return true; }
 	if (Key == EKeys::R && !bCtrl) { ShowRadius(!bRadius); return true; } // as in WBC2
 	if (Key == EKeys::Period) { SelectIdleBuilder(); return true; }
@@ -876,7 +899,7 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 	{
 		return;
 	}
-	if (bRepeat)
+	if (bRepeat && NowDialog != EWarDialog::Items)
 	{
 		if (NowDialog == EWarDialog::Produce && FWarCatalog::Get().Unit(Id))
 		{
@@ -888,6 +911,11 @@ void AWarScreen::Pick(FName Id, bool bRepeat, bool bQueue)
 	if (!Card->Why.IsEmpty())
 	{
 		Warn(Card->Why);
+		return;
+	}
+	if (NowDialog == EWarDialog::Items)
+	{
+		PickItem(Id, bRepeat);
 		return;
 	}
 	if (NowDialog == EWarDialog::Trade)
@@ -1198,6 +1226,52 @@ void AWarScreen::OpenSheet(bool bOpen)
 	}
 }
 
+void AWarScreen::OpenItems(bool bOpen)
+{
+	if (bMenu || ShowsEnd() || bOpen == IsItemsOpen())
+	{
+		return;
+	}
+	bChestPage = false;
+	Player()->EndMode();
+	Open(EWarDialog::Items); // closes it as well
+}
+
+void AWarScreen::ShowItems(int32 Of)
+{
+	if (Of != Side() || IsItemsOpen() || bMenu || ShowsEnd())
+	{
+		Refresh();
+		return;
+	}
+	const bool bOffer = GetWorld()->GetSubsystem<UWarItems>()->Offered(Of) != nullptr;
+	// At a chest only while the player has him in hand: the letters of the page would take the orders for others.
+	const TArray<TWeakObjectPtr<UWarBody>>& Chosen = Player()->Selection();
+	const bool bHis = bOffer || (Chosen.Num() == 1 && Chosen[0].IsValid() && Chosen[0].Get() == Match()->Hero(Of));
+	if (NowDialog != EWarDialog::None || Player()->HasMode() || !bHis)
+	{
+		Hear(Of, bOffer ? TEXT("Your hero has an item to choose: H, then O") : TEXT("There is a chest beside your hero: H, then O"));
+		return;
+	}
+	OpenItems(true);
+	bChestPage = !bOffer;
+}
+
+void AWarScreen::PickItem(FName Card, bool bDrop)
+{
+	FString Where, Number;
+	if (!Card.ToString().Split(TEXT("-"), &Where, &Number))
+	{
+		Ask(TEXT("item"), nullptr, Card); // refuse
+	}
+	else
+	{
+		const int32 At = FCString::Atoi(*Number);
+		Ask(TEXT("item"), nullptr, Where == TEXT("offer") ? TEXT("choose") : Where == TEXT("chest") ? TEXT("take") : bDrop ? TEXT("drop") : At < FWarHeroItems::Worn ? TEXT("take-off") : TEXT("wear"), FVector::ZeroVector, At);
+	}
+	Refresh();
+}
+
 void AWarScreen::ShowRadius(bool bShow)
 {
 	if (bMenu || ShowsEnd())
@@ -1436,6 +1510,7 @@ bool AWarScreen::PressStartKey(const FKey& Key, bool bShift)
 	{
 		const TArray<FName> Roster = WarSetup::Roster(Menu.RaceNow());
 		if (Roster.IsValidIndex(Digit)) { Menu.ChangeTroop(Roster[Digit], bShift ? -1 : 1); return true; }
+		if (const int32 Member = MakeArrayView(WarHud::MemberKeys).IndexOfByKey(Key); Menu.Retinue().Members.IsValidIndex(Member)) { Menu.Call(Member); return true; }
 		if (Key == EKeys::Delete) { Menu.EmptySetup(); return true; }
 		if (Key == EKeys::Enter) { Menu.Begin(); return true; }
 		return false; // the rest of the menu is covered
@@ -1930,7 +2005,10 @@ void AWarScreen::Raise(FName What)
 	}
 	MagicPage = What == WarHud::MagicId ? (MagicPage < 0 ? 0 : -1) : What == WarHud::MoreMagicId ? MagicPage + 1 : MagicPage;
 	Heroes.Choose(What);
+	UWarVeterans& Veterans = *GetWorld()->GetSubsystem<UWarVeterans>();
+	Comrades.Press(What, Veterans);
 	Grown = WarHud::Growth(Heroes, MagicPage);
+	Comrades.Show(Grown, Veterans);
 }
 
 void AWarScreen::Restart()

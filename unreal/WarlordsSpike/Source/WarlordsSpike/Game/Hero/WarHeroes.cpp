@@ -72,6 +72,35 @@ void UWarHeroes::Open(int32 Side, FName InType, const FString& InSlot)
 	}
 }
 
+bool UWarHeroes::Load(const FString& Slot, FName Type, FWarHero& Into)
+{
+	const UWarHeroSave* Saved = UGameplayStatics::DoesSaveGameExist(Slot, 0) ? Cast<UWarHeroSave>(UGameplayStatics::LoadGameFromSlot(Slot, 0)) : nullptr;
+	const FWarHero* Known = Saved ? Saved->Heroes.Find(Type) : nullptr;
+	if (Known)
+	{
+		Into = *Known;
+	}
+	return Known != nullptr;
+}
+
+FString UWarHeroes::SlotOf(const FString& Slot, FName Race)
+{
+	const FWarTable* Table = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units"));
+	const auto Of = [&](const TArray<FString>& Row) { return FName(*Row[0]) == Race; };
+	const TArray<FString>* Own = Table ? Table->Rows.FindByPredicate(Of) : nullptr;
+	const TArray<FString>* First = Own ? Table->Rows.FindByPredicate([&](const TArray<FString>& Row) { return Row[1] == (*Own)[1]; }) : nullptr;
+	return Slot.IsEmpty() || First == Own ? Slot : Slot + TEXT("-") + Race.ToString();
+}
+
+void UWarHeroes::Change(TFunctionRef<void(FWarHero&)> How)
+{
+	if (Own())
+	{
+		How(Hero);
+		Save();
+	}
+}
+
 void UWarHeroes::Save() const
 {
 	if (Slot.IsEmpty() || Type.IsNone())
@@ -147,6 +176,15 @@ bool UWarHeroes::BuyAbility(FName What)
 	return bDone;
 }
 
+void UWarHeroes::Keep(int32 Side, const FWarHeroItems& Items)
+{
+	if (Own() && Side == Number)
+	{
+		Hero.Items = Items;
+		if (bRewarded) { Save(); } // the match has saved him already
+	}
+}
+
 void UWarHeroes::Learn(int32 Experience)
 {
 	if (Own())
@@ -207,7 +245,8 @@ int32 UWarHeroes::Worth(const AWarSide& Side, bool bWon) const
 	}
 	Points = FMath::Clamp(Points, Value(TEXT("least")), Value(TEXT("most")));
 	Points += Points * FromTable(TEXT("training"), TEXT("training"), Hero.Grown(Base()).Skill(EWarSkill::Training)) / 100;
-	return Done.bFell ? Points * Value(TEXT("fallen")) / 100 : Points;
+	Points = Done.bFell ? Points * Value(TEXT("fallen")) / 100 : Points;
+	return Points * FMath::Max(int32(Hero.Items.Gift(TEXT("experience"))), 1); // the whole Treasure of Sirian, won or lost
 }
 
 void UWarHeroes::End(const AWarSide& Side, bool bWon)

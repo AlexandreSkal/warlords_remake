@@ -175,6 +175,13 @@ bool FWarStartMenuTest::RunTest(const FString&)
 	{
 		TestTrue(Row[0] + TEXT(" has a hero and a builder"), FWarCatalog::Get().Unit(FName(*Row[1])) && FWarCatalog::Get().Unit(FName(*Row[2])));
 	}
+	for (const TCHAR* Race : {TEXT("humans"), TEXT("orcs")})
+	{
+		FMenuWorld Other;
+		Other.Menu.ChooseRace(Race);
+		Other.Menu.Begin();
+		TestTrue(FString(Race) + TEXT(": a match too, with the saved hero of that race"), Option(Other.Options, TEXT("Race")) == Race && Option(Other.Options, TEXT("Hero")).IsEmpty() && !UWarStartMenu::IsTest(TEXT("?") + Other.Options));
+	}
 	FMenuWorld Free;
 	Free.Menu.ChooseRace(TEXT("high-elves"));
 	TestEqual(TEXT("race for a test"), Option(Free.Menu.Now().Options(), TEXT("Race")), FString(TEXT("high-elves")));

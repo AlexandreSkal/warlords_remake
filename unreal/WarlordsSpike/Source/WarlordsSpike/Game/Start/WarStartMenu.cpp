@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Game/Campaign/WarCampaign.h"
 #include "Game/Computer/WarComputerLevel.h"
+#include "Game/Hero/WarHeroes.h"
 #include "Game/Start/WarSetup.h"
 #include "Game/WarCatalog.h"
 #include "Game/WarMatch.h"
@@ -280,7 +281,9 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 
 void UWarStartMenu::ChooseRace(FName Race)
 {
+	const FName Was = RaceNow();
 	Edited.Race = Race == TEXT("dwarves") ? NAME_None : Race;
+	if (RaceNow() != Was) { Called.Reset(); }
 	if (!Edited.Race.IsNone())
 	{
 		Edited.Body.Reset();
@@ -293,7 +296,9 @@ void UWarStartMenu::Choose(int32 Which)
 	if (All.IsValidIndex(Which))
 	{
 		Picked = Which;
+		const FName Was = RaceNow();
 		Edited = All[Which];
+		if (RaceNow() != Was) { Called.Reset(); }
 		ChangeSetup(0); // it may have another race
 	}
 }
@@ -301,11 +306,13 @@ void UWarStartMenu::Choose(int32 Which)
 void UWarStartMenu::Switch(EWarCheat Cheat)
 {
 	Edited.Cheats ^= 1 << int32(Cheat);
+	ChangeSetup(0); // his retinue comes only to a match
 }
 
 void UWarStartMenu::SwitchUnits()
 {
 	Edited.Units = Edited.Units ? 0 : UnitsOfEach;
+	ChangeSetup(0);
 }
 
 FString UWarStartMenu::MapName() const
@@ -339,6 +346,7 @@ void UWarStartMenu::NextOpponent()
 		Row.Add(Each.Id);
 	}
 	Edited.Opponent = Row[(Row.IndexOfByKey(Edited.Opponent) + 1) % Row.Num()];
+	ChangeSetup(0);
 }
 
 FString UWarStartMenu::Save(const FString& Wanted)
@@ -409,7 +417,8 @@ void UWarStartMenu::Begin()
 	FString Options = Edited.Options();
 	if (Edited.HasBases() && Points > 0)
 	{
-		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
+		const bool bComes = !Called.IsEmpty() && !Retinue().Members.IsEmpty();
+		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [this](int32 Each) { return FString::FromInt(Retinue().Members[Each].Id); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
 	}
 	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Options);
 }
@@ -442,15 +451,19 @@ const FWarArmy& UWarStartMenu::SetupArmy() const
 
 int32 UWarStartMenu::SetupLeft() const
 {
-	return Points - WarSetup::Spent(SetupArmy());
+	return Points - WarSetup::Spent(SetupArmy()) - WarRetinue::Spent(Retinue(), Called);
 }
 
 void UWarStartMenu::ChangeSetup(int32 By)
 {
 	Points = FMath::Clamp(Points + By, 0, WarSetup::Most());
+	while (!Called.IsEmpty() && WarRetinue::Spent(Retinue(), Called) > Points)
+	{
+		Called.Pop();
+	}
 	if (FWarArmy* Army = Armies.Find(RaceNow()))
 	{
-		WarSetup::Fit(*Army, Points);
+		WarSetup::Fit(*Army, Points - WarRetinue::Spent(Retinue(), Called));
 	}
 }
 
@@ -483,6 +496,32 @@ bool UWarStartMenu::ChangeTroop(FName Type, int32 By)
 void UWarStartMenu::EmptySetup()
 {
 	Armies.Remove(RaceNow());
+	Called.Reset();
+}
+
+const FWarRetinue& UWarStartMenu::Retinue() const
+{
+	static const FWarRetinue None;
+	const FWarRetinue* His = Edited.IsTest() ? nullptr : Retinues.Find(RaceNow());
+	return His ? *His : None;
+}
+
+bool UWarStartMenu::Call(int32 Member)
+{
+	if (!Retinue().Members.IsValidIndex(Member))
+	{
+		return false;
+	}
+	if (Called.Remove(Member))
+	{
+		return true;
+	}
+	if (WarRetinue::Price(Retinue().Members[Member]) > SetupLeft())
+	{
+		return false;
+	}
+	Called.Add(Member);
+	return true;
 }
 
 void UWarStartMenu::OpenSetup(bool bOpen)
@@ -494,7 +533,17 @@ void UWarStartMenu::ReadSetup()
 {
 	Points = FMath::RoundToInt32(FWarCatalog::Get().Number(TEXT("setup-points"), TEXT("points")));
 	Armies.Reset();
+	Called.Reset();
 	bSetup = false;
+	Retinues.Reset();
+	if (const FWarTable* Starts = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units")))
+	{
+		for (const TArray<FString>& Row : Starts->Rows)
+		{
+			FWarHero Hero;
+			if (UWarHeroes::Load(UWarHeroes::SlotOf(HeroSlot, FName(*Row[0])), FName(*Row[1]), Hero)) { Retinues.Add(FName(*Row[0]), Hero.Retinue); }
+		}
+	}
 	if (bKeep)
 	{
 		GConfig->GetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);

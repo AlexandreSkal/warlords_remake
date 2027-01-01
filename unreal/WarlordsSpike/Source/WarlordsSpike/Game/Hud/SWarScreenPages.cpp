@@ -95,11 +95,11 @@ TSharedRef<SWidget> SWarScreen::Card(int32 Index)
 		[
 			SNew(SOverlay)
 			+ SOverlay::Slot()[SNew(SImage).Image(Art->Picture(TEXT("card_back")))]
-			+ SOverlay::Slot().Padding(TAttribute<FMargin>::CreateLambda([this, Now] { return FMargin(3.f, 4.f, 3.f, Now() && Art->Covers(FaceOf(Now()->Face())) ? 4.f : 34.f); }))
+			+ SOverlay::Slot().Padding(TAttribute<FMargin>::CreateLambda([this, Now] { return FMargin(3.f, 4.f, 3.f, Now() && !FaceOf(Now()->Face()) && WarHud::CardHeight(Screen->Cards().Num()) < 100.f ? 58.f : Now() && Art->Covers(FaceOf(Now()->Face())) ? 4.f : 34.f); }))
 			[
 				SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("NoBrush"))).Padding(0.f).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
 				.ColorAndOpacity_Lambda([Now] { return Now() && !Now()->Why.IsEmpty() ? FLinearColor(0.5f, 0.5f, 0.5f) : FLinearColor::White; })
-				[Face([Now] { return Now() ? Now()->Face() : FName(); }, [Now] { return Now() ? Now()->Name : FString(); }, 34.f)]
+				[Face([Now] { return Now() ? Now()->Face() : FName(); }, [Now] { return Now() ? Now()->Name : FString(); }, 22.f)]
 			]
 			+ SOverlay::Slot().VAlign(VAlign_Bottom)[SNew(SBox).HeightOverride_Lambda([TwoRows] { return FOptionalSize(TwoRows() ? 90.f : 62.f); })[SNew(SImage).Image(Art->Picture(TEXT("fade")))]]
 			+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0.f, 3.f, 7.f, 0.f)[Bold([Now] { return CountText(Now()); }, 17.f, [] { return FLook::Gold; })]
