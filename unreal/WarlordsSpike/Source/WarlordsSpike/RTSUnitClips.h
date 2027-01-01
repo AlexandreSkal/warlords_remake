@@ -72,5 +72,5 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 private:
-	FLinearColor Cloth = FLinearColor(0.017f, 0.030f, 0.054f);
+	FLinearColor Cloth = FLinearColor(0.027f, 0.058f, 0.115f);
 };

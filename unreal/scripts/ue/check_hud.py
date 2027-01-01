@@ -1045,6 +1045,9 @@ def tick(_):
     if step.startswith("film "):  # a picture of every frame from here, "film off" ends it
         s["film"] = None if step == "film off" else [step[5:], 0]
         return
+    if step.startswith("slow "):  # "slow 0.0001": a fight nearly stands still, to compare pictures; the zoom stands too (T722)
+        unreal.GameplayStatics.set_global_time_dilation(world(), float(step[5:]))
+        return
     if step.startswith("wide "):  # metres across the view
         player().get_controlled_pawn().get_component_by_class(unreal.CameraComponent).set_ortho_width(float(step[5:]) * 100)
         return

@@ -1,4 +1,4 @@
-"""Selection as in War for Westeros (T156): rings on the ground, no text.
+"""Selection as in War for Westeros (T156): rings on the ground, no text. Since T722 also a mark under every unit.
 
 Makes the material of the rings (drawn by RTSSelectionRings.cpp) and takes
 the word "selected" on each unit and the "SELECTED: N" counter out of the
@@ -18,7 +18,8 @@ LINE = """
 #define UV(XY) (((XY) - Centre.xy) / Width + 0.5)
 float3 scene = Scene.rgb;
 float2 uv = UV(P.xy);
-if (any(uv != saturate(uv)) || Field.SampleLevel(View.SharedBilinearClampedSampler, uv, 0).r < 0.004) return scene;
+if (any(uv != saturate(uv)) || max(Field.SampleLevel(View.SharedBilinearClampedSampler, uv, 0).r,
+    Marks.SampleLevel(View.SharedBilinearClampedSampler, uv, 0).a) < 0.004) return scene;
 float feet = Centre.z + (Heights.SampleLevel(View.SharedPointClampedSampler, uv, 0).r * 65535.0 - 32768.0) / 8.0;
 // Read the ring where this line of sight meets the height of the feet, so it
 // stays smooth over blades of grass and bumps. P moves by a part of a pixel
@@ -33,8 +34,16 @@ float cm = (Field.SampleLevel(View.SharedBilinearClampedSampler, uv, 0).r - 0.5)
 float px = 2.0 * Depth / (View.ViewToClip._m00 * View.ViewSizeAndInvSize.x);
 float ring = saturate((max(2.0, px * 0.9) - abs(cm)) / px + 0.5);
 // Legs, shields and roofs above the ground hide the ring.
-ring *= saturate((35.0 - abs(P.z - feet)) / 10.0);
-return lerp(scene, Colour, ring * Strength);
+float low = saturate((35.0 - abs(P.z - feet)) / 10.0);
+// Under every unit a soft patch in the colour of its side, as light as the ground there (T722).
+float3 side = Marks.SampleLevel(View.SharedPointClampedSampler, uv, 0).rgb;
+float in_side = (Marks.SampleLevel(View.SharedBilinearClampedSampler, uv, 0).a - 0.5) * 80.0;
+scene = lerp(scene, side * (0.25 + dot(scene, float3(0.3, 0.59, 0.11))), smoothstep(-35.0, 25.0, in_side) * low * MarkStrength);
+// The ring has dark edges and a pale middle: a plain blue one is lost in the shade.
+float edge = saturate((max(5.0, px * 2.4) - abs(cm)) / px + 0.5);
+float middle = saturate((max(0.7, px * 0.35) - abs(cm)) / px + 0.5);
+scene *= 1.0 - 0.45 * edge * low;
+return lerp(scene, lerp(Colour, 0.9, middle * 0.6), ring * low * Strength);
 #undef UV
 """
 
@@ -58,10 +67,12 @@ def rings():
         "Scene": (picture, "Color"),
         "Field": (field("Field"), ""),
         "Heights": (field("Heights"), ""),
+        "Marks": (field("Marks"), ""),
+        "MarkStrength": (g.scalar("MarkStrength", 0.0), ""),
         "Centre": (g.vector("Centre", (0, 0, 0)), ""),
         "Width": (g.scalar("Width", 1000.0), ""),
         "Colour": (g.vector("Colour", (0.80, 0.80, 0.76)), ""),
-        "Strength": (g.scalar("Strength", 0.75), ""),
+        "Strength": (g.scalar("Strength", 0.9), ""),
     }, {"return": 3})
     g.out(line, MP.MP_EMISSIVE_COLOR)
     matgraph.finish(m)
