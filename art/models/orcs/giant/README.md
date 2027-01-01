@@ -28,3 +28,14 @@ After any change of the body run the whole recipe again: join, rig and clips nee
 
 Small things left: torn gold at the foot of the front horn of the left plate, a dark triangle under each side of the jaw, skin-coloured patches in
 the hair beside the straps, pointed fingertips.
+
+## Movements made again (T727)
+
+Owner, 2027-01-01: fluid and heavy, not after WBC2. Walk and Attack are new, the others follow once these are approved. To see them:
+`/production/art/orcs/giant/motion` in the Hub.
+
+- Attack: a captured swing of a bat. `trace` takes the left hand along the captured way, `left` puts the right one on the shaft, and the new words
+  `easy`, `slip` and `clear` of `kit/make_clips.py` keep the wrists straight, the shaft long and the arms off his belly. 52 frames that play in 1.1 s.
+- Walk: captured big steps, with the sway of trunk and hips added by `over`. It fits his speed in the match by itself (462 of 465 cm/s).
+- Known: the end of the shaft touches his belly between his hands (`cross` in `LIMITS`), and the left plate creases when he winds up.
+- Blend of the clips and the joined model: `~/Projects/warlords-media/orcs/t727/`.

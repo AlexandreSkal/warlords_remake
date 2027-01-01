@@ -33,8 +33,9 @@ def plate(x, y, z, rgb):
 
 
 def shell(x, y, z):
-    """Plates lie on the shoulder and tip a little when the arm goes down or up, more at their outer edge."""
-    t = .22 + .30 * ramp(abs(x), .22, .52); left = (x > 0) * 1.
+    """Each plate is one stiff piece that goes a third of the way of the arm; only its inner edge stays with the collar. With more weight towards the outer
+    edge it folded like cloth when an arm crossed his chest (T727)."""
+    t = .15 + .15 * ramp(abs(x), .20, .29); left = (x > 0) * 1.
     return dict(clavicle_l=(1 - t) * left, upperarm_l=t * left, clavicle_r=(1 - t) * (1 - left), upperarm_r=t * (1 - left))
 
 

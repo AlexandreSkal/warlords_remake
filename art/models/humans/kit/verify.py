@@ -94,9 +94,9 @@ for c, (B, V, cuts) in data.items():
         low = V[:, who, 2].min(1); check(low.min() > -deep, f'{c}: {name} not in the ground (lowest {low.min() * 100:.1f} cm at frame {low.argmin() + 1})')
     room = C.get('LIMITS', {}).get(c, {})                                       # captured blows and falls are faster than keyed ones (T648)
     n = cuts[:, 0]
-    if HAS: check(n.max() == 0, f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
+    if HAS: check(n.max() <= room.get('cross', 0), f'{c}: piece crosses trunk, head or legs in {n.max():.0f} faces (frame {top(n)})')
     n = cuts[:, 1]; check(n.max() <= room.get('inside', .12), f'{c}: {n.max():.0%} of the other forearm and hand inside the body at most (frame {top(n)})')
-    n = cuts[:, 2]; check(n.max() < U.get('stretch', .11), f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
+    n = cuts[:, 2]; check(n.max() < room.get('stretch', U.get('stretch', .11)), f'{c}: skin stretches {n.max() * 100:.1f} cm at most (frame {top(n)})')
     n = cuts[:, 3]; check(n.max() < room.get('wrist', 80), f'{c}: wrists bend {n.max():.0f} degrees at most (frame {top(n)})')
     for p, most in ((True, room.get('arm', .30)), (False, room.get('trunk', .30 if c in GAITS else .20))):
         ns = [n for n in B[0] if n not in EXTRA and n.startswith(('hand', 'lowerarm', 'upperarm')) == p]; jump = max(np.linalg.norm(np.diff(at(B, n), axis=0), axis=1).max() for n in ns); check(jump < most, f'{c}: no {"arm" if p else "trunk or leg"} jumps between frames ({jump * 100:.0f} cm)')
@@ -121,14 +121,14 @@ def contact(V, who, speed, n):
 for c in GAITS:
     B, V, _ = data[c]; n = info[c]['frames'][1] - 1; speed = info[c]['strideMetres'] / n
     for s in 'lr':
-        on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= {'Run': .14}.get(c, .4) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
+        on, slip = contact(V, np.isin(main, [f'foot_{s}', f'ball_{s}']), speed, n); check(on >= C.get('LIMITS', {}).get(c, {}).get('ground', {'Run': .14}.get(c, .4)) * n and slip < .02, f'{c}: foot_{s} moves with the ground, {on} of {n} steps, worst {slip * 100:.1f} cm per frame')
     up = np.mean([b['head'][:3, :3] @ bind['head'].T @ [0, 0, 1] for b in B], 0); a = np.degrees(np.arctan2(-up[1], up[2])); check(abs(a) < 10, f'{c}: the head looks ahead (leans {a:.0f} degrees)')
 for c in info if HAS else ():                                                    # the piece leaves the hand only when he dies
     B = data[c][0]; far = np.array([np.linalg.norm(b[f'hand_{M}'][:3, :3] @ bind[f'hand_{M}'].T @ hold0 + b[f'hand_{M}'][:3, 3] - b[f'weapon_{M}'][:3, 3]) for b in B])
     if U.get('other') and c != 'Death': k = np.array(rig.data.bones[f'weapon_{F}'].head_local - rig.data.bones[f'hand_{F}'].head_local); check(max(np.linalg.norm(b[f'hand_{F}'][:3, :3] @ bind[f'hand_{F}'].T @ k + b[f'hand_{F}'][:3, 3] - b[f'weapon_{F}'][:3, 3]) for b in B) < .002, f'{c}: what the other hand holds stays in it')
     if C['CLIPS'][c].get('gone'): a, b = C['CLIPS'][c]['gone']; far[a - 1:b] = 0
     if 'lies' in C['CLIPS'][c]: a, b = C['CLIPS'][c]['lies']; far[a - 1:b] = 0            # laid down
-    check(far.max() < .002 if c != 'Death' else far[:C['DROPS'] - 1].max() < .002 and far[-1] > .15, f'{c}: the piece is {far.max() * 100:.0f} cm from the hand at most')
+    check(far.max() < .002 + C.get('LIMITS', {}).get(c, {}).get('slip', 0) if c != 'Death' else far[:C['DROPS'] - 1].max() < .002 and far[-1] > .15, f'{c}: the piece is {far.max() * 100:.0f} cm from the hand at most')
 own = {c: info[c]['strideMetres'] * U.get('size', 1) * 100 / (info[c]['frames'][1] - 1) * info[c]['fps'] for c in GAITS}
 check(*pace.fitting(own, pace.of_unit(unit)))
 

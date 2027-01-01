@@ -1047,7 +1047,7 @@
     },
     "rig/body": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1161,12 +1161,57 @@
             "model/assembled@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T13:35:20.245Z",
+          "author": "claude",
+          "note": "Shoulder plates stiffer, a third of the way of the arm",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "giant.blend",
+              "kind": "file",
+              "store": "media",
+              "size": 2402450,
+              "sha256": "d6bc267384fe968b81356dc6bc606b5425f7517490a4f002ba0d4bd28916e8ae"
+            },
+            {
+              "name": "giant.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 2614180,
+              "sha256": "ad3e15bc3c391c713f2795e2ca92df22a10d47d1437bade0e00eb6f643bb25da"
+            },
+            {
+              "name": "SK_Giant.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 2370124,
+              "sha256": "40e91a61ebb8b755a38b66755e6f7683fcaade79b4b4442e37062b896fbd70c9"
+            },
+            {
+              "name": "grip.json",
+              "kind": "file",
+              "store": "media",
+              "size": 789,
+              "sha256": "02f60f228ab773bab5095fa2cba521b917ed6ea6cf7d7316883f56cbd7d32dfb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit"
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          }
         }
       ]
     },
     "animation/walk": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1280,6 +1325,51 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T13:35:20.627Z",
+          "author": "claude",
+          "note": "Long, heavy strides at his speed of the match; captured big steps",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Walk-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 2060838,
+              "sha256": "4f44531540616cb133b758aae1d4d45eebcdfeb064f9ce25f51888d3e916e9e1"
+            },
+            {
+              "name": "Walk.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 612160,
+              "sha256": "4d464275e039f7ee4e8fff21affb767f5179d7873ae83e490488fa71db0c24c4"
+            },
+            {
+              "name": "A_Giant_Walk.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 210604,
+              "sha256": "8a336aea86ce5e2b8dd0abfaa1483bb8742f7b6d58157cd48d8a970e8dc8f290"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 0.958,
+              "stride": 2.16
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
@@ -1495,7 +1585,7 @@
     },
     "animation/attack": {
       "approved": "v002",
-      "status": "approved",
+      "status": "review",
       "requests": [],
       "versions": [
         {
@@ -1609,6 +1699,51 @@
             "rig/body@v002"
           ],
           "code": "VA02"
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T13:35:20.898Z",
+          "author": "claude",
+          "note": "Both hands: wound up behind the right shoulder, then a low, flat sweep from right to left; captured swing of a bat. Made for the 1.1 s of a blow",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 1987065,
+              "sha256": "34c33ffaa22ed6d583f35ae60c1d4c9e036f3a29e1228b670674908d89306988"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 622968,
+              "sha256": "d04b1322863f5ccde1f5f0d0c20b241329872b30c8a3afe1a873fff750aea4d4"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 263484,
+              "sha256": "21513cd74f0551c0b271677423ad41ebc7e2c4170688180a3fe7d320cc4d7bcb"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes; looked at"
+          },
+          "sources": [
+            "rig/body@v003"
+          ]
         }
       ]
     },
