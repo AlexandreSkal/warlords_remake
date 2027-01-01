@@ -368,6 +368,8 @@ private:
 	TWeakObjectPtr<UWarBody> LastIdle;
 	TWeakObjectPtr<UWarBody> LastProducer;
 	WarHud::FGrowth Grown;
+	/** The page of his magic there, -1 for none. */
+	int32 MagicPage = -1;
 	WarHud::EEnd Ended = WarHud::EEnd::None;
 	bool bWatchOn = false;
 	FWarMapView Map;

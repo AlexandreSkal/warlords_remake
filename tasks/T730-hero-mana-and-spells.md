@@ -5,16 +5,16 @@ status: review
 implementer: claude
 reviewer: codex
 branch: claude/T730-hero-mana-and-spells
-depends_on: [T723, T724, T725, T726]
+depends_on: [T723, T724, T725, T726, T728]
 area: [gameplay]
-scope: [unreal/WarlordsSpike/Source/**, content/mechanics/hero-magic.json, content/mechanics/spellcaster.json, content/mechanics-map/**, content/balance/buildings/humans.json, reverse-engineering/notes/spells.md]
+scope: [unreal/WarlordsSpike/Source/**, content/mechanics/hero-magic.json, content/mechanics/spellcaster.json, content/mechanics/hero-abilities.json, content/mechanics-map/**, content/balance/buildings/humans.json, reverse-engineering/notes/spells.md]
 validation: [unit, manual]
 critics: []
 max_attempts: 2
 attempts: 0
 needs_owner_approval: false
 waiting_on: owner
-owner_action: Teach the hero a spell in the console (warlords.HeroStudy), cast it from the Spells page (S), and answer the open questions
+owner_action: Finish a match with a hero of level 4 or more, learn a spell on the page Magic (key 5), and cast it in the next match from the Spells page (S)
 ---
 
 ## Goal
@@ -28,8 +28,11 @@ Owner (2027-01-01): the mechanics must work exactly as in WBC2. The hero has man
 - **Casting**: page Spells, by button and key, 16 cards a page and one that turns it; the refusal is said on the screen. No spell of WBC2
   is aimed: each acts on the caster, or on those within its radius, so there is no target to choose.
 - **Spells**: 65 of 103 work, for every sphere and not only those of our three races; the table is below.
-- **Learning**: points, prices and conditions as in WBC2, saved with the hero. `WarMagic::Lessons` says what may be learnt, `Learn` learns it,
-  `UWarHeroes::Study` does it and saves. There is no page for it yet: see "For T728".
+- **Learning**: points, prices and conditions as in WBC2, saved with the hero. On the end screen of T728: button Magic (key 5), his spheres
+  (Q to P), six spells a page (A to H), More spells (2), Attributes (1).
+- **Abilities** (T728): 32 of the 38 that waited for magic now work and are sold: casting, Mastery, Arcane Lore, Book of Wisdom, The Tenth
+  Circle, Meditation, Touch of Purity, Daemonlord. Magery is sold as a single skill. Six still wait, because the first spell they promise does:
+  Research, Artifice, Shaman, Commune, Gates of Hell, Shadowcall.
 - **Spell Research and Arcane Research** of the Humans teach the hero a random spell of level 1-2 and 3-4. Their `waits` are gone.
 - **Computer**: its hero learns as in WBC2 and, every 3 s, casts the highest spell that is of use then with a chance of 40% or more. This choice
   is ours, simpler than WBC2's. The hero of a player casts alone only in the attitude Magic.
@@ -79,16 +82,11 @@ Nobody can learn one that waits, by points or by research. To open one, empty "W
 - Looks: existing effects stand in. Need their own: the rings, Pillar of Fire, Armageddon, Firebreath, Entangle, Shillelagh, Phantom Steed,
   Shadowform, Doomstones of the hero, Ice Storm, Wildfire, the morphs, Poison Cloud, Blink, Home Portal and Daemongate.
 
-## For T728
-
-`FWarHeroMagic::Extra` and `Degree` take what abilities add to a sphere and its Mastery. The learning page should call `WarMagic::Lessons` and
-`UWarHeroes::Study`; until then only the console (`warlords.HeroStudy`) and the research teach.
-
 ## Tests
 
-All groups of `Warlords.Game` pass, each run alone. New: `Magic.*` (9) and `Hud.Screen.HeroMagic`, which casts every working spell by key and
-by click; `Hud.Screen.About` checks that the text of every spell fits its card. Most tests were written after the code; a build with faults on purpose
-(no charms, half the cost, no start mana, gem kept, research not read) made five of the nine fail, then it was put back.
+New: `Magic.*` (10), `Hud.Screen.HeroMagic` (casts every working spell by key and by click) and `Hud.Screen.HeroLessons` (buys every working
+spell by key and by button, and checks that its text fits). `Hero.Abilities.All` also looks at spells, mana and a Daemon now. Most tests of the
+spells were written after the code; a build with faults on purpose made five of nine fail. Those of the abilities failed first.
 Not tested: a real window, and a hero saved before this task.
 
 ## Review

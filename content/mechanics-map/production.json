@@ -94,7 +94,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Seconds of the sheet; the three highest levels of the computer research faster (T283). No Hero abilities."
+        "note": "Seconds of the sheet; the three highest levels of the computer research faster (T283). Riding and Taming halve the time of some units (T728)."
       }
     },
     {
@@ -115,7 +115,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Price of the sheet by the Merchant skill (T268); no Hero abilities."
+        "note": "Price of the sheet by the Merchant skill (T268) and, while he lives, Knight Commander, Animal Training and Hordemaster (T728)."
       }
     },
     {
@@ -392,7 +392,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Prices and times of the sheet, the price by the Merchant skill (T268); no Hero abilities."
+        "note": "Prices and times of the sheet, the price by the Merchant skill (T268); Jack of All Trades takes a quarter off (T728)."
       }
     },
     {

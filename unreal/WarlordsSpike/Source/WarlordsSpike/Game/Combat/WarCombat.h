@@ -73,6 +73,7 @@ public:
 	bool IsCharmed(const UWarBody& Body, FName Spell) const;
 	/** How far a spell of his reaches, in cm; 0 for himself. */
 	float SpellReach(const UWarUnit& Hero, const FWarSpell& Spell, int32 Degree) const;
+	static float SpellReach(int32 Command, const FWarSpell& Spell, int32 Degree);
 	/** A Goblin Shaman drove it wild. */
 	bool Berserk(const UWarBody& Body) const;
 	/** Burning arrows set it alight. */
@@ -142,6 +143,7 @@ private:
 		double ClipAt = 0.0, LandsAt = 0.0, EndsAt = 0.0;
 		float ClipSeconds = 0.f;
 		EWarBlow Blow = EWarBlow::Miss;
+		bool bMurders = false;        // this blow kills a unit outright
 		int32 MissedBy = 0;           // points above the chance of the shot; 0 or less is a hit
 		bool bSwinging = false, bClip = false, bLanded = false;
 
@@ -202,6 +204,8 @@ private:
 	int32 Charmed(const FState& Mine, FName What) const;
 	/** Armor, missiles and morphs; Combat and Speed only of a building. */
 	void Enchant(FWarFighter& Made, const FState& Mine) const;
+	/** What a Daemonlord gives to the Daemons of his side. */
+	int32 ForDaemons(const UWarUnit& Unit, FName Stat) const;
 	/** Life Ward and Vampirism, as soon as somebody is hurt. */
 	void Wounded(UWarBody& Body, FState& Mine, float Amount, UWarBody* By);
 	/** The mana of a type, or of a hero by his Magery; null for who has none. */

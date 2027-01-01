@@ -32,12 +32,25 @@ struct FMagicWorld : FWarHudWorld
 		return 0;
 	}
 
+	/** Mastery or Grand Mastery in all spheres. */
+	static TArray<FName> Masteries(int32 Degree)
+	{
+		TArray<FName> Made;
+		for (const TCHAR* Each : {TEXT("healing"), TEXT("death"), TEXT("fire"), TEXT("nature"), TEXT("alchemy"), TEXT("summons"), TEXT("illusion"), TEXT("rune"), TEXT("ice"), TEXT("chaos")})
+		{
+			if (Degree > 0) { Made.Add(FName(FString(Each) + TEXT("-mastery"))); }
+			if (Degree > 1) { Made.Add(FName(FString(Each) + TEXT("-grandmastery"))); }
+		}
+		return Made;
+	}
+
 	static FWarHero Master(FName Sphere, int32 Degree = 0)
 	{
 		FWarHero Made = Learned(TEXT("archmage"));
 		const int32 Of = SphereOf(Sphere);
 		for (const FWarSpell& Each : WarMagic::Spells()) { if (Each.Sphere == Of) { Made.Magic.Spells.Add(Each.Id); } }
-		for (int32 Each = 0; Each < War::Spheres; ++Each) { Made.Magic.Bought[Each] = 60; Made.Magic.Degree[Each] = Degree; }
+		for (int32 Each = 0; Each < War::Spheres; ++Each) { Made.Magic.Bought[Each] = 60; }
+		Made.Abilities = Masteries(Degree);
 		Made.Extra[int32(EWarSkill::Magery)] = 50;
 		return Made;
 	}

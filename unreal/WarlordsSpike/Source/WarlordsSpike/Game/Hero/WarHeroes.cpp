@@ -127,6 +127,26 @@ bool UWarHeroes::Study(FName What)
 	return bDone;
 }
 
+bool UWarHeroes::Buy(EWarSkill What)
+{
+	const bool bDone = Own() && Hero.Buy(Base(), What);
+	if (bDone)
+	{
+		Save();
+	}
+	return bDone;
+}
+
+bool UWarHeroes::BuyAbility(FName What)
+{
+	const bool bDone = Own() && Hero.Buy(Race(), What);
+	if (bDone)
+	{
+		Save();
+	}
+	return bDone;
+}
+
 void UWarHeroes::Learn(int32 Experience)
 {
 	if (Own())

@@ -173,7 +173,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		const FString Why = WhyNotTrain(Building, Command.What);
 		if (Why.IsEmpty())
 		{
-			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost), Offer->Seconds);
+			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost, Offer->Id), Takes(Side.Number, *Offer));
 		}
 		return Why;
 	});
@@ -183,7 +183,7 @@ void UWarBuildings::Initialize(FSubsystemCollectionBase& Collection)
 		if (Why.IsEmpty())
 		{
 			const FWarOffer& Offer = *Building.Plan().Research(Command.What);
-			Add(Side, Building, Offer.Id, Price(Side.Number, Offer.Cost), Offer.Seconds * FWarComputerLevel::Of(&Side).Research);
+			Add(Side, Building, Offer.Id, Price(Side.Number, Offer.Cost, Offer.Id), Takes(Side.Number, Offer) * FWarComputerLevel::Of(&Side).Research);
 		}
 		return Why;
 	});
@@ -321,7 +321,13 @@ FVector UWarBuildings::Snap(FName Type, const FVector& At, int32 Turns) const
 	return Place;
 }
 
-FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
+float UWarBuildings::Takes(int32 Number, const FWarOffer& Offer) const
+{
+	const UWarUnit* Hero = Match->Hero(Number);
+	return Offer.Seconds * (Hero ? float(Hero->Learned().Share(TEXT("train-time"), Offer.Id)) : 1.f);
+}
+
+FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet, FName What) const
 {
 	const AWarSide* Side = Match->Side(Number);
 	if (Side && Side->Has(EWarCheat::Free))
@@ -333,11 +339,12 @@ FWarCost UWarBuildings::Price(int32 Number, const FWarCost& Sheet) const
 	const UWarUnit* Hero = Match->Hero(Number);
 	const int32 Fixed = FWarComputerLevel::Of(Side).Merchant;
 	const int32 Percent = Table && (Hero || Fixed >= 0) ? Table->At(double(Fixed >= 0 ? Fixed : Hero->UnitType().Skill(EWarSkill::Merchant) + GetWorld()->GetSubsystem<UWarCombat>()->Charmed(*Hero, TEXT("merchant")))) : FWarCatalog::Get().Number(Merchant, TEXT("without-hero"));
+	const double Share = Hero && !What.IsNone() ? Hero->Learned().Share(TEXT("price"), FWarCatalog::Get().Unit(What) ? What : FName(TEXT("research"))) : 1.0;
 	FWarCost Made;
 	for (int32 Index = 0; Index < War::Resources; ++Index)
 	{
 		const int32 Whole = Sheet[EWarResource(Index)];
-		Made[EWarResource(Index)] = Whole > 0 ? FMath::Max(Whole * Percent / 100, 1) : 0;
+		Made[EWarResource(Index)] = Whole > 0 ? FMath::Max(FMath::FloorToInt32(Whole * Percent / 100 * Share + UE_KINDA_SMALL_NUMBER), 1) : 0;
 	}
 	return Made;
 }
@@ -814,7 +821,7 @@ FString UWarBuildings::WhyNotTrain(const UWarBuilding& Building, FName What) con
 	{
 		return TEXT("The queue is full");
 	}
-	const FString Missing = Lacks(Side, Price(Side.Number, Offer->Cost));
+	const FString Missing = Lacks(Side, Price(Side.Number, Offer->Cost, What));
 	if (!Missing.IsEmpty())
 	{
 		return Missing;
@@ -855,7 +862,7 @@ FString UWarBuildings::WhyNotResearch(const UWarBuilding& Building, FName What) 
 	{
 		return TEXT("Your side knows all it can hold");
 	}
-	return Building.Queue.Num() >= Value(TEXT("queue-most")) ? FString(TEXT("The queue is full")) : Lacks(*Side, Price(Side->Number, Offer->Cost));
+	return Building.Queue.Num() >= Value(TEXT("queue-most")) ? FString(TEXT("The queue is full")) : Lacks(*Side, Price(Side->Number, Offer->Cost, What));
 }
 
 FString UWarBuildings::WhyNotUpgrade(const UWarBuilding& Building, FName) const
@@ -1241,7 +1248,7 @@ void UWarBuildings::Repeat(AWarSide& Side, UWarBuilding& Building)
 		}
 		if (WhyNotTrain(Building, Offer->Id).IsEmpty())
 		{
-			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost), Offer->Seconds);
+			Add(Side, Building, Offer->Id, Price(Side.Number, Offer->Cost, Offer->Id), Takes(Side.Number, *Offer));
 			if (Side.Has(EWarCheat::Instant))
 			{
 				Building.Queue.Last().Seconds = RepeatAtOnce;

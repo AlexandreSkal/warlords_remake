@@ -71,11 +71,11 @@ namespace
 
 	bool IsSphere(int32 Sphere) { return Sphere >= 1 && Sphere <= War::Spheres; }
 
-	/** A spell that waits for its rules is no obstacle to those that come after it. */
-	bool IsPast(const FWarHero& Hero, int32 Sphere, int32 Place)
+	/** The spell at a place when he still has to learn it; one that waits for its rules is no obstacle to those after it. */
+	const FWarSpell* NotYet(const FWarHero& Hero, int32 Sphere, int32 Place)
 	{
 		const FWarSpell* Spell = WarMagic::Spells().FindByPredicate([&](const FWarSpell& Each) { return Each.Sphere == Sphere && Each.Place == Place; });
-		return !Spell || !Spell->Works() || WarMagic::Knows(Hero, *Spell);
+		return Spell && Spell->Works() && !WarMagic::Knows(Hero, *Spell) ? Spell : nullptr;
 	}
 }
 
@@ -114,7 +114,8 @@ int32 WarMagic::Skill(const FWarHero& Hero, int32 Sphere)
 		return 0;
 	}
 	const TArray<FString>* Row = ClassRow(Hero.Class, Sphere);
-	return (Row ? FCString::Atoi(*(*Row)[2]) : 0) + Hero.Magic.Extra[Sphere - 1] + Hero.Magic.Bought[Sphere - 1];
+	return (Row ? FCString::Atoi(*(*Row)[2]) : 0) + Hero.Magic.Extra[Sphere - 1] + Hero.Magic.Bought[Sphere - 1]
+		+ int32(Hero.Gift(TEXT("casting"), SphereIds[Sphere]) + Hero.Gift(TEXT("casting"), TEXT("all")));
 }
 
 int32 WarMagic::Degree(const FWarHero& Hero, int32 Sphere, bool bComputer)
@@ -126,11 +127,13 @@ int32 WarMagic::Degree(const FWarHero& Hero, int32 Sphere, bool bComputer)
 	}
 	if (!bComputer)
 	{
-		return FMath::Clamp(Hero.Magic.Degree[Sphere - 1], 0, 2);
+		return FMath::Clamp(int32(Hero.Gift(TEXT("mastery"), SphereIds[Sphere])), 0, 2);
 	}
 	const int32 Made = Hero.Level >= Number(TEXT("computer-grand-mastery")) ? 2 : Hero.Level >= Number(TEXT("computer-mastery")) ? 1 : 0;
 	return FMath::Min(Made, FCString::Atoi(*(*Row)[4]));
 }
+
+int32 WarMagic::Points(const FWarHero& Hero, const FWarSpell& Spell, int32 Degree) { return Spell.Points[Degree] + int32(Hero.Gift(TEXT("healing"), Spell.Id)); }
 
 bool WarMagic::Knows(const FWarHero& Hero, const FWarSpell& Spell)
 {
@@ -173,9 +176,12 @@ TArray<FWarLesson> WarMagic::Lessons(const FWarHero& Hero)
 				continue;
 			}
 			const FWarTable& Places = MagicTable(TEXT("places"));
-			const int32 One = Places.At(double(Spell.Place), 3), Two = Places.At(double(Spell.Place), 4);
-			const bool bOpen = (One == 0 || IsPast(Hero, Sphere, One)) && (Two == 0 || IsPast(Hero, Sphere, Two));
-			Add(Spell.Id, Spell.Name, Places.At(double(Spell.Place), 2), bOpen ? FString() : TEXT("Needs the spells before it"));
+			TArray<FString> Before;
+			for (const int32 Column : {3, 4})
+			{
+				if (const FWarSpell* Missing = NotYet(Hero, Sphere, Places.At(double(Spell.Place), Column))) { Before.Add(Missing->Name); }
+			}
+			Add(Spell.Id, Spell.Name, Places.At(double(Spell.Place), 2), Before.IsEmpty() ? FString() : TEXT("After ") + FString::Join(Before, TEXT(" and ")));
 		}
 	}
 	return Made;

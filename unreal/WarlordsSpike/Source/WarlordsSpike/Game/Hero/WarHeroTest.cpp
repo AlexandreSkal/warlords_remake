@@ -95,6 +95,56 @@ bool FWarHeroChoicesTest::RunTest(const FString&)
 	return true;
 }
 
+WAR_TEST(FWarHeroClassesTest, "Hero.Classes")
+bool FWarHeroClassesTest::RunTest(const FString&)
+{
+	struct FClass { const TCHAR* Race; const TCHAR* Profession; const TCHAR* Classes; };
+	// The classes of each race in the hero screen of WBC2 (reference card, ability table 0x616960).
+	for (const FClass& Each : {
+		FClass{TEXT("dwarves"), TEXT("warrior"), TEXT("fighter")}, FClass{TEXT("dwarves"), TEXT("rogue"), TEXT("merchant")},
+		FClass{TEXT("dwarves"), TEXT("priest"), TEXT("runemaster")}, FClass{TEXT("dwarves"), TEXT("wizard"), TEXT("")},
+		FClass{TEXT("humans"), TEXT("warrior"), TEXT("fighter barbarian ranger")}, FClass{TEXT("humans"), TEXT("rogue"), TEXT("thief assassin bard merchant")},
+		FClass{TEXT("humans"), TEXT("priest"), TEXT("paladin healer druid")},
+		FClass{TEXT("humans"), TEXT("wizard"), TEXT("archmage necromancer pyromancer summoner alchemist illusionist ice-mage")},
+		FClass{TEXT("orcs"), TEXT("warrior"), TEXT("fighter")}, FClass{TEXT("orcs"), TEXT("rogue"), TEXT("thief assassin")},
+		FClass{TEXT("orcs"), TEXT("priest"), TEXT("shaman")}, FClass{TEXT("orcs"), TEXT("wizard"), TEXT("")}})
+	{
+		FWarHero Hero;
+		Hero.Level = 3;
+		const bool bHas = *Each.Classes != 0;
+		TestEqual(FString::Printf(TEXT("%s: %s"), Each.Race, Each.Profession), Hero.Choose(Each.Race, Each.Profession), bHas);
+		TestEqual(FString::Printf(TEXT("%s: the classes of the %s"), Each.Race, Each.Profession),
+			bHas ? FString::JoinBy(Hero.Choices(Each.Race), TEXT(" "), [](FName One) { return One.ToString(); }) : FString(), FString(Each.Classes));
+	}
+	struct FSheet { const TCHAR* Profession; const TCHAR* Class; int32 Attributes[4]; int32 Armor[5]; int32 Most[4]; };
+	FWarUnitType Plain = Sheet();
+	for (int32& Each : Plain.Attributes) { Each = 5; }
+	for (const FSheet& Each : {
+		FSheet{TEXT("rogue"), TEXT("bard"), {4, 6, 5, 7}, {2, 2, 2, 1, 1}, {25, 25, 25, 25}}, // a Rogue: +1 Dexterity
+		FSheet{TEXT("wizard"), TEXT("archmage"), {4, 5, 8, 5}, {0, 0, 0, 1, 4}, {10, 10, 35, 15}}, // a Wizard: +1 Intelligence
+		FSheet{TEXT("warrior"), TEXT("barbarian"), {7, 5, 5, 5}, {2, 2, 2, 2, 0}, {35, 25, 10, 15}},
+		FSheet{TEXT("priest"), TEXT("shaman"), {4, 5, 7, 6}, {1, 1, 1, 2, 2}, {20, 15, 30, 25}}})
+	{
+		FWarHero Hero;
+		Hero.Level = 50;
+		Hero.Points = 100000;
+		Hero.Profession = Each.Profession;
+		Hero.Class = Each.Class;
+		const FWarUnitType Now = Hero.Grown(Plain);
+		for (int32 Index = 0; Index < War::Attributes; ++Index)
+		{
+			TestEqual(FString::Printf(TEXT("%s: attribute %d"), Each.Class, Index), Now.Attributes[Index], Each.Attributes[Index]);
+			while (Hero.Buy(Plain, EWarAttribute(Index))) {}
+			TestEqual(FString::Printf(TEXT("%s: the most of %d"), Each.Class, Index), Hero.Grown(Plain).Attributes[Index], Each.Most[Index]);
+		}
+		for (int32 Index = 0; Index < War::DamageTypes; ++Index)
+		{
+			TestEqual(FString::Printf(TEXT("%s: armor %d"), Each.Class, Index), Now.Armor[Index], Each.Armor[Index]);
+		}
+	}
+	return true;
+}
+
 WAR_TEST(FWarHeroPricesTest, "Hero.Prices")
 bool FWarHeroPricesTest::RunTest(const FString&)
 {

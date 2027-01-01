@@ -109,6 +109,13 @@ void UWarCombat::Wounded(UWarBody& Body, FState& Mine, float Amount, UWarBody* B
 	}
 }
 
+int32 UWarCombat::ForDaemons(const UWarUnit& Unit, FName Stat) const
+{
+	static const FName Daemons(TEXT("daemons"));
+	const UWarUnit* Lord = WarRules::RaceOf(Unit.UnitType()) == Daemons ? Match->Hero(Unit.GetSide()) : nullptr;
+	return Lord && Lord->IsAlive() ? Lord->Learned().Gift(Stat, Daemons) : 0;
+}
+
 const UWarCombat::FMana* UWarCombat::CasterOf(const UWarBody& Body) const
 {
 	const UWarUnit* Unit = ::Cast<UWarUnit>(&Body);
@@ -138,12 +145,16 @@ float UWarCombat::StartMana(const UWarBody& Body) const
 
 float UWarCombat::SpellReach(const UWarUnit& Hero, const FWarSpell& Spell, int32 Degree) const
 {
+	return SpellReach(Hero.UnitType().Skill(EWarSkill::Command) + Charmed(Hero, TEXT("command")), Spell, Degree);
+}
+
+float UWarCombat::SpellReach(int32 Command, const FWarSpell& Spell, int32 Degree)
+{
 	static const TMap<FString, float> Times = {{TEXT("command"), 1.f}, {TEXT("half"), 0.5f}, {TEXT("more"), 1.5f}, {TEXT("twice"), 2.f}, {TEXT("thrice"), 3.f}, {TEXT("four-times"), 4.f}};
 	const FString& Word = Spell.Radius[Degree];
 	const float* Factor = Times.Find(Word);
 	static const int32 Most = Magic(TEXT("most-radius"));
-	const int32 Command = FMath::Min(Hero.UnitType().Skill(EWarSkill::Command) + Charmed(Hero, TEXT("command")), Most);
-	return (Factor ? *Factor * Command : FCString::Atof(*Word)) * War::Cell;
+	return (Factor ? *Factor * FMath::Min(Command, Most) : FCString::Atof(*Word)) * War::Cell;
 }
 
 TArray<UWarBody*> UWarCombat::Struck(UWarUnit& Unit, const FWarSpell& Spell, int32 Degree) const
@@ -209,7 +220,7 @@ void UWarCombat::Work(UWarUnit& Unit, FState& Mine, const FWarSpell& Spell, int3
 	UWarMagic& Rules = *GetWorld()->GetSubsystem<UWarMagic>();
 	UWarWeather& Weather = *GetWorld()->GetSubsystem<UWarWeather>();
 	const FName Does = Spell.Does;
-	const int32 Points = Spell.Points[Degree];
+	const int32 Points = WarMagic::Points(Unit.Learned(), Spell, Degree);
 	const float Lasts = Spell.Seconds[Degree], Reach = SpellReach(Unit, Spell, Degree);
 	const FVector Ground(Unit.Place().X, Unit.Place().Y, GroundOf(Unit));
 	if (Does == TEXT("shards"))

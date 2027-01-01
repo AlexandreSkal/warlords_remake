@@ -486,7 +486,7 @@
       "origin": "wbc2",
       "decision": "later",
       "wbc2": {
-        "rule": "Some hero abilities pay for as long as the match lasts: one gives 2 gold every 4 seconds, another 2 of every resource every 4 seconds, as if the side owned one or four more level 1 mines.",
+        "rule": "Some hero abilities pay while he lives: one gives 2 gold every 4 seconds, another 2 of every resource every 4 seconds, as if the side owned one or four more level 1 mines.",
         "source": "program 0x5272f0; Skills.cfg (026, 064, 106)",
         "certainty": "confirmed"
       },
@@ -495,8 +495,8 @@
       ],
       "firstPlayable": false,
       "unreal": {
-        "state": "none",
-        "note": ""
+        "state": "done",
+        "note": "Banditry and Wealth, paid with the mines while the hero lives, up to the stock limit (T728)."
       }
     },
     {
@@ -538,7 +538,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "A finished Trading Post trades at 50% for the Dwarves, who need no research, so it is not offered to them. A trade is cut to the stock and to the room under the limit, so nothing is lost. The computer builds a post when crystal or stone piles up and trades what it does not need. The 66% waits for the hero's abilities, and the other races for their buildings."
+        "note": "A finished Trading Post trades at 50% for the Dwarves, who need no research, so it is not offered to them. A trade is cut to the stock and to the room under the limit, so nothing is lost. The computer builds a post when crystal or stone piles up and trades what it does not need. 66% while the hero lives and has Trading (T728). The other races wait for their buildings."
       },
       "ours": {
         "rule": "As in WBC2, for the player and the computer.",

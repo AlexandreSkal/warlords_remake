@@ -27,11 +27,80 @@ bool FWarMagicRulesTest::RunTest(const FString&)
 		TestEqual(FString::Printf(TEXT("chance at skill %d"), Each.X), WarMagic::Chance(Each.X), Each.Y);
 	}
 	TestEqual(TEXT("no Mastery without the ability"), WarMagic::Degree(Smith, Rune), 0);
-	Smith.Magic.Degree[Rune - 1] = 2;
+	Smith.Abilities = {TEXT("rune-mastery")};
+	TestEqual(TEXT("Mastery with it"), WarMagic::Degree(Smith, Rune), 1);
+	Smith.Abilities.Add(TEXT("rune-grandmastery"));
 	TestEqual(TEXT("Grand Mastery with it"), WarMagic::Degree(Smith, Rune), 2);
 	TestTrue(TEXT("a computer has Mastery at 9 and Grand Mastery at 16"), WarMagic::Degree(FMagicWorld::Learned(TEXT("runemaster"), 8), Rune, true) == 0
 		&& WarMagic::Degree(FMagicWorld::Learned(TEXT("runemaster"), 9), Rune, true) == 1 && WarMagic::Degree(FMagicWorld::Learned(TEXT("runemaster"), 16), Rune, true) == 2);
 	TestEqual(TEXT("a Ranger only Mastery"), WarMagic::Degree(FMagicWorld::Learned(TEXT("ranger"), 16), Nature, true), 1);
+	return true;
+}
+
+/** What abilities give to magic (program 0x543aa0, 0x434e10). */
+WAR_TEST(FWarMagicAbilitiesTest, "Magic.Abilities")
+bool FWarMagicAbilitiesTest::RunTest(const FString&)
+{
+	const auto With = [](FName Class, TArray<FName> Abilities) { FWarHero Made = FMagicWorld::Learned(Class); Made.Abilities = Abilities; return Made; };
+	struct FCase { const TCHAR* Ability; const TCHAR* Class; const TCHAR* Sphere; int32 Skill; const TCHAR* First; };
+	for (const FCase& Each : {FCase{TEXT("rune-lore"), TEXT("fighter"), TEXT("rune"), 5, TEXT("stoneskin")}, FCase{TEXT("rune-lore"), TEXT("runemaster"), TEXT("rune"), 15, TEXT("stoneskin")},
+		FCase{TEXT("chanting"), TEXT("fighter"), TEXT("chaos"), 5, TEXT("morph-combat")}, FCase{TEXT("herbalism"), TEXT("ranger"), TEXT("healing"), 5, TEXT("heal-self")},
+		FCase{TEXT("fires-of-hades"), TEXT("summoner"), TEXT("pyromancy"), 5, TEXT("hand-of-flame")}, FCase{TEXT("disguise"), TEXT("thief"), TEXT("illusion"), 5, TEXT("shadowform")}})
+	{
+		const FWarHero Hero = With(Each.Class, {Each.Ability});
+		TestEqual(FString(Each.Ability) + TEXT(": skill"), WarMagic::Skill(Hero, FMagicWorld::SphereOf(Each.Sphere)), Each.Skill);
+		TestTrue(FString(Each.Ability) + TEXT(": its first spell, and no other"), WarMagic::Knows(Hero, *WarMagic::Find(Each.First)) && Hero.Magic.Spells.IsEmpty());
+		TestTrue(FString(Each.Ability) + TEXT(": he may learn on"), WarMagic::Lessons(Hero).ContainsByPredicate([&](const FWarLesson& One) { return One.Id == Each.Sphere; }));
+	}
+	TestTrue(TEXT("a Fighter without one has no spell"), WarMagic::Lessons(With(TEXT("fighter"), {})).IsEmpty());
+	for (int32 Sphere = 1; Sphere <= War::Spheres; ++Sphere)
+	{
+		TestEqual(TEXT("The Tenth Circle: 3 more in each"), WarMagic::Skill(With(TEXT("archmage"), {TEXT("the-tenth-circle")}), Sphere), 6);
+	}
+	const int32 Healing = FMagicWorld::SphereOf(TEXT("healing")), Alchemy = FMagicWorld::SphereOf(TEXT("alchemy")), Chaos = FMagicWorld::SphereOf(TEXT("chaos"));
+	const FWarHero Paladin = With(TEXT("paladin"), {TEXT("spell-mastery")});
+	TestTrue(TEXT("Spell Mastery: in both spheres of the Paladin"), WarMagic::Degree(Paladin, Healing) == 1 && WarMagic::Degree(Paladin, Alchemy) == 1 && WarMagic::Degree(Paladin, Chaos) == 0);
+	const auto Gives = [&](const TCHAR* Ability, const TCHAR* Spell, int32 Degree) { return WarMagic::Points(With(TEXT("healer"), {Ability}), *WarMagic::Find(Spell), Degree); };
+	TestTrue(TEXT("Touch of Purity: 50 more hits from four spells"), Gives(TEXT("touch-of-purity"), TEXT("heal-self"), 0) == 100 && Gives(TEXT("touch-of-purity"), TEXT("heal-group"), 1) == 150
+		&& Gives(TEXT("touch-of-purity"), TEXT("sunshine"), 1) == 125 && Gives(TEXT("touch-of-purity"), TEXT("major-healing"), 2) == 550);
+	TestTrue(TEXT("and no others"), Gives(TEXT("touch-of-purity"), TEXT("cure"), 2) == 50 && Gives(TEXT("touch-of-purity"), TEXT("cauterize"), 0) == 20);
+	TestEqual(TEXT("nothing without it"), Gives(TEXT("healing-potion"), TEXT("heal-self"), 0), 50);
+
+	{
+		FMagicWorld Test;
+		UWarUnit* Hero = Test.Hero(With(TEXT("healer"), {TEXT("touch-of-purity")}));
+		Hero->Hits = 100.f;
+		Hero->MaxHits = 1000.f;
+		const float Before = Hero->Hits;
+		for (int32 Try = 0; Try < 40 && Hero->Hits < Before + 50.f; ++Try) { Test.Cast(*Hero, TEXT("heal-self")); }
+		TestTrue(FString::Printf(TEXT("Heal Self gives 100: %.0f"), Hero->Hits - Before), FMath::Abs(Hero->Hits - Before - 100.f) <= 6.f);
+	}
+	{
+		FMagicWorld Test;
+		const UWarUnit* Plain = Test.Hero(With(TEXT("paladin"), {}));
+		const UWarUnit* Calm = Test.Hero(With(TEXT("paladin"), {TEXT("meditation")}), 2, 9000.f);
+		const float Begins = Test.Combat.Mana(*Plain);
+		Test.Run(20.f);
+		const float One = Test.Combat.Mana(*Plain) - Begins, Two = Test.Combat.Mana(*Calm) - Begins;
+		TestTrue(FString::Printf(TEXT("Meditation: twice as fast, %.2f and %.2f"), One, Two), One > 1.f && FMath::IsNearlyEqual(Two, 2.f * One, 0.1f));
+	}
+	{
+		FMagicWorld Test;
+		UWarUnit* Hero = Test.Hero(With(TEXT("summoner"), {TEXT("daemonlord")}));
+		UWarUnit* Other = Test.Hero(With(TEXT("summoner"), {}), 2, 20000.f);
+		// Far from both, so that no morale counts.
+		const UWarUnit* Mine = Test.Stander(TEXT("daemon"), 1, 9000.f, 9000.f);
+		const UWarUnit* Orc = Test.Stander(TEXT("orc"), 1, 9000.f, 9600.f);
+		const UWarUnit* Theirs = Test.Stander(TEXT("daemon"), 2, 20000.f, 9000.f);
+		Test.Run(1.5f);
+		const auto Has = [&](const UWarUnit& Unit) { const FWarFighter Now = Test.Combat.Fighter(Unit); return FIntPoint(Now.Combat - Unit.UnitType().Combat, FMath::RoundToInt32(Now.Speed - Unit.UnitType().Speed)); };
+		const FIntPoint Plain = Has(*Theirs);
+		TestTrue(FString::Printf(TEXT("Daemonlord: 4 Combat and 2 Speed more, %d %d over %d %d"), Has(*Mine).X, Has(*Mine).Y, Plain.X, Plain.Y), Has(*Mine) - Plain == FIntPoint(4, 2));
+		TestTrue(TEXT("only for Daemons"), Has(*Orc).X - Plain.X < 4 && Has(*Orc).Y - Plain.Y < 2);
+		for (UWarUnit* Each : {Hero, Other}) { Each->Hurt(100000.f, nullptr); }
+		Test.Run(1.5f);
+		TestTrue(TEXT("and while he lives"), Has(*Mine) == Has(*Theirs));
+	}
 	return true;
 }
 

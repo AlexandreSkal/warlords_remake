@@ -124,7 +124,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "All ten are worked out from the attributes (T266). Points, abilities and items do not add yet."
+        "note": "All ten are worked out from the attributes (T266); bought points and abilities add on top (T728). Items do not add yet."
       }
     },
     {
@@ -557,7 +557,7 @@
       "firstPlayable": true,
       "unreal": {
         "state": "partial",
-        "note": "Seconds of the sheet, checked against the records (T725); no hero abilities."
+        "note": "Seconds of the sheet, checked against the records (T725); half by Riding or Taming of the hero (T728)."
       }
     },
     {

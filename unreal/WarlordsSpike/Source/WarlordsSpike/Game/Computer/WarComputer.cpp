@@ -665,7 +665,7 @@ bool UWarComputer::Research(FScene& Now)
 			{
 				continue; // it takes one more than units do, or they would keep it out
 			}
-			const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, Offer->Cost);
+			const FWarCost Price = WarLinks::Price(*GetWorld(), *Now.Side, Offer->Cost, What);
 			if (Now.Soldiers.Num() < FCString::Atoi(*Row[1]) && !IsRich(Now, Price))
 			{
 				Add(Now.Later, Price);
@@ -810,11 +810,11 @@ bool UWarComputer::Train(FMind& Mind, FScene& Now)
 		}
 		if (Now.Unit == FWarCost() && Now.Side->ArmyUsed < Now.Side->ArmyLimit)
 		{
-			Now.Unit = WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Choices[0].Value)->Cost);
+			Now.Unit = WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Choices[0].Value)->Cost, Choices[0].Value);
 		}
 		for (const TPair<float, FName>& Each : Choices)
 		{
-			if (Covers(Now.Free, WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Each.Value)->Cost)) && Ask(Now, TEXT("train"), Building, Each.Value))
+			if (Covers(Now.Free, WarLinks::Price(*GetWorld(), *Now.Side, Catalog.Unit(Each.Value)->Cost, Each.Value)) && Ask(Now, TEXT("train"), Building, Each.Value))
 			{
 				return true;
 			}

@@ -1292,6 +1292,205 @@ bool FWarScreenHeroTest::RunTest(const FString&)
 		Pick(EKeys::One, TEXT("str"));
 		TestEqual(TEXT("so nothing happens"), Heroes.Own()->Points, 1);
 	}
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Test.Match->Side(1)->Race = TEXT("humans");
+		Heroes.Open(1, TEXT("human-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		Pick(EKeys::Four, TEXT("wizard"));
+		TestEqual(TEXT("a Human Wizard has seven classes, each with its button"), Screen.Growth().Buttons.Num(), 7);
+		Pick(EKeys::Seven, TEXT("ice-mage"));
+		TestEqual(TEXT("the last of them"), Heroes.Own()->Class, FName(TEXT("ice-mage")));
+	}
+	return true;
+}
+
+/** The page of his magic on the end screen: skill in his spheres and every spell, by key and by button (T730). */
+WAR_TEST(FWarScreenLessonsTest, "Hud.Screen.HeroLessons")
+bool FWarScreenLessonsTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Heroes.Open(1, TEXT("dwarf-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		Screen.Raise(TEXT("priest"));
+		Screen.Raise(TEXT("runemaster"));
+		const WarHud::FGrowth& Shown = Screen.Growth();
+		const int32 Points = Heroes.Own()->Points;
+		if (!TestTrue(TEXT("a button for his magic"), Shown.Buttons.Num() == 5 && Shown.Buttons[4].Id == TEXT("magic") && Shown.Buttons[4].Key == EKeys::Five && Points >= 9))
+		{
+			return false;
+		}
+		Pick(EKeys::Five, TEXT("magic"));
+		if (!TestTrue(TEXT("one sphere, and six spells on a page"), Shown.Abilities.IsEmpty() && Shown.Skills.Num() == 1 && Shown.Spells.Num() == 6 && Shown.Buttons.Num() == 2))
+		{
+			return false;
+		}
+		TestTrue(TEXT("the sphere with its skill and price"), Shown.Skills[0].Name == TEXT("Rune 10") && Shown.Skills[0].Text == TEXT("+1 for 1 point") && Shown.Skills[0].Key == EKeys::Q);
+		TestTrue(TEXT("a spell with its price, its mana and what it does"), Shown.Spells[0].Name == TEXT("Gem of Wisdom") && Shown.Spells[0].Key == EKeys::A && Shown.Spells[0].Text.StartsWith(TEXT("Rune, 4 mana, for 1 point\n")) && Shown.Spells[0].Text.Contains(TEXT("20")));
+		TestEqual(TEXT("Resist Magic comes later"), Shown.Spells[3].Why, FString(TEXT("After Gem of Wisdom")));
+		Pick(EKeys::F, TEXT("lesson-resist-magic"));
+		TestEqual(TEXT("so it is not sold"), Heroes.Own()->Points, Points);
+		Pick(EKeys::A, TEXT("lesson-gem-of-wisdom"));
+		TestTrue(TEXT("Gem of Wisdom for 1"), Heroes.Own()->Points == Points - 1 && Heroes.Own()->Magic.Spells == TArray<FName>({TEXT("gem-of-wisdom")}));
+		TestTrue(TEXT("it leaves the page and opens the other"), Shown.Spells[0].Name == TEXT("Dig") && Shown.Spells[2].Name == TEXT("Resist Magic") && Shown.Spells[2].Why.IsEmpty());
+		Pick(EKeys::Q, TEXT("lesson-rune"));
+		Pick(EKeys::Q, TEXT("lesson-rune"));
+		TestTrue(TEXT("two points of Rune for 1 and 2"), Heroes.Own()->Points == Points - 4 && Shown.Skills[0].Name == TEXT("Rune 12") && Shown.Skills[0].Text == TEXT("+1 for 3 points"));
+		Pick(EKeys::One, TEXT("magic"));
+		TestTrue(TEXT("and back to the attributes"), Shown.Abilities.Num() == 7 && Shown.Spells.IsEmpty() && Shown.Buttons[0].Id == TEXT("str"));
+	}
+
+	// An Archmage learns every spell that works, over all the pages; each fits its button.
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		Test.Match->Side(1)->Race = TEXT("humans");
+		Heroes.Open(1, TEXT("human-hero"), FString());
+		Heroes.Learn(1000000);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		for (const TCHAR* Each : {TEXT("wizard"), TEXT("archmage"), TEXT("magic")}) { Screen.Raise(Each); }
+		const WarHud::FGrowth& Shown = Screen.Growth();
+		TestEqual(TEXT("ten spheres"), Shown.Skills.Num(), 10);
+		for (int32 Turn = 0; Turn < 200 && !Shown.Spells.IsEmpty(); ++Turn)
+		{
+			const FWarButton* Open = Shown.Spells.FindByPredicate([](const FWarButton& Each) { return Each.Why.IsEmpty(); });
+			if (!Open)
+			{
+				bKeys ? (void)Screen.PressKey(EKeys::Two) : Screen.Raise(TEXT("magic-more"));
+				continue;
+			}
+			const TSharedRef<STextBlock> Block = SNew(STextBlock).Font(FWarScreenArt::Font(14.f)).WrapTextAt(286.f).Text(FText::FromString(Open->Name + TEXT("\n") + Open->Text));
+			Block->SlatePrepass(1.f);
+			TestTrue(FString::Printf(TEXT("%s fits: %.0f high"), *Open->Name, Block->GetDesiredSize().Y), Block->GetDesiredSize().Y <= 108.f);
+			bKeys ? (void)Screen.PressKey(Open->Key) : Screen.Raise(Open->Id);
+		}
+		int32 Works = 0, Has = 0;
+		for (const FWarSpell& Each : WarMagic::Spells()) { Works += Each.Works(); Has += WarMagic::Knows(*Heroes.Own(), Each); }
+		TestTrue(FString::Printf(TEXT("all of them: %d of %d"), Has, Works), Has == Works && Works == 65);
+	}
+	return true;
+}
+
+/** Abilities and single skills beside the attributes, by key and by button (T728). */
+WAR_TEST(FWarScreenAbilitiesTest, "Hud.Screen.HeroAbilities")
+bool FWarScreenAbilitiesTest::RunTest(const FString&)
+{
+	for (const bool bKeys : {true, false})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		const auto Pick = [&](const FKey& Key, FName Id) { bKeys ? (void)Screen.PressKey(Key) : Screen.Raise(Id); };
+		Heroes.Open(1, TEXT("dwarf-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		TestTrue(TEXT("nothing to buy before he has a class"), Screen.Growth().Abilities.IsEmpty() && Screen.Growth().Skills.IsEmpty());
+		Pick(EKeys::One, TEXT("warrior"));
+		Pick(EKeys::One, TEXT("fighter"));
+		const WarHud::FGrowth& Shown = Screen.Growth();
+		if (!TestTrue(TEXT("ten skills and seven abilities"), Shown.Skills.Num() == 10 && Shown.Abilities.Num() == 7))
+		{
+			return false;
+		}
+		TestTrue(TEXT("a skill with its price"), Shown.Skills[0].Name == TEXT("Combat 14") && Shown.Skills[0].Text == TEXT("+1 for 1 point") && Shown.Skills[0].Key == EKeys::Q);
+		TestTrue(TEXT("Magery too"), Shown.Skills[4].Name == TEXT("Magery 10") && Shown.Skills[4].Text == TEXT("+1 for 1 point") && Shown.Skills[4].Why.IsEmpty());
+		TestTrue(TEXT("Rune Lore is on sale"), Shown.Abilities[0].Name == TEXT("Rune Lore") && Shown.Abilities[0].Why.IsEmpty() && Shown.Abilities[0].Key == EKeys::A);
+		TestEqual(TEXT("no magic without a sphere"), Shown.Buttons.Num(), 4);
+		TestTrue(TEXT("one on sale, with what it gives"), Shown.Abilities[1].Name == TEXT("Dwarven Armor") && Shown.Abilities[1].Why.IsEmpty() && Shown.Abilities[1].Text == TEXT("4 points: +1 armor against everything"));
+		TestEqual(TEXT("11 points"), Heroes.Own()->Points, 11);
+		Pick(EKeys::S, TEXT("ability-dwarven-armor"));
+		TestTrue(TEXT("Dwarven Armor for 4"), Heroes.Own()->Points == 7 && Heroes.Own()->Abilities == TArray<FName>({TEXT("dwarven-armor")}));
+		TestTrue(TEXT("which he has now"), Shown.Abilities[1].bOn && Shown.Abilities[1].Why == TEXT("He has it"));
+		Pick(EKeys::S, TEXT("ability-dwarven-armor"));
+		TestEqual(TEXT("not twice"), Heroes.Own()->Points, 7);
+		const FKey Keys[] = {EKeys::Q, EKeys::W, EKeys::E, EKeys::R, EKeys::T, EKeys::Y, EKeys::U, EKeys::I, EKeys::O, EKeys::P};
+		for (const int32 Index : {0, 9, 0})
+		{
+			Pick(Keys[Index], FName(FString(TEXT("skill-")) + War::Name(EWarSkill(Index))));
+		}
+		TestTrue(TEXT("two of Combat for 1 and 2, one of the last skill for 1"), Heroes.Own()->Points == 3 && Heroes.Own()->Extra[0] == 2 && Heroes.Own()->Extra[9] == 1);
+		TestTrue(TEXT("the third costs 3"), Shown.Skills[0].Name == TEXT("Combat 16") && Shown.Skills[0].Text == TEXT("+1 for 3 points"));
+		Pick(EKeys::G, TEXT("ability-arms-lore"));
+		TestEqual(TEXT("nothing without the points"), Heroes.Own()->Points, 3);
+
+		UWarUnit* Hero = Test.Match->SpawnUnit(TEXT("dwarf-hero"), 1, FVector::ZeroVector, 0.f, Heroes.Own());
+		TestTrue(TEXT("his sheet tells what he has"), WarHud::Hero(*Test.Match, *Hero).Abilities == TArray<FString>({TEXT("Dwarven Armor")}));
+	}
+
+	{
+		FScreenWorld Test;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		Test.Match->Side(1)->Race = TEXT("humans");
+		Heroes.Open(1, TEXT("human-hero"), FString());
+		Heroes.Learn(75);
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		Test.Screen->Raise(TEXT("warrior"));
+		Test.Screen->Raise(TEXT("fighter"));
+		const int32 Points = Heroes.Own()->Points;
+		const FWarButton& Research = Test.Screen->Growth().Abilities[1];
+		TestTrue(TEXT("one that waits is shown"), Research.Name == TEXT("Research") && Research.Why == TEXT("Waits for its first spell") && Research.Key == EKeys::S);
+		Test.Screen->PressKey(EKeys::S);
+		Test.Screen->Raise(TEXT("ability-research"));
+		TestTrue(TEXT("and not sold"), Heroes.Own()->Points == Points && Heroes.Own()->Abilities.IsEmpty());
+	}
+
+	// Every ability of every class of the three races, by its key and by its button.
+	struct FRace { const TCHAR* Race; const TCHAR* Type; };
+	int32 Sold = 0;
+	for (const FRace& Each : {FRace{TEXT("dwarves"), TEXT("dwarf-hero")}, FRace{TEXT("humans"), TEXT("human-hero")}, FRace{TEXT("orcs"), TEXT("orc-hero")}})
+	{
+		FScreenWorld Test;
+		AWarScreen& Screen = *Test.Screen;
+		UWarHeroes& Heroes = *Test.World->GetSubsystem<UWarHeroes>();
+		Test.Match->Side(1)->Race = Each.Race;
+		Heroes.Open(1, Each.Type, FString());
+		Test.World->GetSubsystem<UWarVictory>()->Defeat(*Test.Match->Side(1));
+		Test.Run(1.f);
+		FWarHero Any;
+		Any.Level = 3;
+		for (const FName Profession : Any.Choices(Each.Race))
+		{
+			FWarHero Called = Any;
+			Called.Choose(Each.Race, Profession);
+			for (const FName Class : Called.Choices(Each.Race))
+			{
+				for (const bool bKeys : {true, false})
+				{
+					Heroes.Forget();
+					Heroes.Learn(1000000);
+					Screen.Raise(Profession);
+					Screen.Raise(Class);
+					for (int32 Index = 0; Index < Screen.Growth().Abilities.Num(); ++Index)
+					{
+						const FWarButton Button = Screen.Growth().Abilities[Index]; // as it is now: a Mastery opens the next one
+						bKeys ? (void)Screen.PressKey(Button.Key) : Screen.Raise(Button.Id);
+						const FName Ability(*Button.Id.ToString().RightChop(8));
+						TestEqual(FString::Printf(TEXT("%s, %s: %s"), Each.Race, *Class.ToString(), *Button.Name), Heroes.Own()->Abilities.Contains(Ability), Button.Why.IsEmpty());
+						Sold += Button.Why.IsEmpty();
+					}
+				}
+			}
+		}
+	}
+	TestTrue(FString::Printf(TEXT("all were bought: %d"), Sold), Sold > 2 * 40);
 	return true;
 }
 

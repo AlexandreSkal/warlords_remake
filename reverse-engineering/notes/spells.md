@@ -52,6 +52,10 @@ Related mechanics: `manuals-text/Battlecry_II_Spells/Casting_Table.txt`
   skill in it; one he knows gets better. Without a living hero the research is lost.
 - Hero of a computer (`0x424e80`): the first spell of his class, then spell i + 1 while a die of i + 1 sides, plus 2, stays below his level. From
   level 6 the sphere of his race with 5; Mastery from 9, Grand Mastery from 16.
+- Abilities: casting `0x543aa0`; Mastery is a count for the whole hero (`0x69bf80`, abilities 0x25 and 0x26), used only in the spheres of his
+  class. Meditation halves the seconds for a point (`0x511fc0`). Touch of Purity adds 50 to Heal Self, Heal Group, Sunshine and Major Healing
+  only (`0x56be00`, `0x56c330`, `0x56c470`, `0x56c750`). Daemonlord: 4 Combat and 2 Speed while he lives (`0x512a20`, `0x5134c0`).
+- With start option 2 mana also returns as with 10 more Magery (`0x511fc0`).
 - Different from the manual: Ice Armor 2/3/4, Calm four times the radius at Grand Mastery. Scare, Awe, Poison Cloud and Chaos Plague throw no
   dice against Resistance, they only spare who is immune.
 - Morphs (`0x568d40` on) throw one number for all bodies: -N to N without 0. Morph Tower chooses one of Combat 3/6/8, Speed 2/3/4, hits

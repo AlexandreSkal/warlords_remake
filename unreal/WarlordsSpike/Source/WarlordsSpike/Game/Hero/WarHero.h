@@ -5,6 +5,7 @@
 #include "Game/WarTypes.h"
 #include "WarHero.generated.h"
 
+struct FWarAbility;
 struct FWarUnitType;
 
 /** What a hero has learned in all his matches (content/mechanics/hero-levels.json). Base is his sheet at level 1. */
@@ -25,6 +26,8 @@ struct WARLORDSSPIKE_API FWarHero
 	UPROPERTY() int32 Extra[10] = {};
 	/** His spells and his skill in the spheres (Game/Magic). */
 	UPROPERTY() FWarHeroMagic Magic;
+	/** The abilities he bought (WarAbility.h). */
+	UPROPERTY() TArray<FName> Abilities;
 
 	/** The body he wears, by its id in `heroBodies` (content/art/<race>/style.json), none for his own: looks only, chosen for the match and not saved. */
 	FName Body;
@@ -43,6 +46,21 @@ struct WARLORDSSPIKE_API FWarHero
 	int32 Price(const FWarUnitType& Base, EWarAttribute What) const;
 	/** False when he cannot have it or pay for it. */
 	bool Buy(const FWarUnitType& Base, EWarAttribute What);
+	/** What the game has not got yet for a point of a skill to do something; empty when it is sold. */
+	static FString Waits(EWarSkill What);
+	/** The same for one more of a single skill. */
+	int32 Price(const FWarUnitType& Base, EWarSkill What) const;
+	bool Buy(const FWarUnitType& Base, EWarSkill What);
+
+	/** The abilities of his race and class, those he has and those nobody can have yet too; none without a class. */
+	TArray<const FWarAbility*> Offered(FName Race) const;
+	/** Why he cannot buy one of them now; empty when he can. */
+	FString WhyNot(FName Race, FName Ability) const;
+	bool Buy(FName Race, FName Ability);
+	/** What his abilities add to a stat, in all (the rows of FWarGift). */
+	double Gift(FName Stat, FName For) const;
+	/** The part of a price or a time that is left: the best of his abilities counts alone, but two that each halve a price leave less. */
+	double Share(FName Stat, FName What) const;
 
 	/** His sheet now. */
 	FWarUnitType Grown(const FWarUnitType& Base) const;

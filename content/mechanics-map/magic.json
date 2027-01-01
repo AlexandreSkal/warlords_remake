@@ -46,7 +46,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Magery and Freeze Magic (T730). Meditation is an ability and waits for the abilities; no race of ours has Summon Mana for heroes."
+        "note": "Magery, Meditation and Freeze Magic (T730); no race of ours has Summon Mana for heroes."
       }
     },
     {
@@ -127,7 +127,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "The three strengths of every spell work (T730). Heroes of computers have Mastery from level 9 and Grand Mastery from 16, as in the program; a player gets them by the abilities (FWarHeroMagic::Degree), which are not there yet."
+        "note": "The three strengths of every spell work (T730). Heroes of computers have Mastery from level 9 and Grand Mastery from 16, as in the program; a player buys them as abilities (T728)."
       }
     },
     {
@@ -149,7 +149,7 @@
       "firstPlayable": false,
       "unreal": {
         "state": "partial",
-        "note": "Class, prices 1 1 1 1 2 2 2 4 4 6, a point of sphere skill for 1 more each time, saved with the hero (T730, WarMagic::Lessons and Learn). No page yet: the console command warlords.HeroStudy. Second spheres by ability have a place (FWarHeroMagic::Extra)."
+        "note": "Class, prices 1 1 1 1 2 2 2 4 4 6, a point of sphere skill for 1 more each time, saved with the hero (T730, WarMagic::Lessons and Learn). On the end screen: button Magic, key 5, with pages of six spells. Rune Lore, Chanting, Herbalism, Disguise and Fires of Hades open a second sphere (T728)."
       }
     },
     {

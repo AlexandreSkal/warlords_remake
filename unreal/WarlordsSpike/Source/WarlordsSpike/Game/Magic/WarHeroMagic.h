@@ -20,10 +20,8 @@ struct WARLORDSSPIKE_API FWarHeroMagic
 	UPROPERTY() TArray<FName> Spells;
 	/** Points of skill in each sphere he bought. The first is Healing. */
 	UPROPERTY() int32 Bought[10] = {};
-	/** Skill an ability or an item gives in a sphere; with it he knows the first spell of the sphere. */
+	/** Skill in a sphere that the hero of a computer has for his race. What abilities give comes from FWarHero::Gift. */
 	UPROPERTY() int32 Extra[10] = {};
-	/** 1 Mastery, 2 Grand Mastery of a sphere, by ability. It works only for a class of the sphere. */
-	UPROPERTY() int32 Degree[10] = {};
 };
 
 /** One spell of a hero, from content/mechanics/hero-magic.json. Three numbers: normal, Mastery, Grand Mastery. */
@@ -69,8 +67,10 @@ namespace WarMagic
 
 	/** His skill in a sphere by class, ability and ability points, without Magery. */
 	WARLORDSSPIKE_API int32 Skill(const FWarHero& Hero, int32 Sphere);
-	/** 0, 1 Mastery or 2 Grand Mastery; Computer: by level, as its heroes have it. */
+	/** 0, 1 Mastery or 2 Grand Mastery by his abilities, only in a sphere of his class; Computer: by level, as its heroes have it. */
 	WARLORDSSPIKE_API int32 Degree(const FWarHero& Hero, int32 Sphere, bool bComputer = false);
+	/** What the spell does by its degree: hits healed, damage and so on, with what Touch of Purity adds. */
+	WARLORDSSPIKE_API int32 Points(const FWarHero& Hero, const FWarSpell& Spell, int32 Degree);
 	/** Whether he has it from match to match. One that waits for its rules is never known. */
 	WARLORDSSPIKE_API bool Knows(const FWarHero& Hero, const FWarSpell& Spell);
 	/** Chance in 100 for a skill with all its modifiers. */

@@ -121,6 +121,7 @@ struct FWarHeroPanel
 	TArray<TPair<FString, FString>> Lines;
 	TArray<TPair<FString, FString>> Attributes;
 	TArray<TPair<FString, FString>> Skills;
+	TArray<FString> Abilities;
 };
 
 /** A saved group, for its picture at the left. */
@@ -263,9 +264,22 @@ namespace WarHud
 		TArray<FString> Lines;
 		/** What he may choose now: professions, classes or attributes; at most GrowthButtons. */
 		TArray<FWarButton> Buttons;
+		/** And beside attributes, by EWarSkill: one more of a skill. Their ids begin with "skill-", as an ability may have the same name. */
+		TArray<FWarButton> Skills;
+		/** What his race and class offer; their ids begin with "ability-". bOn: he has it. */
+		TArray<FWarButton> Abilities;
+		/** On the page of his magic: what he may learn. Buttons turn the pages there, and Skills are his spheres. */
+		TArray<FWarButton> Spells;
+
+		const FWarButton* On(const FKey& Key) const;
 	};
-	constexpr int32 GrowthButtons = 4;
-	FGrowth Growth(const UWarHeroes& Heroes);
+	constexpr int32 GrowthButtons = 7, AbilityButtons = 7, SpellButtons = 6;
+	/** What their ids begin with. */
+	const FString SkillId = TEXT("skill-"), AbilityId = TEXT("ability-"), LessonId = TEXT("lesson-");
+	/** The ids of the buttons between the pages. */
+	const FName MagicId(TEXT("magic")), MoreMagicId(TEXT("magic-more"));
+	/** MagicPage: a page of his spells, from 0 on; -1 for attributes, skills and abilities. */
+	FGrowth Growth(const UWarHeroes& Heroes, int32 MagicPage = -1);
 }
 
 /** The square of the map, seen from above with -X up: positions 0 to 1 from its top left. */
