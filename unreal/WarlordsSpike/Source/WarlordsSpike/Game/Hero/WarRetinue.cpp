@@ -92,7 +92,7 @@ TArray<int32> WarRetinue::Called(const FWarRetinue& Retinue, const FString& Text
 	TArray<int32> Found;
 	for (const FString& Part : Parts)
 	{
-		const int32 Member = Part.IsNumeric() ? FCString::Atoi(*Part) : INDEX_NONE;
+		const int32 Member = Retinue.Members.IndexOfByPredicate([Id = FCString::Atoi(*Part)](const FWarVeteran& Each) { return Id > 0 && Each.Id == Id; });
 		if (Retinue.Members.IsValidIndex(Member) && !Found.Contains(Member) && Spent(Retinue, Found) + Price(Retinue.Members[Member]) <= Points)
 		{
 			Found.Add(Member);
@@ -320,13 +320,22 @@ void UWarVeterans::Gather(const AWarSide& Side)
 	UE_LOG(LogWar, Display, TEXT("The retinue of side %d: %d are left, %d fell, %d may join"), Side.Number, After.Members.Num(), Gone.Num(), Offered.Num());
 }
 
+void UWarVeterans::Join(FWarVeteran Who, int32 Place)
+{
+	Heroes->Change([&](FWarHero& Hero)
+	{
+		Who.Id = Who.Id ? Who.Id : ++Hero.Retinue.LastId;
+		Hero.Retinue.Members.Insert(Who, Place);
+	});
+}
+
 bool UWarVeterans::Take(int32 Recruit)
 {
 	if (!Offered.IsValidIndex(Recruit) || Own().Members.Num() >= Places())
 	{
 		return false;
 	}
-	Heroes->Change([&](FWarHero& Hero) { Hero.Retinue.Members.Add(Offered[Recruit]); });
+	Join(Offered[Recruit], Own().Members.Num());
 	Offered.RemoveAt(Recruit);
 	return true;
 }
@@ -338,7 +347,8 @@ bool UWarVeterans::Swap(int32 Recruit, int32 Member)
 		return false;
 	}
 	const FWarVeteran Leaves = Own().Members[Member];
-	Heroes->Change([&](FWarHero& Hero) { Hero.Retinue.Members[Member] = Offered[Recruit]; });
+	Heroes->Change([&](FWarHero& Hero) { Hero.Retinue.Members.RemoveAt(Member); });
+	Join(Offered[Recruit], Member);
 	Offered[Recruit] = Leaves;
 	return true;
 }

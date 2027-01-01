@@ -208,6 +208,9 @@ bool FWarRetinueChooseTest::RunTest(const FString&)
 		TestFalse(TEXT("not who is not there"), Test.Retinue.Swap(7, 0) || Test.Retinue.Swap(0, 7) || Test.Retinue.Take(9) || Test.Retinue.Dismiss(9));
 		TestTrue(TEXT("sent away"), Test.Retinue.Dismiss(0) && Test.Retinue.Own().Members.Num() == Places - 1 && Test.Retinue.Recruits().Last().Experience == 16);
 		TestTrue(TEXT("and back"), Test.Retinue.Take(7 - Places));
+		TSet<int32> Ids;
+		for (const FWarVeteran& Each : Test.Retinue.Own().Members) { Ids.Add(Each.Id); }
+		TestTrue(TEXT("each with a number of his own, by which the next match calls him"), Ids.Num() == Places && !Ids.Contains(0));
 		TestTrue(TEXT("a dismissed one has no grave"), Test.Retinue.Own().Graves.IsEmpty());
 	}
 	{

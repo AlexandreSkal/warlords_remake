@@ -27,8 +27,8 @@ namespace WarSetup
 	WARLORDSSPIKE_API TArray<UWarUnit*> PutAround(UWarMatch& Match, int32 Side, TConstArrayView<FName> Types, const FVector& Around);
 
 	/**
-	 * Gives a side that stands on the map what `?Setup=20` says and, for the player, `?SetupRetinue=0.2` (members of the
-	 * retinue of his hero, paid first) and `?SetupArmy=dwarves_dwarf-infantry.3`.
+	 * Gives a side that stands on the map what `?Setup=20` says and, for the player, `?SetupRetinue=1.3` (FWarVeteran::Id,
+	 * members of the retinue of his hero, paid first) and `?SetupArmy=dwarves_dwarf-infantry.3`.
 	 */
 	WARLORDSSPIKE_API void Give(UWarMatch& Match, int32 Side, const FString& Options);
 }

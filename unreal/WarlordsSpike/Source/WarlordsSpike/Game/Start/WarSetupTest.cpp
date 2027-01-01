@@ -240,6 +240,7 @@ bool FWarSetupRetinueTest::RunTest(const FString&)
 		{
 			FWarVeteran& Who = Hero.Retinue.Members.AddDefaulted_GetRef();
 			Who.Type = Type;
+			Who.Id = Hero.Retinue.Members.Num();
 			Who.Name = FString::Printf(TEXT("Khor %d"), Level);
 			Who.Level = Level;
 			Who.Experience = Experience;
@@ -251,7 +252,7 @@ bool FWarSetupRetinueTest::RunTest(const FString&)
 	AWarGameMode::Found(*Test.Match, 1, Test.At, false, Heroes.Own());
 	AWarGameMode::Found(*Test.Match, 2, -Test.At, true, nullptr, TEXT("lord"));
 	// 2 + 5, and of the army what the other 2 points pay; nobody twice, and nobody who is not there.
-	const FString Options = TEXT("?Setup=9?SetupRetinue=0.2.0.7?SetupArmy=dwarves_dwarf-infantry.3_ballista.1");
+	const FString Options = TEXT("?Setup=9?SetupRetinue=1.3.1.7.0?SetupArmy=dwarves_dwarf-infantry.3_ballista.1");
 	WarSetup::Give(*Test.Match, 1, Options);
 	WarSetup::Give(*Test.Match, 2, Options);
 	const auto Named = [&](const TCHAR* Name) { UWarUnit** Found = Test.Units(1).FindByPredicate([&](const UWarUnit* Each) { return Each->OwnName == Name; }); return Found ? *Found : nullptr; };
@@ -330,6 +331,7 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 		for (const TPair<FName, int32>& Each : {TPair<FName, int32>(TEXT("dwarf-infantry"), 5), TPair<FName, int32>(TEXT("runelord"), 3), TPair<FName, int32>(TEXT("dwarf-lord"), 1)})
 		{
 			FWarVeteran& Who = Hero.Retinue.Members.AddDefaulted_GetRef();
+			Who.Id = Hero.Retinue.Members.Num() + 3; // 4, 5, 6
 			Who.Type = Each.Key;
 			Who.Level = Each.Value;
 		}
@@ -356,7 +358,7 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 		Menu.Switch(EWarCheat(0));
 		TestTrue(TEXT("back, they are called still and the army pays"), Menu.IsCalled(0) && Menu.SetupLeft() == 0 && Menu.SetupArmy().Size() == 0);
 		Menu.Begin();
-		TestTrue(TEXT("the map hears who comes: ") + Went, Option(Went, TEXT("Setup")) == TEXT("7") && Option(Went, TEXT("SetupRetinue")) == TEXT("2.0"));
+		TestTrue(TEXT("the map hears who comes: ") + Went, Option(Went, TEXT("Setup")) == TEXT("7") && Option(Went, TEXT("SetupRetinue")) == TEXT("6.4"));
 		Open(Test, false);
 		TestTrue(TEXT("the next time all are at home"), Menu.Retinue().Members.Num() == 3 && !Menu.IsCalled(0) && !Menu.IsCalled(2));
 		Menu.ChangeSetup(7);

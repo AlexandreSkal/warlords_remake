@@ -18,6 +18,8 @@ struct WARLORDSSPIKE_API FWarVeteran
 {
 	GENERATED_BODY()
 
+	/** From 1, never given twice by one hero: "play again" must call the same ones, also when another has fallen. */
+	UPROPERTY() int32 Id = 0;
 	UPROPERTY() FName Type;
 	/** Its own, such as "Galad". */
 	UPROPERTY() FString Name;
@@ -41,6 +43,7 @@ struct WARLORDSSPIKE_API FWarRetinue
 	GENERATED_BODY()
 
 	UPROPERTY() TArray<FWarVeteran> Members;
+	UPROPERTY() int32 LastId = 0;
 	/** The strongest first. */
 	UPROPERTY() TArray<FWarVeteran> Graves;
 };
@@ -53,7 +56,7 @@ namespace WarRetinue
 	/** Set-up points to bring it along. */
 	WARLORDSSPIKE_API int32 Price(const FWarVeteran& Who);
 	WARLORDSSPIKE_API int32 Spent(const FWarRetinue& Retinue, TConstArrayView<int32> Members);
-	/** The members a text such as "0.2" names, each once and in its order, as far as the points pay them. */
+	/** The places of the members whose Id is in a text such as "1.3", each once and in its order, as far as the points pay them. */
 	WARLORDSSPIKE_API TArray<int32> Called(const FWarRetinue& Retinue, const FString& Text, int32 Points);
 	/** Why a unit cannot be kept after the match, or an empty text. */
 	WARLORDSSPIKE_API FString WhyNot(const UWarUnit& Unit);
@@ -91,6 +94,8 @@ public:
 
 private:
 	void Gather(const AWarSide& Side);
+	/** Gives the hero what Who became, with a number if he is new to him. */
+	void Join(FWarVeteran Who, int32 Place);
 
 	UPROPERTY(Transient) TObjectPtr<UWarMatch> Match;
 	UPROPERTY(Transient) TObjectPtr<UWarHeroes> Heroes;

@@ -414,7 +414,7 @@ void UWarStartMenu::Begin()
 	if (Edited.HasBases() && Points > 0)
 	{
 		const bool bComes = !Called.IsEmpty() && !Retinue().Members.IsEmpty();
-		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [](int32 Each) { return FString::FromInt(Each); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
+		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [this](int32 Each) { return FString::FromInt(HisRetinue.Members[Each].Id); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
 	}
 	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Options);
 }
