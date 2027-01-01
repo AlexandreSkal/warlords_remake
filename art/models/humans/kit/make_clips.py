@@ -57,7 +57,10 @@ Space: (forward, left, up) in metres, unit in place at the origin. Degrees:
   drag      1 = the piece tips in the hand until its lowest point lies on the ground; the hand stays where it is (T727)
   both      (clip) (from, to): a blow with two hands on the piece in front of his chest, where the trunk makes the way and the arms hardly move (T727): the elbows
             (er, el) turn with the chest like hold and up do by `turn`, `shoulders` are added to the captured ones, and nothing stops at a key on its way.
+            With `loop` the hands stay on it and the curves go on over the seam: blow after blow.
             From the first to the second frame the other hand is on the piece; before and after it comes and goes. calm: frames over which the roll of the hands is smoothed
+  part      (clip) (clip, from, to): a part of another clip as a clip of its own
+  row       (clip) [(clip, fade), ...]: clips one after the other, each faded in over the last frames of the one before, to look at what the game does (T727)
   clear     (clip) with `easy`: metres that hand and forearm keep from the middle of his trunk, for a belly as broad as a barrel (T727)
   shoulders left forward, right forward, left up, right up
 """
@@ -136,7 +139,7 @@ def main():
     def body():
         m = mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); return co.reshape(-1, 3)
 
-    twist, kept = None, {}
+    twist, kept, ring = None, {}, False
 
     def limb(a, target, la, lb, pole):
         """Two bones from a to the target, bending towards pole: middle joint, end, hinge."""
@@ -154,15 +157,41 @@ def main():
         k, e, _ = limb(P[u], to, a.length, b.length, pole); du, df = k - P[u], e - k; hinge = du.cross(df).normalized(); s0 = Vector((0, 0, 1 if s == '_r' else -1))
         fore = basis(df, hinge) @ basis(b, s0).inverted(); q = (hand @ fore.inverted()).to_quaternion(); x = df.normalized(); tw = 2 * math.atan2(Vector((q.x, q.y, q.z)).dot(x), q.w); tw = (tw + math.pi) % (2 * math.pi) - math.pi
         if twist is not None: tw += 2 * math.pi * round((twist.get(s, tw) - tw) / (2 * math.pi)); twist[s] = tw          # goes on past half a turn, does not jump to the other side
-        R[u] = Matrix.Rotation(tw * .15, 3, du.normalized()) @ basis(du, hinge) @ basis(a, s0).inverted(); R[f] = Matrix.Rotation(tw * .6, 3, x) @ fore; R[h] = hand
+        up_, low_ = (.15 * math.sin(tw), tw - .4 * math.sin(tw)) if ring else (tw * .15, tw * .6)          # blow after blow: after a whole turn nothing is left of it in the wrist and the shoulder
+        R[u] = Matrix.Rotation(up_, 3, du.normalized()) @ basis(du, hinge) @ basis(a, s0).inverted(); R[f] = Matrix.Rotation(low_, 3, x) @ fore; R[h] = hand
         return (to - e).length, math.degrees((hand @ b).angle(df))
 
     if 'hang' in U: assert not only or only[0] == 'Idle', 'the apron needs Idle first'
-    for name, clip in sorted(CLIPS.items(), key=lambda c: 'hang' in U and c[0] != 'Idle'):      # an apron begins every blow as it hangs in Idle
+    def made(name, poses, clip):
+        """An action of poses that are there already: [{bone: (turn, place)}, ...]."""
+        act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data.action = act; last_ = {}
+        for f, pose_ in enumerate(poses, 1):
+            for n, (q, at) in pose_.items():
+                p = rig.pose.bones[n]; q = -q if n in last_ and q.dot(last_[n]) < 0 else q; last_[n] = q; p.rotation_quaternion = q; p.location = at
+                for c in ('rotation_quaternion', 'location'): p.keyframe_insert(c, frame=f)
+        info[name] = dict(frames=[1, len(poses)], fps=FPS, loop=False, wbc2=clip['source'], wbc2Frames=[1], motion=[], **({'events': {'hit': clip['hit']}} if 'hit' in clip else {})); print('CLIP', name, len(poses))
+
+    def poses_of(name, a=1, b=None):
+        rig.animation_data.action = bpy.data.actions[name]; r_ = []
+        for f in range(a, (b or info[name]['frames'][1]) + 1): sc.frame_set(f); r_.append({p.name: (p.rotation_quaternion.copy(), p.location.copy()) for p in rig.pose.bones})
+        return r_
+
+    for name, clip in sorted(CLIPS.items(), key=lambda c: ('part' in c[1] or 'row' in c[1], 'hang' in U and c[0] != 'Idle')):      # an apron begins every blow as it hangs in Idle
         if only and name not in only: continue
+        if 'part' in clip: made(name, poses_of(*clip['part']), clip); continue
+        if 'row' in clip:                                                        # as the game plays them: from one to the next in `fade` frames, while both go on
+            row = []
+            for n_, fade in clip['row']:
+                new = poses_of(n_); k_ = min(fade, len(row)); mix = [{b: ((lambda q0, q1: q0.slerp(q1 if q0.dot(q1) > 0 else -q1, (i + 1) / (k_ + 1)))(row[-k_ + i][b][0], new[i][b][0]), row[-k_ + i][b][1].lerp(new[i][b][1], (i + 1) / (k_ + 1))) for b in new[i]} for i in range(k_)]
+                row = (row[:-k_] + mix if k_ else row[:-1]) + new[k_:] if row else new
+            made(name, row, clip); continue
         keys = {k: {**REST, **v} for k, v in clip['keys'].items()}; xs = sorted(keys); last = xs[-1]; keys2 = {k: {**REST, **v} for k, v in clip.get('other', clip['keys']).items()}; xs2 = sorted(keys2); source, soles, lifts, prev, worst, locks = clip.get('mocap'), {}, {}, {}, {}, {}
         act = bpy.data.actions.new(name); act.use_fake_user = True; rig.animation_data_create(); rig.animation_data.action = act
-        flow = through if clip.get('both') else curve; near, raw, shafts = {}, {}, {}          # which side of a hand looks along its forearm, as wished and smoothed over the frames
+        ring = clip.get('both') and clip['loop']                                  # blow after blow without an end: the curves go on over the seam
+        def flow(x_, y_, x, run=through if clip.get('both') else curve):
+            if not ring: return run(x_, y_, x)
+            n_ = x_[-1] - x_[0]; return run([v - n_ for v in x_[:-1]] + list(x_) + [v + n_ for v in x_[1:]], list(y_[:-1]) + list(y_) + list(y_[1:]), x)
+        near, raw, shafts = {}, {}, {}          # which side of a hand looks along its forearm, as wished and smoothed over the frames
         aimed = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['rune'])), flow); aimed2 = path(keys2, xs2, lambda k: basis(W(*k['up2']), W(*k['rune2']))); palms = path(keys, xs, lambda k: basis(W(*k['up']), W(*k['palm'])))
         free = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['lt'])) @ basis(W(0, -O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + F, 'lu'), ('lowerarm' + F, 'lf'))}
         fallen = {b: path(keys, xs, lambda k, c=c: basis(W(*k[c]), W(*k['rt'])) @ basis(W(0, O, 0), W(1, 0, 0)).transposed()) for b, c in (('upperarm' + M, 'ru'), ('lowerarm' + M, 'rf'))}
@@ -186,7 +215,7 @@ def main():
 
         def solve(f, lift=0):
             nonlocal twist
-            if f == 1: twist = {} if isinstance(source, Take) else None
+            if f == 1: twist = {} if isinstance(source, Take) or clip.get('both') else None
             k = {c: [flow(x_, [k_[x][c][i] for x in x_], f) for i in range(len(REST[c]))] for c in REST for x_, k_ in [(xs2, keys2) if c in SECOND else (xs, keys)]}; m, move = source(f) if source else ({}, {})
             have = 1 if m else 0
             to = lambda b: R.__setitem__(b, R[b].to_quaternion().slerp(m[b], have).to_matrix()) if m else None
@@ -359,17 +388,17 @@ def main():
             for _ in range(3 if clip.get('lock') else 0):
                 for f in range(1, last + 1): solve(f); sc.frame_set(f); co = body(); feet.update({(f, s): co[sole[s]] for s, _ in SIDES})
                 for s, _ in SIDES: lock({f: feet[f, s] for f in range(1, last + 1)}, s, source.stride / (last - 1), last - 1, locks)
-        if clip.get('both'): keys[1] = {**keys[1], 'left': (0,)}; solve(1); alone = {n + s: rig.pose.bones[n + s].rotation_quaternion.copy() for s in (F, M) for n in ('upperarm', 'lowerarm', 'hand')}; keys[1] = keys[last] = {**keys[1], 'left': (1,)}; prev.clear()
+        if clip.get('both') and not ring: keys[1] = {**keys[1], 'left': (0,)}; solve(1); alone = {n + s: rig.pose.bones[n + s].rotation_quaternion.copy() for s in (F, M) for n in ('upperarm', 'lowerarm', 'hand')}; keys[1] = keys[last] = {**keys[1], 'left': (1,)}; prev.clear()
         for _ in range(4 if clip.get('both') else 0):                            # where a shaft lies along the forearm no roll is better than another: the frames around decide
             for f in range(1, last + 1): solve(f)
             for s in (M, F):
-                e_, was_, angles, sure, axes = None, None, [], [], []
-                for f in range(1, last + 1):                                     # as an angle round the shaft, against a side that goes along with it
+                e_, was_, angles, sure, axes = None, None, [], [], []; row = [*range(1, last)] * 3 + [1] if ring else [*range(1, last + 1)]; skip = last - 1 if ring else 0
+                for f in row:                                                    # as an angle round the shaft, against a side that goes along with it
                     u_ = shafts[f]; e_ = W(0, 0, 1) if e_ is None else e_; e_ = (e_ - u_ * e_.dot(u_)).normalized(); v = raw[s, f]; t = math.atan2(v.dot(u_.cross(e_)), v.dot(e_)); t += 2 * math.pi * round(((was_ if was_ is not None else t) - t) / (2 * math.pi)); was_ = t
                     angles.append(t); sure.append(v.length_squared + 1e-4); axes.append((e_.copy(), u_.cross(e_)))
                 for f in range(1, last + 1):
-                    w_ = [c * math.exp(-((i + 1 - f) / clip.get('calm', 3)) ** 2 / 2) for i, c in enumerate(sure)]; t = sum(a * b for a, b in zip(w_, angles)) / sum(w_); w_ = smooth(min(f - 1, last - f) / 4) if s == M else 1
-                    t = angles[f - 1] * (1 - w_) + t * w_; near[s, f] = axes[f - 1][0] * math.cos(t) + axes[f - 1][1] * math.sin(t)
+                    k_ = f - 1 + skip; w_ = [c * math.exp(-((i - k_) / clip.get('calm', 3)) ** 2 / 2) for i, c in enumerate(sure)]; t = sum(a * b for a, b in zip(w_, angles)) / sum(w_); w_ = smooth(min(f - 1, last - f) / 4) if s == M and not ring else 1
+                    t = angles[k_] * (1 - w_) + t * w_; near[s, f] = axes[k_][0] * math.cos(t) + axes[k_][1] * math.sin(t)
         worst.clear()
         for f in range(1, last + 1):
             solve(f)
@@ -378,7 +407,7 @@ def main():
                 w = min(max((f - clip['settle'] + 3) / 3, 0), 1); co = body(); low = co[trunk, 2].min(); low = min(low, co[knees, 2].min() + .015) if 'go' in clip else low; low -= clip.get('bed', 0)      # bed: metres of stiff armour under him
                 if w or low < 0: lifts[f] = lifts.get(f, 0) - low * (w if low > 0 else 1)
                 solve(f, lifts.get(f, 0))
-        if clip.get('both'):                                                     # the other hand comes to the piece until the first of these frames, and leaves it from the second
+        if clip.get('both') and not ring:                                        # the other hand comes to the piece until the first of these frames, and leaves it from the second
             for n, a, b in [(n + s, clip['both'][0] - 2 * (s == M), clip['both'][1] + 2 * (s == M)) for s in (F, M) for n in ('upperarm', 'lowerarm', 'hand')]:      # the one that always holds it is there first: a straight arm does not snap when it bends
                 p = rig.pose.bones[n]; q = []
                 for f in range(1, last + 1): sc.frame_set(f); q.append(p.rotation_quaternion.copy())

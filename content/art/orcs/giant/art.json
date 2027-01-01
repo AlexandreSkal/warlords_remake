@@ -2021,6 +2021,51 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v007",
+          "created": "2027-01-01T14:44:17.929Z",
+          "author": "claude",
+          "note": "First half of a chain: the way on after the blow lifts the mace for the next one. Feet stay, hips lead, head follows",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "Attack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 142257,
+              "sha256": "544d77ec7640a89f0f1d374b95e54c78d3d3088d4786cfe894d40fe922b11b17"
+            },
+            {
+              "name": "Attack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 620832,
+              "sha256": "97ddb996df15cc57ee929fbf85e32a9ee1c9532b05439bad0babc102d774b0d1"
+            },
+            {
+              "name": "A_Giant_Attack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264172,
+              "sha256": "7cf06de9d8558c065015a04d58af343326c437996e05665739b121b7906e7e7d"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes: each blow begins where the other ends, feet still on the ground, no bone jerks (17 degrees from frame to frame at most), wrists wound up by less than 45 degrees (new check). Every second frame looked at from the game and from behind"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
         }
       ]
     },
@@ -2433,9 +2478,106 @@
           "sources": [
             "rig/body@v004"
           ]
+        },
+        {
+          "id": "v003",
+          "created": "2027-01-01T14:44:18.201Z",
+          "author": "claude",
+          "note": "Second half of the chain, back the other way; its end is the beginning of Attack",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackBack-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 141446,
+              "sha256": "0cae422a389d490ebf10e2e82964449ee4b7ae5cb9a372f46ba2893f6c1131c8"
+            },
+            {
+              "name": "AttackBack.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 620832,
+              "sha256": "d1ae72adc58f093c243a9de095089a5e7a328f33b9c3056c680f0bb260784ce0"
+            },
+            {
+              "name": "A_Giant_AttackBack.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 264044,
+              "sha256": "86fa9de138ab7405512577257df11a3c59e476aa1104f7d9d34bb132ec0ec73f"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 1.1,
+              "hit": 0.55
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes: each blow begins where the other ends, feet still on the ground, no bone jerks (17 degrees from frame to frame at most), wrists wound up by less than 45 degrees (new check). Every second frame looked at from the game and from behind"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
         }
       ],
       "title": "Attack, the other way"
+    },
+    "animation/attack-show": {
+      "approved": null,
+      "status": "review",
+      "requests": [],
+      "versions": [
+        {
+          "id": "v001",
+          "created": "2027-01-01T14:44:18.442Z",
+          "author": "claude",
+          "note": "Only to look at: Idle, four blows in a row, Idle, faded in and out as the game does it",
+          "basedOn": null,
+          "files": [
+            {
+              "name": "AttackShow-sheet.png",
+              "kind": "image",
+              "store": "content",
+              "size": 153457,
+              "sha256": "f03c0f206563a60614d800ca0877291229a3502e6ff67a4b7c9c81d352a8cef3"
+            },
+            {
+              "name": "AttackShow.glb",
+              "kind": "model",
+              "store": "media",
+              "size": 712324,
+              "sha256": "50a5d3271013bdf0d037e938e553c273ed66010920ad0f30736410bcc8ffd5b3"
+            },
+            {
+              "name": "A_Giant_AttackShow.fbx",
+              "kind": "file",
+              "store": "media",
+              "size": 733884,
+              "sha256": "62b9d634cff45da963c24f102be9580c61e65d4e1065175b7e03beff8e8db193"
+            }
+          ],
+          "tool": {
+            "provider": "blender",
+            "settings": "art/models/humans/kit",
+            "clip": {
+              "seconds": 6.46
+            }
+          },
+          "verdict": {
+            "result": "pass",
+            "reason": "kit/verify.py passes: each blow begins where the other ends, feet still on the ground, no bone jerks (17 degrees from frame to frame at most), wrists wound up by less than 45 degrees (new check). Every second frame looked at from the game and from behind. The butt of the mace brushes his thigh for one to three frames on the way from and to Idle"
+          },
+          "sources": [
+            "rig/body@v004"
+          ]
+        }
+      ],
+      "title": "Four blows in a row"
     }
   }
 }

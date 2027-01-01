@@ -11,10 +11,10 @@ scope: [art/models/orcs/giant/**, art/models/humans/kit/make_clips.py, art/model
 validation: [unit, e2e, manual]
 critics: []
 max_attempts: 5
-attempts: 4
+attempts: 5
 needs_owner_approval: true
 waiting_on: owner
-owner_action: Look at attack and attack-back in the Hub, /production/art/orcs/giant/motion, and say what to change
+owner_action: Look at attack-show (four blows in a row) in the Hub, /production/art/orcs/giant/motion?clip=attack-show, and say what to change
 ---
 
 ## Goal
@@ -25,7 +25,7 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 
 1. Heavy: long strides, trunk and shoulders sway. The stride is his normal way to move; a run only when he charges. Speed on the map stays.
 2. Free captured motion; a better rig, with more movement in the body, if it is needed. No Tripo credits.
-3. Strikes with both hands and turns his body, so that the arms do less (fourth round; one hand was tried and not liked). Two blows, one each way. His proportions may change a little for it. Walking, he drags the mace behind him because of his size.
+3. Strikes with both hands and turns his body, so that the arms do less (fourth round; one hand was tried and not liked). Two blows, one each way. The end of one leads into the next without a stop. His proportions may change a little for it. Walking, he drags the mace behind him because of his size.
 4. Time of a blow and damage stay (1.1 s, 50).
 5. Splash stays as it is for now (1.5 cells round the target); other shapes are tried later.
 6. Dust: the sweep scrapes the ground and raises a fan of earth and dust behind the mace, and a burst where it strikes. It must not hide the fight.
@@ -41,8 +41,9 @@ The Giant looked stiff. His movements are made again, realistic and heavy, witho
 - [x] Owner approved Walk v004 (2027-01-01)
 - [x] Third round: Attack v005 without the flicker of the arm, and a second blow the other way, AttackBack v001 (owner asked for two, one or two hands as it is simpler)
 - [x] Fourth round: Attack v006 and AttackBack v002 with both hands; rig v004 with longer arms and a smaller belly; Walk v005 on it
+- [x] Fifth round: the two blows are one chain, the end of each begins the other (Attack v007, AttackBack v003, AttackShow v001); knees, feet, shoulder plates and wrists mended frame by frame, head moves more. No new bones were needed
 - [ ] Owner approves Attack, AttackBack and the new proportions (then run, idle, convert and death are published on rig v004 too)
-- [ ] The game takes turns with the two blows: import, renderer and tests know one Attack so far
+- [ ] The game takes turns with the two blows without going back to Idle between them, and fades from and to Idle: import, renderer, contact table and tests know one Attack so far
 - [ ] Dust of the sweep, perhaps a trail behind the dragged mace, import into Unreal, film
 - [ ] Run faster than the stride and used in a charge, death, idle (mace resting where the Walk begins), convert
 - [ ] Credits of the two new captures are in `art/pipeline/mocap/README.md`; the game has no credits screen yet
