@@ -1019,7 +1019,7 @@ void UWarCombat::Begin(UWarBody& Body, FState& Mine, UWarBody& Target)
 	const double Start = Match->Seconds() - Mine.EndsAt < War::StepSeconds ? Mine.EndsAt : Match->Seconds();
 	Mine.ClipSeconds = WarRules::ClipSeconds(By.Speed, By.bBuilding);
 	Mine.ClipAt = Start + By.Arms->Delay;
-	Mine.LandsAt = Mine.ClipAt + By.Arms->Contact * Mine.ClipSeconds;
+	Mine.LandsAt = Mine.ClipAt + (By.bBuilding ? 0.f : By.Arms->Contact * Mine.ClipSeconds); // a building has no clip to wait for: it shoots, then loads
 	Mine.EndsAt = Mine.ClipAt + Mine.ClipSeconds;
 	Mine.Struck = &Target;
 	Mine.StruckAt = Target.Place();
@@ -1326,7 +1326,7 @@ void UWarCombat::Shoot(UWarBody& Body, FState& Mine)
 	if (Shot.Kind->bPierces)
 	{
 		const FVector Way = (Shot.To - Shot.From).GetSafeNormal2D();
-		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * float((Shot.By.Range + 1) * War::ShotCell());
+		Shot.To = FVector(Shot.From.X, Shot.From.Y, Shot.To.Z) + Way * FMath::Max(FVector::Dist2D(Shot.From, Shot.To), double((Shot.By.Range + 1) * War::ShotCell())); // its reach counts from edge to edge
 	}
 	GetWorld()->GetSubsystem<UWarMissiles>()->Launch(MoveTemp(Shot));
 }

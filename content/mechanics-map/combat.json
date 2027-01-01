@@ -12,8 +12,8 @@
       "origin": "wbc2",
       "decision": "same",
       "wbc2": {
-        "rule": "One blow or shot takes one attack animation, and the next starts as soon as it ends. Its length depends only on the unit's Speed now, the same stat that moves it: Speed 0 3.0 s, 4 1.9 s, 6 1.5 s, 10 1.1 s, 15 0.8 s, 20 0.55 s, 30 0.43 s. A slowed unit therefore also strikes slower. Full table in notes/combat.md. A building that shoots has a table of its own: Speed 0 6.0 s, 1 3.0 s, 4 1.6 s, 8 0.9 s, 16 and more 0.3 s.",
-        "source": "0x52bc70, table 0x621348; buildings 0x5208b0, 0x521b6d, table 0x620ec8; measured in play: Speed 10, 16 blows in 17.6 s",
+        "rule": "One blow or shot takes one attack animation, and the next starts as soon as it ends. Its length depends only on the unit's Speed now, the same stat that moves it: Speed 0 3.0 s, 4 1.9 s, 6 1.5 s, 10 1.1 s, 15 0.8 s, 20 0.55 s, 30 0.43 s. A slowed unit therefore also strikes slower. Full table in notes/combat.md. A building that shoots has a table of its own: Speed 0 6.0 s, 1 3.0 s, 4 1.6 s, 8 0.9 s, 16 and more 0.3 s. Its first shot leaves at once.",
+        "source": "0x52bc70, table 0x621348; buildings 0x5208b0, 0x521b6d, table 0x620ec8; measured in play: Speed 10, 16 blows in 17.6 s; empty tower 3.000 s, at Speed 2 2.400 s",
         "certainty": "confirmed"
       },
       "values": "mechanics/attack-rate",
