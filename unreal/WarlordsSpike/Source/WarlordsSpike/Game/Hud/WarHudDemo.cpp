@@ -5,6 +5,7 @@
 #include "Game/Buildings/WarBuilding.h"
 #include "Game/Buildings/WarBuildings.h"
 #include "Game/Campaign/WarCampaign.h"
+#include "Game/Combat/WarExperience.h"
 #include "Game/Computer/WarVictory.h"
 #include "Game/Economy/WarEconomy.h"
 #include "Game/Economy/WarMine.h"
@@ -316,10 +317,17 @@ namespace WarHudDemo
 				World->GetSubsystem<UWarItems>()->Lay(Hero->Place() + FVector(150.f, 0.f, 0.f), MoveTemp(Items));
 			}
 		}
+		else if (Word == TEXT("veterans")) // all units of side 1 learn so much
+		{
+			for (UWarBody* Body : TArray<TObjectPtr<UWarBody>>(World->GetSubsystem<UWarMatch>()->Bodies()))
+			{
+				if (UWarUnit* Unit = Cast<UWarUnit>(Body); Unit && Unit->GetSide() == 1 && !Unit->Has(TEXT("hero"))) { World->GetSubsystem<UWarExperience>()->Give(*Unit, int32(Number(1))); }
+			}
+		}
 		else if (Word == TEXT("lose")) { World->GetSubsystem<UWarVictory>()->Defeat(*World->GetSubsystem<UWarMatch>()->Side(int32(Number(1)))); }
 	}
 
-	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], tap Id [right], hover Id, on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, work Side Share [upgrade], expect Words, bring Type Side X Y, chest, keydown Key, keyup Key, shot File"),
+	FAutoConsoleCommandWithWorldAndArgs Command(TEXT("War.Hud"), TEXT("Drives the screen of the match for a check: scene X Y, move X Y, click X Y [right], tap Id [right], hover Id, on Type [right], look Type, build Type X Y, stock Gold Metal Crystal Stone, work Side Share [upgrade], expect Words, bring Type Side X Y, chest, veterans Experience, keydown Key, keyup Key, shot File"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Run));
 }
 

@@ -37,7 +37,7 @@ struct FWarLayout
 	bool operator==(const FWarLayout&) const = default;
 	bool Has(EWarCheat Cheat) const { return (Cheats >> int32(Cheat)) & 1; }
 	/** Not the match as it is: the saved hero stays out, and the record is not one of a match. */
-	bool IsTest() const { return Cheats || Units || Battle || bBench || !Race.IsNone() || Opponent == TEXT("none"); }
+	bool IsTest() const { return Cheats || Units || Battle || bBench || Opponent == TEXT("none"); }
 	/** Whether the rules of a side and its opponent can be chosen here. */
 	bool HasBases() const { return Battle <= 0 && !bBench; }
 	/** The options of the map's address, as "Layout=1?Free=1?Hero=none". */
@@ -156,7 +156,7 @@ private:
 	bool bKeep = false;
 	int32 Points = 0;
 	TMap<FName, FWarArmy> Armies;
-	FWarRetinue HisRetinue;
+	TMap<FName, FWarRetinue> Retinues; // of the saved hero of each race
 	TArray<int32> Called;
 	bool bSetup = false;
 	/** The file of own layouts is there but cannot be read: it is not written over. */

@@ -281,7 +281,9 @@ void UWarStartMenu::Ask(const FString& MapNow, bool bRemember, FGo Then)
 
 void UWarStartMenu::ChooseRace(FName Race)
 {
+	const FName Was = RaceNow();
 	Edited.Race = Race == TEXT("dwarves") ? NAME_None : Race;
+	if (RaceNow() != Was) { Called.Reset(); }
 	if (!Edited.Race.IsNone())
 	{
 		Edited.Body.Reset();
@@ -294,7 +296,9 @@ void UWarStartMenu::Choose(int32 Which)
 	if (All.IsValidIndex(Which))
 	{
 		Picked = Which;
+		const FName Was = RaceNow();
 		Edited = All[Which];
+		if (RaceNow() != Was) { Called.Reset(); }
 		ChangeSetup(0); // it may have another race
 	}
 }
@@ -414,7 +418,7 @@ void UWarStartMenu::Begin()
 	if (Edited.HasBases() && Points > 0)
 	{
 		const bool bComes = !Called.IsEmpty() && !Retinue().Members.IsEmpty();
-		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [this](int32 Each) { return FString::FromInt(HisRetinue.Members[Each].Id); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
+		Options += FString::Printf(TEXT("?Setup=%d"), Points) + (bComes ? TEXT("?SetupRetinue=") + FString::JoinBy(Called, TEXT("."), [this](int32 Each) { return FString::FromInt(Retinue().Members[Each].Id); }) : FString()) + (SetupArmy().Size() ? TEXT("?SetupArmy=") + SetupArmy().Text() : FString());
 	}
 	Leave(Edited.Map.IsEmpty() ? Here : Edited.Map, Options);
 }
@@ -498,7 +502,8 @@ void UWarStartMenu::EmptySetup()
 const FWarRetinue& UWarStartMenu::Retinue() const
 {
 	static const FWarRetinue None;
-	return Edited.IsTest() ? None : HisRetinue;
+	const FWarRetinue* His = Edited.IsTest() ? nullptr : Retinues.Find(RaceNow());
+	return His ? *His : None;
 }
 
 bool UWarStartMenu::Call(int32 Member)
@@ -530,9 +535,15 @@ void UWarStartMenu::ReadSetup()
 	Armies.Reset();
 	Called.Reset();
 	bSetup = false;
-	FWarHero Hero;
-	UWarHeroes::Load(HeroSlot, TEXT("dwarf-hero"), Hero); // of the only race that is not a test
-	HisRetinue = Hero.Retinue;
+	Retinues.Reset();
+	if (const FWarTable* Starts = FWarCatalog::Get().Table(TEXT("starting-towers"), TEXT("first-units")))
+	{
+		for (const TArray<FString>& Row : Starts->Rows)
+		{
+			FWarHero Hero;
+			if (UWarHeroes::Load(HeroSlot, FName(*Row[1]), Hero)) { Retinues.Add(FName(*Row[0]), Hero.Retinue); }
+		}
+	}
 	if (bKeep)
 	{
 		GConfig->GetInt(*SettingsSection, TEXT("SetupPoints"), Points, GGameUserSettingsIni);

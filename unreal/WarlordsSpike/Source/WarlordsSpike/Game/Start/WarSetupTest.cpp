@@ -336,6 +336,12 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 			Who.Level = Each.Value;
 		}
 		Save->Heroes.Add(TEXT("dwarf-hero"), Hero);
+		FWarHero Chief;
+		FWarVeteran& Troll = Chief.Retinue.Members.AddDefaulted_GetRef();
+		Troll.Id = 9;
+		Troll.Type = TEXT("troll");
+		Troll.Level = 3;
+		Save->Heroes.Add(TEXT("orc-hero"), Chief);
 		UGameplayStatics::SaveGameToSlot(Save, Slot, 0);
 		FWarTestWorld Test;
 		UWarStartMenu& Menu = *Test.World->GetSubsystem<UWarStartMenu>();
@@ -343,6 +349,12 @@ bool FWarSetupMenuTest::RunTest(const FString&)
 		Open(Test, false);
 		Menu.ChangeSetup(9);
 		TestEqual(TEXT("his three"), Menu.Retinue().Members.Num(), 3);
+		Menu.Call(2);
+		Menu.ChooseRace(TEXT("orcs"));
+		TestTrue(TEXT("the hero of another race has his own, and nobody is called"), Menu.Retinue().Members.Num() == 1 && Menu.Retinue().Members[0].Type == TEXT("troll") && !Menu.IsCalled(2) && Menu.SetupLeft() == 9);
+		Menu.ChooseRace(TEXT("humans"));
+		TestTrue(TEXT("or none"), Menu.Retinue().Members.IsEmpty());
+		Menu.ChooseRace(TEXT("dwarves"));
 		TestTrue(TEXT("two are paid"), Menu.Call(2) && Menu.Call(0) && Menu.SetupLeft() == 2 && Menu.IsCalled(2) && Menu.IsCalled(0));
 		TestFalse(TEXT("the third is not, nor one who is not there"), Menu.Call(1) || Menu.Call(5) || Menu.IsCalled(1));
 		TestTrue(TEXT("the army gets what is left"), Menu.ChangeTroop(TEXT("dwarf-infantry"), 1) && Menu.ChangeTroop(TEXT("dwarf-runner"), 1) && !Menu.ChangeTroop(TEXT("dwarf-runner"), 1));
